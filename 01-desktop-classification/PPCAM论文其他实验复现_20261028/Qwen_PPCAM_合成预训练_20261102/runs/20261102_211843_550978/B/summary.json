@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "arm": "B",
+  "state": {
+    "arm": "B",
+    "updates": 3920,
+    "phase": "real",
+    "epoch": 20,
+    "counts": {
+      "source_head_forward_images": 108800,
+      "real_train_head_forward_images": 16600,
+      "evaluation_head_forward_images": 22792,
+      "formal_optimization_updates": 3920,
+      "batch_attempts_started": 3920,
+      "batch_attempts_completed": 3920,
+      "amp_skips": 0,
+      "new_encoder_forward_images": 0
+    },
+    "best_source_f1": 0.949748743718593,
+    "threshold": 0.7,
+    "best_real_ce": 0.38872748613357544,
+    "best_source_epoch": 1,
+    "best_real_epoch": 11
+  },
+  "counts": {
+    "source_head_forward_images": 108800,
+    "real_train_head_forward_images": 16600,
+    "evaluation_head_forward_images": 22792,
+    "formal_optimization_updates": 3920,
+    "batch_attempts_started": 3920,
+    "batch_attempts_completed": 3920,
+    "amp_skips": 0,
+    "new_encoder_forward_images": 0
+  },
+  "sample_order_sha256": "f510f02c0b6c278ad336a0573b69e97251c7dc89ad32cd4569fb04cb655aa816",
+  "initial_model_sha256": "81debca7d2194f487bf0e3f9aac687caf9866a5d1f2fd6111dd215014cf49a86",
+  "final_model_sha256": "164be718731ff763d63fd15a37a8e4f2436819f19a40a124ff241b6d14be5b04",
+  "peak_cuda_allocated_bytes": 198867968,
+  "new_encoder_forward_images": 0,
+  "amp": false,
+  "automatic_resume": false,
+  "real_boxes_used_in_loss": false,
+  "source_split_limit": "3/1/1 human design parents; not independent shape expansion",
+  "localization_real_f1": null
+}

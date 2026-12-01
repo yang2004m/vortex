@@ -1,0 +1,23 @@
+{
+  "status": "POST_HOC_READ_ONLY_DIAGNOSIS",
+  "created_utc": "2026-10-19T14:40:53.460483+00:00",
+  "training_binding_sha256": "ac0a8c51314bda4cad62fa3c6678ab54fba3ad603e370cc8b8fdfdbc7cd4ae7e",
+  "script_sha256": "d7d52a9f8ec435e0817d31dc5255c7ba2c301f21a15dedad3794ae7c4f8a32d1",
+  "scope": [
+    "All117 heldout448 outputs /135GT presentations",
+    "Nine fixedfinal600 CPU training-resubstitution forwards /234images /270GT presentations",
+    "Existing first50/last50 training losses",
+    "Actual original-image inspection of all8 unique IoU-compatible low-score GT plusone no-candidate GT"
+  ],
+  "device": "cpu",
+  "optimizer_calls": 0,
+  "threshold_search": false,
+  "new_training": false,
+  "model_source_changes": false,
+  "existing_reports_unchanged": true,
+  "causal_claim": false,
+  "semantic_confidence_calibration": false,
+  "interpretation": "Distinguish score-target mismatch from training underfit and heldout-date generalization; none established in advance. The same39images have been repeatedly explored. No new independent validation or new expert annotation. No candidate is adopted for deployment.",
+  "revision": 2,
+  "precheck_v1_failure": "Diagnose wrapper compared input448 boxes to native GT; original counts assertion correctly rejected it before output. Fixed diagnostic wrapper coordinate conversion only; original model/source/cache/results unchanged. v1 script retained."
+}

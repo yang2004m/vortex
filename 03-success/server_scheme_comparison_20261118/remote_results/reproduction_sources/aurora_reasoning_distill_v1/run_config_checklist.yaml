@@ -1,0 +1,13 @@
+# checklist arm -- drop into configs/ next to protocol_v2.yaml
+checklist_arm:
+  modes: [evidence, checklist, checklist_knowledge]   # v2 baseline stays in the run
+  max_new_tokens: 220        # 160 truncates the pred JSON -> parser counts FAILURE
+  temperature: 0.0
+  seeds: [0, 1, 2]
+  teacher_prompts: teacher_prompt_v3.py
+  rubric: rubric_v1.json
+  audit: validate_contract.py
+  text_bank: texts_operational_v1.csv   # separate arm, 10 rows, baseline 112 untouched
+  gate:
+    order_consistency_min_delta: 0.05   # else do not train a student
+    winner_mismatch_max: 0.20           # else the model is not using the checklist

@@ -1,0 +1,31 @@
+{
+  "images": 5475,
+  "group_counts": {
+    "train/0": 1922,
+    "train/1": 2458,
+    "val/0": 460,
+    "val/1": 635
+  },
+  "candidate_windows": 1178722,
+  "models": [
+    "MSP A7",
+    "D8"
+  ],
+  "box_counts": {
+    "MSP": 27375,
+    "D8": 27375
+  },
+  "zero_candidate_images": 0,
+  "feature_shards": 172,
+  "encoded_feature_dimension": 2048,
+  "feature_export_dtype": "float32",
+  "feature_bytes": 5439664733,
+  "annotated_images": 10950,
+  "MSP_D8_top1_identical_fraction": 0.8093150684931507,
+  "MSP_D8_top1_mean_iou": 0.8396582697863891,
+  "notes": [
+    "These are Top-5 localization proposals, not calibrated probabilities or image-level vortex verdicts",
+    "No ground-truth localization or held-out-generalization accuracy evaluated",
+    "All source directory labels are metadata only, not model inputs"
+  ]
+}

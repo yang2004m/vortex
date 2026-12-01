@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>合成定位对照结果</title>
+<style>body{max-width:1100px;margin:35px auto;padding:20px;font:17px system-ui;background:#111820;color:#eee}table{border-collapse:collapse;width:100%}td,th{padding:12px;border-bottom:1px solid #445}img{width:100%;max-width:900px}a{color:#8de}pre{white-space:pre-wrap}</style>
+<h1>合成形态定位对照</h1><p>仅代表程序合成的单实例定位；不是实际极光定位F1。绿色是真框，橙色是超过验证阈值的预测。</p>
+<table><tr><th>模型</th><th>有效更新</th><th>定位F1</th><th>Precision</th><th>Recall</th></tr><tr><td>mobilenet</td><td>900</td><td>0.9442</td><td>0.9208</td><td>0.9688</td></tr><tr><td>qwen</td><td>900</td><td>0.9694</td><td>0.9500</td><td>0.9896</td></tr></table>
+<h2>MobileNet</h2><img src="mobilenet/test_gallery.png"><h2>Qwen视觉编码器</h2><img src="qwen/test_gallery.png">
+<p><a href="comparison.csv">下载表格</a> · <a href="结果说明.md">完整说明</a></p><details><summary>协议与边界</summary><pre># 合成形态定位可行性对照结果
+
+这是独立合成几何的单实例定位试验，不是实际极光定位F1，也未运行真实极光弱监督适配或完整两层教师学生。
+
+| 模型 | 有效定位头更新 | 验证定位F1 | 留出合成集定位F1 | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| mobilenet | 900 | 0.9223 | 0.9442 | 0.9208 | 0.9688 |
+| qwen | 900 | 0.9588 | 0.9694 | 0.9500 | 0.9896 |
+
+主指标：连续原图xyxy、IoU≥0.5、一对一匹配的实例定位F1；空图和空预测计入。分类F1没有替代定位F1。
+阈值和权重只由验证集确定，测试集在训练结束后计算一次。各组内渲染共享同一几何，不能当作独立几何样本。
+两个预训练来源不同、视觉容量不同，输入投影参数量不同；共同定位头结构、训练样本和随机采样预算一致，不能单凭此对照归因于模型规模或跨模态学习。
+这里只训练新增定位头，两个视觉编码器冻结；Qwen语言模型未加载，不生成理由。
+
+课程模式：固定预算扩容，对照各阶段相同更新数；门槛仅记录，不声称过关。
+保留 bright/dim、S/spiral、difficulty、空图等分组指标于各模型test_metrics.json。
+主要误差需看test_gallery.png与test_predictions.json；小样本或冒烟试验不支持论文性能结论。
+
+## 文件
+
+- comparison.csv：结果对照表
+- mobilenet、qwen：原始预测、指标、训练曲线数据、框图册、特征与源绑定、最佳及最后检查点
+- dataset/manifest.json：几何来源、完整程序框、划分和逐图SHA
+- journal.jsonl：真实前向与定位头优化分别记录
+
+无实际人工完整框评估集，因此没有真实极光定位F1。未加载旧PPCAM/Qwen实验权重，不恢复旧训练。</pre></details></html>

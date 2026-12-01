@@ -1,0 +1,6 @@
+﻿from pathlib import Path
+import json,datetime
+root=Path(__file__).resolve().parent.parent
+launch=root/'launch.json';p=json.loads(launch.read_text(encoding='utf-8-sig'));p['managed_session']=7701;p.update(json.loads((root/'process.json').read_text(encoding='utf-8')));p['observed_training_worker_pid']=json.loads((root/'results/train_status.json').read_text(encoding='utf-8'))['pid'];launch.write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding='utf-8')
+now=datetime.datetime.now(datetime.timezone.utc).isoformat();q=root/'review/milestones.json';j=json.loads(q.read_text(encoding='utf-8'));j['events'].append({'event':'formal180_started_user_notified','time':now,'session':7701,'driver_pid':p['driver_pid'],'training_worker_pid':p['observed_training_worker_pid']});q.write_text(json.dumps(j,ensure_ascii=False,indent=2),encoding='utf-8');q=root/'review/work_status.json';j=json.loads(q.read_text(encoding='utf-8'));j.update(state='formal_training_running',managed_session=7701,driver_pid=p['driver_pid'],training_worker_pid=p['observed_training_worker_pid']);q.write_text(json.dumps(j,ensure_ascii=False,indent=2),encoding='utf-8')
+print(json.dumps({'session':7701,'driver_pid':p['driver_pid'],'worker_pid':p['observed_training_worker_pid']}))

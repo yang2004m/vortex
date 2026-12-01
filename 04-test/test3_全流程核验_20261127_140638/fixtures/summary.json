@@ -1,0 +1,29 @@
+{
+  "embedding_train": {
+    "image_image": 2,
+    "image_text": 2
+  },
+  "embedding_val": {
+    "image_image": 1,
+    "image_text": 1
+  },
+  "instruct": [
+    "localize",
+    "verify"
+  ],
+  "preserved_training_dates": 147,
+  "batch": [
+    {
+      "frame_id": "c_N20031222G050131_e70223aea035",
+      "date": "20031222",
+      "image": "D:\\test\\test3\\data_last\\images\\c_N20031222G050131_e70223aea035\\original.jpg",
+      "source_user_is_vortex": true
+    },
+    {
+      "frame_id": "c_N20031223G002941_3d6b2b4feae6",
+      "date": "20031223",
+      "image": "D:\\test\\test3\\data_last\\images\\c_N20031223G002941_3d6b2b4feae6\\original.jpg",
+      "source_user_is_vortex": false
+    }
+  ]
+}

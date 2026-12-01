@@ -1,0 +1,60 @@
+# AuroraAlign-MSP — data, labels, candidates
+project:
+  name: AuroraAlign-MSP
+  root: D:/success/AuroraAlign-MSP
+  seed: 20261113
+
+# weak-label provenance.  These are NEVER treated as expert ground truth.
+weak_label:
+  source_type: codex_native_vision
+  verification_status: unverified
+  label_tier: codex_native_weak
+  confidence_is_calibrated: false
+
+# how the codex morphology / polarity fields are normalised
+morphology:
+  # v0.1 class_label -> polarity
+  v01_polarity:
+    Vortex: positive
+    Non-Vortex: negative
+    ambiguous: ambiguous
+  # v0.2 grounding_role -> polarity
+  v02_polarity:
+    positive_region: positive
+    hard_negative_region: negative
+    boundary_guidance: guidance
+    context: context
+  # morphology subtype -> canonical shape family
+  subtype_family:
+    V1: spiral
+    V2: curl
+    V3: hook_fold
+    N1: smooth_arc
+    N2: crossing
+    N3: diffuse
+    H: hard_negative
+    "V1/V2": spiral_curl
+    unknown: unknown
+
+regions:
+  # 150 manual boxes + 204 generated negative proposals = 354 audited regions
+  n_expected: 354
+  positive_origin: provided_box
+  negative_origin: generated_proposal
+
+split:
+  outer_folds: 5
+  group_by: date_group
+  reuse_old_folds: true          # same outer folds as AuroraAlign / AuroraAlign-SP
+
+candidates:
+  # fixed multi-scale sliding windows, already encoded with the frozen encoder
+  scales: [small, medium, large]
+  nms_iou: 0.3
+  topk: 5
+
+text:
+  positive_polarity: positive
+  negative_polarity: negative
+  guidance_polarity: guidance
+  context_polarity: context

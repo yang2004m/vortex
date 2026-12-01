@@ -1,0 +1,16 @@
+{
+  "utc": "2026-10-18T05:29:31.237755+00:00",
+  "status": "complete_with_pending",
+  "asset_manifest": {
+    "path": "asset_manifest.json",
+    "bytes": 75460,
+    "sha256": "c442ff8e187ab0465e30bc8bc4ac04b70fdceae39a55747b0edafec9114a3e6e"
+  },
+  "network_bytes_received": 40399491,
+  "limit_bytes": 268435456,
+  "failures": [],
+  "pending_sources": {
+    "digital_typhoon": "downloaded_raw_sample_decode_pending"
+  },
+  "source_code_sha256": "b384895f27d1284061e76fe7ae375624a904f16f4b1859b324cffa4c54ee090b"
+}

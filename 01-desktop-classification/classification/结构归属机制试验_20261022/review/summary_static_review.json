@@ -1,0 +1,58 @@
+{
+    "schema":  1,
+    "status":  "PASS_STATIC_REVIEW",
+    "reviewer":  "independent collaboration agent /root/launch_receipt_review",
+    "reviewed_utc":  "2026-10-23T00:19:38.7304924Z",
+    "reviewed_sha256":  {
+                            "review/summarize_study.py":  "925bb4e850ea5ba999de5cf98b7e0c8d4041d544b02409e1041e28862a56c3f3",
+                            "protocol.json":  "180368c39f7813677f6c1fd8b5c1a024e714a7421966367a5f8142a27c1a501d",
+                            "code/run_study.py":  "0e5109ee77119814c7d9529ec3c8b8915a6308b6dbabe66afde18b75f9d0c0c1",
+                            "code/data.py":  "1b88fb5d133a4824e898fd9a2847bee468ee76a27b9d73ddf56d696c4dd53131"
+                        },
+    "scope":  "Short read-only static review of reporting logic against the current frozen protocol and driver/data semantics; not a post-training numeric audit or rendered-image acceptance.",
+    "material_findings":  [
+
+                          ],
+    "necessary_repairs":  [
+
+                          ],
+    "checks":  [
+                   {
+                       "area":  "candidate gate",
+                       "lines":  "74-82",
+                       "result":  "PASS",
+                       "detail":  "Both test and test_long are separately evaluated. Same-seed C minus B changed-main two-view joint accuracy deltas and membership F1 deltas are averaged over the three protocol seeds. Each split requires changed-joint mean \u003e=0.05, F1 mean \u003e=0, and \u003e=2 strictly positive changed-joint seed deltas; overall gate is conjunction. Constants are hardcoded but exactly match current protocol. Split/appearance do not enter the gate."
+                   },
+                   {
+                       "area":  "metric and paired-plot mapping",
+                       "lines":  "54-80,103-123",
+                       "result":  "PASS",
+                       "detail":  "Metrics index is keyed by seed/arm/split. Paired figure rows are test/test_long, columns are membership_f1/changed_main_joint_accuracy, and each line follows the same seed across A/B/C. Labels and axes match these keys. No pooling across splits or independent-dataset/significance claim appears."
+                   },
+                   {
+                       "area":  "perturbation physical alignment",
+                       "lines":  "34-45,85-101",
+                       "result":  "PASS",
+                       "detail":  "Each family/view main_id is aggregated using valid token arclength weights before probability difference or threshold flip. Keys retain view and physical ID, negative connector IDs are excluded, and equal ID sets are asserted. data.py stack_families uses the same ordered test family records for base, split and appearance variants; splitting retains IDs, so token shuffle/fragmentation does not cause position-based mismatching. Mean drift and flip rate give equal weight to physical main/view comparisons after within-ID arclength aggregation."
+                   },
+                   {
+                       "area":  "fixed case mapping",
+                       "lines":  "125-148",
+                       "result":  "PASS",
+                       "detail":  "Both B/C use test family0, seed26, matching test data and both views. Feature coordinates are correctly unnormalized from [-1,1] to [0,1]; prediction categories, truth, anchor and terminal marker indices match data.py. Fixed-case source rows retain arm/seed/family/view/node/main_id."
+                   },
+                   {
+                       "area":  "claim scope",
+                       "lines":  "80-82,103-108,122",
+                       "result":  "PASS",
+                       "detail":  "Decision copies the synthetic privileged-primitive scope, sets real_image_use=0 and novelty_established=false, and denies training authorization by this result. Figure text explicitly identifies synthetic oracle primitives and excludes real-aurora F1. Three seeds are presented as optimization repetitions on shared data."
+                   }
+               ],
+    "limitations":  [
+                        "No reporting script execution, prediction loading, CUDA, model forward/backward or training was performed for this review.",
+                        "Final metric arithmetic, prediction provenance and actual rendered visual layout remain for post-run audit; this static review does not attest to outputs that do not yet exist.",
+                        "Family correspondence is provided by the frozen generation order. The reporting script uses zip for aligned families; current frozen data has the validated equal family counts, so no current mismatch was found."
+                    ],
+    "source_edits":  0,
+    "optimizer_updates":  0
+}

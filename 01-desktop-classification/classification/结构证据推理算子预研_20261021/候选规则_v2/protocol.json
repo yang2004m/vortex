@@ -1,0 +1,58 @@
+{
+  "version": "implicit-support-frontier-candidate-v2",
+  "date": "2026-10-21",
+  "purpose": "Derive and falsify a non-enumerative all-spatial-support rule with representation-consistent deterministic bounds; originality is not presumed",
+  "setting": "Physical directed acyclic curve graph times a finite automaton; fact probabilities independent at canonical physical level; accepted-state and transition relations are supplied, not learned",
+  "rules": {
+    "prefix_suffix": "Boolean reachability before and after each product edge; membership if an accepted path uses that physical fact",
+    "world_partition": "Disjoint partial assignments, each with exact independent-fact mass; unknown all false/all true give outputwise lower/upper bounds",
+    "candidate_schedule": "Choose leaf with greatest mass times (class uncertainty plus normalized physical arclength support uncertainty); choose physical fact maximizing expected decrease of that same score; canonical ID breaks ties",
+    "spatial_certificate": "Normalized arclength-weighted L1 error of interval midpoint <= half integrated interval width",
+    "conditional_certificate": "Support/class ratio interval only when denominator bounds allow; zero class probability gives null",
+    "refinement": "Identity state transitions inserted at artificial degree-two nodes; all pieces alias parent fact; physical lengths/start/end declarations unchanged",
+    "complexity": "No explicit path enumeration inside candidate; exact general WMC still exponential in worst case"
+  },
+  "comparators": [
+    "Explicit accepted-path possible-world oracle for small graphs",
+    "Matched all-output weighted Shannon partition using explicit proof oracle (strong equivalence control)",
+    "All-output Shannon partition with uniform weights over canonical physical facts",
+    "Scalar-class Shannon schedule (diagnostic only, not adequate localization baseline)",
+    "Analytic independent parallel-layer reliability and support probabilities for scaling fixtures"
+  ],
+  "fixed_tests": {
+    "random_seed": 2026102102,
+    "random_graphs": 24,
+    "base_physical_facts_max": 10,
+    "automaton_states": [1,2,3],
+    "all_worlds_for_each_random_graph": true,
+    "partial_assignments_per_random_graph": 10,
+    "split_parts": [2,5],
+    "refinement_world_checks_per_graph": 5,
+    "adaptive_split_budget": 12,
+    "adaptive_checkpoint_splits": [0,1,4,12],
+    "schedule_epsilon": 0.0,
+    "skew_length_fixture_short_branches": 8,
+    "scaling_parallel_layers": [4,8,12,20,32],
+    "explicit_path_count_cap": 4096,
+    "probability_tolerance": 1e-10,
+    "must_reject_physical_cycles": true
+  },
+  "limits": {
+    "gpu_updates": 0,
+    "cpu_training_updates": 0,
+    "new_images": 0,
+    "new_real_f1": null,
+    "data_downloads": 0,
+    "cooperative_cpu_budget_seconds": 180,
+    "output_limit_mib": 20,
+    "budget_scope": "Between test groups; not an OS hard kill"
+  },
+  "gates": {
+    "correctness": "All Boolean worlds and all deterministic bounds match independent references; refinement histories agree",
+    "representation_increment": "Show bounded Boolean propagation can evaluate an exponential implicit path family without listing paths",
+    "nearest_neighbor_increment": "Matched all-output Shannon equivalence must be reported; RPQ provenance and anytime WMC are direct nearest neighbors. Efficiency over the old enumerator alone cannot pass originality.",
+    "no_training_from_correctness_only": true
+  },
+  "not_claimed": ["Automatic physical-fact identity recovery", "Arbitrary geometry refitting invariance", "Natural vortex definition", "Learned finite automaton", "General cyclic simple-path inference", "True complete-instance posterior", "Novel WMC/BDD", "Independent experimental P2", "A top-tier-paper contribution already established"],
+  "old_manifest": "../复现清单.json"
+}

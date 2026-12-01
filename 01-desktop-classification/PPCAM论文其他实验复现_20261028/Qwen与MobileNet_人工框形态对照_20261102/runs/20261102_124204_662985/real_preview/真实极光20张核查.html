@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>20张真实极光迁移核查</title>
+<style>body{max-width:1450px;margin:25px auto;padding:20px;background:#111820;color:#eee;font:17px system-ui}article{margin:28px 0;padding:18px;background:#1d2733;border-radius:12px}.panels{display:flex;flex-wrap:wrap;gap:14px}figure{margin:0;flex:1;min-width:240px;max-width:440px}img{width:100%;height:auto}figcaption{padding:8px}summary{cursor:pointer;padding:14px;color:#aed}select,label{margin:8px}a{color:#9df}.toolbar{position:sticky;top:0;background:#111e;padding:12px;z-index:2}p{line-height:1.6}.scale{background:linear-gradient(90deg,rgb(22,28,70),rgb(16,106,180),rgb(42,190,160),rgb(248,210,55),rgb(230,65,35));height:20px;width:300px}</style>
+<h1>20张真实极光：固定模型迁移核查</h1><p>使用本组合成验证集选定的权重和各自阈值。没有真实微调，没有框提示，不计算真实定位F1。每图最多输出1框；没有框也保留。分数未经真实域校准。</p>
+<p>响应图是定位头14×14网格的sigmoid响应插值，不是Qwen语言解释、CAM归因或目标分割。所有图统一色标：</p><div class="scale"></div><p>0　　0.25　　0.5　　0.75　　1</p>
+<div class="toolbar"><label>显示<select id="filter"><option value="all">全部20张</option><option value="1">Qwen有输出框</option><option value="0">Qwen无输出框</option></select></label><label><input id="low" type="checkbox">显示Qwen最高分候选框，包括低于阈值者（仅诊断）</label><a href="predictions_qwen.json">Qwen原始预测</a> · <a href="predictions_mobilenet.json">MobileNet原始预测</a></div>
+<article data-q="0"><h2>01 · N20060228G004620.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I1315e8066638750463cd.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I1315e8066638750463cd_qwen_boxes.png" data-normal="images/I1315e8066638750463cd_qwen_boxes.png" data-candidate="images/I1315e8066638750463cd_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.3265</figcaption></figure>
+<figure><img src="images/I1315e8066638750463cd_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：输出1框，最高分0.4175</summary>
+<div class="panels"><figure><img src="images/I1315e8066638750463cd_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I1315e8066638750463cd_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>02 · N20091125G054530.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I3be4f5b8df809d171070.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I3be4f5b8df809d171070_qwen_boxes.png" data-normal="images/I3be4f5b8df809d171070_qwen_boxes.png" data-candidate="images/I3be4f5b8df809d171070_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.1333</figcaption></figure>
+<figure><img src="images/I3be4f5b8df809d171070_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0412</summary>
+<div class="panels"><figure><img src="images/I3be4f5b8df809d171070_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I3be4f5b8df809d171070_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>03 · N20050226G024020.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Ie9c8ae1ce29113a78b50.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Ie9c8ae1ce29113a78b50_qwen_boxes.png" data-normal="images/Ie9c8ae1ce29113a78b50_qwen_boxes.png" data-candidate="images/Ie9c8ae1ce29113a78b50_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.1575</figcaption></figure>
+<figure><img src="images/Ie9c8ae1ce29113a78b50_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.1087</summary>
+<div class="panels"><figure><img src="images/Ie9c8ae1ce29113a78b50_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Ie9c8ae1ce29113a78b50_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="1"><h2>04 · N20061218G041740.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Id9f7ba5deffa08de1550.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Id9f7ba5deffa08de1550_qwen_boxes.png" data-normal="images/Id9f7ba5deffa08de1550_qwen_boxes.png" data-candidate="images/Id9f7ba5deffa08de1550_qwen_candidate.png" loading="lazy"><figcaption>Qwen：输出1框，最高分0.4340</figcaption></figure>
+<figure><img src="images/Id9f7ba5deffa08de1550_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0230</summary>
+<div class="panels"><figure><img src="images/Id9f7ba5deffa08de1550_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Id9f7ba5deffa08de1550_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="1"><h2>05 · N20061102G033710.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I820c64e6b0df9aa786e2.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I820c64e6b0df9aa786e2_qwen_boxes.png" data-normal="images/I820c64e6b0df9aa786e2_qwen_boxes.png" data-candidate="images/I820c64e6b0df9aa786e2_qwen_candidate.png" loading="lazy"><figcaption>Qwen：输出1框，最高分0.5183</figcaption></figure>
+<figure><img src="images/I820c64e6b0df9aa786e2_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0934</summary>
+<div class="panels"><figure><img src="images/I820c64e6b0df9aa786e2_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I820c64e6b0df9aa786e2_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="1"><h2>06 · N20050115G063720.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Ibdf87de00b1a5eb4f388.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Ibdf87de00b1a5eb4f388_qwen_boxes.png" data-normal="images/Ibdf87de00b1a5eb4f388_qwen_boxes.png" data-candidate="images/Ibdf87de00b1a5eb4f388_qwen_candidate.png" loading="lazy"><figcaption>Qwen：输出1框，最高分0.4861</figcaption></figure>
+<figure><img src="images/Ibdf87de00b1a5eb4f388_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0656</summary>
+<div class="panels"><figure><img src="images/Ibdf87de00b1a5eb4f388_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Ibdf87de00b1a5eb4f388_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>07 · N20040124G055021.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I2e895d31fb7a203d96b0.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I2e895d31fb7a203d96b0_qwen_boxes.png" data-normal="images/I2e895d31fb7a203d96b0_qwen_boxes.png" data-candidate="images/I2e895d31fb7a203d96b0_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.2343</figcaption></figure>
+<figure><img src="images/I2e895d31fb7a203d96b0_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.1081</summary>
+<div class="panels"><figure><img src="images/I2e895d31fb7a203d96b0_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I2e895d31fb7a203d96b0_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>08 · N20051218G064200.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Ie44c7feab3cc59c6c4d8.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Ie44c7feab3cc59c6c4d8_qwen_boxes.png" data-normal="images/Ie44c7feab3cc59c6c4d8_qwen_boxes.png" data-candidate="images/Ie44c7feab3cc59c6c4d8_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.0950</figcaption></figure>
+<figure><img src="images/Ie44c7feab3cc59c6c4d8_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0370</summary>
+<div class="panels"><figure><img src="images/Ie44c7feab3cc59c6c4d8_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Ie44c7feab3cc59c6c4d8_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>09 · N20060117G122750.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I1d3529e485e3f8b606e2.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I1d3529e485e3f8b606e2_qwen_boxes.png" data-normal="images/I1d3529e485e3f8b606e2_qwen_boxes.png" data-candidate="images/I1d3529e485e3f8b606e2_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.2363</figcaption></figure>
+<figure><img src="images/I1d3529e485e3f8b606e2_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0374</summary>
+<div class="panels"><figure><img src="images/I1d3529e485e3f8b606e2_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I1d3529e485e3f8b606e2_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="1"><h2>10 · N20040131G181802.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I982f73d7ed0332f4ceae.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I982f73d7ed0332f4ceae_qwen_boxes.png" data-normal="images/I982f73d7ed0332f4ceae_qwen_boxes.png" data-candidate="images/I982f73d7ed0332f4ceae_qwen_candidate.png" loading="lazy"><figcaption>Qwen：输出1框，最高分0.4867</figcaption></figure>
+<figure><img src="images/I982f73d7ed0332f4ceae_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：输出1框，最高分0.2998</summary>
+<div class="panels"><figure><img src="images/I982f73d7ed0332f4ceae_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I982f73d7ed0332f4ceae_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>11 · N20060227G051750.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I65a467a05f399596f629.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I65a467a05f399596f629_qwen_boxes.png" data-normal="images/I65a467a05f399596f629_qwen_boxes.png" data-candidate="images/I65a467a05f399596f629_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.3257</figcaption></figure>
+<figure><img src="images/I65a467a05f399596f629_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.1371</summary>
+<div class="panels"><figure><img src="images/I65a467a05f399596f629_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I65a467a05f399596f629_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>12 · N20050113G064720.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I3999834ec906328d669d.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I3999834ec906328d669d_qwen_boxes.png" data-normal="images/I3999834ec906328d669d_qwen_boxes.png" data-candidate="images/I3999834ec906328d669d_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.0981</figcaption></figure>
+<figure><img src="images/I3999834ec906328d669d_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0579</summary>
+<div class="panels"><figure><img src="images/I3999834ec906328d669d_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I3999834ec906328d669d_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>13 · N20050112G050030.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I0f18ac8a021f072b7d51.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I0f18ac8a021f072b7d51_qwen_boxes.png" data-normal="images/I0f18ac8a021f072b7d51_qwen_boxes.png" data-candidate="images/I0f18ac8a021f072b7d51_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.2091</figcaption></figure>
+<figure><img src="images/I0f18ac8a021f072b7d51_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0257</summary>
+<div class="panels"><figure><img src="images/I0f18ac8a021f072b7d51_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I0f18ac8a021f072b7d51_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="1"><h2>14 · N20050308G011520.jpg</h2>
+<p>既有人工选择：有目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I5ce1c37647eecd22a658.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I5ce1c37647eecd22a658_qwen_boxes.png" data-normal="images/I5ce1c37647eecd22a658_qwen_boxes.png" data-candidate="images/I5ce1c37647eecd22a658_qwen_candidate.png" loading="lazy"><figcaption>Qwen：输出1框，最高分0.7979</figcaption></figure>
+<figure><img src="images/I5ce1c37647eecd22a658_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：输出1框，最高分0.7073</summary>
+<div class="panels"><figure><img src="images/I5ce1c37647eecd22a658_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I5ce1c37647eecd22a658_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>15 · N20091126G064210.jpg</h2>
+<p>既有人工选择：无目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Ief0f3eeb61fe50864991.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Ief0f3eeb61fe50864991_qwen_boxes.png" data-normal="images/Ief0f3eeb61fe50864991_qwen_boxes.png" data-candidate="images/Ief0f3eeb61fe50864991_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.2532</figcaption></figure>
+<figure><img src="images/Ief0f3eeb61fe50864991_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0546</summary>
+<div class="panels"><figure><img src="images/Ief0f3eeb61fe50864991_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Ief0f3eeb61fe50864991_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>16 · N20040112G024814.jpg</h2>
+<p>既有人工选择：无目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Ic92ea6c88a490d9043ea.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Ic92ea6c88a490d9043ea_qwen_boxes.png" data-normal="images/Ic92ea6c88a490d9043ea_qwen_boxes.png" data-candidate="images/Ic92ea6c88a490d9043ea_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.2879</figcaption></figure>
+<figure><img src="images/Ic92ea6c88a490d9043ea_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0672</summary>
+<div class="panels"><figure><img src="images/Ic92ea6c88a490d9043ea_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Ic92ea6c88a490d9043ea_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>17 · N20040117G020902.jpg</h2>
+<p>既有人工选择：无目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I03698b80c9175efc8e81.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I03698b80c9175efc8e81_qwen_boxes.png" data-normal="images/I03698b80c9175efc8e81_qwen_boxes.png" data-candidate="images/I03698b80c9175efc8e81_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.1656</figcaption></figure>
+<figure><img src="images/I03698b80c9175efc8e81_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.1058</summary>
+<div class="panels"><figure><img src="images/I03698b80c9175efc8e81_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I03698b80c9175efc8e81_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>18 · N20040204G032653.jpg</h2>
+<p>既有人工选择：无目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I3621219df4b24b5b4ca6.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I3621219df4b24b5b4ca6_qwen_boxes.png" data-normal="images/I3621219df4b24b5b4ca6_qwen_boxes.png" data-candidate="images/I3621219df4b24b5b4ca6_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.1569</figcaption></figure>
+<figure><img src="images/I3621219df4b24b5b4ca6_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0307</summary>
+<div class="panels"><figure><img src="images/I3621219df4b24b5b4ca6_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I3621219df4b24b5b4ca6_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="0"><h2>19 · N20051220G050140.jpg</h2>
+<p>既有人工选择：无目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/Id6f0dff096b6e0e607c9.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/Id6f0dff096b6e0e607c9_qwen_boxes.png" data-normal="images/Id6f0dff096b6e0e607c9_qwen_boxes.png" data-candidate="images/Id6f0dff096b6e0e607c9_qwen_candidate.png" loading="lazy"><figcaption>Qwen：当前阈值无框，最高分0.3165</figcaption></figure>
+<figure><img src="images/Id6f0dff096b6e0e607c9_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.0373</summary>
+<div class="panels"><figure><img src="images/Id6f0dff096b6e0e607c9_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/Id6f0dff096b6e0e607c9_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><article data-q="1"><h2>20 · N20031221G214851.jpg</h2>
+<p>既有人工选择：无目标；这里只作核查背景信息，不自动判正确或计算F1。</p>
+<div class="panels"><figure><img src="inputs/I591de3f9aece65aa3750.jpg" loading="lazy"><figcaption>原图</figcaption></figure>
+<figure><img class="qbox" src="images/I591de3f9aece65aa3750_qwen_boxes.png" data-normal="images/I591de3f9aece65aa3750_qwen_boxes.png" data-candidate="images/I591de3f9aece65aa3750_qwen_candidate.png" loading="lazy"><figcaption>Qwen：输出1框，最高分0.7005</figcaption></figure>
+<figure><img src="images/I591de3f9aece65aa3750_qwen_response.png" loading="lazy"><figcaption>Qwen定位响应（统一0—1色标）</figcaption></figure></div>
+<details><summary>展开MobileNet对照：当前阈值无框，最高分0.1227</summary>
+<div class="panels"><figure><img src="images/I591de3f9aece65aa3750_mobilenet_boxes.png" loading="lazy"><figcaption>MobileNet固定阈值输出</figcaption></figure><figure><img src="images/I591de3f9aece65aa3750_mobilenet_response.png" loading="lazy"><figcaption>MobileNet定位响应</figcaption></figure></div></details></article><script>const filter=document.querySelector('#filter');filter.onchange=()=>document.querySelectorAll('article').forEach(a=>a.hidden=filter.value!=='all'&&a.dataset.q!==filter.value);document.querySelector('#low').onchange=e=>document.querySelectorAll('.qbox').forEach(im=>im.src=e.target.checked?im.dataset.candidate:im.dataset.normal);</script></html>

@@ -1,0 +1,350 @@
+{
+  "final": {
+    "fixed": {
+      "tp": 91,
+      "fp": 15,
+      "fn": 101,
+      "precision": 0.8584905660377359,
+      "recall": 0.4739583333333333,
+      "f1": 0.610738255033557,
+      "score_threshold": 0.5,
+      "iou_threshold": 0.5,
+      "images": 384,
+      "by_group": {
+        "family:local_open_fold": {
+          "tp": 91,
+          "fp": 15,
+          "fn": 101,
+          "precision": 0.8584905660377359,
+          "recall": 0.4739583333333333,
+          "f1": 0.610738255033557
+        },
+        "difficulty:0": {
+          "tp": 34,
+          "fp": 6,
+          "fn": 30,
+          "precision": 0.85,
+          "recall": 0.53125,
+          "f1": 0.6538461538461539
+        },
+        "brightness:dim": {
+          "tp": 35,
+          "fp": 5,
+          "fn": 29,
+          "precision": 0.875,
+          "recall": 0.546875,
+          "f1": 0.6730769230769231
+        },
+        "target_present:False": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "target_present:True": {
+          "tp": 91,
+          "fp": 15,
+          "fn": 101,
+          "precision": 0.8584905660377359,
+          "recall": 0.4739583333333333,
+          "f1": 0.610738255033557
+        },
+        "difficulty:1": {
+          "tp": 31,
+          "fp": 6,
+          "fn": 33,
+          "precision": 0.8378378378378378,
+          "recall": 0.484375,
+          "f1": 0.6138613861386139
+        },
+        "brightness:medium": {
+          "tp": 33,
+          "fp": 5,
+          "fn": 31,
+          "precision": 0.868421052631579,
+          "recall": 0.515625,
+          "f1": 0.6470588235294118
+        },
+        "difficulty:2": {
+          "tp": 26,
+          "fp": 3,
+          "fn": 38,
+          "precision": 0.896551724137931,
+          "recall": 0.40625,
+          "f1": 0.5591397849462365
+        },
+        "brightness:bright": {
+          "tp": 23,
+          "fp": 5,
+          "fn": 41,
+          "precision": 0.8214285714285714,
+          "recall": 0.359375,
+          "f1": 0.5
+        }
+      },
+      "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+    },
+    "validation_selected_threshold": {
+      "tp": 142,
+      "fp": 17,
+      "fn": 50,
+      "precision": 0.8930817610062893,
+      "recall": 0.7395833333333334,
+      "f1": 0.8091168091168092,
+      "score_threshold": 0.2,
+      "iou_threshold": 0.5,
+      "images": 384,
+      "by_group": {
+        "family:local_open_fold": {
+          "tp": 142,
+          "fp": 17,
+          "fn": 50,
+          "precision": 0.8930817610062893,
+          "recall": 0.7395833333333334,
+          "f1": 0.8091168091168092
+        },
+        "difficulty:0": {
+          "tp": 52,
+          "fp": 6,
+          "fn": 12,
+          "precision": 0.896551724137931,
+          "recall": 0.8125,
+          "f1": 0.8524590163934426
+        },
+        "brightness:dim": {
+          "tp": 50,
+          "fp": 6,
+          "fn": 14,
+          "precision": 0.8928571428571429,
+          "recall": 0.78125,
+          "f1": 0.8333333333333334
+        },
+        "target_present:False": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "target_present:True": {
+          "tp": 142,
+          "fp": 17,
+          "fn": 50,
+          "precision": 0.8930817610062893,
+          "recall": 0.7395833333333334,
+          "f1": 0.8091168091168092
+        },
+        "difficulty:1": {
+          "tp": 46,
+          "fp": 7,
+          "fn": 18,
+          "precision": 0.8679245283018868,
+          "recall": 0.71875,
+          "f1": 0.7863247863247863
+        },
+        "brightness:medium": {
+          "tp": 50,
+          "fp": 5,
+          "fn": 14,
+          "precision": 0.9090909090909091,
+          "recall": 0.78125,
+          "f1": 0.8403361344537815
+        },
+        "difficulty:2": {
+          "tp": 44,
+          "fp": 4,
+          "fn": 20,
+          "precision": 0.9166666666666666,
+          "recall": 0.6875,
+          "f1": 0.7857142857142857
+        },
+        "brightness:bright": {
+          "tp": 42,
+          "fp": 6,
+          "fn": 22,
+          "precision": 0.875,
+          "recall": 0.65625,
+          "f1": 0.75
+        }
+      },
+      "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+    }
+  },
+  "best": {
+    "fixed": {
+      "tp": 99,
+      "fp": 7,
+      "fn": 93,
+      "precision": 0.9339622641509434,
+      "recall": 0.515625,
+      "f1": 0.6644295302013423,
+      "score_threshold": 0.5,
+      "iou_threshold": 0.5,
+      "images": 384,
+      "by_group": {
+        "family:local_open_fold": {
+          "tp": 99,
+          "fp": 7,
+          "fn": 93,
+          "precision": 0.9339622641509434,
+          "recall": 0.515625,
+          "f1": 0.6644295302013423
+        },
+        "difficulty:0": {
+          "tp": 41,
+          "fp": 0,
+          "fn": 23,
+          "precision": 1.0,
+          "recall": 0.640625,
+          "f1": 0.780952380952381
+        },
+        "brightness:dim": {
+          "tp": 38,
+          "fp": 2,
+          "fn": 26,
+          "precision": 0.95,
+          "recall": 0.59375,
+          "f1": 0.7307692307692307
+        },
+        "target_present:False": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "target_present:True": {
+          "tp": 99,
+          "fp": 7,
+          "fn": 93,
+          "precision": 0.9339622641509434,
+          "recall": 0.515625,
+          "f1": 0.6644295302013423
+        },
+        "difficulty:1": {
+          "tp": 34,
+          "fp": 4,
+          "fn": 30,
+          "precision": 0.8947368421052632,
+          "recall": 0.53125,
+          "f1": 0.6666666666666666
+        },
+        "brightness:medium": {
+          "tp": 35,
+          "fp": 3,
+          "fn": 29,
+          "precision": 0.9210526315789473,
+          "recall": 0.546875,
+          "f1": 0.6862745098039216
+        },
+        "difficulty:2": {
+          "tp": 24,
+          "fp": 3,
+          "fn": 40,
+          "precision": 0.8888888888888888,
+          "recall": 0.375,
+          "f1": 0.5274725274725275
+        },
+        "brightness:bright": {
+          "tp": 26,
+          "fp": 2,
+          "fn": 38,
+          "precision": 0.9285714285714286,
+          "recall": 0.40625,
+          "f1": 0.5652173913043478
+        }
+      },
+      "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+    },
+    "validation_selected_threshold": {
+      "tp": 155,
+      "fp": 9,
+      "fn": 37,
+      "precision": 0.9451219512195121,
+      "recall": 0.8072916666666666,
+      "f1": 0.8707865168539326,
+      "score_threshold": 0.2,
+      "iou_threshold": 0.5,
+      "images": 384,
+      "by_group": {
+        "family:local_open_fold": {
+          "tp": 155,
+          "fp": 9,
+          "fn": 37,
+          "precision": 0.9451219512195121,
+          "recall": 0.8072916666666666,
+          "f1": 0.8707865168539326
+        },
+        "difficulty:0": {
+          "tp": 59,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.921875,
+          "f1": 0.959349593495935
+        },
+        "brightness:dim": {
+          "tp": 55,
+          "fp": 3,
+          "fn": 9,
+          "precision": 0.9482758620689655,
+          "recall": 0.859375,
+          "f1": 0.9016393442622951
+        },
+        "target_present:False": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "target_present:True": {
+          "tp": 155,
+          "fp": 9,
+          "fn": 37,
+          "precision": 0.9451219512195121,
+          "recall": 0.8072916666666666,
+          "f1": 0.8707865168539326
+        },
+        "difficulty:1": {
+          "tp": 50,
+          "fp": 5,
+          "fn": 14,
+          "precision": 0.9090909090909091,
+          "recall": 0.78125,
+          "f1": 0.8403361344537815
+        },
+        "brightness:medium": {
+          "tp": 52,
+          "fp": 3,
+          "fn": 12,
+          "precision": 0.9454545454545454,
+          "recall": 0.8125,
+          "f1": 0.8739495798319328
+        },
+        "difficulty:2": {
+          "tp": 46,
+          "fp": 4,
+          "fn": 18,
+          "precision": 0.92,
+          "recall": 0.71875,
+          "f1": 0.8070175438596491
+        },
+        "brightness:bright": {
+          "tp": 48,
+          "fp": 3,
+          "fn": 16,
+          "precision": 0.9411764705882353,
+          "recall": 0.75,
+          "f1": 0.8347826086956521
+        }
+      },
+      "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+    }
+  }
+}

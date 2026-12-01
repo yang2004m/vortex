@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "updates": 900,
+  "attempts_started": 900,
+  "arm": "qwen",
+  "policy": "curriculum",
+  "variant": "v1",
+  "best_validation_f1": 0.7335092348284961,
+  "threshold": 0.65,
+  "best_update": 750,
+  "counters": {
+    "train_head_forward_images": 14400,
+    "validation_head_forward_images": 6912,
+    "test_head_forward_images": 768,
+    "new_encoder_forward_images": 0
+  },
+  "sample_order_sha256": "1436ce3ca61f9839e9994dcf63f18530c3e7ff9c13c8cc2b00481ff3a3c5f1ee",
+  "initial_head_sha256": "ad40ad93ee82bcebba9254a749fc72d038b03289da118a7cb7529b2d8c2ffe61",
+  "final_head_sha256": "0cb65e31d05550796406f503713703ca689879905725ccf416e73f1372ea3fc7",
+  "peak_cuda_allocated_bytes": 103180800,
+  "amp": false,
+  "replay": false,
+  "encoder_frozen": true,
+  "real_inference": 0
+}

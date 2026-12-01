@@ -1,0 +1,28 @@
+project:
+  name: AuroraAlign-ECPR
+  root: /root/AuroraAlign-ECPR
+  seed: 20261115
+
+paths:
+  data_source: /root/autodl-tmp/ecpr_data
+  images: /root/autodl-tmp/ecpr_data/images
+  candidate_cache: /root/autodl-tmp/ecpr_data/cache
+  region_emb: /root/autodl-tmp/ecpr_data/embeddings/region_emb.npz
+  text_emb: /root/autodl-tmp/ecpr_data/embeddings/text_emb.npy
+  text_emb_index: /root/autodl-tmp/ecpr_data/embeddings/text_emb_index.csv
+  qwen_teacher: /root/autodl-tmp/models/Qwen3-VL-4B-Instruct
+  qwen_embedding: /root/autodl-tmp/models/Qwen3-VL-Embedding-2B
+  d8_checkpoints: /root/AuroraAlign-ECPR/checkpoints/D8
+  out_manifests: /root/AuroraAlign-ECPR/data/manifests
+  out_splits: /root/AuroraAlign-ECPR/data/splits
+  out_kb: /root/AuroraAlign-ECPR/data/knowledge_base
+  out_proposals: /root/AuroraAlign-ECPR/data/proposal_cache
+  out_pairs: /root/AuroraAlign-ECPR/data/teacher_pairs
+  out_teacher: /root/AuroraAlign-ECPR/teacher_outputs
+  out_emb: /root/AuroraAlign-ECPR/data/embeddings
+  out_results: /root/AuroraAlign-ECPR/results
+  out_reports: /root/AuroraAlign-ECPR/reports
+  out_figures: /root/AuroraAlign-ECPR/figures
+  out_ckpt: /root/AuroraAlign-ECPR/checkpoints
+  out_pred: /root/AuroraAlign-ECPR/predictions
+  out_logs: /root/AuroraAlign-ECPR/logs

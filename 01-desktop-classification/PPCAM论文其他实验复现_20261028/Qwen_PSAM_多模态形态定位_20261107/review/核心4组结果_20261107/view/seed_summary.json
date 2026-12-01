@@ -1,0 +1,134 @@
+[
+  {
+    "method": "M0",
+    "dataset": "synthetic_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.9843711843711844,
+      "sd": null
+    },
+    "synthetic_localization_f1": {
+      "mean": 0.8601583113456465,
+      "sd": null
+    },
+    "synthetic_mean_iou": {
+      "mean": 0.6118437853107845,
+      "sd": null
+    },
+    "synthetic_negative_box_rate": {
+      "mean": 0.0,
+      "sd": null
+    }
+  },
+  {
+    "method": "M0",
+    "dataset": "real_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.8830379746835443,
+      "sd": null
+    },
+    "synthetic_localization_f1": null,
+    "synthetic_mean_iou": null,
+    "synthetic_negative_box_rate": null
+  },
+  {
+    "method": "M1",
+    "dataset": "synthetic_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.9895822029300054,
+      "sd": null
+    },
+    "synthetic_localization_f1": {
+      "mean": 0.8571428571428571,
+      "sd": null
+    },
+    "synthetic_mean_iou": {
+      "mean": 0.6084245287539296,
+      "sd": null
+    },
+    "synthetic_negative_box_rate": {
+      "mean": 0.0,
+      "sd": null
+    }
+  },
+  {
+    "method": "M1",
+    "dataset": "real_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.8571428571428571,
+      "sd": null
+    },
+    "synthetic_localization_f1": null,
+    "synthetic_mean_iou": null,
+    "synthetic_negative_box_rate": null
+  },
+  {
+    "method": "M4",
+    "dataset": "synthetic_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.9869769587128894,
+      "sd": null
+    },
+    "synthetic_localization_f1": {
+      "mean": 0.8795811518324608,
+      "sd": null
+    },
+    "synthetic_mean_iou": {
+      "mean": 0.6279156083608527,
+      "sd": null
+    },
+    "synthetic_negative_box_rate": {
+      "mean": 0.0,
+      "sd": null
+    }
+  },
+  {
+    "method": "M4",
+    "dataset": "real_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.8701079622132254,
+      "sd": null
+    },
+    "synthetic_localization_f1": null,
+    "synthetic_mean_iou": null,
+    "synthetic_negative_box_rate": null
+  },
+  {
+    "method": "M6",
+    "dataset": "synthetic_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.9895822029300054,
+      "sd": null
+    },
+    "synthetic_localization_f1": {
+      "mean": 0.9105263157894737,
+      "sd": null
+    },
+    "synthetic_mean_iou": {
+      "mean": 0.642204379424621,
+      "sd": null
+    },
+    "synthetic_negative_box_rate": {
+      "mean": 0.0,
+      "sd": null
+    }
+  },
+  {
+    "method": "M6",
+    "dataset": "real_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.8441295546558705,
+      "sd": null
+    },
+    "synthetic_localization_f1": null,
+    "synthetic_mean_iou": null,
+    "synthetic_negative_box_rate": null
+  }
+]

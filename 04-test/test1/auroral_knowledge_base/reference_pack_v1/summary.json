@@ -1,0 +1,15 @@
+{
+  "reviewed_previews": 252,
+  "curated_cases": 68,
+  "new_cases": 53,
+  "case_files": 408,
+  "grades": {
+    "strong": 5,
+    "candidate": 21,
+    "contrast": 23,
+    "insufficient": 13,
+    "artifact": 6
+  },
+  "date_from_filename_count": 58,
+  "val_timestamp_overlap": 38
+}

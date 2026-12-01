@@ -1,0 +1,31 @@
+{
+  "images": 77,
+  "classification": {
+    "accuracy": 0.8701298701298701,
+    "macro_f1": 0.8690476190476191,
+    "weighted_f1": 0.8692022263450834,
+    "micro_f1": 0.8701298701298701,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.9375,
+        "recall": 0.7894736842105263,
+        "f1": 0.8571428571428571,
+        "support": 38
+      },
+      {
+        "class": 1,
+        "precision": 0.8222222222222222,
+        "recall": 0.9487179487179487,
+        "f1": 0.8809523809523809,
+        "support": 39
+      }
+    ]
+  },
+  "threshold": 0.3,
+  "localization_f1": null,
+  "limitation": "Real image-level labels only; no localization metric",
+  "P_mean": 0.031373366713523865,
+  "S_mean": 0.22399474680423737,
+  "R_mean": 0.029927128925919533
+}

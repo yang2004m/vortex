@@ -1,0 +1,20 @@
+{
+  "provided_boxes": {
+    "n": 150,
+    "clear_spiral": 3,
+    "partial_spiral": 10,
+    "context_needed": 108,
+    "no_spiral_with_curl_hook_bend": 136,
+    "uncertain_label": 27,
+    "qc_needs_review": 110
+  },
+  "proposal_regions": {
+    "n": 204,
+    "clear_spiral": 0,
+    "partial_spiral": 0,
+    "context_needed": 177,
+    "no_spiral_with_curl_hook_bend": 149,
+    "uncertain_label": 133,
+    "qc_needs_review": 179
+  }
+}

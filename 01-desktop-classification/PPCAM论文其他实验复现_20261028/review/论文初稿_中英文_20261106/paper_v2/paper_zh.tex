@@ -1,0 +1,566 @@
+\documentclass[UTF8,a4paper,11pt,scheme=plain]{ctexart}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdfauthor={Research manuscript draft}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.4em}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\begin{document}
+\title{面向涡旋极光定位的Qwen视觉特征残差模式适配\\\large 合成空间监督预训练与真实图像级弱监督适配}
+\author{研究论文初稿}
+\date{2026年11月6日}
+\maketitle
+\begin{abstract}
+涡旋极光通常表现为嵌入大尺度发光带中的局部折返或旋绕结构。图像级分类能够判断相关形态是否存在，却不必然确定其准确位置与空间范围；真实图像的框标注又存在制作成本高、边界含糊与漏标等问题。本文研究一种结合Qwen3-VL视觉特征、完整特征旁路、低秩残差模式选择注意力模块（PSAM）和独立分类／定位读出的框架。合成图像提供生成框与局部曲线掩膜，真实适配阶段仅使用图像级标签并回放合成样本，不使用真实框或掩膜作为训练监督。本文详细推导实际损失和梯度路径，明确真实图像的presence约束也直接训练objectness。实验包括预先规定的32种冻结编码器配置、每种3个初始化种子，以及冻结、末4层解冻、全视觉输出路径解冻3种设置的三种子对照，共105个模型结果。零优化诊断表明，冻结基准能够将合成训练集定位F1拟合到100\%，但合成验证F1仅为42.71\%$\pm$5.80\%。在354张后续人工确认图像上，全视觉路径解冻的分类宏F1和定位F1分别为95.37\%$\pm$0.29\%和87.65\%$\pm$1.94\%。这些真实定位分数反映与候选辅助标注主框的一致性，不等价于独立盲测性能。消融支持显式中心监督和几何约束，但尚不能证明PSAM在所有定位指标上优于同容量MLP。研究由此明确了合成到真实空间迁移中各模块的作用、相互影响与当前限制。
+\end{abstract}
+\noindent\textbf{关键词：}涡旋极光；真实域弱监督；合成空间监督；残差注意力；视觉编码器适配；消融实验。
+
+\section{引言}
+全天空极光图像同时包含延伸弧带、局部折返、旋绕形态和显著亮度变化。本项目的目标是其中一个指定的局部涡旋状结构，包括常见S形和部分螺旋形态，而不是把整条亮极光带都圈入框内。因此，图像是否包含目标、目标位于何处、框应覆盖多大范围，是相关但不同的问题。仅优化分类准确率时，模型可能利用背景、亮度或大范围上下文完成判断，未必获得符合局部形态定义的定位能力。
+
+本项目起点是用户提供的Patch-Pattern Coupled Attention Map（PPCAM）论文及实现\cite{ppcam}。原方法中的模式与语义信息耦合，为结构注意力提供了基础。本文系统则改变了特征路径、监督来源和最终定位读出，不能仅称为“更换骨干后的原版PPCAM复现”。同时，Qwen的视觉编码器本身也是Transformer\cite{qwen}；从自定义ViT换成Qwen视觉部分，并不意味着从Transformer换成另一类非Transformer网络。
+
+本文围绕三个假设展开。第一，保留完整预训练特征，再学习小幅结构修正，可能减少强制低维适配对信息的损失。第二，定位中心和框的几何范围需要在训练中获得明确空间约束，不能完全依赖分类响应图间接产生。第三，真实图像级适配应保留合成空间任务作为锚点，但锚点的有效性与视觉编码器的冻结程度需要通过实验检验，而不能先验认定。
+
+本文的主要工作包括：（1）给出原生Qwen特征旁路、残差PSAM和分类／定位分离读出的完整实现与数学描述；（2）明确合成监督预训练、真实图像级适配及合成回放的监督边界和梯度路径；（3）结合105个模型结果与零优化诊断，区分训练集拟合、跨形态迁移、几何先验、初始化波动和候选辅助标注一致性。本文不把残差、中心检测或合成到弱监督迁移本身声称为首次提出，也不将现有数据写成独立基准上的最优性能证明。
+
+\section{相关工作}
+\subsection{分类响应与极光局部结构定位}
+类激活映射利用图像分类特征形成空间响应\cite{cam}，但分类所需的判别区域不一定等于目标完整范围，更不一定等于一条长弧中的指定局部折返。PPCAM利用模式选择与语义响应耦合增强极光结构定位\cite{ppcam}。极光骨架提取研究也说明，结构任务必须先明确目标定义，不能直接把所有高亮区域当成目标\cite{auross}。本文继承模式线索思想，但以可训练objectness和连续框替代语义热图乘法读出。当前消融是同一框架内部的机制研究，并非原始PPCAM与所有外部方法在相同监督预算下的公平排名。
+
+\subsection{预训练视觉表征与残差适配}
+ViT通过注意力建模图像块之间的关系\cite{vit}。Qwen3-VL还包含视觉合并和语言相关组件\cite{qwen}，本框架仅使用视觉编码器及主merger的输出，不调用语言生成，也不以文本提示进行定位。残差学习提供保留恒等路径并学习修正的思路\cite{resnet}。本文将其用于原生宽度视觉特征，低秩只存在于修正支路；这属于现有思想在任务中的组合与检验，不是对残差或降维投影的原创性主张。
+
+\subsection{合成迁移与中心式检测}
+域随机化通过改变渲染因素改善合成到真实迁移\cite{domainrandom}。D2DF2WOD已研究具有框标注的合成源域与仅具图像标签的真实目标域相结合的检测设置\cite{d2df2wod}。因此，本文采用“合成源域有监督、真实目标域弱监督”的准确表述。中心式检测为中心响应与几何预测分离提供依据\cite{centernet}，GIoU则提供与区域重合有关的框回归约束\cite{giou}。本文关注这些机制与极光结构特征的具体连接和实验解释，而非将其单独视为全新算法。
+
+\section{方法}
+总体结构和监督路由见图\ref{fig:architecture}、图\ref{fig:training}；数据与评价范围见表\ref{tab:data}。
+\label{sec:method}
+\subsection{任务定义与监督边界}
+定义合成数据集$\mathcal D_s=\{(x_i^s,y_i^s,b_i^s,m_i^s)\}$，其中$y\in\{0,1\}$表示指定局部目标是否存在，$b=(x_1,y_1,x_2,y_2)$是连续坐标框，$m$是局部曲线区域掩膜。合成负例没有指定目标框。真实适配数据为$\mathcal D_r=\{(x_j^r,y_j^r)\}$，训练接口只允许读取图像级类别，不接收真实框或掩膜。
+
+模型输出$(\hat p_{\rm cls},\hat B)$，其中$\hat B$可以为空或只包含一个框。空输出是合法决定，不是为方便统计而丢弃的失败样本。分类概率不门控定位框。训练结束后形成的真实主框仅用于本次审查评价，不回流为本轮定位训练标签。由于合成预训练和回放使用了框与掩膜，整个流程不能称为全过程纯弱监督。
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figures/architecture_zh.pdf}
+\caption{完整B11架构及残差PSAM、辅助模式约束细节。原生完整特征旁路与低秩修正相加；独立分类器读取G，局部特征供给objectness与框回归头。特征及注意力矩阵为示意；红框为所示真实图像的既有B11种子26预测，并非真值。B11冻结视觉编码器，U3/U6的解冻范围见方法正文。}\label{fig:architecture}\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figures/training_zh.pdf}
+\caption{B11两阶段训练流程。合成图由ChatGPT辅助编写程序，依据用户描述与形态参考进行渲染，并非真实观测或逐张调用图像生成模型的输出。合成类别、框及掩膜提供空间约束；真实图像仅以图像级标签约束分类及presence，合成回放保留空间监督。此基础配置始终冻结视觉编码器。}\label{fig:training}\end{figure}
+
+
+\subsection{合成数据的来源与空间目标}
+本批合成图像依据用户对涡旋极光的描述以及人工框选的真实形态参考，由ChatGPT辅助设计、编写的程序批量渲染得到。它们不是实测图，也不是每张都由图像生成模型独立绘制。实际生成器使用5个真实设计母本，按母本先划分训练、验证和测试，数量为3／1／1；同一几何组的所有亮度、背景和正负变体留在对应划分。
+
+生成器对参考中心线施加旋转、尺度和位移变换，绘制发光带、圆形视场背景及噪声，并改变对比度、雾化和模糊程度。每个几何组包含3种采集／难度变体，以及相应的目标存在和目标缺失版本。负例将指定局部折返替换为平滑桥段，保留大部分场景，从而减少仅凭场景身份完成分类的机会。不过，程序生成的“没有指定折返”不等价于专家已逐图确认“整张图完全没有任何其他涡旋状结构”。
+
+生成框对应\emph{局部折返包络}，而非整条长极光带。局部曲线掩膜由主发光带与该区域相交形成。空间网格监督取值为1、0和$-1$（忽略）：原440像素掩膜腐蚀2像素形成正核心，膨胀6像素形成保守排除区；核心在$14\times14$网格单元中的占比至少0.05时为正，不与膨胀区相交时为负，其余忽略。圆形视场外也忽略。BOXMASK消融使用生成框掩膜替换曲线掩膜，保留相同的网格转换规则。
+
+这些标签对程序指定目标具有确定性，但不保证与真实物理涡旋的唯一边界定义一致。母本分离减少同源结构泄漏，却不能把大量旋转和亮度变体解释为大量独立真实形态；验证／测试形态在设计阶段也已被观察，不能称为完全未接触的盲测。
+
+\subsection{原生视觉特征与有效圆域}
+将RGB图像通过双三次插值统一为$448\times448$，使用官方Qwen3-VL-4B视觉权重提取特征。$28\times28$视觉块经主merger变为$14\times14$个2560维token：
+\begin{equation}
+F=\Phi_\theta(x)\in\mathbb R^{C\times H\times W},\quad C=2560,\ H=W=14.
+\label{eq:features}
+\end{equation}
+本实现使用最终主视觉merger输出，不把语言解码器或中间DeepStack输出送入任务头。“4B”是原始检查点系列名称，不代表本定位器训练了40亿参数。
+
+有效圆域定义为
+\begin{equation}
+v_{ij}=\mathbb 1[(j-6.5)^2+(i-6.5)^2<6.9^2],\quad
+\mathcal V=\{(i,j):v_{ij}=1\},\quad M=|\mathcal V|.
+\label{eq:valid}
+\end{equation}
+该掩膜约束分类池化、objectness损失、注意力key、presence聚合和候选选择。框回归邻域则按实现中的图内坐标规则保留，复现时不能擅自将它替换为另一种圆域筛选。
+
+\subsection{完整特征旁路与低秩残差修正}
+原始$F$通过恒等旁路完整到达下游，只有修正支路降为$r=128$维：
+\begin{align}
+Z&=W_\downarrow\operatorname{LN}(F),\\
+T_0&=[t_{\rm cls};\operatorname{flatten}(Z)+E],\\
+T_L,a&=\operatorname{PSAM}(T_0;v),\\
+\Delta F&=\gamma W_\uparrow\operatorname{unflatten}(T_L^{\rm patch}),\qquad G=F+\Delta F.
+\label{eq:residual}
+\end{align}
+其中$W_\downarrow,W_\uparrow$为$1\times1$卷积，$t_{\rm cls}$是可训练结构token，位置编码$E$将$(x,y,\sin\pi x,\sin\pi y)$重复到通道维并乘0.02。残差系数$\gamma$初值为1；升维层权重和偏置均为零，因此初始状态严格满足$G=F$。结构token用于PSAM内部建模，最终图像分类并非直接读取它。
+
+“完整旁路”表示主路径没有被强制压缩，并不表示网络完全不存在适配操作；归一化、降维和升维仍在修正支路。零初始化给出恒等起点，不构成收敛或长期信息保留的理论保证。初始化时梯度可立即更新升维层，而更早的支路参数可能被零升维权重暂时阻断；随后随升维层变化才逐步获得有效梯度。
+
+\subsection{空间／通道注意力与模式选择先验}
+PSAM包含2个PPBlock，每个使用4头注意力，单头维数$d_h=r/4$。空间注意力为
+\begin{equation}
+A=\operatorname{softmax}_{\rm key}\!\left(\frac{QK^\top}{\sqrt{d_h}}+\mathcal M_v\right),\qquad T'=T+W_o(AV).
+\label{eq:spatial}
+\end{equation}
+$\mathcal M_v$屏蔽无效patch key，并保留结构token。通道注意力从空间更新后的patch特征计算。令$Q_c,K_c,V_c\in\mathbb R^{HW\times d_h}$，$D_v$为有效单元对角掩膜，则
+\begin{equation}
+C_h=\operatorname{softmax}\!\left(\frac{Q_c^\top D_vK_c}{\sqrt M}\right),\qquad
+T''_{\rm patch}=T'_{\rm patch}+W_c(V_cC_h^\top).
+\label{eq:channel}
+\end{equation}
+随后接归一化、两层GELU前馈网络及残差。空间注意力、通道注意力和前馈子层前均进行层归一化。
+
+模式选择路径用通道关系调制空间query和key：
+\begin{equation}
+\widetilde A_h=\operatorname{softmax}_{\rm key}\!\left(
+\frac{(Q_hC_h)(K_hC_h)^\top}{\sqrt{d_h}}+\mathcal M_v\right).
+\label{eq:coupled-attn}
+\end{equation}
+取结构token到patch的响应行，在注意力头和PPBlock之间平均得到$a_u$。它是可训练注意力先验，不是独立真值，也不是校准后的目标概率。SPATIAL与CHANNEL消融分别关闭相应更新路径，但保留配置规定的前馈操作，因此不能把它们解释为整个模块直接变成恒等映射。
+
+\subsection{独立分类、objectness与辅助P读出}
+图像分类直接对$G$在有效圆域内平均池化，再经层归一化和线性层：
+\begin{equation}
+z_{\rm cls}=w^\top\operatorname{LN}\!\left(\frac1M\sum_{u\in\mathcal V}G_u\right)+b,
+\qquad \hat p_{\rm cls}=\sigma(z_{\rm cls}).
+\label{eq:class}
+\end{equation}
+定位路径先形成$H=\operatorname{GELU}(\operatorname{GN}(\operatorname{DWConv}_{3\times3}(G)))$，GroupNorm使用32组。两个独立$1\times1$卷积分别输出objectness logits $O\in\mathbb R^{14\times14}$和框参数$R\in\mathbb R^{4\times14\times14}$。前者选择从哪个网格解码框，后者决定相对中心偏移与大小；objectness不是图像分类概率。
+
+辅助模式图为
+\begin{equation}
+P_u=\sigma\{w_P^\top H_u+b_P+\sigma(\eta)\log[\max(Ma_u,10^{-8})]\}.
+\label{eq:pattern}
+\end{equation}
+注意力先验初始权重为$\sigma(\eta)=0.1$。$P$的掩膜损失通过共享特征约束局部模块和残差PSAM；$P$本身不与objectness相乘，也不直接产生框。因此，P图好看不等价于几何头已经学准；该辅助P分支也不是被移除的语义S分支。
+
+\subsection{连续框编码与初始化}
+在单元$(i,j)$处令$R_u=(d_x,d_y,s_w,s_h)$，基准采用无界中心偏移：
+\begin{align}
+\hat c_x&=(j+0.5+d_x)/14,&\hat c_y&=(i+0.5+d_y)/14,\\
+\hat w&=\sigma(s_w),&\hat h&=\sigma(s_h),\\
+\hat b_u&=(\hat c_x-\hat w/2,\hat c_y-\hat h/2,
+\hat c_x+\hat w/2,\hat c_y+\hat h/2).
+\label{eq:box}
+\end{align}
+OFFSET\_BOUND将$d$改成$0.5\tanh(d)$。框头卷积权重与中心偏置初值为零，宽高偏置为$-1.4$，所以初始未裁剪宽高为$\sigma(-1.4)\simeq0.1978$个图像宽／高。输出时框裁剪到$[0,1]$，再映射回原图尺寸；本批$440\times440$图像使用乘440的连续xyxy规则，面积计算不额外加1。
+
+\subsection{合成中心监督与框几何损失}
+将正例框的连续中心映射为截断到图内的整数网格中心$u^*$。目标中心图为$Y_u=\exp(-\|u-u^*\|^2/2)$，负例整图为零。令$p_u=\sigma(O_u)$，采用改进focal目标\cite{centernet}：
+\begin{equation}
+\mathcal L_{\rm obj}=-\frac1{\max(1,N_+)}\sum_{n,u}v_u
+\begin{cases}
+(1-p_{nu})^2\log p_{nu},&Y_{nu}=1,\\
+p_{nu}^2(1-Y_{nu})^4\log(1-p_{nu}),&Y_{nu}<1.
+\end{cases}
+\label{eq:focal}
+\end{equation}
+精确中心视为正位置，邻近位置按高斯目标减弱负惩罚。$N_+$是有效合成batch中的正图数量；全负batch仍提供背景监督，分母取1，而不是跳过。
+
+框回归默认监督中心周围半径1的方形邻域，对正例保留图内单元，并对每张图归一化高斯邻域权重$w_{nu}\propto\exp(-\|u-u^*\|^2/2)$：
+\begin{equation}
+\mathcal L_{\rm box}=\frac1{\max(1,N_+)}\sum_{n\in+}\sum_{u\in\mathcal N_n}w_{nu}
+\left[5\operatorname{SmoothL1}(\hat b_{nu},b_n)+1-\operatorname{GIoU}(\hat b_{nu},b_n)\right].
+\label{eq:regression}
+\end{equation}
+SmoothL1对四个连续坐标平均，GIoU额外约束重合与包围关系\cite{giou}。REG\_CENTER只监督中心格，GIOU0去除GIoU。邻域监督会与中心偏移范围发生相互作用，属于需要检验的设计，不能未经实验就认定优于中心单格监督。
+
+\subsection{曲线掩膜损失与合成总目标}
+设$\Omega_+$、$\Omega_-$为确定的正、负单元，忽略单元无损失。对有正掩膜的单图，
+\begin{equation}
+\ell_P=\tfrac12\left[
+\frac{\sum_{u\in\Omega_+}\operatorname{BCE}(P_u,1)}{\max(1,|\Omega_+|)}+
+\frac{\sum_{u\in\Omega_-}\operatorname{BCE}(P_u,0)}{\max(1,|\Omega_-|)}\right].
+\label{eq:mask}
+\end{equation}
+负图只取负单元均值，再跨图平均为$\mathcal L_P$。合成图像分类采用$\mathcal L_{s,\rm cls}=\operatorname{BCELogit}(z_{\rm cls},y_s)$，完整源域目标为
+\begin{equation}
+\mathcal L_s=\mathcal L_{\rm obj}+\mathcal L_{\rm box}+0.5\mathcal L_{s,\rm cls}+0.2\mathcal L_P.
+\label{eq:source}
+\end{equation}
+框标签通过几何损失更新框头及共享特征；中心目标通过objectness损失更新中心头和共享特征；掩膜约束辅助P及其共享上游；图像标签更新独立分类器和$G$。冻结设置中这些损失都不会更新Qwen；解冻设置中梯度还会传播到当前允许更新的视觉参数。
+
+\subsection{真实图像级presence、梯度路径与合成回放}
+真实图像在独立分类之外，还将objectness logits在有效域内作log-mean-exp聚合：
+\begin{align}
+q&=\log\sum_{u\in\mathcal V}\exp(O_u)-\log M,\\
+\mathcal L_r&=\operatorname{BCELogit}(z_{\rm cls},y_r)+0.5\operatorname{BCELogit}(q,y_r),\\
+\mathcal L_{\rm adapt}&=\mathcal L_r+\lambda_{\rm replay}\mathcal L_s(\widetilde{\mathcal B}_s),
+\qquad\lambda_{\rm replay}=1.
+\label{eq:adapt}
+\end{align}
+一个正式更新包含8张真实图与8张回放图，可以分开前向、累计梯度后只执行一次优化。回放图仍具有类别、中心、框与曲线监督，不需要真实框。
+
+对单张真实图，presence项的梯度为
+\begin{equation}
+\frac{\partial\mathcal L_{r,\rm pres}}{\partial O_u}
+=[\sigma(q)-y_r]\frac{\exp(O_u)}{\sum_{v\in\mathcal V}\exp(O_v)}.
+\label{eq:presence-gradient}
+\end{equation}
+所以，真实图像\emph{确实会直接训练objectness}，只是监督粒度为图像级，未提供中心坐标或框宽高。真实分类与presence还会更新共享表征，因而即使没有真实框回归损失，输出框仍可能变化。R0去回放后，适配阶段框头自身不接收有监督框梯度，但共享特征变化依然能改变预测框。
+
+式\eqref{eq:presence-gradient}也说明潜在风险：梯度集中于当前较高响应位置，可能强化亮度捷径。合成回放在联合目标中提供持续的空间锚点，却不能保证所有真实域漂移都被消除。P0、R0和REPLAY025分别检验presence、回放有无以及回放损失权重，不应以“防止学坏”替代具体机制说明。
+
+\subsection{为何从语义乘法改为残差特征与定位头}
+以示意耦合$R=P\odot S$为例，有$\partial R/\partial P=S$、$\partial R/\partial S=P$。当语义响应在正确结构处较弱时，结构证据可能被乘法抑制。这是移除强制乘法门控的数学动机，不证明所有PPCAM耦合都必然有害。加性路径满足
+\begin{equation}
+\frac{\partial G}{\partial F}=I+\frac{\partial\Delta F}{\partial F}.
+\label{eq:identity-route}
+\end{equation}
+恒等项提供直接信息和梯度通路，但残差在训练后仍可能改变有用信息。分类与定位使用不同参数，允许分别设定损失和进行消融；二者仍共享上游，所以“独立读出”不代表统计或优化过程完全独立。
+
+\section{训练与推理协议}
+\label{sec:protocol}
+\subsection{固定的两阶段训练}
+每个初始化种子重新初始化任务模块，视觉部分从相同官方预训练权重开始。合成20轮、batch16，对应$20\lfloor1536/16\rfloor=1920$次更新。真实100轮、batch8，对应$100\lfloor415/8\rfloor=5100$次更新；每轮随机排列后丢弃最后7张，即该轮使用408张真实图，不同轮次被丢弃的样本会随排列变化。默认总计7020次正式更新，真实阶段每步合成回放不额外增加第二次优化。
+
+AdamW\cite{adamw}在阶段边界重新创建，任务模块源域与真实阶段初始学习率分别为$10^{-4}$、$3\times10^{-5}$，权重衰减$10^{-4}$，梯度范数裁剪为1。除CONSTANT\_LR外，各阶段按余弦从初始学习率降到10\%。初始化种子为26／27／28；采样种子固定126，使配置间batch顺序规则可对应。全部结果使用固定阶段末权重，不依据定位F1、验证最优轮或展示效果重新挑权重。
+
+\subsection{冻结、部分解冻与全视觉路径解冻}
+96次消融冻结Qwen，复用有来源签名的FP16视觉缓存，任务训练使用转为float32的特征。后续核心对照保持同一任务架构和有效batch，比较U0、U3、U6：U0冻结；U3训练24层视觉块中的末4层及主merger；U6训练完整视觉输出路径，但排除未被使用的DeepStack merger参数，且不训练语言模型。视觉块初始学习率$10^{-6}$，主merger为$10^{-5}$，同样阶段内衰减；合成前2轮只训练任务模块作为热身。
+
+在线对照视觉计算采用BF16，主权重和任务模块保持float32。加速实现保持视觉microbatch为2，仅缓存冻结前缀，同时合并任务头计算；梯度累计对objectness／框按正图计数、分类／P按图像计数归一化，避免负microbatch改变目标。曾有扩大视觉batch的版本超过数值容差，已拒用并保留历史；采用版本通过特征／梯度容差检查，但不声称逐位相同。U0的seed26复用早期在线运行，其余8次是通过验收的加速执行。B11与U0均冻结，但精度和执行路线不同，二者全部差异不能归因于“解冻”。
+
+\subsection{固定单框解码}
+对有效格点按sigmoid objectness稳定降序排列，排除分数低于0.3者，返回第一个裁剪后宽高均大于零的框；没有有效候选则保留空输出。P和图像分类分数不参与门控。objectness是中心响应，不是框IoU预测，也不是“整个框正确”的校准概率。
+
+原worker评估采用最高分候选后检查有效性，保存推理采用向下寻找首个有效候选；审计在357120次原始合成候选解码中未发现二者差异，但两段算法并非对所有退化输入恒等。本文真实评价使用保存的first-valid输出，原始logits、坐标和空结果均保留。
+
+\section{实验}
+\label{sec:experiments}
+核心结果见表\ref{tab:core}和图\ref{fig:performance}，配对消融见图\ref{fig:ablation}；拟合与扰动诊断分别见表\ref{tab:fit}和表\ref{tab:pairs}。全部定义、真实结果和合成诊断见表\ref{tab:configs}--\ref{tab:synthetic}。
+\subsection{数据划分与评价样本}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{训练数据与后续评价范围。后续审查集与原训练划分并非独立。}\label{tab:data}
+\begin{tabular}{@{}lrrrp{59mm}@{}}\toprule
+集合 & 正例 & 负例 & 合计 & 用途 \\ 
+\midrule
+合成训练 & 768 & 768 & 1536 & 源域监督与回放 \\
+合成验证 & 192 & 192 & 384 & 诊断；未据此选权重 \\
+合成测试 & 192 & 192 & 384 & 划分登记；本文未补写成绩 \\
+真实训练 & 219 & 196 & 415 & 图像级适配 \\
+真实验证 & 47 & 46 & 93 & 历史分类评价 \\
+真实无框子集 & 39 & 38 & 77 & 已有推理；不作框真值 \\
+后续审查全量 & 150 & 204 & 354 & 候选辅助主框一致性 \\
+排除已知帧重叠 & 105 & 129 & 234 & 敏感性分析 \\
+\bottomrule\end{tabular}\end{table}
+
+合成训练／验证／测试分别为1536／384／384张，均正负平衡。真实训练415张，其中正219张；验证93张，其中正47张；另有77张无框真实集合，其中正39张。原96次汇总中的真实分类指标来自93张验证图，不能与后续354张图的宏F1混为同一个指标。本文只报告有完整来源的合成训练／验证诊断，不补写尚未纳入本文证据表的合成测试成绩。
+
+后续审查集由原100张正例、追加50张正例和204张用户确认负例组成，共354张，无精确图像SHA重复。每张正图只评价一个人工确认的\emph{主要目标框}，不代表穷尽整图全部物理结构。150个框中140个直接保留选中的模型候选坐标，10个经人工修改或绘制。因此模型输出与参考框并非完全独立，即使人工确认是真实完成的，也可能有利于提供候选框的模型。
+
+按帧名发现与训练／验证版本重叠的图像有120张：原100正例中24张、新50正例中21张、负例中75张。排除后剩234张，即105正例和129负例。此操作是敏感性分析，不证明不同事件、日期或采集条件独立；候选辅助标注依赖也不会因此消失。上述真实框形成于模型训练之后，并未回流到本轮空间训练。
+
+\subsection{分类、定位指标与统计单位}
+分类采用原始logit $z_{\rm cls}\ge0$为正例，主指标为两类宏平均F1：
+\begin{equation}
+F_{1,\rm cls}^{\rm macro}=\tfrac12(F_{1,0}+F_{1,1}),\qquad
+F_1=\frac{2TP}{2TP+FP+FN}.
+\label{eq:metrics}
+\end{equation}
+原始表同时保留逐类precision、recall、F1、support及micro／weighted F1。定位固定objectness阈值0.3和IoU阈值0.5：匹配正例计TP；未匹配预测计FP；未匹配主框计FN。正图中错位的一个框同时产生FP和FN，正图空输出计FN，负图任何预测框计FP。负图空输出不以定位TN进入F1。
+
+正例平均IoU将空输出记0；负类出框率为负图中有框的比例，与分类是否正确无关。所有配置均展示三种子均值及样本标准差（ddof=1）。三个种子共享同一数据，不是三个独立数据集；标准差不是置信区间，本文未计算显著性检验。CLASS0独立分类器没有训练，其分类输出仅作诊断，不进入性能主张。
+
+\subsection{消融组织、完成范围与真实计算量}
+32种预先确定的配置覆盖核心架构、注意力与容量、预训练／适配／回放、中心／几何损失、超参数与诊断删项，每种运行3个种子，共96次完成、673920次正式更新。后续U0／U3／U6三种子核心对照为9个结果、63180次核心更新；其中1个U0执行被复用，新增8次训练贡献56160次更新。早期暂停的未完成U1不计入105个结果。
+
+零优化诊断检查186个模型状态，即96个final及90个存在的source-final，完成375552次任务头逐图前向及192张新扰动图的视觉编码，新增优化更新为0。本文354张汇总复用37170条已有模型－图像预测，不新增训练或推理。上述计数属于不同任务，不能相加后统称独立训练实验数量。
+
+\subsection{真实审查集上的冻结／解冻核心结果}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{核心配置在354张全量与234张子集上的结果（\%，三种子均值$\pm$样本标准差）。定位为主框一致性评价。}\label{tab:core}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+样本 & ID & 分类宏F1 & 定位P & 定位R & 定位F1 & 负类出框 \\ 
+\midrule
+354 & B11 & 86.39$\pm$2.37 & 62.33$\pm$3.94 & 72.22$\pm$2.78 & 66.90$\pm$3.42 & 19.77$\pm$1.98 \\
+354 & U0 & 88.25$\pm$0.90 & 64.87$\pm$4.60 & 74.22$\pm$2.69 & 69.20$\pm$3.52 & 18.14$\pm$3.53 \\
+354 & U3 & 89.69$\pm$0.58 & 71.41$\pm$3.32 & 78.00$\pm$1.33 & 74.55$\pm$2.40 & 13.56$\pm$2.79 \\
+354 & U6 & 95.37$\pm$0.29 & 84.26$\pm$2.73 & 91.33$\pm$1.15 & 87.65$\pm$1.94 & 9.15$\pm$1.02 \\
+234 & B11 & 82.40$\pm$3.32 & 60.43$\pm$4.03 & 73.97$\pm$3.06 & 66.51$\pm$3.66 & 28.17$\pm$2.49 \\
+234 & U0 & 85.22$\pm$1.71 & 62.83$\pm$4.00 & 75.24$\pm$1.90 & 68.44$\pm$2.89 & 25.32$\pm$4.27 \\
+234 & U3 & 86.22$\pm$0.43 & 67.83$\pm$3.47 & 76.83$\pm$2.91 & 72.04$\pm$3.15 & 19.38$\pm$2.69 \\
+234 & U6 & 93.96$\pm$0.43 & 79.11$\pm$3.26 & 89.84$\pm$1.45 & 84.12$\pm$2.46 & 14.47$\pm$1.61 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth]{figures/performance_354_zh.pdf}
+\caption{核心冻结／解冻对照。柱形、误差线和散点分别表示均值、样本标准差与3次初始化结果。B11为历史冻结基准，U0为在线冻结基准；其执行精度不同。}\label{fig:performance}\end{figure}
+
+在在线核心对照中，U0、U3和U6的全量定位F1依次为69.20\%、74.55\%、87.65\%，分类宏F1为88.25\%、89.69\%、95.37\%，负类出框率从18.14\%降至13.56\%和9.15\%。结果描述了保留全部种子的整体变化，不等于每张图都改进，更不意味着框标注独立于模型输出。
+
+排除已知帧重叠后，U6分类宏F1为93.96\%$\pm$0.43\%、定位F1为84.12\%$\pm$2.46\%；U0对应为85.22\%$\pm$1.71\%与68.44\%$\pm$2.89\%。排序在该子集上保留，但候选依赖和事件关联仍存在，因此这里只能表述为审查样本上的一致性比较，不能直接写成独立真实检测总体的无偏准确率。
+
+\subsection{架构与容量：PSAM究竟贡献了什么}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{原96次实验固定93张真实验证图的分类与训练成本。BCE越低越好；不能与354张宏F1直接混同。}\label{tab:historical}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ID & 准确率（\%） & BCE & 任务参数 & 每种子更新 \\ 
+\midrule
+B00 & 65.95$\pm$1.64 & 0.5856$\pm$0.0057 & 51,206 & 7,020 \\
+B01 & 65.95$\pm$1.64 & 0.5854$\pm$0.0058 & 53,767 & 7,020 \\
+B10 & 81.00$\pm$3.10 & 1.3898$\pm$0.0935 & 1,112,071 & 7,020 \\
+B11 & 82.44$\pm$1.64 & 1.4443$\pm$0.1849 & 1,114,633 & 7,020 \\
+MLP & 79.57$\pm$2.15 & 0.9379$\pm$0.0899 & 1,112,584 & 7,020 \\
+P0 & 81.00$\pm$0.62 & 1.4164$\pm$0.2419 & 1,114,633 & 7,020 \\
+R0 & 82.08$\pm$2.24 & 1.9112$\pm$0.2429 & 1,114,633 & 7,020 \\
+REG\_CENTER & 80.65$\pm$1.86 & 1.3429$\pm$0.1908 & 1,114,633 & 7,020 \\
+GIOU0 & 83.51$\pm$3.78 & 1.7505$\pm$0.4591 & 1,114,633 & 7,020 \\
+OBJLOSS0 & 82.08$\pm$1.24 & 1.5323$\pm$0.2095 & 1,114,633 & 7,020 \\
+\bottomrule\end{tabular}\end{table}
+
+表\ref{tab:historical}保留了原始验证口径：B11分类accuracy为82.44\%，B00为65.95\%，但BCE反而较高（1.4443对0.5856），说明判断准确率上升不等于概率质量全面改善。原冻结消融的实际收据记录为NVIDIA GeForce RTX 4080 SUPER、PyTorch 2.5.1+cu124，而不是最初讨论的租赁型号。训练成本不含最初特征编码及之后的报告／推理。
+B00在审查集上的定位F1为43.78\%$\pm$1.96\%，对100\%负图出框；B11为66.90\%$\pm$3.42\%，负类出框率降至19.77\%$\pm$1.98\%。两者正例召回接近，分别为73.56\%和72.22\%，说明主要差异体现为误框抑制与精确率，而非所有正例位置命中都更高。B00任务可训练参数为51206，B11为1114633，不能把差异全部归因于注意力结构。
+
+容量接近的MLP有1112584个可训练参数，其合成验证平均IoU为0.4843$\pm$0.0118，B11为0.4806$\pm$0.0174；合成定位F1分别为42.01\%$\pm$6.26\%和42.71\%$\pm$5.80\%。这些合成结果尚不证明PSAM具有独特定位优势。MLP在审查真实集上定位F1为61.88\%$\pm$2.59\%、负类出框率40.85\%，低于B11，说明结论与数据域、指标有关，应并列解释。
+
+空间单分支、通道单分支的审查定位F1为65.58\%和63.63\%；去完整旁路为65.85\%，去局部细化为67.49\%。完整组合是合理基准，但未证明各组件不可替代。B10去曲线损失后审查F1为68.05\%，略高于B11；B11在合成验证IoU上略好。因此不能将辅助曲线监督写成所有设置下稳定增益。
+
+\subsection{预训练、真实标签与回放的作用}
+SOURCE\_ONLY、PRETRAIN0、SOURCE\_CONTINUE和B11的审查定位F1依次为62.03\%、58.21\%、62.20\%、66.90\%。PRETRAIN0依然通过回放接触合成框，不能称为“完全不用合成监督”；SOURCE\_CONTINUE则把适配等量更新继续用于源域，不代表相同真实学习过程。
+
+P0去真实presence后，定位F1为72.31\%$\pm$1.62\%，precision为84.04\%、recall为63.56\%；B11精确率较低但召回较高，体现固定阈值下presence带来的拒绝与召回权衡。R0去回放后，合成训练IoU从B11的0.9628降至0.6749，合成验证IoU却升至0.5647且种子波动较大；审查真实F1为64.46\%，低于B11。回放支持源域拟合保持，但不能据此声称它必然改善每一项定位指标。REPLAY025只改变损失权重，不改变回放batch大小。
+
+\subsection{中心与几何监督消融}
+OBJLOSS0删除合成objectness损失但保留真实presence，合成诊断和审查真实定位F1均为零。它说明在当前训练和解码协议下，仅图像级presence不足以建立所需空间行为，不意味着objectness完全没有获得梯度。OBJ\_BCE以BCE替代改进focal后，审查定位F1降至55.73\%，相较B11的66.90\%支持当前focal中心监督。
+
+GIOU0合成验证IoU为0.4155、审查F1为55.49\%，均低于B11对应的0.4806与66.90\%。BOXLOSS0的审查F1为54.60\%；它的框权重零初始化且冻结，原始宽高固定，但候选中心仍随objectness改变，所以是“固定尺寸、可变中心”诊断，而不是永远位于图像正中的固定整框。REG\_CENTER审查F1为73.11\%$\pm$3.16\%、合成验证IoU为0.5106$\pm$0.0179，提示邻域回归值得优先修正。OFFSET\_BOUND审查F1为70.76\%，但不能由此推出有界偏移与所有邻域标签都兼容。
+
+\subsection{优化与敏感性}
+合成延长到40轮的审查F1为70.10\%，真实延长到200轮为68.00\%，合成验证IoU仅分别变为0.4933与0.4854，因而不能把当前验证局限简单归结为训练次数不足。CONSTANT\_LR审查F1为71.88\%，但本文不据此改写原余弦协议。秩64／256的审查F1为67.46\%／70.08\%；掩膜权重0.05／0.8为67.98\%／69.54\%。这些是已经观察到的敏感性，不是利用同一审查集重新选择出的最优方案。
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{figures/ablation_delta_zh.pdf}
+\caption{相对B11的逐种子配对变化。指标为354张候选辅助审查集上的F1；线段不表示置信区间，差异不等于显著性或无偏因果效应。}\label{fig:ablation}\end{figure}
+
+
+\subsection{合成训练框是否被学会}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{B11源域训练拟合与验证差距。IoU为正例均值，其他列为\%。}\label{tab:fit}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+权重／数据 & IoU & 定位F1 & 召回 & 负类出框 \\ 
+\midrule
+源域末／训练 & 0.9393$\pm$0.0009 & 100.00$\pm$0.00 & 100.00$\pm$0.00 & 0.00$\pm$0.00 \\
+源域末／验证 & 0.4514$\pm$0.0086 & 33.76$\pm$3.57 & 33.33$\pm$3.65 & 0.00$\pm$0.00 \\
+适配末／训练 & 0.9628$\pm$0.0002 & 100.00$\pm$0.00 & 100.00$\pm$0.00 & 0.00$\pm$0.00 \\
+适配末／验证 & 0.4806$\pm$0.0174 & 42.71$\pm$5.80 & 42.71$\pm$5.80 & 0.00$\pm$0.00 \\
+\bottomrule\end{tabular}\end{table}
+
+B11在合成阶段末已实现训练定位F1为100\%、正例平均IoU为0.9393；真实适配并回放后为100\%和0.9628。对应验证IoU只有0.4514和0.4806。坐标审计显示实际编码／解码最大闭环误差为$9.77\times10^{-14}$像素，连续manifest与归一化目标最大差异约$2.65\times10^{-5}$像素。这些结果不支持“模型连已见训练框也学不会”或明显坐标缩放错误作为低验证分的主要解释。
+
+仅用源域训练框闭式拟合的3个固定几何基线，验证正例IoU为0.2549--0.2596、召回9.38\%。它们对负图也始终出框，负类出框率100\%，故不能作为完全公平的检测器比较。B11不等价于这几个固定模板，但这仍不能单独证明它理解完整涡旋语义。
+
+\subsection{成对扰动与固定阈值诊断}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{B11预先冻结的成对扰动结果，全部三种子。}\label{tab:pairs}
+\begin{tabular}{@{}lrr@{}}\toprule
+变换 & 正例平均IoU & Recall@0.5（\%） \\ 
+\midrule
+identity & 0.4698$\pm$0.0206 & 39.58$\pm$3.61 \\
+shift\_x\_minus18 & 0.4634$\pm$0.0091 & 43.75$\pm$6.25 \\
+shift\_x\_plus18 & 0.4488$\pm$0.0102 & 39.58$\pm$3.61 \\
+shift\_y\_minus18 & 0.4661$\pm$0.0174 & 39.58$\pm$9.55 \\
+shift\_y\_plus18 & 0.4580$\pm$0.0153 & 35.42$\pm$13.01 \\
+scale\_090 & 0.5391$\pm$0.0086 & 64.58$\pm$9.55 \\
+scale\_110 & 0.4369$\pm$0.0206 & 22.92$\pm$7.22 \\
+brightness\_060 & 0.4166$\pm$0.0057 & 22.92$\pm$3.61 \\
+brightness\_140 & 0.4741$\pm$0.0154 & 43.75$\pm$0.00 \\
+background\_bright\_disk & 0.4680$\pm$0.0066 & 35.42$\pm$3.61 \\
+\bottomrule\end{tabular}\end{table}
+
+在新推理前冻结16个验证几何组及对应负例。正例使用原图、四向18像素平移、0.9／1.1倍缩放、0.6／1.4倍亮度与目标外亮圆；负例使用原图和亮圆版本，总计192张。变换保持指定目标完整；缩放作用于整幅场景，不是只改变目标尺寸。暗化将正例平均IoU由0.4698降至0.4166；目标外亮圆仅使其变为0.4680。这支持局部敏感性描述，不证明一般亮度不变性或对任意背景都稳健。
+
+预先给定0.05--0.95全部阈值中，B11在0.05--0.3的验证正例IoU基本不变，F1约42.6--42.7\%；阈值0.95时recall降至34.72\%、F1降至38.40\%。因此，仅降低阈值不能修复主要几何验证问题。原部署阈值仍为0.3，未按新F1改阈值或选权重，空输出与失败配对均保留。
+
+\section{讨论}
+\subsection{已有证据支持到什么程度}
+当前较强的机制证据包括显式中心监督、重合感知几何损失、源域训练拟合，以及在本实现中视觉解冻对审查样本输出的改善。较弱的结论是PSAM必然不可替代：同容量MLP和若干删项配置不支持这种一概而论。残差旁路具有信息保留与受控修正的设计动机，但具体效果仍应限定于对应实验与数据。
+
+合成训练／验证差距与独立母形态不足、不同母本的目标范围变化相符，不说明合成监督完全无效，也不说明增加轮数必定缩小差距。下一步应优先统一局部折返与真实涡旋框的定义、增加真正独立母形态，并在新冻结协议下检验中心单格回归。这些是后续方向，不能混写为已完成实验。
+
+\subsection{真实评价与因果归因限制}
+人工审查时可见模型输出，140个框直接来自模型候选，造成预测与参考坐标依赖。帧名排除不能消除该依赖，单主框标注也不等于穷尽性检测集。统计检验无法补救数据设计本身的限制。354／234结果适合当前个人分析与方案比较，但不能单独支持无偏真实检测准确率、论文档次或独立基准最优结论。
+
+32配置实验检验冻结Qwen系统内部机制，没有在严格匹配数据、容量与计算量时独立识别“Qwen相对原PPCAM骨干”的因果收益。完整框架同时改变骨干、监督、任务头与优化；此外，分类和objectness尚未进行置信度校准，原验证accuracy与BCE也不总一致。校准、事件分离及更独立的真实标注评价仍是未完成研究工作。
+
+\subsection{弱监督术语与适用范围}
+本方案通过合成几何监督减少真实空间训练标签需求，准确名称是“合成监督预训练和回放下的真实域弱监督定位”。当前完成协议不输出自然语言物理解释，不以形态单独推断真实等离子体涡旋，不包含教师－学生模型，也没有执行自适应小样本逐步扩池课程。默认两个阶段均从各自全训练池按固定轮数抽样。
+
+\section{结论}
+本文给出Qwen--PSAM极光定位框架及105个模型结果的详细机制研究。完整特征旁路、残差结构修正、中心选择、连续几何、辅助模式监督和真实图像级适配承担不同梯度与推理职责。当前消融支持显式objectness与GIoU，视觉解冻改善了审查真实集上的一致性；PSAM独特必要性、穷尽真实检测性能和一般稳健性仍未被证明。现阶段的可复现贡献，是一个监督边界清晰的合成到真实定位方案，以及解释收益与失败来源的系统实验链。
+
+\appendix
+\section{预先规定的全部配置及作用}
+\label{app:configs}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{79mm}rr@{}}
+\caption{35种配置的定义、冻结族任务参数量与每种子更新数。}\label{tab:configs}\\
+\toprule
+ID & 改动说明 & 参数 & 更新 \\ 
+\midrule
+\endfirsthead
+\toprule
+ID & 改动说明 & 参数 & 更新 \\ 
+\midrule
+\endhead
+B11 & 完整B：PSAM＋曲线掩膜＋真实presence＋回放 & 1,114,633 & 7,020 \\
+B00 & 直接定位头：无PSAM、无掩膜 & 51,206 & 7,020 \\
+B10 & 有PSAM、无掩膜 & 1,112,071 & 7,020 \\
+B01 & 无PSAM、有曲线掩膜 & 53,767 & 7,020 \\
+P0 & 完整B去真实presence & 1,114,633 & 7,020 \\
+R0 & 完整B去真实阶段合成回放 & 1,114,633 & 7,020 \\
+MLP & 用容量接近的残差MLP替换PPBlock & 1,112,584 & 7,020 \\
+SPATIAL & PSAM仅空间更新 & 982,025 & 7,020 \\
+CHANNEL & PSAM仅通道更新 & 982,024 & 7,020 \\
+PRIOR0 & 关闭辅助P的耦合注意力先验 & 1,114,632 & 7,020 \\
+BYPASS0 & 去完整F旁路；保留零初始化修正 & 1,114,633 & 7,020 \\
+CLASS0 & 关闭独立图像分类损失 & 1,106,952 & 7,020 \\
+BOXMASK & 辅助P由曲线掩膜改为生成框掩膜 & 1,114,633 & 7,020 \\
+LOCAL0 & 关闭局部深度卷积模块 & 1,083,913 & 7,020 \\
+SOURCE\_ONLY & 只训练合成20轮，直接真实出图 & 1,114,633 & 1,920 \\
+PRETRAIN0 & 无独立合成预训练，真实阶段保留回放 & 1,114,633 & 5,100 \\
+SOURCE\_CONTINUE & source20后同5100步继续合成训练 & 1,114,633 & 7,020 \\
+REG\_CENTER & 框回归只监督中心格 & 1,114,633 & 7,020 \\
+OFFSET\_BOUND & 框中心偏移改为半格tanh约束 & 1,114,633 & 7,020 \\
+GIOU0 & 框损失仅SmoothL1 & 1,114,633 & 7,020 \\
+OBJ\_BCE & 中心图以BCE替换focal & 1,114,633 & 7,020 \\
+RANK64 & PSAM低秩64 & 489,737 & 7,020 \\
+RANK256 & PSAM低秩256 & 2,954,249 & 7,020 \\
+MASK005 & 掩膜损失权重0.05 & 1,114,633 & 7,020 \\
+MASK080 & 掩膜损失权重0.8 & 1,114,633 & 7,020 \\
+REPLAY025 & 回放损失权重0.25（批量不变） & 1,114,633 & 7,020 \\
+LR1E4 & 真实阶段初始学习率1e-4 & 1,114,633 & 7,020 \\
+CONSTANT\_LR & 两阶段恒定学习率 & 1,114,633 & 7,020 \\
+SOURCE40 & 合成阶段40轮 & 1,114,633 & 8,940 \\
+REAL200 & 真实阶段200轮 & 1,114,633 & 12,120 \\
+BOXLOSS0 & 诊断：去框损失，框头不受坐标监督 & 1,104,389 & 7,020 \\
+OBJLOSS0 & 诊断：去合成objectness损失 & 1,114,633 & 7,020 \\
+U0 & 在线BF16冻结视觉编码器 & 1,114,633 & 7,020 \\
+U3 & 末4视觉块与主merger解冻 & 任务＋视觉 & 7,020 \\
+U6 & 完整视觉输出路径解冻，不含未用DeepStack merger & 任务＋视觉 & 7,020 \\
+\bottomrule\end{longtable}\endgroup
+
+未注明时均相对B11改动，每种保留种子26／27／28。U系列是之后的核心视觉适配研究，不属于原始32配置契约。
+
+\section{全部配置在真实审查集上的结果}
+\label{app:allresults}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{全部35配置在354张审查图上的结果（\%，均值$\pm$样本标准差，n=3）。}\label{tab:allresults}\\
+\toprule
+ID & 分类宏F1 & 定位P & 定位R & 定位F1 & 负类出框 \\ 
+\midrule
+\endfirsthead
+\toprule
+ID & 分类宏F1 & 定位P & 定位R & 定位F1 & 负类出框 \\ 
+\midrule
+\endhead
+B11 & 86.39$\pm$2.37 & 62.33$\pm$3.94 & 72.22$\pm$2.78 & 66.90$\pm$3.42 & 19.77$\pm$1.98 \\
+B00 & 64.37$\pm$0.80 & 31.17$\pm$1.39 & 73.56$\pm$3.29 & 43.78$\pm$1.96 & 100.00$\pm$0.00 \\
+B10 & 86.86$\pm$0.87 & 63.04$\pm$2.79 & 74.00$\pm$0.67 & 68.05$\pm$1.37 & 20.42$\pm$3.26 \\
+B01 & 64.45$\pm$1.11 & 31.29$\pm$1.28 & 73.78$\pm$3.08 & 43.94$\pm$1.81 & 99.84$\pm$0.28 \\
+P0 & 86.99$\pm$1.47 & 84.04$\pm$3.78 & 63.56$\pm$2.69 & 72.31$\pm$1.62 & 5.56$\pm$1.98 \\
+R0 & 88.17$\pm$0.97 & 62.83$\pm$1.71 & 66.22$\pm$4.54 & 64.46$\pm$2.99 & 12.91$\pm$2.42 \\
+MLP & 84.43$\pm$0.56 & 51.30$\pm$2.81 & 78.00$\pm$1.76 & 61.88$\pm$2.59 & 40.85$\pm$3.55 \\
+SPATIAL & 87.45$\pm$1.18 & 57.55$\pm$0.48 & 76.22$\pm$1.39 & 65.58$\pm$0.73 & 29.41$\pm$1.77 \\
+CHANNEL & 85.05$\pm$1.78 & 56.22$\pm$4.37 & 73.33$\pm$3.46 & 63.63$\pm$4.05 & 27.29$\pm$3.19 \\
+PRIOR0 & 87.07$\pm$0.25 & 64.40$\pm$4.78 & 76.22$\pm$5.55 & 69.79$\pm$4.85 & 20.59$\pm$3.21 \\
+BYPASS0 & 87.31$\pm$1.16 & 59.48$\pm$3.75 & 73.78$\pm$1.92 & 65.85$\pm$3.04 & 23.53$\pm$3.53 \\
+CLASS0 & -- & 60.45$\pm$0.75 & 81.56$\pm$3.36 & 69.42$\pm$1.57 & 31.37$\pm$2.94 \\
+BOXMASK & 87.76$\pm$1.56 & 64.57$\pm$4.76 & 75.78$\pm$3.36 & 69.71$\pm$4.14 & 18.46$\pm$4.55 \\
+LOCAL0 & 87.40$\pm$1.02 & 60.74$\pm$3.59 & 76.00$\pm$1.76 & 67.49$\pm$2.70 & 23.53$\pm$3.89 \\
+SOURCE\_ONLY & 74.24$\pm$0.79 & 82.46$\pm$2.88 & 49.78$\pm$2.52 & 62.03$\pm$1.75 & 5.56$\pm$0.57 \\
+PRETRAIN0 & 87.65$\pm$1.18 & 54.53$\pm$3.96 & 62.44$\pm$5.67 & 58.21$\pm$4.63 & 17.48$\pm$2.47 \\
+SOURCE\_CONTINUE & 74.95$\pm$1.39 & 83.07$\pm$2.30 & 49.78$\pm$2.34 & 62.20$\pm$1.33 & 5.39$\pm$0.85 \\
+REG\_CENTER & 86.56$\pm$0.60 & 68.63$\pm$3.14 & 78.22$\pm$3.36 & 73.11$\pm$3.16 & 17.48$\pm$1.02 \\
+OFFSET\_BOUND & 86.88$\pm$2.03 & 65.59$\pm$1.87 & 76.89$\pm$1.68 & 70.76$\pm$0.61 & 19.44$\pm$3.74 \\
+GIOU0 & 87.20$\pm$0.84 & 51.78$\pm$6.27 & 59.78$\pm$7.95 & 55.49$\pm$6.99 & 18.46$\pm$1.23 \\
+OBJ\_BCE & 87.18$\pm$1.27 & 50.66$\pm$3.78 & 62.00$\pm$2.40 & 55.73$\pm$3.07 & 22.39$\pm$4.81 \\
+RANK64 & 87.43$\pm$0.92 & 62.47$\pm$3.06 & 73.33$\pm$4.67 & 67.46$\pm$3.76 & 19.93$\pm$1.50 \\
+RANK256 & 86.81$\pm$2.43 & 65.57$\pm$3.73 & 75.33$\pm$0.67 & 70.08$\pm$2.34 & 18.30$\pm$3.71 \\
+MASK005 & 86.78$\pm$1.49 & 62.90$\pm$2.51 & 74.00$\pm$0.67 & 67.98$\pm$1.51 & 19.28$\pm$2.87 \\
+MASK080 & 86.41$\pm$0.20 & 64.76$\pm$0.84 & 75.11$\pm$1.68 & 69.54$\pm$0.69 & 18.79$\pm$1.02 \\
+REPLAY025 & 87.05$\pm$1.84 & 63.59$\pm$4.24 & 72.67$\pm$2.67 & 67.81$\pm$3.44 & 18.30$\pm$2.87 \\
+LR1E4 & 88.15$\pm$1.42 & 65.19$\pm$8.69 & 69.56$\pm$6.34 & 67.22$\pm$7.19 & 14.54$\pm$4.96 \\
+CONSTANT\_LR & 86.97$\pm$0.84 & 67.51$\pm$2.79 & 76.89$\pm$0.77 & 71.88$\pm$1.76 & 17.65$\pm$1.70 \\
+SOURCE40 & 87.16$\pm$1.17 & 64.59$\pm$4.46 & 76.67$\pm$2.67 & 70.10$\pm$3.74 & 20.92$\pm$2.70 \\
+REAL200 & 87.61$\pm$1.04 & 64.65$\pm$5.43 & 71.78$\pm$2.52 & 68.00$\pm$4.11 & 15.85$\pm$3.34 \\
+BOXLOSS0 & 86.62$\pm$0.45 & 50.57$\pm$0.85 & 59.33$\pm$1.33 & 54.60$\pm$0.92 & 19.77$\pm$1.13 \\
+OBJLOSS0 & 85.89$\pm$1.79 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 17.81$\pm$2.26 \\
+U0 & 88.25$\pm$0.90 & 64.87$\pm$4.60 & 74.22$\pm$2.69 & 69.20$\pm$3.52 & 18.14$\pm$3.53 \\
+U3 & 89.69$\pm$0.58 & 71.41$\pm$3.32 & 78.00$\pm$1.33 & 74.55$\pm$2.40 & 13.56$\pm$2.79 \\
+U6 & 95.37$\pm$0.29 & 84.26$\pm$2.73 & 91.33$\pm$1.15 & 87.65$\pm$1.94 & 9.15$\pm$1.02 \\
+\bottomrule\end{longtable}\endgroup
+
+CLASS0未训练独立分类器，性能比较中的分类值留空，其定位结果仍保留。这里列出全354张汇总；来源JSON／CSV还保留234张子集和全部逐种子结果。
+
+\section{全部冻结配置的合成诊断结果}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{32种冻结配置最终权重的合成训练／验证诊断，三种子。除IoU外均为\%。}\label{tab:synthetic}\\
+\toprule
+ID & 训练IoU & 验证IoU & 验证F1 & 验证召回 & 负类出框 \\ 
+\midrule
+\endfirsthead
+\toprule
+ID & 训练IoU & 验证IoU & 验证F1 & 验证召回 & 负类出框 \\ 
+\midrule
+\endhead
+B11 & 0.9628$\pm$0.0002 & 0.4806$\pm$0.0174 & 42.71$\pm$5.80 & 42.71$\pm$5.80 & 0.00$\pm$0.00 \\
+B00 & 0.9051$\pm$0.0018 & 0.4674$\pm$0.0276 & 32.41$\pm$7.20 & 38.72$\pm$8.09 & 39.41$\pm$3.70 \\
+B10 & 0.9620$\pm$0.0004 & 0.4740$\pm$0.0124 & 39.76$\pm$3.39 & 39.76$\pm$3.39 & 0.00$\pm$0.00 \\
+B01 & 0.9052$\pm$0.0016 & 0.4676$\pm$0.0277 & 32.45$\pm$6.89 & 38.72$\pm$7.73 & 39.06$\pm$3.42 \\
+P0 & 0.9633$\pm$0.0008 & 0.4746$\pm$0.0146 & 42.03$\pm$6.31 & 41.67$\pm$6.31 & 0.00$\pm$0.00 \\
+R0 & 0.6749$\pm$0.0490 & 0.5647$\pm$0.0840 & 65.44$\pm$24.27 & 65.62$\pm$24.14 & 0.69$\pm$1.20 \\
+MLP & 0.9400$\pm$0.0016 & 0.4843$\pm$0.0118 & 42.01$\pm$6.26 & 42.01$\pm$6.26 & 0.00$\pm$0.00 \\
+SPATIAL & 0.9571$\pm$0.0018 & 0.4805$\pm$0.0211 & 41.73$\pm$6.30 & 42.01$\pm$6.59 & 1.22$\pm$1.31 \\
+CHANNEL & 0.9573$\pm$0.0006 & 0.4815$\pm$0.0400 & 42.67$\pm$13.57 & 42.53$\pm$13.43 & 0.17$\pm$0.30 \\
+PRIOR0 & 0.9616$\pm$0.0003 & 0.4812$\pm$0.0053 & 40.28$\pm$1.50 & 40.28$\pm$1.50 & 0.00$\pm$0.00 \\
+BYPASS0 & 0.9581$\pm$0.0020 & 0.4743$\pm$0.0301 & 39.24$\pm$12.77 & 39.24$\pm$12.86 & 0.17$\pm$0.30 \\
+CLASS0 & 0.9639$\pm$0.0004 & 0.4769$\pm$0.0126 & 41.12$\pm$6.14 & 40.97$\pm$5.71 & 0.35$\pm$0.60 \\
+BOXMASK & 0.9610$\pm$0.0003 & 0.4696$\pm$0.0108 & 37.15$\pm$4.34 & 37.15$\pm$4.34 & 0.00$\pm$0.00 \\
+LOCAL0 & 0.9275$\pm$0.0036 & 0.4657$\pm$0.0076 & 39.09$\pm$2.70 & 39.06$\pm$2.76 & 0.00$\pm$0.00 \\
+SOURCE\_ONLY & 0.9393$\pm$0.0009 & 0.4514$\pm$0.0086 & 33.76$\pm$3.57 & 33.33$\pm$3.65 & 0.00$\pm$0.00 \\
+PRETRAIN0 & 0.9170$\pm$0.0017 & 0.4508$\pm$0.0078 & 34.68$\pm$3.44 & 34.38$\pm$3.42 & 0.17$\pm$0.30 \\
+SOURCE\_CONTINUE & 0.9671$\pm$0.0005 & 0.4561$\pm$0.0064 & 39.50$\pm$2.00 & 38.72$\pm$2.10 & 0.00$\pm$0.00 \\
+REG\_CENTER & 0.9860$\pm$0.0006 & 0.5106$\pm$0.0179 & 49.41$\pm$7.79 & 49.48$\pm$7.67 & 0.35$\pm$0.60 \\
+OFFSET\_BOUND & 0.9677$\pm$0.0008 & 0.4778$\pm$0.0094 & 37.67$\pm$2.87 & 37.67$\pm$2.87 & 0.00$\pm$0.00 \\
+GIOU0 & 0.8960$\pm$0.0012 & 0.4155$\pm$0.0221 & 22.56$\pm$8.29 & 22.57$\pm$8.27 & 0.35$\pm$0.30 \\
+OBJ\_BCE & 0.9313$\pm$0.0005 & 0.4491$\pm$0.0265 & 30.00$\pm$7.26 & 30.03$\pm$7.30 & 0.17$\pm$0.30 \\
+RANK64 & 0.9466$\pm$0.0023 & 0.4547$\pm$0.0136 & 32.64$\pm$1.50 & 32.64$\pm$1.50 & 0.00$\pm$0.00 \\
+RANK256 & 0.9725$\pm$0.0014 & 0.5014$\pm$0.0263 & 47.74$\pm$9.45 & 47.74$\pm$9.45 & 0.00$\pm$0.00 \\
+MASK005 & 0.9632$\pm$0.0003 & 0.4733$\pm$0.0192 & 37.79$\pm$5.04 & 37.85$\pm$4.95 & 0.35$\pm$0.60 \\
+MASK080 & 0.9612$\pm$0.0010 & 0.4797$\pm$0.0141 & 40.21$\pm$4.69 & 40.10$\pm$4.69 & 0.00$\pm$0.00 \\
+REPLAY025 & 0.9608$\pm$0.0002 & 0.4817$\pm$0.0123 & 42.40$\pm$3.54 & 42.36$\pm$3.47 & 0.00$\pm$0.00 \\
+LR1E4 & 0.9673$\pm$0.0008 & 0.4907$\pm$0.0276 & 44.92$\pm$10.42 & 44.97$\pm$10.49 & 0.17$\pm$0.30 \\
+CONSTANT\_LR & 0.9598$\pm$0.0033 & 0.4968$\pm$0.0373 & 47.46$\pm$12.16 & 47.57$\pm$12.34 & 0.52$\pm$0.90 \\
+SOURCE40 & 0.9769$\pm$0.0006 & 0.4933$\pm$0.0164 & 43.96$\pm$5.69 & 43.92$\pm$5.74 & 0.00$\pm$0.00 \\
+REAL200 & 0.9741$\pm$0.0008 & 0.4854$\pm$0.0214 & 43.26$\pm$6.60 & 43.23$\pm$6.65 & 0.00$\pm$0.00 \\
+BOXLOSS0 & 0.5243$\pm$0.0000 & 0.4716$\pm$0.0024 & 31.98$\pm$0.95 & 32.12$\pm$0.80 & 1.04$\pm$0.90 \\
+OBJLOSS0 & 0.0056$\pm$0.0030 & 0.0005$\pm$0.0001 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 \\
+\bottomrule\end{longtable}\endgroup
+
+本附录使用零优化诊断中的保存推理first-valid口径，不与原worker召回列混写，也不与真实定位F1混写。验证集固定包含192个指定正例和192个指定负例。
+
+\section{复现与来源绑定}
+随文提供中英文LaTeX源码、矢量图、自动生成表、输入与结果SHA-256绑定以及编译入口。论文生成过程只读取既有元数据和指标，新增优化、视觉前向与任务头前向均为0，不修改检查点、人工标签或预测。内部文件绝对位置和指纹记录在独立证据清单，避免正文依赖个人电脑路径。正式投稿前仍需研究团队补充作者单位、期刊格式、仪器采集元数据、授权及数据发布许可，本文不伪造这些信息。
+\begin{thebibliography}{99}\raggedright
+\bibitem{ppcam}Q. Wang, Z. Yang, Z. Liu, and H. Fang. Patch-Pattern Coupled Attention Map for Weakly-Supervised Localization of Aurora Vortex Structures. Supplied research preprint, dated4 August2026; publication status not independently established.
+\bibitem{cam}B. Zhou, A. Khosla, A. Lapedriza, A. Oliva, and A. Torralba. Learning Deep Features for Discriminative Localization. CVPR, 2016. \url{https://arxiv.org/abs/1512.04150}.
+\bibitem{qwen}S. Bai et al. Qwen3-VL Technical Report. arXiv:2511.21631,2025. \url{https://arxiv.org/abs/2511.21631}.
+\bibitem{vit}A. Dosovitskiy et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR, 2021. \url{https://arxiv.org/abs/2010.11929}.
+\bibitem{resnet}K. He, X. Zhang, S. Ren, and J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016. \url{https://arxiv.org/abs/1512.03385}.
+\bibitem{centernet}X. Zhou, D. Wang, and P. Kr\"ahenb\"uhl. Objects as Points. arXiv:1904.07850,2019. \url{https://arxiv.org/abs/1904.07850}.
+\bibitem{giou}H. Rezatofighi et al. Generalized Intersection Over Union: A Metric and a Loss for Bounding Box Regression. CVPR, 2019, pp.658--666. \url{https://openaccess.thecvf.com/content_CVPR_2019/html/Rezatofighi_Generalized_Intersection_Over_Union_A_Metric_and_a_Loss_for_CVPR_2019_paper.html}.
+\bibitem{domainrandom}J. Tobin et al. Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World. IROS, 2017. \url{https://arxiv.org/abs/1703.06907}.
+\bibitem{d2df2wod}Y. Wang, R. Guerrero, and V. Pavlovic. D2DF2WOD: Learning Object Proposals for Weakly-Supervised Object Detection via Progressive Domain Adaptation. WACV, 2023. \url{https://arxiv.org/abs/2212.01376}.
+\bibitem{adamw}I. Loshchilov and F. Hutter. Decoupled Weight Decay Regularization. ICLR, 2019. \url{https://arxiv.org/abs/1711.05101}.
+\bibitem{auross}Q. Wang et al. Automatically Sketching Auroral Skeleton Structure in All-Sky Image for Measuring Aurora Arcs. Journal of Geophysical Research: Space Physics,129,e2023JA031778,2024. \url{https://doi.org/10.1029/2023JA031778}.
+\end{thebibliography}
+
+\end{document}

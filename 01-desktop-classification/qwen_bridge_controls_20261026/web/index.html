@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连接层与容量对照核查</title>
+<style>body{font:16px system-ui;background:#f3f6fa;color:#14243d;margin:24px}h1{font-size:23px}button,select{font:inherit;padding:8px;margin:4px}.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.panel{background:white;padding:12px;border-radius:10px}canvas{width:100%;height:auto;background:#000}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}#status{padding:12px;background:white;border-radius:8px;margin:12px 0}.muted{color:#53647b}</style>
+<h1>连接层与容量对照核查</h1><p class="muted">46张已使用开发图。预测正确性由您判断；页面不自动打分。旧框可能漏标，默认关闭。</p>
+<div id="status">正在读取进度…</div>
+<button id="previous">上一张</button><select id="image"></select><button id="next">下一张</button>
+<label><input type="checkbox" id="legacy">显示旧参考框</label>
+<label><input type="checkbox" id="blind" checked>隐藏模型名称</label><button id="refresh">刷新</button>
+<div class="panels" id="panels"></div>
+<script>
+let records=[],index=0;const names={parent_initial:'原始模型＋相同MD',P0_parent_B:'当前B，1200步',P1_merger:'连接层适配，1200步',Pcap_language:'同参数量语言适配，1200步'};
+const sel=document.querySelector('#image'),panels=document.querySelector('#panels');
+async function load(){const [s,g]=await Promise.all([fetch('/api/status').then(r=>r.json()),fetch('/api/gallery').then(r=>r.json())]);records=g.records;
+document.querySelector('#status').textContent=`新任务完成更新 ${s.updates_completed} / 2400；新回答 ${s.generations} / 92。${records.length?'完整性核验已完成，人工判断待进行。':'结果尚未完成核验，暂不展示预测。'}`;
+sel.replaceChildren(...records.map((r,i)=>{let o=document.createElement('option');o.value=i;o.textContent=`${i+1}/${records.length} ${r.filename}`;return o}));index=Math.min(index,Math.max(records.length-1,0));sel.value=index;show()}
+function show(){panels.replaceChildren();if(!records.length)return;const record=records[index],keys=Object.keys(record.predictions);
+// Deterministic image-specific display order, without generating or modifying predictions.
+let seed=[...record.id].reduce((s,c)=>((s*33)^c.charCodeAt(0))>>>0,5381);
+keys.sort((a,b)=>{let n=k=>[...k].reduce((s,c)=>((s*31)+c.charCodeAt(0))>>>0,seed);return n(a)-n(b)});
+for(const [i,key] of ['original',...keys].entries()){let panel=document.createElement('section');panel.className='panel';let title=document.createElement('strong');title.textContent=key==='original'?'原图':document.querySelector('#blind').checked?`方案 ${String.fromCharCode(64+i)}`:names[key];panel.append(title);
+let canvas=document.createElement('canvas');canvas.width=record.width;canvas.height=record.height;panel.append(canvas);let ctx=canvas.getContext('2d'),image=new Image();image.onload=()=>{ctx.drawImage(image,0,0,canvas.width,canvas.height);
+if(document.querySelector('#legacy').checked){ctx.strokeStyle='#ffd454';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);for(const b of record.legacy_reference_boxes||[])ctx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.setLineDash([])}
+if(key!=='original'){ctx.strokeStyle='#25e5f4';ctx.lineWidth=2;for(const [j,b] of record.predictions[key].parsed.boxes.entries()){ctx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.fillStyle='#25e5f4';ctx.fillText(String(j+1),b[0]+2,Math.max(12,b[1]-3))}}};image.src=`/image/${encodeURIComponent(record.id)}.jpg`;
+if(key!=='original'){let details=document.createElement('details'),summary=document.createElement('summary'),raw=document.createElement('pre');summary.textContent='查看原始回答和原图坐标';raw.textContent=record.predictions[key].raw_output+'\n\n'+JSON.stringify(record.predictions[key].parsed.boxes);details.append(summary,raw);panel.append(details)}panels.append(panel)}}
+sel.onchange=()=>{index=Number(sel.value);show()};document.querySelector('#previous').onclick=()=>{if(records.length){index=(index+records.length-1)%records.length;sel.value=index;show()}};
+document.querySelector('#next').onclick=()=>{if(records.length){index=(index+1)%records.length;sel.value=index;show()}};
+document.querySelector('#legacy').onchange=show;document.querySelector('#blind').onchange=show;document.querySelector('#refresh').onclick=load;
+load().catch(e=>document.querySelector('#status').textContent='读取失败，请刷新。');
+</script></html>

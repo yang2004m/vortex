@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1270" viewBox="0 0 1280 1270">
+<rect width="100%" height="100%" fill="white"/>
+<text x="640.0" y="47.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" fill="#20334a">渐进训练：小规模起步，验证后累计扩容</text>
+<text x="640.0" y="92.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#617286">两阶段共用控制逻辑 · 固定开发规则与阶段预算</text>
+<rect x="280" y="130" width="700" height="90" rx="17" fill="#eef1f7" stroke="#7c879c" stroke-width="2"/>
+<text x="630.0" y="155.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" fill="#20334a">按事件 / 父图 / 近重复分组</text>
+<text x="630.0" y="194.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" fill="#20334a">固定训练、开发和封存测试来源</text>
+<rect x="280" y="280" width="700" height="100" rx="17" fill="#edf4ff" stroke="#6686ad" stroke-width="2"/>
+<text x="630.0" y="311.25" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">选择小规模训练池</text>
+<text x="630.0" y="348.75" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">登记阶段门槛、检查频次和最大更新预算</text>
+<rect x="280" y="450" width="700" height="110" rx="17" fill="#edf4ff" stroke="#6686ad" stroke-width="2"/>
+<text x="630.0" y="467.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">继承当前权重训练</text>
+<text x="630.0" y="505.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">混合当前数据与旧样本回放</text>
+<text x="630.0" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">教师指导按对应阶段执行</text>
+<polygon points="630,635 850,720 630,805 410,720" fill="#fff5e8" stroke="#b18a51" stroke-width="2"/>
+<text x="630" y="701.25" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">开发规则通过</text>
+<text x="630" y="738.75" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">且旧能力保留？</text>
+<rect x="20" y="650" width="350" height="150" rx="17" fill="#fff5e8" stroke="#b18a51" stroke-width="2"/>
+<text x="195.0" y="692.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#20334a">未过关</text>
+<text x="195.0" y="725.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#20334a">预算内继续当前阶段</text>
+<text x="195.0" y="758.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#20334a">达到上限：暂停扩容分析</text>
+<polygon points="630,900 850,970 630,1040 410,970" fill="#fff5e8" stroke="#b18a51" stroke-width="2"/>
+<text x="630" y="951.25" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">已覆盖全部</text>
+<text x="630" y="988.75" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#20334a">计划训练池？</text>
+<rect x="960" y="910" width="300" height="120" rx="17" fill="#eaf7f2" stroke="#579483" stroke-width="2"/>
+<text x="1110.0" y="940.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#20334a">累计加入新训练数据</text>
+<text x="1110.0" y="970.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#20334a">继承权重＋回放旧样本</text>
+<text x="1110.0" y="1000.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#20334a">开发/测试来源保持固定</text>
+<rect x="280" y="1110" width="700" height="90" rx="17" fill="#eaf7f2" stroke="#579483" stroke-width="2"/>
+<text x="630.0" y="1135.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" fill="#20334a">冻结最终权重与后处理</text>
+<text x="630.0" y="1174.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" fill="#20334a">此时才开启封存定位测试</text>
+<polyline points="630,220 630,280" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="630,280 636.0,267.0 624.0,267.0" fill="#405269"/>
+<polyline points="630,380 630,450" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="630,450 636.0,437.0 624.0,437.0" fill="#405269"/>
+<polyline points="630,560 630,635" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="630,635 636.0,622.0 624.0,622.0" fill="#405269"/>
+<polyline points="410,720 370,720" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="370,720 383.0,726.0 383.0,714.0" fill="#405269"/>
+<text x="390" y="680.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#20334a">否</text>
+<polyline points="195,650 195,505 280,505" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="280,505 267.0,499.0 267.0,511.0" fill="#405269"/>
+<text x="130" y="592.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#20334a">仅预算内</text>
+<polyline points="630,805 630,900" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="630,900 636.0,887.0 624.0,887.0" fill="#405269"/>
+<text x="730" y="850.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#20334a">是</text>
+<polyline points="850,970 960,970" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="960,970 947.0,964.0 947.0,976.0" fill="#405269"/>
+<text x="903" y="936.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#20334a">否</text>
+<polyline points="1110,910 1110,505 980,505" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="980,505 993.0,511.0 993.0,499.0" fill="#405269"/>
+<text x="1160" y="714.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#20334a">下一阶段</text>
+<polyline points="630,1040 630,1110" fill="none" stroke="#405269" stroke-width="3"/>
+<polygon points="630,1110 636.0,1097.0 624.0,1097.0" fill="#405269"/>
+<text x="730" y="1073.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#20334a">是</text>
+<text x="640" y="1235.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#20334a">合成关卡用自动真框；真实关卡按固定开发监督；测试不参与扩容。</text>
+</svg>

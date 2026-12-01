@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Auto-unverified ASI morphology annotation",
+  "type": "object",
+  "required": [
+    "region_id",
+    "morphology_labels",
+    "winding_evidence",
+    "arc_continuity",
+    "contrast",
+    "context_needed",
+    "visual_evidence",
+    "confidence",
+    "review_status",
+    "features",
+    "expert_verified",
+    "eligible_for_supervised_training"
+  ],
+  "properties": {
+    "region_id": {
+      "type": "string"
+    },
+    "morphology_labels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "spiral",
+          "curl",
+          "hook",
+          "bend",
+          "fold",
+          "crossing",
+          "diffuse",
+          "uncertain"
+        ]
+      }
+    },
+    "winding_evidence": {
+      "enum": [
+        "clear",
+        "partial",
+        "absent",
+        "uncertain"
+      ]
+    },
+    "arc_continuity": {
+      "enum": [
+        "continuous",
+        "fragmented",
+        "uncertain"
+      ]
+    },
+    "contrast": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "context_needed": {
+      "type": "boolean"
+    },
+    "visual_evidence": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "review_status": {
+      "enum": [
+        "auto_unverified",
+        "needs_review"
+      ]
+    },
+    "expert_verified": {
+      "const": false
+    },
+    "eligible_for_supervised_training": {
+      "const": false
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "date": "2026-10-23",
+  "authorization": "User requested a bounded trial of post-training first, then an evidence-based paper assessment. No student distillation, synthetic expansion, prompt search or automatic extra rounds.",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "supervision": {
+    "kind": "answer-only causal language cross entropy",
+    "target": "all provided boxes, normalized 0..1000 rounded to nearest integer, sorted by x1,y1,x2,y2; im_end included",
+    "augmentation": "none",
+    "negative_data": "none; legacy provided boxes kept unchanged; completeness assumption disclosed"
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "training": {
+    "seed": 26,
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "updates_each": 60,
+    "total_formal_updates": 180,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "schedule": "fixed constant lr",
+    "amp": "float16 GradScaler initial128",
+    "gradient_checkpointing": "non-reentrant",
+    "final_step": 60,
+    "checkpoints": [
+      20,
+      40,
+      60
+    ],
+    "weight_selection": "final60 only, no heldout score selection",
+    "sample_order": "seed26+100*fold; consecutive deterministic shuffled epochs of fold train records"
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; one-to-one global highest IoU greedy; counts pooled over all39 before F1",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "eval": {
+    "raw_baseline_images": 39,
+    "sft_oof_images": 39,
+    "generation_call_limit": 78,
+    "all_finals_locked_before_any_scoring": true,
+    "folds": [
+      {
+        "fold": 0,
+        "train_images": 26,
+        "eval_images": 13,
+        "train_dates": [
+          "DATE_20031228",
+          "DATE_20051115",
+          "DATE_20051222",
+          "DATE_20060303",
+          "DATE_20061103",
+          "DATE_20061216",
+          "DATE_20061217",
+          "DATE_20061224",
+          "DATE_20071115",
+          "DATE_20080111",
+          "DATE_20080120",
+          "DATE_20080126",
+          "DATE_20080127",
+          "DATE_20080130",
+          "DATE_20080229",
+          "DATE_20080304",
+          "DATE_20081128",
+          "DATE_20081129",
+          "DATE_20091126"
+        ],
+        "eval_dates": [
+          "DATE_20041231",
+          "DATE_20061223",
+          "DATE_20070122",
+          "DATE_20070123",
+          "DATE_20071126",
+          "DATE_20071221",
+          "DATE_20080128",
+          "DATE_20080311",
+          "DATE_20091125"
+        ]
+      },
+      {
+        "fold": 1,
+        "train_images": 27,
+        "eval_images": 12,
+        "train_dates": [
+          "DATE_20041231",
+          "DATE_20051115",
+          "DATE_20061103",
+          "DATE_20061217",
+          "DATE_20061223",
+          "DATE_20070122",
+          "DATE_20070123",
+          "DATE_20071115",
+          "DATE_20071126",
+          "DATE_20071221",
+          "DATE_20080111",
+          "DATE_20080120",
+          "DATE_20080128",
+          "DATE_20080130",
+          "DATE_20080229",
+          "DATE_20080311",
+          "DATE_20081129",
+          "DATE_20091125",
+          "DATE_20091126"
+        ],
+        "eval_dates": [
+          "DATE_20031228",
+          "DATE_20051222",
+          "DATE_20060303",
+          "DATE_20061216",
+          "DATE_20061224",
+          "DATE_20080126",
+          "DATE_20080127",
+          "DATE_20080304",
+          "DATE_20081128"
+        ]
+      },
+      {
+        "fold": 2,
+        "train_images": 25,
+        "eval_images": 14,
+        "train_dates": [
+          "DATE_20031228",
+          "DATE_20041231",
+          "DATE_20051222",
+          "DATE_20060303",
+          "DATE_20061216",
+          "DATE_20061223",
+          "DATE_20061224",
+          "DATE_20070122",
+          "DATE_20070123",
+          "DATE_20071126",
+          "DATE_20071221",
+          "DATE_20080126",
+          "DATE_20080127",
+          "DATE_20080128",
+          "DATE_20080304",
+          "DATE_20080311",
+          "DATE_20081128",
+          "DATE_20091125"
+        ],
+        "eval_dates": [
+          "DATE_20051115",
+          "DATE_20061103",
+          "DATE_20061217",
+          "DATE_20071115",
+          "DATE_20080111",
+          "DATE_20080120",
+          "DATE_20080130",
+          "DATE_20080229",
+          "DATE_20081129",
+          "DATE_20091126"
+        ]
+      }
+    ],
+    "dedicated_reference": "fixed geometry_replay448 seed26, not three-seed mean"
+  },
+  "preflight": {
+    "artificial_only_optimizer_updates_max": 3,
+    "next_step_exact_restore": true,
+    "not_used_for_initialization": true,
+    "no_real_preflight_updates": true
+  },
+  "budget": {
+    "formal_optimizer_updates_max": 180,
+    "artificial_preflight_updates_max": 3,
+    "new_disk_GiB": 3,
+    "free_disk_floor_GiB": 20,
+    "formal_wall_seconds_max": 7200,
+    "generation_call_limit": 78,
+    "no_search": true
+  },
+  "limitations": [
+    "historical39 positive images/45 existing boxes,28 dates; repeatedly developed/viewed, not fresh blind or event-independent proof",
+    "single common pretrained model and one fine-tuning seed; no negative-only expert-labelled evaluation",
+    "adapter-only SFT, vision frozen, cannot claim visual encoder domain knowledge updated",
+    "raw baseline same model,prompt,input,quantization; historical specialized detector is a practical reference with different architecture/training budget",
+    "no overall research completion or independent P2 claim; improvements require new-event replication before publication claims"
+  ]
+}

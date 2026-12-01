@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="475.2pt" viewBox="0 0 518.4 475.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-06T16:12:38.622882</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 475.2 
+L 518.4 475.2 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 124.416 154.176 
+L 508.032 154.176 
+L 508.032 76.032 
+L 124.416 76.032 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 124.416 83.474286 
+L 419.505231 83.474286 
+L 419.505231 92.777143 
+L 124.416 92.777143 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 124.416 102.08 
+L 419.505231 102.08 
+L 419.505231 111.382857 
+L 124.416 111.382857 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 124.416 120.685714 
+L 419.505231 120.685714 
+L 419.505231 129.988571 
+L 124.416 129.988571 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 124.416 139.291429 
+L 419.505231 139.291429 
+L 419.505231 148.594286 
+L 124.416 148.594286 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #e8edf2"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="91.404386" transform="rotate(-0 116.416 91.404386)">Original B (B11)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="110.0101" transform="rotate(-0 116.416 110.0101)">Frozen Qwen (U0)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="128.613002" transform="rotate(-0 116.416 128.613002)">Last4 layers (U3)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="147.218717" transform="rotate(-0 116.416 147.218717)">Visual unfreezing (U6)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 124.416 83.474286 
+L 346.716554 83.474286 
+L 346.716554 92.777143 
+L 124.416 92.777143 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #009e73"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 124.416 102.08 
+L 350.651077 102.08 
+L 350.651077 111.382857 
+L 124.416 111.382857 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #009e73"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 124.416 120.685714 
+L 354.5856 120.685714 
+L 354.5856 129.988571 
+L 124.416 129.988571 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #009e73"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 124.416 139.291429 
+L 397.865354 139.291429 
+L 397.865354 148.594286 
+L 124.416 148.594286 
+z
+" clip-path="url(#p18b20a4c4b)" style="fill: #009e73"/>
+   </g>
+   <g id="text_5">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="90.717902" transform="rotate(-0 426.882462 90.717902)">113 / 150</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="109.323616" transform="rotate(-0 426.882462 109.323616)">115 / 150</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="127.92933" transform="rotate(-0 426.882462 127.92933)">117 / 150</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="146.535045" transform="rotate(-0 426.882462 146.535045)">139 / 150</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="124.416" y="66.032" transform="rotate(-0 124.416 66.032)">1  Of150 vortex images, how many were localized?  Longer is better</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_11">
+    <path d="M 124.416 290.928 
+L 508.032 290.928 
+L 508.032 212.784 
+L 124.416 212.784 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 124.416 220.226286 
+L 419.505231 220.226286 
+L 419.505231 229.529143 
+L 124.416 229.529143 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 124.416 238.832 
+L 419.505231 238.832 
+L 419.505231 248.134857 
+L 124.416 248.134857 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 124.416 257.437714 
+L 419.505231 257.437714 
+L 419.505231 266.740571 
+L 124.416 266.740571 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 124.416 276.043429 
+L 419.505231 276.043429 
+L 419.505231 285.346286 
+L 124.416 285.346286 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #e8edf2"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_10">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="228.156386" transform="rotate(-0 116.416 228.156386)">Original B (B11)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_11">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="246.7621" transform="rotate(-0 116.416 246.7621)">Frozen Qwen (U0)</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_7"/>
+     <g id="text_12">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="265.365002" transform="rotate(-0 116.416 265.365002)">Last4 layers (U3)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8"/>
+     <g id="text_13">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="283.970717" transform="rotate(-0 116.416 283.970717)">Visual unfreezing (U6)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_16">
+    <path d="M 124.416 220.226286 
+L 179.383602 220.226286 
+L 179.383602 229.529143 
+L 124.416 229.529143 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #d58b00"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 124.416 238.832 
+L 169.257991 238.832 
+L 169.257991 248.134857 
+L 124.416 248.134857 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #d58b00"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 124.416 257.437714 
+L 162.025412 257.437714 
+L 162.025412 266.740571 
+L 124.416 266.740571 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #d58b00"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 124.416 276.043429 
+L 149.006769 276.043429 
+L 149.006769 285.346286 
+L 124.416 285.346286 
+z
+" clip-path="url(#p8b1744c24d)" style="fill: #d58b00"/>
+   </g>
+   <g id="text_14">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="227.469902" transform="rotate(-0 426.882462 227.469902)">38 / 204</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="246.075616" transform="rotate(-0 426.882462 246.075616)">31 / 204</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="264.68133" transform="rotate(-0 426.882462 264.68133)">26 / 204</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="283.287045" transform="rotate(-0 426.882462 283.287045)">17 / 204</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="124.416" y="202.784" transform="rotate(-0 124.416 202.784)">2  Of204 negative images, how many got false boxes?  Shorter is better</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_20">
+    <path d="M 124.416 427.68 
+L 508.032 427.68 
+L 508.032 349.536 
+L 124.416 349.536 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 124.416 356.978286 
+L 419.505231 356.978286 
+L 419.505231 366.281143 
+L 124.416 366.281143 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 124.416 375.584 
+L 419.505231 375.584 
+L 419.505231 384.886857 
+L 124.416 384.886857 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 124.416 394.189714 
+L 419.505231 394.189714 
+L 419.505231 403.492571 
+L 124.416 403.492571 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #e8edf2"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 124.416 412.795429 
+L 419.505231 412.795429 
+L 419.505231 422.098286 
+L 124.416 422.098286 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #e8edf2"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_9">
+     <g id="line2d_9"/>
+     <g id="text_19">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="364.908386" transform="rotate(-0 116.416 364.908386)">Original B (B11)</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_10"/>
+     <g id="text_20">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="383.5141" transform="rotate(-0 116.416 383.5141)">Frozen Qwen (U0)</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_11"/>
+     <g id="text_21">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="402.117002" transform="rotate(-0 116.416 402.117002)">Last4 layers (U3)</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_12"/>
+     <g id="text_22">
+      <text style="font: 9px 'Arial', 'DejaVu Sans'; text-anchor: end" x="116.416" y="420.722717" transform="rotate(-0 116.416 420.722717)">Visual unfreezing (U6)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_25">
+    <path d="M 124.416 356.978286 
+L 384.494644 356.978286 
+L 384.494644 366.281143 
+L 124.416 366.281143 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 124.416 375.584 
+L 384.494644 375.584 
+L 384.494644 384.886857 
+L 124.416 384.886857 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 124.416 394.189714 
+L 390.329742 394.189714 
+L 390.329742 403.492571 
+L 124.416 403.492571 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 124.416 412.795429 
+L 407.00145 412.795429 
+L 407.00145 422.098286 
+L 124.416 422.098286 
+z
+" clip-path="url(#p5b184dba04)" style="fill: #0072b2"/>
+   </g>
+   <g id="text_23">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="364.221902" transform="rotate(-0 426.882462 364.221902)">312 / 354</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="382.827616" transform="rotate(-0 426.882462 382.827616)">312 / 354</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="401.43333" transform="rotate(-0 426.882462 401.43333)">319 / 354</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #24384b; font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="426.882462" y="420.039045" transform="rotate(-0 426.882462 420.039045)">339 / 354</text>
+   </g>
+   <g id="text_27">
+    <text style="font: 700 10px 'Arial', 'DejaVu Sans'; text-anchor: start" x="124.416" y="339.536" transform="rotate(-0 124.416 339.536)">3  Of354 images, how many were classified correctly?  Longer is better</text>
+   </g>
+  </g>
+  <g id="text_28">
+   <text style="fill: #203a54; font: 700 15px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="259.2" y="22.66125" transform="rotate(-0 259.2 22.66125)">354 images: read the counts directly</text>
+  </g>
+  <g id="text_29">
+   <text style="fill: #60748a; font: 9px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="259.2" y="39.9168" transform="rotate(-0 259.2 39.9168)">Fixed first run (seed26), without selecting the best run.</text>
+  </g>
+  <g id="text_30">
+   <text style="fill: #60748a; font: 7.5px 'Arial', 'DejaVu Sans'" transform="translate(114.163477 454.239366)">Localized = matched to the reviewed primary box at IoU≥0.5. Gray = remaining images.</text>
+   <text style="fill: #60748a; font: 7.5px 'Arial', 'DejaVu Sans'" transform="translate(118.50293 462.3696)">Candidate-assisted annotations; a comparison on this cohort, not a blind benchmark.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p18b20a4c4b">
+   <rect x="124.416" y="76.032" width="383.616" height="78.144"/>
+  </clipPath>
+  <clipPath id="p8b1744c24d">
+   <rect x="124.416" y="212.784" width="383.616" height="78.144"/>
+  </clipPath>
+  <clipPath id="p5b184dba04">
+   <rect x="124.416" y="349.536" width="383.616" height="78.144"/>
+  </clipPath>
+ </defs>
+</svg>

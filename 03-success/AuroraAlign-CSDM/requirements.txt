@@ -1,0 +1,18 @@
+# AuroraAlign-MSP — verified environment (inherited from the audited AuroraAlign project)
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.57.1
+tokenizers>=0.22,<0.23
+accelerate>=1.0
+qwen-vl-utils==0.0.14
+safetensors>=0.4.3
+huggingface-hub>=0.34,<1.0
+numpy>=1.23,<2
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+opencv-python>=4.8
+pillow>=10.0
+matplotlib>=3.8
+PyYAML>=6.0
+pytest>=8.0

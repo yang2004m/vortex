@@ -1,0 +1,12 @@
+{
+  "correct": 891,
+  "accuracy": 0.8136986301369863,
+  "f1": 0.5,
+  "loss": 0.7,
+  "checkpoint_epoch": 2,
+  "checkpoint_sha256": "1d90fd624dcdf386ae5ad60d6a4e4194485c974c6c523092833d407e05dff5a9",
+  "strict_reload": true,
+  "arm": "baseline",
+  "seed": 2026,
+  "stage": "screen"
+}

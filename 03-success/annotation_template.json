@@ -1,0 +1,77 @@
+{
+  "image_file": "",
+  "image_size_wh": null,
+  "human_is_vortex": null,
+  "image_readability": {
+    "status": null,
+    "assessment_zh": "",
+    "assessment_en": "",
+    "influencing_factors_zh": "",
+    "influencing_factors_en": "",
+    "has_overlay": null,
+    "overlay_description_zh": "",
+    "overlay_description_en": ""
+  },
+  "model_regions": [
+    {
+      "region_id": "R1",
+      "bbox_xyxy_normalized": null,
+      "bbox_xyxy_pixels": null,
+      "location_zh": "",
+      "location_en": "",
+      "bbox_scope_zh": "",
+      "bbox_scope_en": "",
+      "visible_facts_zh": [],
+      "visible_facts_en": [],
+      "structure_relationships_zh": "",
+      "structure_relationships_en": "",
+      "supporting_evidence_zh": "",
+      "supporting_evidence_en": "",
+      "alternative_explanations_zh": "",
+      "alternative_explanations_en": "",
+      "uncertainties_zh": "",
+      "uncertainties_en": "",
+      "description_zh": "",
+      "description_en": "",
+      "model_is_vortex": null,
+      "explanation_zh": "",
+      "explanation_en": "",
+      "opposing_evidence_zh": "",
+      "opposing_evidence_en": ""
+    }
+  ],
+  "whole_image_preassessment": {
+    "category": null,
+    "assessment_zh": "",
+    "assessment_en": "",
+    "basis_zh": "",
+    "basis_en": "",
+    "alternative_explanations_zh": "",
+    "alternative_explanations_en": ""
+  },
+  "human_review_focus": [
+    {
+      "question_zh": "",
+      "question_en": ""
+    }
+  ],
+  "annotation_output": {
+    "annotated_image_file": "",
+    "drawn_region_ids": [],
+    "undrawn_regions": [
+      {
+        "region_id": "",
+        "reason_zh": "",
+        "reason_en": ""
+      }
+    ],
+    "region_colors": [
+      {
+        "region_id": "R1",
+        "color_hex": "#ff3030"
+      }
+    ],
+    "notes_zh": "",
+    "notes_en": ""
+  }
+}

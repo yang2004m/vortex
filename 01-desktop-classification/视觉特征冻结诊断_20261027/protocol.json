@@ -1,0 +1,133 @@
+{
+  "title": "冻结Qwen视觉表示诊断（一次有界执行）",
+  "date": "2026-10-27",
+  "authorization": "用户：可以，做一次诊断。只做冻结提取与CPU小探测器；不启动后续Qwen微调。",
+  "base_model": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "base_runtime": "same NF4/fp16 as B, eval/inference_mode",
+  "visual_indexes_zero_based": [
+    5,
+    11,
+    17,
+    23
+  ],
+  "pre_dimensions": 1024,
+  "post_dimensions": 2560,
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "grid_thw": [
+      1,
+      28,
+      28
+    ],
+    "image_size": [
+      448,
+      448
+    ]
+  },
+  "spatial": {
+    "native_pre_grid": [
+      28,
+      28
+    ],
+    "comparison_grid": [
+      14,
+      14
+    ],
+    "merge": 2,
+    "pooling": "exact fractional cell overlap; pre 2x2 mean to14x14 for fair pre/post sampling; native28 stored separately",
+    "no_claim_minimum_detectable_size": true
+  },
+  "counts": {
+    "base_images": 321,
+    "development_images": 46,
+    "human_reviewed_predictions": 48,
+    "reference_ROIs": 338,
+    "negative_control_ROIs": 56,
+    "brightness_variants": 92,
+    "repeat_fixture": 1,
+    "expected_visual_calls": 414
+  },
+  "perturbation": {
+    "type": "uint8 RGB gamma",
+    "gamma": [
+      0.8,
+      1.2
+    ],
+    "scope": "46development images; same full context/ROIs",
+    "interpretation": "numerical perturbation stability, not physical or semantic truth"
+  },
+  "negative_control": {
+    "templates": [
+      {
+        "key": "I013bc568484426c9af8c:reference:0",
+        "box": [
+          333.96,
+          145.2,
+          372.68,
+          189.2
+        ]
+      },
+      {
+        "key": "Icf62d2aa365a6a86e1d9:reference:0",
+        "box": [
+          203.06515502929688,
+          223.52378845214844,
+          252.50607299804688,
+          266.4751892089844
+        ]
+      },
+      {
+        "key": "Id626012210132313c29d:reference:0",
+        "box": [
+          113.21822030203683,
+          180.38108008248466,
+          167.59562901088168,
+          231.89775194440568
+        ]
+      },
+      {
+        "key": "Ib112f74fc5672df862c7:reference:0",
+        "box": [
+          318.850341796875,
+          139.99713134765625,
+          377.508056640625,
+          209.44667053222656
+        ]
+      }
+    ],
+    "meaning": "only previously human-confirmed fully negative images; no unboxed-region pseudo-negatives"
+  },
+  "probe": {
+    "type": "CPU logistic regression",
+    "projection": "fixed Gaussian seed26,32dimensions per stage; concat reproject32 for equal-capacity fusion",
+    "normalize": "train-only standardization then unit L2",
+    "C": 1.0,
+    "max_iter": 1000,
+    "class_weight": "balanced",
+    "target": "annotated positive RoIs vs confirmed-negative-image control RoIs; NOT vortex vs hard-mimic classification",
+    "readout_parameters": 33,
+    "no_Qwen_updates": true,
+    "selection": "all8stages plus2fusion reported, no post-hoc tuning",
+    "evaluation": "previously used46development; ROC-AUC ranking only, no detection correctness predictions",
+    "limitations": "10train/4development negative images; repeated RoIs correlated; no new independent test"
+  },
+  "budget": {
+    "max_wall_seconds": 3600,
+    "max_visual_calls": 414,
+    "max_output_bytes": 1073741824,
+    "max_GPU_allocated_MiB": 4600,
+    "Qwen_optimizer_updates": 0,
+    "language_forwards": 0,
+    "generation_calls": 0,
+    "automatic_resume": false
+  },
+  "prohibitions": [
+    "No F1/TP/FP/FN/IoU correctness scoring",
+    "No semantic negative from incorrect-box review",
+    "No attention/heatmap causal explanation",
+    "No modification of old experiment or annotation",
+    "No automatic fine-tuning launch"
+  ]
+}

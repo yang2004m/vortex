@@ -1,0 +1,32 @@
+{
+  "selected_by_validation": {
+    "variant": "mixed_plus_layer27_16",
+    "val_balanced_accuracy": 0.5407639223238645,
+    "test_balanced_accuracy": 0.6179127426484721,
+    "test_auc": 0.6345377666730732,
+    "selected_C": 0.01,
+    "readout_dimensions": 32
+  },
+  "embedding_mixed16": {
+    "variant": "embedding_mixed16",
+    "val_balanced_accuracy": 0.5536029529770503,
+    "test_balanced_accuracy": 0.5433884297520661,
+    "test_auc": 0.6003267345762061,
+    "selected_C": 0.01,
+    "readout_dimensions": 16
+  },
+  "equal_capacity_control": {
+    "variant": "embedding_mixed32_capacity_control",
+    "val_balanced_accuracy": 0.5043331728454501,
+    "test_balanced_accuracy": 0.5747645589083221,
+    "test_auc": 0.592927157409187,
+    "selected_C": 0.01,
+    "readout_dimensions": 32
+  },
+  "limitations": [
+    "Proxy labels extracted from unverified reference wording",
+    "No end-to-end LoRA; this is the frozen-feature gate required before LoRA",
+    "No claim that a hidden dimension is a named causal concept",
+    "No vortex AP or expert contour accuracy measured"
+  ]
+}

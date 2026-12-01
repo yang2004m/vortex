@@ -1,0 +1,16 @@
+{
+ "python":"D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+ "seed":26,"sampling_seed":126,"init_seed":27,
+ "epochs":10,"real_batch":8,"source_batch":8,"max_updates_per_arm":520,
+ "learning_rate":0.00001,"lr_floor_factor":0.1,"weight_decay":0.0001,"gradient_clip":1.0,
+ "source_mask_weight":1.0,"brightness_consistency_weight":0.1,
+ "positive_erode_pixels":2,"negative_dilate_pixels":6,"positive_cell_coverage":0.05,
+ "primary_threshold":0.5,"iou_threshold":0.5,"secondary_thresholds":[0.3,0.5,0.7],
+ "selection":"real validation image classification macro F1, ties lower image BCE then earlier epoch; includes epoch0",
+ "trainable":"semantic.weight,semantic.bias only;1154 parameters; Qwen and P frozen",
+ "real_supervision":"image labels only; no real boxes in losses, sampling, selection or threshold tuning",
+ "augmentation":"reuse original and actual Brightness1.15 image encoder caches; no geometric feature flipping",
+ "synthetic_target_policy":"unchanged C local mask target, geometric box mismatch documented; no label repair mixed into this initialization comparison",
+ "arm_hours":1,"total_hours":2,"project_gib":2,"min_free_gib":20,"max_cuda_gib":4.8,
+ "automatic_resume":false,"amp":false,"new_encoder_forwards":0
+}

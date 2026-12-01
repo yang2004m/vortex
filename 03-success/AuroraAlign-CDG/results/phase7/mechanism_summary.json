@@ -1,0 +1,34 @@
+{
+  "bias": {
+    "diff_max_abs_change": 2.7755575615628914e-17,
+    "n_candidates": 15637
+  },
+  "noise_proxy": {
+    "mean_ratio_var_diff_over_var_raw": 1.0685862503697474,
+    "n_pairs": 1800,
+    "note": "proxy only: frozen-feature difference variance, not sensor noise"
+  },
+  "text_information": {
+    "cos_mean_delta_prototype": 0.2492,
+    "pair_cos_prototype_mean": 0.1366,
+    "corr_full_vs_residual": 0.8196,
+    "corr_full_vs_prototype": 0.5742
+  },
+  "reference_sensitivity": {
+    "score_change_mean": 0.01657048972541945,
+    "score_change_std": 0.020799447905173123,
+    "spearman": 0.8057864710743856
+  },
+  "factorial": {
+    "cells_recall": {
+      "R0_T0": 0.2109,
+      "R0_T2": 0.178,
+      "R2_T0": 0.2042,
+      "R2_T2": 0.1873
+    },
+    "interaction_recall": 0.016,
+    "interaction_iou_mean": -0.0025,
+    "interaction_iou_positive_frac": 0.26,
+    "n_images": 150
+  }
+}

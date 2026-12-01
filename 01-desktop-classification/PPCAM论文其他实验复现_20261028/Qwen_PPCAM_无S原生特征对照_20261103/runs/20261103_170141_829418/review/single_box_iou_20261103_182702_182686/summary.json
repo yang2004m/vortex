@@ -1,0 +1,164 @@
+[
+  {
+    "dataset": "real_known",
+    "checkpoint": "source",
+    "arm": "direct",
+    "images_with_known_boxes": 121,
+    "known_box_count": 129,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.1376727707883217,
+    "images_without_known_boxes_iou_not_applicable": 21
+  },
+  {
+    "dataset": "real_known",
+    "checkpoint": "source",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 121,
+    "known_box_count": 129,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.16938195776389098,
+    "images_without_known_boxes_iou_not_applicable": 21
+  },
+  {
+    "dataset": "real_known",
+    "checkpoint": "selected",
+    "arm": "direct",
+    "images_with_known_boxes": 121,
+    "known_box_count": 129,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.37220465687958365,
+    "images_without_known_boxes_iou_not_applicable": 21
+  },
+  {
+    "dataset": "real_known",
+    "checkpoint": "selected",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 121,
+    "known_box_count": 129,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.40371498883928775,
+    "images_without_known_boxes_iou_not_applicable": 21
+  },
+  {
+    "dataset": "real_known",
+    "checkpoint": "final",
+    "arm": "direct",
+    "images_with_known_boxes": 121,
+    "known_box_count": 129,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.37357537482709374,
+    "images_without_known_boxes_iou_not_applicable": 21
+  },
+  {
+    "dataset": "real_known",
+    "checkpoint": "final",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 121,
+    "known_box_count": 129,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.40556811454982017,
+    "images_without_known_boxes_iou_not_applicable": 21
+  },
+  {
+    "dataset": "synthetic_test",
+    "checkpoint": "source",
+    "arm": "direct",
+    "images_with_known_boxes": 192,
+    "known_box_count": 192,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.5485773492531965,
+    "images_without_known_boxes_iou_not_applicable": 192
+  },
+  {
+    "dataset": "synthetic_test",
+    "checkpoint": "source",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 192,
+    "known_box_count": 192,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.6155482390447374,
+    "images_without_known_boxes_iou_not_applicable": 192
+  },
+  {
+    "dataset": "synthetic_test",
+    "checkpoint": "selected",
+    "arm": "direct",
+    "images_with_known_boxes": 192,
+    "known_box_count": 192,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.5693093166425841,
+    "images_without_known_boxes_iou_not_applicable": 192
+  },
+  {
+    "dataset": "synthetic_test",
+    "checkpoint": "selected",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 192,
+    "known_box_count": 192,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.6282545974066319,
+    "images_without_known_boxes_iou_not_applicable": 192
+  },
+  {
+    "dataset": "synthetic_test",
+    "checkpoint": "final",
+    "arm": "direct",
+    "images_with_known_boxes": 192,
+    "known_box_count": 192,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.5667530685934481,
+    "images_without_known_boxes_iou_not_applicable": 192
+  },
+  {
+    "dataset": "synthetic_test",
+    "checkpoint": "final",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 192,
+    "known_box_count": 192,
+    "mean_iou_per_known_box_empty_prediction_as_zero": 0.6240027438356628,
+    "images_without_known_boxes_iou_not_applicable": 192
+  },
+  {
+    "dataset": "real_unboxed",
+    "checkpoint": "source",
+    "arm": "direct",
+    "images_with_known_boxes": 0,
+    "known_box_count": 0,
+    "mean_iou_per_known_box_empty_prediction_as_zero": null,
+    "images_without_known_boxes_iou_not_applicable": 77
+  },
+  {
+    "dataset": "real_unboxed",
+    "checkpoint": "source",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 0,
+    "known_box_count": 0,
+    "mean_iou_per_known_box_empty_prediction_as_zero": null,
+    "images_without_known_boxes_iou_not_applicable": 77
+  },
+  {
+    "dataset": "real_unboxed",
+    "checkpoint": "selected",
+    "arm": "direct",
+    "images_with_known_boxes": 0,
+    "known_box_count": 0,
+    "mean_iou_per_known_box_empty_prediction_as_zero": null,
+    "images_without_known_boxes_iou_not_applicable": 77
+  },
+  {
+    "dataset": "real_unboxed",
+    "checkpoint": "selected",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 0,
+    "known_box_count": 0,
+    "mean_iou_per_known_box_empty_prediction_as_zero": null,
+    "images_without_known_boxes_iou_not_applicable": 77
+  },
+  {
+    "dataset": "real_unboxed",
+    "checkpoint": "final",
+    "arm": "direct",
+    "images_with_known_boxes": 0,
+    "known_box_count": 0,
+    "mean_iou_per_known_box_empty_prediction_as_zero": null,
+    "images_without_known_boxes_iou_not_applicable": 77
+  },
+  {
+    "dataset": "real_unboxed",
+    "checkpoint": "final",
+    "arm": "residual_psam",
+    "images_with_known_boxes": 0,
+    "known_box_count": 0,
+    "mean_iou_per_known_box_empty_prediction_as_zero": null,
+    "images_without_known_boxes_iou_not_applicable": 77
+  }
+]

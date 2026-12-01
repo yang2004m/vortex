@@ -1,0 +1,1 @@
+import tarfile; t=tarfile.open(r"D:\success\AuroraAlign-HVRG\cloud_deploy\observations\seed0_review_results.tar.gz"); names=t.getnames(); print(len(names)); [print(n, t.getmember(n).size) for n in names[:200]]

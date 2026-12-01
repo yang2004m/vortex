@@ -1,0 +1,40 @@
+{
+  "images": 384,
+  "threshold": 0.3,
+  "classification": {
+    "accuracy": 0.9817708333333334,
+    "macro_f1": 0.9817677421980452,
+    "weighted_f1": 0.9817677421980452,
+    "micro_f1": 0.9817708333333334,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.9695431472081218,
+        "recall": 0.9947916666666666,
+        "f1": 0.9820051413881749,
+        "support": 192
+      },
+      {
+        "class": 1,
+        "precision": 0.9946524064171123,
+        "recall": 0.96875,
+        "f1": 0.9815303430079155,
+        "support": 192
+      }
+    ]
+  },
+  "mean_delta_ratio": 0.7572879791259766,
+  "localization": {
+    "tp": 163,
+    "fp": 38,
+    "fn": 29,
+    "precision": 0.8109452736318408,
+    "recall": 0.8489583333333334,
+    "f1": 0.8295165394402035,
+    "mean_best_iou": 0.6282545974066319
+  },
+  "export_policy": "highest scoring valid local maximum above original fixed threshold; at most one box; empty allowed",
+  "max_detections": 1,
+  "posthoc_export": true,
+  "weight_or_threshold_reselected": false
+}

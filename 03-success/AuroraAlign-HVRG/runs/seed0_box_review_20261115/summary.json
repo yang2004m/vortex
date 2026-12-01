@@ -1,0 +1,13 @@
+{
+  "images": 354,
+  "prediction_records": 1062,
+  "counts": {
+    "H0:detected": 169,
+    "H7:detected": 166,
+    "gate_learned:detected": 144
+  },
+  "source_run": "D:\\success\\AuroraAlign-HVRG\\runs\\cloud_seed0_review_20261115",
+  "fresh_model_calls": 0,
+  "protocol": "saved_seed0_outer_test_visualization",
+  "all_source_sha256_verified": true
+}

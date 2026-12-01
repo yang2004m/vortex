@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-24",
+  "authorization": "User requested another run of the original single-target Qwen to inspect current numbers; this reruns GPU inference using original ordinary SFT final weights on known-single subsets, without further optimization.",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false,
+    "runtime_bias_normalization": "Two no-grad fixture forwards before frozen digest; only exact float16-to-float32 bias promotions allowed and proven equal values; subsequent full state stable."
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "supervision": {
+    "kind": "answer-only causal language cross entropy",
+    "target": "all provided boxes, normalized 0..1000 rounded to nearest integer, sorted by x1,y1,x2,y2; im_end included",
+    "augmentation": "none",
+    "negative_data": "none; legacy provided boxes kept unchanged; completeness assumption disclosed",
+    "loss_normalization": "mean answer-token CE per image, then arithmetic mean over four micro-images"
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "training": {
+    "seed": 26,
+    "formal_optimizer_updates": 0,
+    "artificial_optimizer_updates": 0
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; global maximum-IoU greedy one-to-one, pooled counts separately for legacy34,new_dev7,new_test5; never pool new dev and test into one score",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "eval": {
+    "legacy_single": 34,
+    "new_dev_single": 7,
+    "new_test_single": 5,
+    "legacy_weight_assignment": "each historical image uses its original held-out date fold final60",
+    "new_weight_assignment": "original ordinary SFT fold0 final60 fixed by index before any new inference; not a selected best fold",
+    "task": "known-positive single-target subset evaluation, not a newly trained single-target-only model",
+    "same_original_prompt": true,
+    "count_not_supplied": true,
+    "multiple_predictions_not_trimmed": true,
+    "labels_not_passed_to_generate": true,
+    "all_original_finals_signed_before_any_inference": true
+  },
+  "preflight": {
+    "CPU_all46_image_input_hashes": true,
+    "GPU_optimizer_updates": 0,
+    "GPU_no_grad_fixture_forwards_only": true
+  },
+  "budget": {
+    "optimizer_updates_max": 0,
+    "generation_calls_max": 46,
+    "wall_seconds_max": 3600,
+    "new_disk_GiB": 1,
+    "free_disk_floor_GiB": 20,
+    "no_search": true,
+    "no_automatic_additional_run": true
+  },
+  "limitations": [
+    "Original model was trained on all provided boxes in each legacy training fold, including multi-target images; this is not newly trained with single-target-only data.",
+    "Selected subsets each have exactly one annotated target; no negative-only or multi-target performance claim.",
+    "New7 development and5 test images were already analysed by other models; internal diagnostic reuse, not fresh blind/external-event validation.",
+    "Historical34 images repeatedly developed; old73.53% is a conditional single-target subset result, not the whole39 score.",
+    "No ensembling, no extra prompt, no second pass, no post-hoc keep-one or IoU selection.",
+    "No independent P2 or entire-project completion claim."
+  ],
+  "experiment": "ordinary_Qwen_single_target_subset_rerun_no_training",
+  "reference_root": "D:\\classification\\大模型少样本定位后训练_20261023",
+  "recent_data_root": "D:\\classification\\新标注真实极光迁移_20261023",
+  "source_finals": [
+    {
+      "path": "D:\\classification\\大模型少样本定位后训练_20261023\\results\\fold_0\\final.pt",
+      "file_sha256": "51fcc2815c9adf83b9e1cd034143dfe68c49e4045516a1e89fc58ccfebdc114d",
+      "adapter_state_sha256": "9aa48407e685fa79b8d8abd27e3b061c26e44c29f2b0913db0a80937dbbd526c",
+      "step": 60,
+      "fold": 0
+    },
+    {
+      "path": "D:\\classification\\大模型少样本定位后训练_20261023\\results\\fold_1\\final.pt",
+      "file_sha256": "434ff8cea6b81cbbf27d698b5e1ad6cc0e090f8d38c7b2c22d145a8c07ccd0bb",
+      "adapter_state_sha256": "665bd73032690ab2182c170400b9b91fd1e5f5252be6bfa836baf9cf4e734938",
+      "step": 60,
+      "fold": 1
+    },
+    {
+      "path": "D:\\classification\\大模型少样本定位后训练_20261023\\results\\fold_2\\final.pt",
+      "file_sha256": "c06c13a687541393275e0f3a083039825a667d55b24480c7e8473def7e2e850d",
+      "adapter_state_sha256": "fdff5ae4e615e47730f22e40f583acb67576e94054c8959464013d283d61e6fa",
+      "step": 60,
+      "fold": 2
+    }
+  ]
+}

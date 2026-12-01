@@ -1,0 +1,12 @@
+{
+  "n_jobs": 4140,
+  "parse_rate": 1.0,
+  "seconds": 565.9,
+  "modes": {
+    "direct": 720,
+    "evidence": 900,
+    "knowledge": 900,
+    "neutral": 900,
+    "wrong_knowledge": 720
+  }
+}

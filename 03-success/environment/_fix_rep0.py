@@ -1,0 +1,13 @@
+from pathlib import Path
+p = Path(r"D:\success\AuroraAlign-SP\experiments\write_report_phase0.py")
+s = p.read_text(encoding="utf-8")
+s = s.replace('float(fz["spec_cent_eff_rank_mean"])', 'float(fz["spec_cent_eff_rank_mean"].iloc[0])')
+s = s.replace('float(ad["spec_cent_eff_rank_mean"])', 'float(ad["spec_cent_eff_rank_mean"].iloc[0])')
+s = s.replace('float(fz["pos_pos_cos_mean_mean"])', 'float(fz["pos_pos_cos_mean_mean"].iloc[0])')
+s = s.replace('float(ad["pos_pos_cos_mean_mean"])', 'float(ad["pos_pos_cos_mean_mean"].iloc[0])')
+s = s.replace("float(fz['class_fisher_ratio_mean'])", "float(fz['class_fisher_ratio_mean'].iloc[0])")
+s = s.replace('float(ad[\'class_fisher_ratio_mean\'])', 'float(ad["class_fisher_ratio_mean"].iloc[0])')
+s = s.replace('float(img_frozen["spec_cent_eff_rank_mean"])', 'float(img_frozen["spec_cent_eff_rank_mean"].iloc[0])')
+s = s.replace('float(img_adapt["spec_cent_eff_rank_mean"])', 'float(img_adapt["spec_cent_eff_rank_mean"].iloc[0])')
+p.write_text(s, encoding="utf-8")
+print("ok")

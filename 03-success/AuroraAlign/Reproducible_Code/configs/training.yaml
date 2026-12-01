@@ -1,0 +1,39 @@
+# AuroraAlign — training / optimisation
+train:
+  device: auto                 # auto | cpu | cuda  (AURORA_DEVICE env var overrides auto)
+  epochs: 120
+  batch_images: 24
+  lr: 0.001
+  text_lr_mult: 0.5
+  weight_decay: 0.0005
+  grad_clip: 1.0
+  seeds: [0, 1, 2]
+  early_stop_patience: 40      # on inner-validation localisation metric
+  sampler:
+    max_pos_per_image: 4
+    max_neg_per_image: 4
+    event_balanced: true
+
+hard_negatives:
+  fraction: 0.5                # top 50% of reliable negatives by base semantic score
+  margin: 0.1
+  mining: train_fold_only
+
+consistency:
+  views: 4                     # original + context x1.25 + gamma + hflip (pre-encoded)
+  weights: [0.0, 0.25, 0.5, 1.0]
+
+refinement:
+  head_hidden: 128
+  dropout: 0.2
+  epochs: 150
+  lr: 0.001
+  batch: 512
+  variants: [box_only, visual_only, visual_sim, visual_text, visual_text_film]
+  max_shift_frac: 0.2          # do not allow the refined box to move more than 20% of its size
+  scale_range: [0.8, 1.25]
+
+data_efficiency:
+  ratios: [0.1, 0.25, 0.5, 1.0]
+  min_events: 4
+

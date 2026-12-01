@@ -1,0 +1,59 @@
+# AuroraAlign-CDG — data, weak labels, candidates
+project:
+  name: AuroraAlign-CDG
+  root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CDG
+  seed: 20261114
+
+weak_label:
+  source_type: codex_native_vision
+  verification_status: unverified
+  label_tier: codex_native_weak
+  confidence_is_calibrated: false
+
+morphology:
+  v01_polarity:
+    Vortex: positive
+    Non-Vortex: negative
+    ambiguous: ambiguous
+  v02_polarity:
+    positive_region: positive
+    hard_negative_region: negative
+    boundary_guidance: guidance
+    context: context
+  subtype_family:
+    V1: spiral
+    V2: curl
+    V3: hook_fold
+    N1: smooth_arc
+    N2: crossing
+    N3: diffuse
+    H: hard_negative
+    "V1/V2": spiral_curl
+    unknown: unknown
+
+regions:
+  n_expected: 354
+  positive_origin: provided_box
+  negative_origin: generated_proposal
+
+split:
+  outer_folds: 5
+  group_by: date_group
+  reuse_old_folds: true
+
+candidates:
+  scales: [small, medium, large]
+  nms_iou: 0.3
+  topk: 5
+  # a candidate is "near the GT centre" if its centre is within this fraction
+  # of the GT box diagonal; used only for diagnostics
+  centre_tol_frac: 0.5
+
+text:
+  positive_polarity: positive
+  negative_polarity: negative
+  guidance_polarity: guidance
+  context_polarity: context
+  # texts with morphology_type in this list can never be used as a *negative*
+  # for a winding query (legitimate semantic overlap)
+  ambiguous_morphology: [hook_fold, unknown]

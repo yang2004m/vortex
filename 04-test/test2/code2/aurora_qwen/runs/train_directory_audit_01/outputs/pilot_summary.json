@@ -1,0 +1,14 @@
+{
+  "requested": 20,
+  "completed": 20,
+  "errors": [],
+  "last_frame": "1_c_N20091124G123340",
+  "elapsed_seconds": 484.1,
+  "outcome": {
+    "0_有框": 9,
+    "0_无框": 1,
+    "1_有框": 6,
+    "1_无框": 4
+  },
+  "final_boxes": 18
+}

@@ -1,0 +1,8 @@
+{
+  "n_images": 354,
+  "n_candidates": 3540,
+  "edges_total": 6372,
+  "edges_connected_images": 354,
+  "dev_images": 60,
+  "criteria_dimensions": 8
+}

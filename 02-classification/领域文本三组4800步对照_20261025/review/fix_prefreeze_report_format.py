@@ -1,0 +1,8 @@
+﻿from pathlib import Path
+import json,hashlib,ast
+R=Path(__file__).resolve().parents[1];f=R/'review/audit_4800.py';s=f.read_text(encoding='utf-8');bad=chr(39)+chr(92)*2+'n'+chr(39);good=chr(39)+chr(92)+'n'+chr(39)
+if bad in s:
+ h=R/'review/implementation_history';h.mkdir(exist_ok=True);(h/'audit_before_report_newline_fix.py').write_text(s,encoding='utf-8');old=hashlib.sha256(s.encode()).hexdigest();s=s.replace(bad,good);ast.parse(s);f.write_text(s,encoding='utf-8');(h/'report_newline_prefreeze_fix.json').write_text(json.dumps({'state':'FIXED_BEFORE_FREEZE','old_source_sha256':old,'new_source_sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'scope':'Report string separator only; no scoring/training expression changed','actual_training_updates':0,'generations':0},indent=2),encoding='utf-8')
+f=R/'code/freeze_4800.py';s=f.read_text(encoding='utf-8-sig');s=s.replace("q=Path(path).resolve();assert q.is_file(),str(q);key=str(q);entry=", "q=Path(path).resolve();assert q.is_file(),str(q);key=str(q)\n if key in files:\n  assert q.stat().st_size==files[key]['bytes'];return\n entry=")
+s=s.replace("assert sha(z['path'])==z['sha256'] and sha(z['checkpoint_path'])==z['checkpoint_sha256']\n add(z['path'],role='cached_raw_output');add(z['checkpoint_path'],role='cached_source_checkpoint')", "add(z['path'],role='cached_raw_output');add(z['checkpoint_path'],role='cached_source_checkpoint')\n assert files[str(Path(z['path']).resolve())]['sha256']==z['sha256'] and files[str(Path(z['checkpoint_path']).resolve())]['sha256']==z['checkpoint_sha256']")
+ast.parse(s);f.write_text(s,encoding='utf-8');print(json.dumps({'report_newlines':'PASS','freeze_hash_deduplication':'PASS','no_frozen_file_edited':True}))

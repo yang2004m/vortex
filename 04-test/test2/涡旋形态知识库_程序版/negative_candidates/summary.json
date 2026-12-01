@@ -1,0 +1,14 @@
+{
+  "seed": 20261126,
+  "crops": 2990,
+  "observations": 728,
+  "dates": 208,
+  "quality_flags": {
+    "strong_saturation": 402,
+    "mixed_source_labels": 24,
+    "weak_structure": 10
+  },
+  "mixed_label_observations": 13,
+  "status": "pending",
+  "crop_source": "source_user_is_vortex:false"
+}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极光区域的双模型激活替换</title><style>
+body{max-width:1050px;margin:30px auto;padding:0 18px;font:16px/1.6 system-ui,sans-serif;color:#162536}
+figure{margin:0} img{width:100%;object-fit:contain;background:#1e2226}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.crops{display:grid;grid-template-columns:repeat(2,minmax(100px,175px));gap:14px}
+.crops img{height:150px;image-rendering:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px 10px;border-bottom:1px solid #ccd4db;text-align:left}
+th{background:#eaf1f5} p{max-width:90ch}
+</style>
+<h1>极光区域的双模型激活替换</h1>
+<p>样本来自 output_evidence_v2 的 val/002，N20031228G020650，区域 R1。以标注文件中的区域框为参考，围绕该框建立 10 个固定候选，包含近邻框和偏移较远的对照框。这是单样本局部定位实验。</p>
+<div class="crops"><figure><img src="reference_crop.png"><figcaption>参考框原裁剪</figcaption></figure>
+<figure><img src="edited_crop.png"><figcaption>中央局部模糊</figcaption></figure></div>
+<h2>JSON 文本</h2>
+<p>描述　中央外弧向右下回弯，内侧短段向暗隙返回。 右侧连接弱而模糊。</p>
+<p>解释　外层弯曲中嵌有朝暗隙内返回的短段。 内短返回位于外弯包围侧，形成围绕同一暗隙的层叠弯曲，较单条波弧更支持涡旋样形态。 右侧连接弱而模糊；内段独立时正类依据会减弱。</p>
+<p>两个字段各自编码，作为固定检索文本。候选 patch 与 Instruct 输出的文本 A 联合输入 Embedding，取其与两段参考文本的平均余弦相似度来排序。两模型均为本地 NF4，均替换从 0 开始编号的第 3 层入口对应视觉 token。候选较小，所有模型输入裁剪按比例放大至长边 224 像素。大框包含更多上下文。局部模糊也改变了边缘清晰度。</p>
+<h2>Instruct 输出原文</h2><table><tbody><tr><td>原图</td><td>图中可见一条弯曲的亮带，呈弧形，位于图像中央偏右区域。亮带两侧及下方为较暗区域，但因图像模糊，具体边界和细节不清晰。</td></tr><tr><td>局部模糊</td><td>图中可见一条弯曲的亮带，从左上向右下延伸，呈弧形。亮带两侧及下方为较暗区域，亮带本身亮度较高，与暗区形成对比。</td></tr><tr><td>模糊 + 中央激活替换</td><td>图中可见一条弯曲的亮带，呈弧形，位于图像中央偏右区域。亮带两侧及下方为较暗区域，但具体边界模糊，难以精确界定。</td></tr><tr><td>模糊 + 外侧激活替换</td><td>图中可见一条弯曲的亮带，呈弧形，位于图像中央偏左区域。亮带两侧及下方为较暗区域，但具体边界模糊，难以精确界定。</td></tr></tbody></table>
+<h2>定位结果</h2><p>青框是 JSON 区域框，黄框是该条件的首选框。最高 IoU 候选指固定候选集中最接近参考框的候选。</p>
+<div class="gallery"><figure><img src="baseline_box.png" alt="都不替换"><figcaption>都不替换</figcaption></figure><figure><img src="instruct_only_box.png" alt="只替换 Instruct"><figcaption>只替换 Instruct</figcaption></figure><figure><img src="embedding_only_box.png" alt="只替换 Embedding"><figcaption>只替换 Embedding</figcaption></figure><figure><img src="both_box.png" alt="两个模型都替换"><figcaption>两个模型都替换</figcaption></figure></div>
+<table><thead><tr><th>条件</th><th>首选</th><th>首选 IoU</th><th>最高 IoU 候选排名</th><th>首次 IoU≥0.5 排名</th><th>最高 IoU 候选相似度</th></tr></thead>
+<tbody><tr><td>都不替换</td><td>P06</td><td>0.422</td><td>8</td><td>4</td><td>0.4670</td></tr><tr><td>只替换 Instruct</td><td>P06</td><td>0.422</td><td>7</td><td>3</td><td>0.4554</td></tr><tr><td>只替换 Embedding</td><td>P06</td><td>0.422</td><td>9</td><td>4</td><td>0.4640</td></tr><tr><td>两个模型都替换</td><td>P06</td><td>0.422</td><td>9</td><td>3</td><td>0.4518</td></tr><tr><td>Instruct 外侧替换对照</td><td>P06</td><td>0.422</td><td>8</td><td>3</td><td>0.4456</td></tr><tr><td>Embedding 外侧替换对照</td><td>P06</td><td>0.422</td><td>9</td><td>4</td><td>0.4638</td></tr><tr><td>原图生成文本 + 模糊图像</td><td>P06</td><td>0.422</td><td>8</td><td>3</td><td>0.4511</td></tr><tr><td>原图生成文本 + 原图像</td><td>P09</td><td>0.000</td><td>5</td><td>5</td><td>0.4544</td></tr></tbody></table>
+<p><a href="captions.json">生成原始记录</a> · <a href="embedding_results.json">完整候选分数、坐标和干预记录</a></p></html>

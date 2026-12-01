@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>极光涡旋 · 候选框审查</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><h1>极光涡旋 <span>候选框审查</span></h1><p id="scope-note">先看首批 20 张。框是审查建议，请逐图确认，并检查是否漏框。</p></div>
+    <div class="progress"><strong id="complete-count">0</strong><span id="progress-label">张整图审查完成</span><small id="proposal-count">正在读取候选…</small></div>
+  </header>
+  <nav aria-label="图片导航">
+    <label>范围 <select id="filter"><option value="first20">首批 20 张</option><option value="all">全部图片</option><option value="pending">待审 / 待补查</option><option value="uncertain">不确定图片</option></select></label>
+    <button id="prev" type="button">← 上一张</button>
+    <label>编号 <input id="jump" type="number" min="1" inputmode="numeric" aria-label="图片编号"></label><button id="jump-button" type="button">前往</button>
+    <button id="next" type="button">下一张 →</button>
+    <span id="queue-position" class="muted"></span>
+    <button id="refresh" type="button" class="nav-end">刷新候选</button>
+    <a id="export" href="/api/export" download="approved_complete_reviews.json" class="button subtle">导出已完成结果</a>
+  </nav>
+  <main>
+    <section class="viewer-panel" aria-label="图片与框编辑">
+      <div class="image-heading"><div><strong id="image-title">正在读取图片…</strong><small id="image-meta"></small></div><span id="saved-status" class="badge">待审</span></div>
+      <div class="tools">
+        <button id="select-mode" class="active" type="button">选择 / 拖动</button><button id="draw-mode" type="button">＋ 画框</button><button id="delete-box" type="button">删除选中框</button>
+        <label class="show-boxes"><input id="show-boxes" type="checkbox" checked>显示框</label><label class="show-boxes"><input id="show-proposal" type="checkbox">对照原候选</label>
+        <span class="spacer"></span><button id="zoom-out" type="button" aria-label="缩小图片">−</button><span id="zoom-label">100%</span><button id="zoom-in" type="button" aria-label="放大图片">＋</button><button id="fit" type="button">适应</button>
+      </div>
+      <div id="image-area" tabindex="0"><svg id="image-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原图和可编辑候选框"><image id="source-image" x="0" y="0"/><g id="boxes-layer"></g></svg><p id="empty-message" hidden>当前范围没有图片。</p></div>
+      <div class="viewer-foot"><span>拖动框可移动，拖动角点或边点可调整大小。画框后可在右侧精修坐标。</span><span id="coordinate-label"></span></div>
+    </section>
+    <aside aria-label="人工审查">
+      <section class="proposal-card"><div class="section-title"><h2>本图候选</h2><span id="proposal-status" class="badge">读取中</span></div><p id="proposal-notes" class="notes"></p><p id="load-warning" class="warning" hidden></p><button id="restore-proposal" type="button" class="subtle">重新载入原候选框</button></section>
+      <section><div class="section-title"><h2>目标框 <span id="box-count">0</span></h2><span class="muted">仅框住回卷结构</span></div><div id="box-list"></div><p id="no-box-note" class="muted">当前没有框。空框列表不等于确认无目标。</p></section>
+      <section id="box-editor" hidden><h2>选中框</h2><div class="coordinate-inputs"><label>左 x<input id="x1" type="number" step="0.1"></label><label>上 y<input id="y1" type="number" step="0.1"></label><label>右 x<input id="x2" type="number" step="0.1"></label><label>下 y<input id="y2" type="number" step="0.1"></label></div><label class="block-label">清晰程度<select id="certainty"><option value="clear">清晰可辨</option><option value="suspected">疑似 / 边界不确定</option></select></label><label class="block-label">此框备注<textarea id="box-note" rows="2" maxlength="4000" placeholder="边界、实例或结构的疑点"></textarea></label></section>
+      <section><h2>人工结论</h2><div class="decision-buttons"><button id="accept" type="button">接受当前框</button><button id="no-target" type="button">确认无目标</button><button id="uncertain" type="button">看不清 / 待定</button></div><p id="decision-label" class="decision-label">尚未选择结论</p><label class="full-check"><input id="full-check" type="checkbox"><span><strong>整图已查漏</strong><small>已检查整张图片，补全所有目标；这项需要单独确认。</small></span></label><label class="block-label">整图备注<textarea id="review-note" rows="3" maxlength="12000" placeholder="可记录无法确认的原因"></textarea></label><label class="block-label">审查者<input id="reviewer" type="text" maxlength="120" value="人工审查"></label><div class="save-row"><button id="save" type="button" class="primary">保存本图审查</button><span id="dirty-status" class="muted">尚无修改</span></div><p id="eligibility" class="muted">完成明确判定并检查整图后，才会进入已完成结果。</p></section>
+      <p class="record-note">每次保存都会保留新的一版审查记录。原候选与先前审查均保留。</p>
+    </aside>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

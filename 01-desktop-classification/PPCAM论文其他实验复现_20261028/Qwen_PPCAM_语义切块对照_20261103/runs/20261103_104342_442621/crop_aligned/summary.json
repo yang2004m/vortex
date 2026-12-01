@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "state": {
+    "arm": "crop_aligned",
+    "epoch": 20,
+    "updates": 2880,
+    "best_macro_f1": 1.0,
+    "best_ce": 0.06390838418155909,
+    "best_epoch": 2,
+    "selected_epoch": 2,
+    "threshold": 0.3
+  },
+  "counts": {
+    "attempts_started": 2880,
+    "attempts_completed": 2880,
+    "optimization_updates": 2880,
+    "amp_skips": 0,
+    "train_crop_head_images": 46080,
+    "train_full_head_images": 46080,
+    "evaluation_crop_head_images": 12672,
+    "evaluation_full_head_images": 987,
+    "new_encoder_forwards": 0
+  },
+  "sample_order_sha256": "6ed4e8f731955d3f21a279e3bd7ddd4b604a1a702e37d409bda032efab1230c7",
+  "frozen_before": "b1be6042c7993dc9712b118bb6af82731a296e8197addb8f1e62e052ed979462",
+  "frozen_after": "b1be6042c7993dc9712b118bb6af82731a296e8197addb8f1e62e052ed979462",
+  "trainable_parameters": 1154,
+  "qwen_updates": 0,
+  "new_real_training": 0,
+  "real_boxes_used_in_loss_or_selection": false,
+  "peak_cuda_allocated_bytes": 164471808
+}

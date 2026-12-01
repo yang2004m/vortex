@@ -1,0 +1,23 @@
+{
+  "source_images": 5475,
+  "user_positive_images": 2485,
+  "user_negative_images": 2990,
+  "manual_regions": 2549,
+  "type_counts": {
+    "V03": 1269,
+    "V02": 1275,
+    "V01": 5
+  },
+  "type_names": {
+    "V01": "螺旋状",
+    "V02": "紧凑卷曲状",
+    "V03": "拉长卷曲状"
+  },
+  "needs_review": 1109,
+  "annotated_cards": 2549,
+  "winding_connection_needs_review": 1924,
+  "sampled_visual_reviews": 29,
+  "source": "user_manual_rectangles",
+  "model": "local_Qwen3-VL-Embedding-2B_int8",
+  "snapshot_sha256": "55a36c006e03b3c270ea7a76565e4b1cbd8dbdb283354c7129cfa782acf1ce84"
+}

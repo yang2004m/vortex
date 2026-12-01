@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "stage": "2_complete_path_pair_learning",
+  "name": "Whole-path appearance invariance on the detection representation",
+  "authorization": "User approved diagnosis-derived generalization and complete-shape learning, GPU use and historical39 date-group CV. This is the second and last bounded comparison in that approved sequence.",
+  "hypothesis": "An added same-path/different-appearance versus different-path/matched-appearance objective may improve the learned detection representation and heldout-date discrimination. It is an unproved small bounded trial, not an inference patch.",
+  "parent_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019",
+  "parent_binding_sha256": "ac0a8c51314bda4cad62fa3c6678ab54fba3ad603e370cc8b8fdfdbc7cd4ae7e",
+  "source": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G1A0\\seed_2026\\final.pt",
+    "sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a"
+  },
+  "stage1_result": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\真实形态泛化增强_20261019\\review\\local_stage_acceptance.json",
+    "sha256": "62cb3054ace0ebf5ee3dc8c3eca67be0880b5dad9d0e69064f63e089c84c5b66",
+    "bytes": 1514
+  },
+  "scope": "Exploratory historical date-group OOF:39 positive images/45 provided boxes, 28 date groups and 3 shared-source fine-tuning seeds. Historical cases have been repeatedly viewed. Not new expert labels, independent physical events, external blind validation, or real-negative deployment validation.",
+  "arms": [
+    "geometry_replay448_reused",
+    "shape_pair448"
+  ],
+  "reuse_control_models": 9,
+  "formal_new_models": 9,
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "folds": 3,
+  "steps": 600,
+  "real_input_size": 448,
+  "real_batch": 4,
+  "real_microbatch": 2,
+  "aux_batch": 2,
+  "aux_microbatch": 2,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "encoder_frozen": true,
+  "geometry_weight": 1.0,
+  "precision": "float32; no AMP",
+  "architecture": "Identical pinned ResolutionDetector. A training-only forward hook reads existing64-channel detection_fusion; no new parameters, branch, head or local verifier. Single whole-image448 forward at inference.",
+  "objective": "full-real-batch normalized center focal +10*wh L1/224reference +offset smoothL1 +same balanced synthetic curve BCE/valid axial loss; no synthetic detection loss +0.1*four-anchor path-instance contrastive loss at temperature0.2",
+  "real_augmentation": false,
+  "paired_controls": "Same source/initial model, real image order,600 optimizer steps, aux224cache/order/loss. Only the added synthetic path-pair objective and its extra training compute differ. Failed stage1augmentation is not carried over.",
+  "shape_pairs": {
+    "images_per_step": 4,
+    "microbatch": 2,
+    "input_size": 224,
+    "geometries_per_group": 2,
+    "views_per_geometry": 2,
+    "order": [
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "positive_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "nuisance_shared_pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "training_pair_cycle": [
+      [
+        "log_spiral",
+        "arc"
+      ],
+      [
+        "log_spiral",
+        "hook"
+      ],
+      [
+        "s_curve",
+        "arc"
+      ],
+      [
+        "wavy",
+        "straight"
+      ],
+      [
+        "log_spiral",
+        "same_with_gap"
+      ],
+      [
+        "hook",
+        "same_with_gap"
+      ],
+      [
+        "long_arc",
+        "wavy"
+      ],
+      [
+        "s_curve",
+        "same_with_gap"
+      ]
+    ],
+    "common_envelope": true,
+    "gap": "For same_with_gap, remove84/420points fromB rendering; both views ofB share the same interruption. All16path sample locations remain the complete procedural path, including the known interruption.",
+    "descriptor": "16uniform-arclength interior samples of existing64-channel detection-fusion feature map, flattened in order and L2 normalized. Similarity is max of forward/reversed sequence cosine. CPU bilinear grid_sample avoids nondeterministic CUDA sampling backward.",
+    "temperature": 0.2,
+    "weight": 0.1,
+    "projection_head": false,
+    "weight_reason": "One conservative predeclared auxiliary scale; no sweep or tuning on real OOF.",
+    "supervision": "Instance/appearance pairs only, not binary vortex labels. No ordinary arc/hook, interrupted synthetic path or unreviewed real image is labelled a natural negative.",
+    "local_geometry": "The original balanced curve/undirected axial auxiliary loss remains unchanged. No new real mask, temporal motion, physical vorticity or explicit cumulative-turn target is introduced.",
+    "random_key": "SHA256(full-path-pair-v1/split/seed/step), local NumPy RNG only; same pairs for all date folds of a fine-tuning seed.",
+    "generator": {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\code\\synthetic.py",
+      "sha256": "c2c8b3443f2d3b70af69505ebb3bc4d63b2ea779506206d4cccef1608d3f742c",
+      "bytes": 18315
+    },
+    "real_image_backgrounds": false,
+    "manifest": "All1800unique training groups generated and SHA-locked before training; arrays regenerated deterministically on demand."
+  },
+  "selection": {
+    "checkpoint": "fixed final600",
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "topk": 10,
+    "strict_iou": 0.5,
+    "supplementary_strict_ious": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.75,
+      0.8,
+      0.9
+    ],
+    "center_inside_gt": "supplementary approximate-localization criterion; not box-IoU F1",
+    "threshold_search": false,
+    "checkpoint_selection": false,
+    "all9_new_finals_locked_before_new_real_inference": true
+  },
+  "inference": {
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "strict_iou_greater_than": 0.5,
+    "topk": 10,
+    "peak_window": 5,
+    "all9finals_locked_before_holdout": true,
+    "source_weight_selection": false,
+    "threshold_search": false
+  },
+  "diagnostic": {
+    "synthetic_groups": 64,
+    "seed": 90317,
+    "split": "diagnostic",
+    "family": "arch_spiral versus arc/hook/gap/wavy; source pretraining may have evaluated this family",
+    "timing": "Only after all9finals locked. Both control/new final models, no updates or selection. Report4-anchor retrieval and similarity, not aurora F1 or independent morphology generalization."
+  },
+  "budget": {
+    "formal_new_updates": 5400,
+    "formal_real_presentations": 21600,
+    "extra_synthetic_presentations": 21600,
+    "checkpoint_steps": [
+      200,
+      400,
+      600
+    ],
+    "checkpoint_format": "exact_nonencoder_delta_v1; preserve all nonencoder tensors, optimizer/RNG/history. Reconstruct unchanged frozenencoder from signed common source and strict-load the complete state; full reconstructed state SHA must agree.",
+    "final": "fixed final600 bytecopy, no best selection",
+    "preflight_synthetic_optimizer_calls_max": 12,
+    "free_storage_floor_GiB": 1.5,
+    "new_disk_budget_GiB": 1.25,
+    "no_unlimited_search": true,
+    "no_automatic_retrain_controls": true,
+    "equal_optimizer_steps_but_more_synthetic_compute": true
+  },
+  "interpretation": "Historical39/45/28dates repeatedly developed. The comparison tests this auxiliary-learning package and extra synthetic compute, not isolated proof of global-turn causality or innovation. Three shared-source fine-tuning repeats, not independent pretraining or new physical events. Positive-image FP is not deployment-negative performance.",
+  "independent_P1": false,
+  "independent_P2": false,
+  "references": [
+    {
+      "url": "https://proceedings.mlr.press/v119/chen20j.html",
+      "use": "Established contrastive pair learning principle; this is not a claim to reproduce SimCLR or invent contrastive learning."
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/2.5/generated/torch.nn.functional.grid_sample.html",
+      "use": "Pixel convention; deployed local2.5.1 documentation/code and deterministic CPU checks control this implementation."
+    }
+  ]
+}

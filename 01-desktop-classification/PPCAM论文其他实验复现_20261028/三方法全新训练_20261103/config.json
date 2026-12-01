@@ -1,0 +1,18 @@
+{
+  "python":"D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+  "seed":26,"sampling_seed":126,"init_seed":27,
+  "arms":["A_PPCAM_real","B_Qwen_PSAM","C_PPCAM_synthetic_real"],
+  "channels":2560,"grid":14,"rank":128,"blocks":2,"heads":4,
+  "source_epochs":20,"real_epochs":100,"ppcam_batch":8,"source_batch":16,"real_batch":8,"replay_batch":8,
+  "ppcam_lr_real_fresh":0.0001,"ppcam_lr_source":0.0001,"ppcam_lr_real_after_source":0.00003,
+  "ppcam_weight_decay":0.05,"amp":true,"max_amp_skips":256,
+  "learning_rate_source":0.0001,"learning_rate_real":0.00003,"lr_floor_factor":0.1,
+  "weight_decay":0.0001,"gradient_clip":1.0,"source_class_weight":0.5,"pattern_weight":0.2,"real_presence_weight":0.5,
+  "neighbor_radius":1,"neighbor_sigma":1.0,"positive_erode_pixels":2,"negative_dilate_pixels":6,"positive_cell_coverage":0.05,
+  "ppcam_threshold":0.2,"qwen_threshold":0.3,"max_detections":1,
+  "checkpoint_policy":"fixed final epoch; no F1, no visual-result selection; source final transfers into real stage",
+  "qwen_official_model":"D:/classification/教师接口试测_20261023/assets/qwen3_vl_4b",
+  "arm_hours":8,"total_hours":24,"project_gib":8,"min_free_gib":20,"max_cuda_gib":3.5,"min_free_gpu_mib":2300,
+  "automatic_resume":false,"automatic_retry":false,
+  "reuse_experiment_weights":false,"frozen_official_feature_cache_reuse":true
+}

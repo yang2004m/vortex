@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>训练目录涡旋推理诊断</title><style>
+*{box-sizing:border-box}body{background:#f3f7f9;color:#142b3a;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1370px;margin:auto;padding:24px 18px}h1{font-size:clamp(1.7rem,4vw,3rem)}
+header p{color:#40576b}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button,select{font:inherit;padding:5px 10px;background:white;border:1px solid #adbec8;border-radius:6px}
+button:enabled{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+article{background:white;border:1px solid #d5e0e5;border-radius:9px;padding:9px;overflow:hidden}
+article img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#192631}
+article h2{margin:1px 0 5px;font-size:.94rem;overflow-wrap:anywhere}
+article p{margin:7px 0;font-size:.88rem}a{color:#136979;text-underline-offset:3px}small{color:#3d5b6e}
+</style>
+<main><header><h1>训练目录涡旋推理诊断</h1><p>完成 20/20 张。目录 0 有框 9 张，目录 1 无框 4 张。</p>
+<p>标签来自目录 0／1。橙框由实际复核输出，逐图结果中保留候选紧图和宽图。</p></header>
+<div class="controls">
+<label>筛选 <select id="filter"><option value="">全部图</option><option value="0">目录 0</option><option value="1">目录 1</option>
+<option value="0_有框">目录 0 有框</option><option value="1_无框">目录 1 无框</option></select></label>
+<button id="prev">上一页</button><button id="next">下一页</button><span id="page" aria-live="polite"></span>
+</div><div id="view" class="grid"></div></main>
+<script id="records" type="application/json">[{"frame_id": "0_N20031219G033153", "image": "Aurora-tscam调整后/train/0/N20031219G033153.jpg", "date": "20031219", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 11, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_N20031219G033153", "crop": "frames/0/0_N20031219G033153/04_review/C002", "seconds": 40.039, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_N20040117G031742", "image": "Aurora-tscam调整后/train/0/N20040117G031742.jpg", "date": "20040117", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 11, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_N20040117G031742", "crop": "frames/0/0_N20040117G031742/04_review/C001", "seconds": 24.488, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_c_N20050113G064000", "image": "Aurora-tscam调整后/train/0/c_N20050113G064000.jpg", "date": "20050113", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 8, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_c_N20050113G064000", "crop": "frames/0/0_c_N20050113G064000/04_review/C002", "seconds": 20.882, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_h_N20051124G051000", "image": "Aurora-tscam调整后/train/0/h_N20051124G051000.jpg", "date": "20051124", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 10, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_h_N20051124G051000", "crop": "frames/0/0_h_N20051124G051000/04_review/C001", "seconds": 26.439, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_N20061101G000050", "image": "Aurora-tscam调整后/train/0/N20061101G000050.jpg", "date": "20061101", "label": 0, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 9, "reviewed_count": 2, "status": "0_无框", "reasons": ["other_shape"], "output": "frames/0/0_N20061101G000050", "crop": "frames/0/0_N20061101G000050/04_review/C001", "seconds": 25.144, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_r_N20070122G011120", "image": "Aurora-tscam调整后/train/0/r_N20070122G011120.jpg", "date": "20070122", "label": 0, "seen_in_finetuning": false, "output_boxes": 2, "candidate_count": 11, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_r_N20070122G011120", "crop": "frames/0/0_r_N20070122G011120/04_review/C001", "seconds": 25.474, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_h_N20071126G000150", "image": "Aurora-tscam调整后/train/0/h_N20071126G000150.jpg", "date": "20071126", "label": 0, "seen_in_finetuning": false, "output_boxes": 2, "candidate_count": 11, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_h_N20071126G000150", "crop": "frames/0/0_h_N20071126G000150/04_review/C001", "seconds": 19.048, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_h_N20080229G034330", "image": "Aurora-tscam调整后/train/0/h_N20080229G034330.jpg", "date": "20080229", "label": 0, "seen_in_finetuning": false, "output_boxes": 2, "candidate_count": 10, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_h_N20080229G034330", "crop": "frames/0/0_h_N20080229G034330/04_review/C001", "seconds": 21.164, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_c_N20081221G161410", "image": "Aurora-tscam调整后/train/0/c_N20081221G161410.jpg", "date": "20081221", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 11, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_c_N20081221G161410", "crop": "frames/0/0_c_N20081221G161410/04_review/C002", "seconds": 24.359, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "0_N20091125G001040", "image": "Aurora-tscam调整后/train/0/N20091125G001040.jpg", "date": "20091125", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 12, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_N20091125G001040", "crop": "frames/0/0_N20091125G001040/04_review/C002", "seconds": 24.322, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_N20031219G033143", "image": "Aurora-tscam调整后/train/1/N20031219G033143.jpg", "date": "20031219", "label": 1, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 11, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_N20031219G033143", "crop": "frames/1/1_N20031219G033143/04_review/C002", "seconds": 23.683, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_h_N20040116G015352", "image": "Aurora-tscam调整后/train/1/h_N20040116G015352.jpg", "date": "20040116", "label": 1, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 11, "reviewed_count": 2, "status": "1_无框", "reasons": ["other_shape"], "output": "frames/1/1_h_N20040116G015352", "crop": "frames/1/1_h_N20040116G015352/04_review/C001", "seconds": 22.562, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_h_N20050111G030300", "image": "Aurora-tscam调整后/train/1/h_N20050111G030300.jpg", "date": "20050111", "label": 1, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 12, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_h_N20050111G030300", "crop": "frames/1/1_h_N20050111G030300/04_review/C001", "seconds": 24.173, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_h_N20051124G040430", "image": "Aurora-tscam调整后/train/1/h_N20051124G040430.jpg", "date": "20051124", "label": 1, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 11, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_h_N20051124G040430", "crop": "frames/1/1_h_N20051124G040430/04_review/C002", "seconds": 31.258, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_r_N20060219G030840", "image": "Aurora-tscam调整后/train/1/r_N20060219G030840.jpg", "date": "20060219", "label": 1, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 9, "reviewed_count": 2, "status": "1_无框", "reasons": ["other_shape"], "output": "frames/1/1_r_N20060219G030840", "crop": "frames/1/1_r_N20060219G030840/04_review/C001", "seconds": 23.5, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_N20070129G024230", "image": "Aurora-tscam调整后/train/1/N20070129G024230.jpg", "date": "20070129", "label": 1, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 12, "reviewed_count": 2, "status": "1_无框", "reasons": ["other_shape"], "output": "frames/1/1_N20070129G024230", "crop": "frames/1/1_N20070129G024230/04_review/C001", "seconds": 23.7, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_c_N20071129G030120", "image": "Aurora-tscam调整后/train/1/c_N20071129G030120.jpg", "date": "20071129", "label": 1, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 10, "reviewed_count": 2, "status": "1_无框", "reasons": ["other_shape"], "output": "frames/1/1_c_N20071129G030120", "crop": "frames/1/1_c_N20071129G030120/04_review/C001", "seconds": 20.688, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_m_N20080302G032620", "image": "Aurora-tscam调整后/train/1/m_N20080302G032620.jpg", "date": "20080302", "label": 1, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 9, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_m_N20080302G032620", "crop": "frames/1/1_m_N20080302G032620/04_review/C001", "seconds": 19.72, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_m_N20081221G064110", "image": "Aurora-tscam调整后/train/1/m_N20081221G064110.jpg", "date": "20081221", "label": 1, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 6, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_m_N20081221G064110", "crop": "frames/1/1_m_N20081221G064110/04_review/C001", "seconds": 20.264, "candidate_iou": null, "review_top_iou": null, "final_iou": null}, {"frame_id": "1_c_N20091124G123340", "image": "Aurora-tscam调整后/train/1/c_N20091124G123340.jpg", "date": "20091124", "label": 1, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 10, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_c_N20091124G123340", "crop": "frames/1/1_c_N20091124G123340/04_review/C002", "seconds": 22.2, "candidate_iou": null, "review_top_iou": null, "final_iou": null}]</script>
+<script>
+const rows = JSON.parse(document.getElementById('records').textContent);
+const view = document.getElementById('view');
+const filter = document.getElementById('filter');
+let page = 0;
+const count = 40;
+const node = (name, text) => {
+  const element = document.createElement(name);
+  element.textContent = text;
+  return element;
+};
+function render() {
+  const value = filter.value;
+  const items = rows.filter(row => !value || String(row.label) === value || row.status === value);
+  const pages = Math.max(1, Math.ceil(items.length / count));
+  view.replaceChildren();
+  for (const row of items.slice(page * count, (page + 1) * count)) {
+    const container = node('article', '');
+    const link = node('a', '');
+    const overlay = node('img', '');
+    link.href = row.output + '/overlay.png';
+    overlay.src = link.href;
+    overlay.alt = row.frame_id + ' 的原图叠框';
+    overlay.loading = 'lazy';
+    link.append(overlay);
+    const raw = node('a', '复核结果和框坐标');
+    raw.href = row.output + '/05_result.json';
+    container.append(node('h2', row.frame_id), link, node('p', '目录 ' + row.label + ' · 输出 ' + row.output_boxes + ' 框'), raw);
+    if (row.crop) {
+      const tight = node('a', '紧裁剪');
+      const wide = node('a', '宽裁剪');
+      tight.href = row.crop + '/tight.png';
+      wide.href = row.crop + '/wide.png';
+      const crops = node('p', '');
+      crops.append(tight, ' · ', wide);
+      container.append(crops);
+    }
+    view.append(container);
+  }
+  document.getElementById('page').textContent = (page + 1) + ' / ' + pages + ' 页 · ' + items.length + ' 张';
+  document.getElementById('prev').disabled = page <= 0;
+  document.getElementById('next').disabled = page >= pages - 1;
+}
+filter.onchange = () => { page = 0; render(); };
+document.getElementById('prev').onclick = () => { page--; render(); };
+document.getElementById('next').onclick = () => { page++; render(); };
+render();
+</script></html>

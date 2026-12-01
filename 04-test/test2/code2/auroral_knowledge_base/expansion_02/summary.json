@@ -1,0 +1,23 @@
+{
+  "candidates": 111,
+  "screening": {
+    "seed": 20,
+    "screened_in": 16,
+    "excluded": 75
+  },
+  "cross_validated": 26,
+  "availability": {
+    "no_verifiable_reusable_location": 19,
+    "extracted_unreviewed": 10,
+    "metadata_unavailable": 1,
+    "eligible_but_unavailable_or_unparsed": 2
+  },
+  "checked": 32,
+  "raw_chunks": 199,
+  "requests": {
+    "ok": 65,
+    "http_429": 2,
+    "non_https_skipped": 1,
+    "http_403": 2
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "taxonomy_version": "program-morphology-1",
+  "source_frames": 5475,
+  "source_user_positive_frames": 2485,
+  "source_user_negative_frames": 2990,
+  "original_crops": 2549,
+  "historical_visual_references": 163,
+  "regions_by_morphology": {
+    "opposite": 1212,
+    "return": 854,
+    "diffuse": 63,
+    "arc": 182,
+    "inward": 15,
+    "unassigned": 171,
+    "multiple": 52
+  },
+  "regions_by_status": {
+    "pending": 2549
+  },
+  "source_files_sha256_verified": 13499,
+  "source_metadata_sha256": {
+    "taxonomy.json": "b440a7ac529b0f72dc2153a3653595efec2023b591015b7aca39bc7222d8dcd4",
+    "frames.jsonl": "a5b6ee9ed236f3a175920dbac6fb937495b29473fd3203d6f1061063208c6328",
+    "regions.jsonl": "5917ee840e46b4aeb8946b136e566ef6c680fbe559de6d2e933609aa3624626a",
+    "morphology_references.jsonl": "bd24fa280512e2a54ce33e87ce956c7d92e0a0042c9ba5efac0130d27c8fb84a",
+    "file_manifest.jsonl": "370b6b2c7cb00c1f49ec36df3410e684fc082be8df5fe4388365761121ed80d1"
+  }
+}

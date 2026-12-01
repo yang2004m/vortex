@@ -1,0 +1,21 @@
+{
+  "candidate_images": 48,
+  "human_full_review_ready": 0,
+  "status_counts": {
+    "unreviewed": 48
+  },
+  "original_partition_counts": {
+    "dev": 12,
+    "train": 24,
+    "test": 12
+  },
+  "same_legacy_date_images": 0,
+  "different_legacy_date_images": 48,
+  "exact_legacy_duplicates": 0,
+  "no_candidate_used_in_current_training": true,
+  "unknown_is_not_negative": true,
+  "not_fresh_or_external_blind_data": "Existing20261018 candidate pool from original train4380; may have prior unsupervised exposure/selection and same events. Date-disjoint from39 is not independence.",
+  "source_candidates_sha256": "c327b149063521dba48de779f93f669ecf0af134f07eae5a7c7dfcfd60024f7c",
+  "source_annotations_sha256": "467932399ed575cc97ca3eed15e64be39e6d71d513d66ea942574668b02a6a99",
+  "time": "2026-10-23T11:45:43.770290+00:00"
+}

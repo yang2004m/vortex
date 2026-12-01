@@ -1,0 +1,30 @@
+{
+  "state": "DESIGN_ONLY_NOT_FROZEN_NOT_LAUNCHED",
+  "purpose": "Test domain adaptation of existing vision-language mergers, inspired by Qwen3-VL sections2.2/3.1; not a reproduced paper ablation",
+  "run_after_current_B": "No automatic queue or launch created",
+  "candidate": "B_MD_plus_merger_LoRA",
+  "baseline": "D:\\classification\\MD知识单组B1200步实验_20261026",
+  "keep_same": [
+    "base model/revision",
+    "275 train and46 used development images",
+    "MD prompt per input",
+    "batch4/micro1",
+    "seed26",
+    "answer-only coordinate CE",
+    "image order",
+    "1200 fixed final endpoint",
+    "no automatic F1/correctness scoring"
+  ],
+  "single_changed_factor": "Add rank8 alpha16 dropout0 LoRA to the8 main/DeepStack merger linear projections; keep72 language q/v targets",
+  "target_regex": "model\\.(?:language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)|visual\\.(?:merger|deepstack_merger_list\\.[0-2])\\.linear_fc[12])",
+  "expected_modules": 80,
+  "expected_adapter_tensors": 160,
+  "expected_adapter_elements": 3424256,
+  "initialization": "Copy original B language adapters exactly; initialize added merger LoRA with zero B matrices and a separately recorded seed; restore original training RNG before first real batch. Confirm same initial function within recorded numeric tolerance.",
+  "preflight_must_not_reuse_B_GPU_proof": "The target set and backward graph changed: need a separate measured GPU preflight, finite loss/gradient checks, all4 merger paths receive gradients, unchanged frozen backbone hash, complete160 tensor restore and one next-step replay fixture.",
+  "reuse_144_key_checks_forbidden": true,
+  "automatic_resume": false,
+  "human_review": "Paired randomized model identity on same images, include empty predictions and preservation of previously acceptable regions; same46 remains development, not a fresh blind test.",
+  "secondary_crop_verifier": "Separate future task. Requires human verified positive/negative/uncertain candidate crops and context; unannotated is not negative; do not mix this change into the first adapter ablation.",
+  "performance_claim": "Hypothesis only. No evidence yet that this improves aurora localization or knowledge use."
+}

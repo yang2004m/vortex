@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "0a5ec7eca6926f1d20e90d8ba59a27ce704303bee2e6b7da2ee6f50c74e31b2c",
+  "policy_sha256": "f43985d0c91eaa634efd487f41374edf884d942bd0391831991089084e680b5b",
+  "config_sha256": "7b49c8e87222e201bbd34a436af6ce9b1a8a6f56ea62c88d67302d0d955c879e",
+  "weights_record_sha256": "d528239b0fda5e1f7855dd79c2d6ac427fc7b5c795dc378cab3d1a2e1aabf7e6",
+  "adapters": {
+    "instruct": "6c42a6dbf6f4a5d3f30c5c7cf9645bee55e854c70a19768c5ae8eb4a3adb44fc",
+    "embedding": "6cab8465fb69d6bc91fff0fca4e9855df1af11db337d7f2ccdef29c844cbc598"
+  },
+  "classify_scene": true
+}

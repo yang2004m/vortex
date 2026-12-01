@@ -1,0 +1,22 @@
+{
+  "seed": 26,
+  "epochs": 40,
+  "batch_size": 32,
+  "encode_batch_size": 4,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "rank": 64,
+  "residual_scale": 0.1,
+  "temperature": 0.07,
+  "anchor_weight": 0.5,
+  "context_factor": 1.10,
+  "dtype": "float16",
+  "max_pixels": 200704,
+  "min_pixels": 4096,
+  "instruction": "Represent the visible morphology of an auroral structure for image-text retrieval.",
+  "existing_project": "../Qwen3_VL_Embedding独立定位方案_20261111/Qwen3_VL_Embedding_实验_20261111",
+  "dataset": "../Qwen_PSAM_多模态形态定位_20261107/review/区域文本真实形态12类_20261107/dataset",
+  "model_dir": null,
+  "real_collection": "../../真实图片与人工框_150张_20261111",
+  "description": "Exploratory synthetic-box-supervised alignment: frozen full embedding model, trainable residual image/text adapters. No PSAM, no S semantic branch, no real-box training. Generated semantic labels remain provisional."
+}

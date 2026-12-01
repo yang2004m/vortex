@@ -1,0 +1,26 @@
+{
+  "samples": 1095,
+  "correct": 885,
+  "accuracy": 0.8082191780821918,
+  "precision": 0.8884826325411335,
+  "recall": 0.7653543307086614,
+  "f1": 0.8223350253807107,
+  "macro_f1": 0.8070008460236886,
+  "balanced_accuracy": 0.8163728175282438,
+  "confusion_matrix": [
+    [
+      399,
+      61
+    ],
+    [
+      149,
+      486
+    ]
+  ],
+  "roc_auc": 0.8739370078740156,
+  "loss": 0.5260299476750574,
+  "checkpoint_epoch": 0,
+  "checkpoint_sha256": "4664b36d8bc6c8b1f14a1142c83b1500e35b581f1a5673a2826c8f37ca287eee",
+  "strict_reload": true,
+  "arm": "geometry"
+}

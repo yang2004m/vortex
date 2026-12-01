@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen3-VL 本地调用结果</title>
+<style>
+ body{margin:36px auto;padding:0 20px;max-width:920px;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:#17222c}
+ h1{font-size:24px} h2{font-size:19px;margin-top:34px;border-bottom:1px solid #ccd5db;padding-bottom:6px}
+ img{width:300px;height:300px;object-fit:contain;background:#111;border-radius:6px}
+ .flex{display:flex;gap:24px;align-items:flex-start}
+ .meta{font-size:13px;color:#5a6b78} code{background:#eef2f5;padding:1px 5px;border-radius:4px;font-size:13px}
+ blockquote{margin:10px 0;padding:10px 16px;background:#eef3f6;border-left:3px solid #8aa7bb;white-space:pre-wrap}
+ table{border-collapse:collapse;margin-top:8px} th,td{border-bottom:1px solid #dde4e9;padding:6px 12px;text-align:left}
+ th{font-weight:600;color:#3b4d5c} td:first-child{color:#7a8a96}
+</style>
+<h1>本地 Qwen3-VL 调用结果</h1>
+<p class="meta">GPU: RTX 2060 6 GB · torch 2.5.1+cu124 · transformers 4.57.1 · 模型均为本目录下的本地权重</p>
+
+<h2>1. Qwen3-VL-4B-Instruct：图像 + 提示词 → 文本</h2>
+<div class="flex">
+  <img src="samples/sample_N0001.png" alt="sample">
+  <div>
+    <p class="meta">量化 NF4 4-bit · 图像 440x440 ·
+    图像 token 196 · 生成 183 token ·
+    加载 8.35s · 推理 17.98s · 显存峰值 2.826 GiB</p>
+    <p><b>提示词</b></p>
+    <blockquote>这是一张全天空极光相机（ASI）拍摄的整幅灰度图像：鱼眼镜头对准天顶，画面外围的八边形是相机外壳遮挡，暗背景是夜空。图中的亮带是极光发光结构。请用中文描述：最亮的结构在画面什么位置、主要走向是什么、有没有回折或近闭合。</blockquote>
+    <p><b>回答</b></p>
+    <blockquote>根据图像分析：
+
+1. 最亮的结构位于画面中央偏右区域，从左下方向右上方斜向延伸，是整幅图像中最明亮、最突出的极光发光带。
+
+2. 主要走向为从画面左下角向右上角的斜向延伸，整体呈弧形或弯曲状，而非直线，显示出极光在高空大气中的动态弯曲形态。
+
+3. 该亮带在末端（右上角）有轻微的“回折”或“近闭合”趋势，即其边缘似乎在右上角处向内弯曲，形成一个微小的弧形闭合或回折结构，但尚未完全闭合，仍保持开放形态。
+
+综上，最亮极光结构位于画面中央偏右，呈斜向弧形延伸，末端有轻微回折或近闭合趋势。</blockquote>
+  </div>
+</div>
+
+<h2>2. Qwen3-VL-Embedding-2B：图像 / 文本 → 2048 维向量</h2>
+<p class="meta">int8 · 维度 2048 · 加载 3.93s ·
+编码 1.87s · 显存峰值 2.388 GiB</p>
+<div class="flex">
+  <img src="samples/sample_N0001.png" alt="sample">
+  <div>
+    <p>用同一张图与 4 句候选描述做余弦相似度排序：</p>
+    <table><tr><th>名次</th><th>余弦</th><th>候选描述</th></tr><tr><td>1</td><td>+0.4756</td><td>画面中央有一个闭合的螺旋状极光涡旋。</td></tr><tr><td>2</td><td>+0.4431</td><td>一条明亮的极光弧带从画面下部中央伸向右上角，中段有明显折弯，末端变宽变亮。</td></tr><tr><td>3</td><td>+0.4131</td><td>极光带近似水平地横穿天顶，亮度沿走向基本均匀。</td></tr><tr><td>4</td><td>+0.3746</td><td>夜空中只有均匀的暗背景，没有任何极光结构。</td></tr></table>
+    <p class="meta">注：4 句都只是“像不像”的粗粒度匹配，第 1 名与第 2 名只差
+    0.033；细粒度形态判断要靠 Instruct 或几何特征，不能只看 embedding 名次。</p>
+  </div>
+</div>
+
+<h2>3. 怎么复现</h2>
+<blockquote>cd D:\success
+.venv\Scripts\python.exe qwen_call_demo_20261119\instruct_demo.py --image qwen_call_demo_20261119\samples\sample_N0001.png --prompt "用中文描述这张全天空极光图像"
+.venv\Scripts\python.exe qwen_call_demo_20261119\embedding_demo.py --image qwen_call_demo_20261119\samples\sample_N0001.png</blockquote>
+</html>

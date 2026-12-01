@@ -1,0 +1,32 @@
+{
+  "classification_count": 1095,
+  "data_sha256": "5ba47596e80fc132ee08cfa81aeaa860349f19e3514f3b4fc018be3bafef7159",
+  "folds_sha256": "e9f8df68455c630c3fca4762a35550ff164c50b4f6437317a36af3d1bdec8c08",
+  "input_manifest_sha256": "a4f3a1e8f0e0294020fed30ff9aa8614cad5b9123b7c5e69d3305d10801a60e8",
+  "localization_box_count": 45,
+  "localization_count": 39,
+  "negative_count": 40,
+  "negative_scope": "AI-selected image-level negatives, not expert spatial annotations; separate from 45-box F1",
+  "primary_checkpoint": "final epoch 12",
+  "primary_gate": "ungated",
+  "primary_map": "M3_PSA_x_SAF",
+  "protocol": {
+    "box_coordinates": "continuous xyxy-exclusive; no +1",
+    "class_index": 1,
+    "components": "all",
+    "connectivity": 8,
+    "heatmap_threshold": 0.2,
+    "iou_comparison": ">",
+    "iou_threshold": 0.5,
+    "matching": "max-cardinality, then max-total-IoU, then deterministic tie",
+    "minimum_component_area": 1,
+    "normalization": "per-image per-map minmax after bilinear resize",
+    "primary": "fixed vortex class 1, no classification gate",
+    "secondary": "same fixed-class map; empty predictions if predicted class != 1",
+    "threshold_comparison": ">="
+  },
+  "scope": "Previously observed historical 39-image internal diagnostic; no fresh blind or external validation",
+  "source_checkpoint": "D:\\CodexExperiments\\classification\\20261014_tasks1245\\training\\spatial_channel\\seed_2026\\best.pt",
+  "source_checkpoint_sha256": "4f3aa4fd88777d36f6d7da0ff596a12e5858ad90c39907725229b531d2caa85e",
+  "training_manifest_sha256": "e430741731854b1f4dc96efcb102d852866f7ca16440ce52171844986607e3b9"
+}

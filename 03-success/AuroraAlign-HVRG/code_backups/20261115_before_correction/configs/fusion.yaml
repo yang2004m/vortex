@@ -1,0 +1,15 @@
+# Score fusion and reliability gate
+fusion:
+  lambda_grid: [0.0, 0.1, 0.25, 0.5, 1.0, 2.0]
+  normalize: zscore_per_image
+  settings:
+    A: fixed top-N pool re-ranking
+    B: full candidate pool, described candidates fused, others keep D8
+  calibration: inner_val_only
+gate:
+  features: [agreement_L_C, agreement_C_H, uncertainty_count, global_conflict,
+             caption_stability, pos_neg_margin, contrast, edge_truncation]
+  model: logistic
+  C_grid: [0.01, 0.1, 1.0]
+  seeds: [0, 1, 2]
+  random_gate_seed: 0

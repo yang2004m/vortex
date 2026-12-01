@@ -1,0 +1,9 @@
+distillation:
+  enabled: false
+  reason: Gate 1/2 failed; no localization gain to distill.
+  input_dim: 2048
+  hidden: 256
+  dropout: 0.2
+  loss: weighted_pairwise_logistic
+  seeds: [0, 1, 2]
+  note: code exists in src/models/student_ranker.py, but no checkpoint was trained.

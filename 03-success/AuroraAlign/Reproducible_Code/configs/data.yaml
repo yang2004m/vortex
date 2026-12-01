@@ -1,0 +1,42 @@
+# AuroraAlign — data / splits / manifests
+project:
+  name: AuroraAlign
+  root: D:/success/AuroraAlign
+  seed: 20261113
+  upstream_v1: D:/success/aurora_qwen_embedding_study
+  upstream_v2: D:/success/GeoAurora-VL-v2
+  upstream_v1_project: D:/success/GeoAurora-VL
+
+paths:
+  data_root: D:/success/data
+  base_annotations: D:/success/aurora_qwen_embedding_study/data/annotations
+  base_emb: D:/success/aurora_qwen_embedding_study/embeddings
+  v2_split: D:/success/GeoAurora-VL/data/splits/data_split.csv
+  kb_v01: D:/success/aurora_morphology_kb/aurora_embedding_texts.csv
+  kb_v02: D:/success/aurora_vortex_grounding_kb_v0.2/embedding_visual_descriptions.csv
+  out_manifests: D:/success/AuroraAlign/data/manifests
+  out_splits: D:/success/AuroraAlign/data/splits
+  out_texts: D:/success/AuroraAlign/data/texts
+  out_cache: D:/success/AuroraAlign/data/cached_embeddings
+  results: D:/success/AuroraAlign/results
+  reports: D:/success/AuroraAlign/reports
+  figures: D:/success/AuroraAlign/figures
+  checkpoints: D:/success/AuroraAlign/checkpoints
+
+split:
+  outer_folds: 5
+  group_by: date_group          # event proxy; undated positives -> one singleton group
+  inner_val_fraction: 0.2       # one outer-train fold is used as inner validation
+  reuse_v2_folds: true          # identical outer folds as GeoAurora-VL v2 for comparability
+
+regions:
+  pos_factors: [1.0, 1.25, 1.5, 2.0]
+  base_factor: 1.0
+  max_candidates_per_image_for_training: 40
+  ignore_unannotated_windows: true
+
+candidates:
+  scales: [small, medium, large]
+  nms_iou: 0.3
+  topk: 5
+  min_fov_frac: 0.05

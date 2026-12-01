@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only measurement of synthetic geometry retention before versus after the completed real-box adaptation",
+  "training": false,
+  "optimizer_updates": 0,
+  "model_count": 20,
+  "source_models": 2,
+  "adapted_models": "All18 frozen final600 checkpoints from the completed3-fold3-seed2-arm bridge; no checkpoint selection",
+  "synthetic_split": "validation",
+  "synthetic_images": 256,
+  "target_family": "arch_spiral",
+  "base_seed": 2026,
+  "image_policy": "Use the already archived lossless validation PNGs; regenerate geometric truth with the original family-filtered generator and require exact PNG pixels and boxes",
+  "real_image_forward_passes": 0,
+  "curve_metrics": "Pooled pixel F1 at prediction/target>=0.5; soft Dice; foreground-plus-background balanced BCE against soft targets",
+  "direction_metric": "Mean axial angular error=0.5*acos(dot(predicted_double_angle,target_double_angle)), degrees, at original valid tangent pixels",
+  "detection": {"score_threshold": 0.3, "nms_iou": 0.3, "strict_iou_threshold": 0.5, "topk": 10},
+  "inference_batch": 4,
+  "limits": [
+    "Synthetic retention only; not new real-vortex localization improvement",
+    "G0 direction/curve heads lacked direct geometric supervision, so absolute G0 geometry scores have limited semantic interpretation",
+    "G1 pre-versus-post contrast is primary;3folds and3fine-tuning seeds reuse a common source",
+    "No choice of new synthetic rules, real thresholds, weights, or next training arm from historical39 scores",
+    "Knowledge forgetting and real-domain semantic mismatch can coexist; this diagnostic does not identify an exclusive cause"
+  ]
+}

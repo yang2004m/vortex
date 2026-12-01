@@ -1,0 +1,175 @@
+{
+  "aggregate_reporting": "single paired seed; no across-seed variance claim",
+  "data": {
+    "class_to_idx": {
+      "0": 0,
+      "1": 1
+    },
+    "forbid_box_txt": true,
+    "forbid_loc_test": true,
+    "forbid_resplit": true,
+    "root": "D:\\Study\\classification\\data\\Aurora-tscam调整后",
+    "semantic_aliases": {
+      "0": "non_vortex",
+      "1": "vortex"
+    },
+    "train_class_counts": [
+      1922,
+      2458
+    ],
+    "train_count": 4380,
+    "val_class_counts": [
+      460,
+      635
+    ],
+    "val_count": 1095
+  },
+  "determinism": {
+    "cublas_workspace_config": ":4096:8",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "frozen_sampler_and_augmentation_schedule": true,
+    "paired_canonical_initialization": true,
+    "shared_tensor_bitwise_gate": true,
+    "strict_algorithms": true
+  },
+  "epochs_per_run": 100,
+  "evaluation": {
+    "latency_excludes_decode_preprocess_h2d": true,
+    "latency_precision": "float32",
+    "latency_repetitions": 200,
+    "latency_warmup": 50,
+    "model_selection_metric": "accuracy",
+    "model_selection_split": "val",
+    "positive_class_id": 1,
+    "zero_division": 0
+  },
+  "experiment_id": "EXP-A1",
+  "experiment_name": "SPATIAL-ONLY VS SPATIAL+CHANNEL CLASSIFICATION ABLATION",
+  "experiment_nature": "paired internal structural comparison on the frozen legacy split",
+  "integrity": {
+    "allowed_tracked_deletions": [
+      "CODEX_AUDIT_ONLY_INSTRUCTION_V2.md",
+      "COMMENTED_EXPERIMENTS_VERIFIED.md",
+      "EXPERIMENT_CANDIDATE_MATRIX.csv",
+      "PAPER_CODE_MISMATCH_RISKS.md",
+      "PPCAM_CODE_STRUCTURE.md",
+      "PPCAM_EXPERIMENT_PLAN.md"
+    ],
+    "deit_sha256": "92D595DD3D5B4193273A5462A481CC795D13C6E0567FD76EA4310A227E8C14DE",
+    "legacy_train_sha256": "346A9A729EAF749B8CCD7537024746162F487C74D14889FABAF53D56576EFE7B"
+  },
+  "model": {
+    "depth": 8,
+    "embed_dim": 512,
+    "expected_parameters": {
+      "channel_disabled_block2": 25683458,
+      "spatial_channel": 34096642
+    },
+    "expected_state_keys": {
+      "channel_disabled_block2": 104,
+      "channel_only": 48,
+      "shared": 104,
+      "spatial_channel": 152
+    },
+    "factory": "deit_p2_base_patch16_224",
+    "heads": 8,
+    "image_size": 440,
+    "input_channels": 1,
+    "input_checkpoint": null,
+    "mlp_ratio": 4,
+    "num_classes": 2,
+    "patch_size": 22,
+    "pretrained": false,
+    "qkv_bias": true,
+    "source": "VIT/models/Deit.py"
+  },
+  "run_order": [
+    {
+      "arm": "channel_disabled_block2",
+      "display_name": "Channel-disabled Block2 (Spatial-only under the Block2 topology)",
+      "seed": 26,
+      "training_runs": 1
+    },
+    {
+      "arm": "spatial_channel",
+      "display_name": "Spatial+Channel Block2",
+      "seed": 26,
+      "training_runs": 1
+    }
+  ],
+  "scheme": "A",
+  "scheme_name": "minimal_formal_validation",
+  "scope": {
+    "accepted_legacy_split_leakage": true,
+    "allow_automatic_retry": false,
+    "allow_git_commit": false,
+    "allow_localization": false,
+    "allow_resplit": false,
+    "allow_scheme_b": false,
+    "allow_training": true,
+    "independent_generalization_claims_allowed": false
+  },
+  "seeds": [
+    26
+  ],
+  "total_training_runs": 2,
+  "training": {
+    "amp": true,
+    "amsgrad": false,
+    "batch_size": 8,
+    "best_model_rule": "highest validation correct count; tie keeps earliest epoch",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "class_weights": [
+      1.13943808532778,
+      0.890968266883645
+    ],
+    "drop_last": false,
+    "early_stopping": false,
+    "epochs": 100,
+    "epsilon": 1e-08,
+    "grad_scaler": {
+      "backoff_factor": 0.5,
+      "growth_factor": 2.0,
+      "growth_interval": 2000,
+      "init_scale": 65536.0,
+      "max_consecutive_skipped_steps": 8
+    },
+    "gradient_accumulation": 1,
+    "gradient_clipping": null,
+    "learning_rate": 0.0001,
+    "loss": "inverse-frequency weighted CrossEntropyLoss",
+    "num_workers": 0,
+    "optimizer": "AdamW",
+    "pin_memory": false,
+    "scheduler": "CosineAnnealingLR",
+    "scheduler_eta_min": 0.0,
+    "scheduler_t_max": 100,
+    "warmup_epochs": 0,
+    "weight_decay": 0.05
+  },
+  "transforms": {
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "hue": 0.05,
+      "saturation": 0.2
+    },
+    "grayscale_channels": 1,
+    "horizontal_flip_probability": 0.5,
+    "interpolation": "bilinear",
+    "normalize_mean": [
+      0.5
+    ],
+    "normalize_std": [
+      0.5
+    ],
+    "resize": [
+      440,
+      440
+    ]
+  }
+}

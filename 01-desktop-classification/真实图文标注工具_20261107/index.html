@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>真实图文配对标注工具</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>真实图文配对标注工具</h1>
+  <div id="summary">加载中…</div>
+  <div class="controls">
+    <button id="prev">上一张</button>
+    <button id="next">下一张</button>
+    <span id="index"></span>
+    <select id="jump"></select>
+    <button id="save">保存进度</button>
+    <span id="status"></span>
+  </div>
+</header>
+<main>
+  <section class="canvas-wrap">
+    <canvas id="canvas" width="440" height="440"></canvas>
+    <div class="hint">拖动画出/替换框；单击清除框。</div>
+  </section>
+  <section class="side">
+    <div class="field">
+      <label>主要类型</label>
+      <select id="type"></select>
+    </div>
+    <div class="field">
+      <label><input type="checkbox" id="uncertain"> 不确定/证据不足</label>
+    </div>
+    <div class="field">
+      <label>备注</label>
+      <textarea id="note" rows="4"></textarea>
+    </div>
+    <div class="field">
+      <button id="clear-box">清除框</button>
+      <button id="use-candidate">使用候选框 1</button>
+    </div>
+    <pre id="annotation"></pre>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

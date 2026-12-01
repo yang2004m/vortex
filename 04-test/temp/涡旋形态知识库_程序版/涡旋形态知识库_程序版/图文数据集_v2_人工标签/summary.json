@@ -1,0 +1,44 @@
+{
+  "review_frames": 5475,
+  "labels": {
+    "supports_vortex": 2549,
+    "other_shape": 2990
+  },
+  "training_evidence_scope": "tight_crop",
+  "tight_caption_replacements": 8,
+  "split_seed": 42,
+  "event_basis": "night_proxy",
+  "positive_regions_without_morphology": 171,
+  "splits": {
+    "train": {
+      "frames": 3966,
+      "date_groups": 147,
+      "positive_regions": 1852,
+      "negative_regions": 2168,
+      "triplets": {
+        "image_image": 1703,
+        "image_text": 1703
+      }
+    },
+    "val": {
+      "frames": 768,
+      "date_groups": 32,
+      "positive_regions": 345,
+      "negative_regions": 429,
+      "triplets": {
+        "image_image": 329,
+        "image_text": 329
+      }
+    },
+    "test": {
+      "frames": 741,
+      "date_groups": 32,
+      "positive_regions": 352,
+      "negative_regions": 393,
+      "triplets": {
+        "image_image": 336,
+        "image_text": 336
+      }
+    }
+  }
+}

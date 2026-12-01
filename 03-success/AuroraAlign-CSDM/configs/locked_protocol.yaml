@@ -1,0 +1,56 @@
+version: 1
+locked_at: '2026-11-14T09:35:50.308330'
+data:
+  n_regions: 354
+  n_texts: 112
+  n_compatibility: 39648
+  n_images: 354
+  image_size:
+  - 440
+  - 440
+splits:
+  outer_folds: 5
+  group_by: date_group
+  source: D:\success\AuroraAlign\data\manifests\outer_folds.csv
+  same_folds_as:
+  - AuroraAlign
+  - AuroraAlign-SP
+  - AuroraAlign-MSP
+  file: D:\success\AuroraAlign-CSDM\data\splits\fixed_outer_cv.csv
+encoder:
+  model: Qwen3-VL-Embedding-2B
+  dtype: float16
+  instruction: Represent the user's input.
+  embed_dim: 2048
+  min_pixels: 4096
+  max_pixels: 1843200
+  max_length: 8192
+  image_side: codex views/NVxxxx_target.png (the crop the Codex auditor saw)
+  text_side: 112 knowledge-base descriptions
+  frozen: true
+  cross_check: re-encoded in this project and compared with the MSP cache (mean cosine
+    reported in data/embeddings/*_meta.json)
+candidates:
+  scales:
+  - small
+  - medium
+  - large
+  nms_iou: 0.3
+  top_k: 5
+  fixed_for_all_methods: true
+evaluation:
+  primary_metric: recall@5_iou0.5
+  threshold: inner-val F1 optimum
+  ap50: refused
+  seeds:
+  - 0
+  - 1
+  - 2
+selection_rules:
+- hyper-parameters only on inner-validation events of the same outer fold
+- subspace statistics / SVD only on training-fold regions
+- no outer-test image or weak label in training or selection
+- identical candidate set, optimizer, epoch budget and evaluation code
+hashes:
+  codex_native_vision_annotations.csv: 75c70fa0860f05a00feafe2ca217f311d01827317e62d901aa6fb0cc786ec1a8
+  codex_image_text_compatibility.csv: cf285e402ff268ccf307ceb93aa3e51a382ee59261da07b712ee423dd37df8e4

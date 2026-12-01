@@ -1,0 +1,42 @@
+# AuroraAlign — data / splits / manifests
+project:
+  name: AuroraAlign
+  root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign
+  seed: 20261113
+  upstream_v1: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study
+  upstream_v2: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL-v2
+  upstream_v1_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL
+
+paths:
+  data_root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data
+  base_annotations: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/annotations
+  base_emb: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings
+  v2_split: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/data/splits/data_split.csv
+  kb_v01: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_morphology_kb/aurora_embedding_texts.csv
+  kb_v02: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_vortex_grounding_kb_v0.2/embedding_visual_descriptions.csv
+  out_manifests: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/manifests
+  out_splits: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/splits
+  out_texts: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/texts
+  out_cache: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/cached_embeddings
+  results: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/results
+  reports: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/reports
+  figures: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/figures
+  checkpoints: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/checkpoints
+
+split:
+  outer_folds: 5
+  group_by: date_group          # event proxy; undated positives -> one singleton group
+  inner_val_fraction: 0.2       # one outer-train fold is used as inner validation
+  reuse_v2_folds: true          # identical outer folds as GeoAurora-VL v2 for comparability
+
+regions:
+  pos_factors: [1.0, 1.25, 1.5, 2.0]
+  base_factor: 1.0
+  max_candidates_per_image_for_training: 40
+  ignore_unannotated_windows: true
+
+candidates:
+  scales: [small, medium, large]
+  nms_iou: 0.3
+  topk: 5
+  min_fov_frac: 0.05

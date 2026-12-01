@@ -1,0 +1,200 @@
+[
+  {
+    "variant": "frozen",
+    "seed": 0,
+    "split": "val",
+    "top1_iou": 0.0672252724179998,
+    "best5_iou": 0.1154636254766956,
+    "recall1_05": 0.0,
+    "recall5_05": 0.0,
+    "recall5_03": 0.05,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "frozen",
+    "seed": 0,
+    "split": "test",
+    "top1_iou": 0.026373765181051567,
+    "best5_iou": 0.09733105460181832,
+    "recall1_05": 0.0,
+    "recall5_05": 0.0,
+    "recall5_03": 0.025,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "no_crop",
+    "seed": 0,
+    "split": "val",
+    "top1_iou": 0.3915128901600838,
+    "best5_iou": 0.5731205001473427,
+    "recall1_05": 0.35,
+    "recall5_05": 0.85,
+    "recall5_03": 0.975,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "no_crop",
+    "seed": 0,
+    "split": "test",
+    "top1_iou": 0.445169975142926,
+    "best5_iou": 0.5518452055752278,
+    "recall1_05": 0.6,
+    "recall5_05": 0.775,
+    "recall5_03": 0.95,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "no_localizer",
+    "seed": 0,
+    "split": "val",
+    "top1_iou": 0.3494454216212034,
+    "best5_iou": 0.45511414036154746,
+    "recall1_05": 0.15,
+    "recall5_05": 0.175,
+    "recall5_03": 1.0,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "no_localizer",
+    "seed": 0,
+    "split": "test",
+    "top1_iou": 0.39673464745283127,
+    "best5_iou": 0.444195681065321,
+    "recall1_05": 0.225,
+    "recall5_05": 0.3,
+    "recall5_03": 0.85,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "visual_only",
+    "seed": 0,
+    "split": "val",
+    "top1_iou": 0.42977391481399535,
+    "best5_iou": 0.5916835151612758,
+    "recall1_05": 0.375,
+    "recall5_05": 0.825,
+    "recall5_03": 1.0,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "visual_only",
+    "seed": 0,
+    "split": "test",
+    "top1_iou": 0.3953273143619299,
+    "best5_iou": 0.5504065439105034,
+    "recall1_05": 0.4,
+    "recall5_05": 0.75,
+    "recall5_03": 0.925,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "box_only",
+    "seed": 0,
+    "split": "val",
+    "top1_iou": 0.19873741129413247,
+    "best5_iou": 0.3660191724076867,
+    "recall1_05": 0.05,
+    "recall5_05": 0.275,
+    "recall5_03": 0.7,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "box_only",
+    "seed": 0,
+    "split": "test",
+    "top1_iou": 0.1826105555286631,
+    "best5_iou": 0.2572523528710008,
+    "recall1_05": 0.15,
+    "recall5_05": 0.175,
+    "recall5_03": 0.35,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "no_crop",
+    "seed": 1,
+    "split": "val",
+    "top1_iou": 0.402759930677712,
+    "best5_iou": 0.5886357791721821,
+    "recall1_05": 0.325,
+    "recall5_05": 0.825,
+    "recall5_03": 1.0,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "no_crop",
+    "seed": 1,
+    "split": "test",
+    "top1_iou": 0.45835128258913754,
+    "best5_iou": 0.5507338270545006,
+    "recall1_05": 0.375,
+    "recall5_05": 0.55,
+    "recall5_03": 1.0,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "no_localizer",
+    "seed": 1,
+    "split": "val",
+    "top1_iou": 0.3354519734159112,
+    "best5_iou": 0.4554535269737244,
+    "recall1_05": 0.1,
+    "recall5_05": 0.175,
+    "recall5_03": 1.0,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "no_localizer",
+    "seed": 1,
+    "split": "test",
+    "top1_iou": 0.41972487419843674,
+    "best5_iou": 0.44869436994194983,
+    "recall1_05": 0.25,
+    "recall5_05": 0.3,
+    "recall5_03": 0.9,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "visual_only",
+    "seed": 1,
+    "split": "val",
+    "top1_iou": 0.3644607927650213,
+    "best5_iou": 0.571622934192419,
+    "recall1_05": 0.325,
+    "recall5_05": 0.775,
+    "recall5_03": 0.95,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "visual_only",
+    "seed": 1,
+    "split": "test",
+    "top1_iou": 0.3910185184329748,
+    "best5_iou": 0.522855008020997,
+    "recall1_05": 0.375,
+    "recall5_05": 0.6,
+    "recall5_03": 0.925,
+    "oracle_iou": 0.47635526955127716
+  },
+  {
+    "variant": "box_only",
+    "seed": 1,
+    "split": "val",
+    "top1_iou": 0.2014587546698749,
+    "best5_iou": 0.36365631241351365,
+    "recall1_05": 0.05,
+    "recall5_05": 0.275,
+    "recall5_03": 0.7,
+    "oracle_iou": 0.4559605948626995
+  },
+  {
+    "variant": "box_only",
+    "seed": 1,
+    "split": "test",
+    "top1_iou": 0.18059437326155603,
+    "best5_iou": 0.25244896933436395,
+    "recall1_05": 0.1,
+    "recall5_05": 0.125,
+    "recall5_03": 0.35,
+    "oracle_iou": 0.47635526955127716
+  }
+]

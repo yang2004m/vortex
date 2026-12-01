@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "updates": 900,
+  "attempts_started": 900,
+  "arm": "mobilenet",
+  "policy": "full_random",
+  "variant": "v1",
+  "best_validation_f1": 0.873015873015873,
+  "threshold": 0.2,
+  "best_update": 350,
+  "counters": {
+    "train_head_forward_images": 14400,
+    "validation_head_forward_images": 6912,
+    "test_head_forward_images": 768,
+    "new_encoder_forward_images": 0
+  },
+  "sample_order_sha256": "b4b8f1e5115f4598a9c5075f65aa48bc57a76ed56a99b8c85c6e32e7df2d3327",
+  "initial_head_sha256": "6299e0f939a08ce483f3c6384c89b68d7869ffca8a6d0f9d84570591bbbed646",
+  "final_head_sha256": "19459c001d58aeea03e6caadb75006c63391f1874b99bbdf5469249d9a4c42a1",
+  "peak_cuda_allocated_bytes": 26793472,
+  "amp": false,
+  "replay": false,
+  "encoder_frozen": true,
+  "real_inference": 0
+}

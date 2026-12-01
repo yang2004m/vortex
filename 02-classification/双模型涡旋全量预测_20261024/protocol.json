@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-24",
+  "task": "user-authorized all directory-labelled vortex real-image dual-model prediction gallery",
+  "authorization": "用户明确选择：全部已标为涡旋的真实图片（推荐）。本次是新的全量预测任务，取代此前停止旧4380图库的范围限制；不恢复旧图库进程。",
+  "data_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\data",
+  "output_root": "D:\\classification\\双模型涡旋全量预测_20261024",
+  "deduplicate": "exact file SHA256 only; all source aliases retained; no re-encoding/near-duplicate guessing",
+  "scope": "directory class1 union across four aurora datasets, plus existing provided/human-confirmed positive frames; cat/dog and images with no positive evidence excluded",
+  "cases": 3138,
+  "qwen": {
+    "reference_root": "D:\\classification\\Qwen单目标复核_20261024",
+    "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+    "source_finals": [
+      {
+        "path": "D:\\classification\\大模型少样本定位后训练_20261023\\results\\fold_0\\final.pt",
+        "file_sha256": "51fcc2815c9adf83b9e1cd034143dfe68c49e4045516a1e89fc58ccfebdc114d",
+        "adapter_state_sha256": "9aa48407e685fa79b8d8abd27e3b061c26e44c29f2b0913db0a80937dbbd526c",
+        "step": 60,
+        "fold": 0
+      },
+      {
+        "path": "D:\\classification\\大模型少样本定位后训练_20261023\\results\\fold_1\\final.pt",
+        "file_sha256": "434ff8cea6b81cbbf27d698b5e1ad6cc0e090f8d38c7b2c22d145a8c07ccd0bb",
+        "adapter_state_sha256": "665bd73032690ab2182c170400b9b91fd1e5f5252be6bfa836baf9cf4e734938",
+        "step": 60,
+        "fold": 1
+      },
+      {
+        "path": "D:\\classification\\大模型少样本定位后训练_20261023\\results\\fold_2\\final.pt",
+        "file_sha256": "c06c13a687541393275e0f3a083039825a667d55b24480c7e8473def7e2e850d",
+        "adapter_state_sha256": "fdff5ae4e615e47730f22e40f583acb67576e94054c8959464013d283d61e6fa",
+        "step": 60,
+        "fold": 2
+      }
+    ],
+    "generation": {
+      "max_new_tokens": 160,
+      "do_sample": false,
+      "num_beams": 1,
+      "max_seconds": 90
+    },
+    "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+    "all_valid_raw_boxes_retained": true,
+    "no_forced_box_on_empty": true,
+    "reuse_candidate_count": 51,
+    "input": {
+      "min_pixels": 50176,
+      "max_pixels": 200704,
+      "expected_size": [
+        448,
+        448
+      ],
+      "batch_micro": 1
+    },
+    "actual_requested_variant": "Original ordinary language-only LoRA SFT; trained with all existing provided boxes, not single-target-only training; all valid raw boxes retained",
+    "no_reasking_on_invalid_or_empty": true
+  },
+  "detector": {
+    "name": "geometry_replay448 seed26 dedicated DINOv2 detector",
+    "historical_OOF_F1": 0.7441860465116279,
+    "source_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019",
+    "runtime_python": "D:\\CodexEnvs\\classification\\python.exe",
+    "source_finals": [
+      {
+        "fold": 0,
+        "seed": 26,
+        "arm": "geometry_replay448",
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019\\results\\runs\\fold_0\\seed_26\\checkpoints\\final.pt",
+        "sha256": "8bcf3405f7f2a2981aab0117c719ff752a094ea88f1102c80f1bcb3072fcc500",
+        "bytes": 95463146,
+        "completed_optimizer_steps": 600,
+        "initial_model_state_sha256": "07206868e6e9fbec2a28f80a516c1ec6bd4d2904737a40d9e9dcca2d0add1024",
+        "model_state_sha256": "d35158d3e0e30201e4229af93c2c8c18abd64c3146c1b6e264b152b12c9ff8bb",
+        "encoder_sha256": "1e443f20ea18f81e8ced6187e9bdafc096b9d5c165e61971992298505857ead3",
+        "encoder_unchanged": true,
+        "paired_all600_sample_and_cache_orders_equal": true,
+        "control_final_sha256": "6e24f8bb7ba4cfbec69eed6ce26c0c9e23077985004724228042d18963831c8b"
+      },
+      {
+        "fold": 1,
+        "seed": 26,
+        "arm": "geometry_replay448",
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019\\results\\runs\\fold_1\\seed_26\\checkpoints\\final.pt",
+        "sha256": "85aadcd35de90d16a3a53638b962ea0361326d901b68b9ac4aa0fb5b2af01d1f",
+        "bytes": 95463146,
+        "completed_optimizer_steps": 600,
+        "initial_model_state_sha256": "07206868e6e9fbec2a28f80a516c1ec6bd4d2904737a40d9e9dcca2d0add1024",
+        "model_state_sha256": "d8897721bf2e32ac66098aa4bca38d99f3c16c2a66047b1e425d8ec0deedfe85",
+        "encoder_sha256": "1e443f20ea18f81e8ced6187e9bdafc096b9d5c165e61971992298505857ead3",
+        "encoder_unchanged": true,
+        "paired_all600_sample_and_cache_orders_equal": true,
+        "control_final_sha256": "7c2f6401acb649d15cf6ccff21defef1c2195a03ad5754e62a5e4f3075a7c855"
+      },
+      {
+        "fold": 2,
+        "seed": 26,
+        "arm": "geometry_replay448",
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019\\results\\runs\\fold_2\\seed_26\\checkpoints\\final.pt",
+        "sha256": "580d3c7067cdba09128950315a8f62e1fd3b560a18c6e602f14948bb30cd39bc",
+        "bytes": 95463146,
+        "completed_optimizer_steps": 600,
+        "initial_model_state_sha256": "07206868e6e9fbec2a28f80a516c1ec6bd4d2904737a40d9e9dcca2d0add1024",
+        "model_state_sha256": "9c0823b18d4c96da48d4207586a429ed5a457986f4dadae574fe6d5f7863f210",
+        "encoder_sha256": "1e443f20ea18f81e8ced6187e9bdafc096b9d5c165e61971992298505857ead3",
+        "encoder_unchanged": true,
+        "paired_all600_sample_and_cache_orders_equal": true,
+        "control_final_sha256": "010fc42637a4c2f3643d5f972a2252e04f331d4b30ebbacae44b61390c252af8"
+      }
+    ],
+    "input_size": 448,
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "topk": 10,
+    "peak_kernel": 5,
+    "full_model_strict_load": true
+  },
+  "weight_assignment": "same prior held-out date fold for both models if known legacy date, otherwise fixed fold0; never select by appearance or scores; no ensemble",
+  "training_updates": 0,
+  "spatial_GT_creation": false,
+  "classification_label_is_not_spatial_GT": true,
+  "budget": {
+    "qwen_main_images": 3138,
+    "detector_main_images": 3138,
+    "extra_uncommitted_retry_limit": 20,
+    "whole_job_wall_hours": 12,
+    "disk_free_floor_GiB": 20,
+    "new_output_budget_GiB": 8
+  },
+  "notes": [
+    "74.42% refers to pooled old39 OOF benchmark, not a measured F1 for this unlabeled batch or a single universal checkpoint.",
+    "Known folder-label conflicts and existing human-negative/uncertain reviews are flagged, not silently corrected.",
+    "Old caches only reused when image SHA, exact assigned checkpoint SHA, preprocessing and generation/decode recipe all match.",
+    "Predictions are for inspection, not human annotations or training labels.",
+    "Source images stay read-only; no original data/train-val split changes."
+  ],
+  "output_coordinates": {
+    "csv": "results/box_coordinates.csv",
+    "json": [
+      "results/predictions_qwen.json",
+      "results/predictions_detector.json"
+    ],
+    "convention": "original continuous pixel xyxy, top-left origin, x right y down; all valid predictions retained; no rounding in JSON/CSV; no-box images retained separately",
+    "source_aliases": "data/source_aliases.csv"
+  },
+  "deployment_status": "Inspection predictions only; not a new measured F1"
+}

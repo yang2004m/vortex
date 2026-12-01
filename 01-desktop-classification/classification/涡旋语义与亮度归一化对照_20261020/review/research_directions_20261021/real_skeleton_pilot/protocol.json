@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "name": "Real-image skeleton usability, no learned classification or detection evaluation",
+  "frozen_utc": "2026-10-21T03:34:29.153386+00:00",
+  "images": 39,
+  "historical_boxes": 45,
+  "dates": 28,
+  "image_input": "Native-size whole grayscale image from PIL L /255; no resize or GT crop",
+  "independent_test": false,
+  "dataset_scope": "Previously repeatedly developed historical material only",
+  "box_rule": "Separate file read by evaluate_real only after extraction lock; boxes do not supply skeleton/shape truth",
+  "methods": [
+    "E0_local_contrast",
+    "E1_sato_ridge"
+  ],
+  "views": [
+    "nominal",
+    "gamma07",
+    "gamma13",
+    "noise001"
+  ],
+  "common": {
+    "field_radius_fraction": 0.47,
+    "center": "((W-1)/2,(H-1)/2)",
+    "normalize": "Within fixed field p01/p99 linear clip; masked local background extension outside field",
+    "initial_gaussian_sigma": 0.8,
+    "minimum_foreground_area": 24,
+    "thinning": "skimage Zhang skeletonize",
+    "closing": false,
+    "artificial_gap_linking": false
+  },
+  "E0": {
+    "local_gaussian_sigma": 12.0,
+    "variance_floor": 0.03,
+    "clip": 3.0,
+    "hysteresis_low": 0.25,
+    "hysteresis_high": 0.5
+  },
+  "E1": {
+    "filter": "skimage sato",
+    "sigmas": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "black_ridges": false,
+    "scale": "divide by within-field response p99.5",
+    "hysteresis_low": 0.15,
+    "hysteresis_high": 0.35
+  },
+  "graph": "8-neighbor; suppress diagonal if either shared orthogonal pixel exists; trace every edge once, split at degree!=2; retain loops and isolates",
+  "perturbation": {
+    "gamma07": 0.7,
+    "gamma13": 1.3,
+    "noise_std": 0.01,
+    "noise_seed": "first8 sourceSHA xor2026",
+    "spatial_transform": false,
+    "recalibrate_per_image_intensity": true
+  },
+  "stability": {
+    "metric": "Symmetric nearest-skeleton tolerant F1 within3 native pixels; neither view is ground truth",
+    "empty_rule": "Both empty:null; one empty:F1=0 with undefined precision/recall null",
+    "location": "whole field and posthoc boxes",
+    "endpoint_check": true
+  },
+  "fitting": {
+    "scope": "Nominal maps only, both methods; all traced paths length>=8",
+    "excluded": "Shorter paths retained in skeleton/maps and counts, excluded only from arc-fit eligibility",
+    "sample_spacing": 2.0,
+    "sample_cap": 65,
+    "tolerances": [
+      1.0,
+      2.0
+    ],
+    "min_radius": 2.0,
+    "source": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\涡旋语义与亮度归一化对照_20261020\\review\\research_directions_20261021\\arc_fit_pilot\\repair_v2\\arc_core.py",
+    "source_sha256": "8c1e2cae04fbce961c62f0b4f7a32f90f893f4c238ef1c3d70be6cefe5ed21c2",
+    "extra_check": "Recompute error also at original extracted skeleton vertices; flag dense-point violations without hiding them"
+  },
+  "posthoc_box_metrics": [
+    "skeleton pixels",
+    "longest within-box traced subpath / box diagonal",
+    "components and endpoints",
+    "field included fraction",
+    "repeatability under perturbations"
+  ],
+  "proxy_flags": "Empty or no within-box path length>=half box diagonal are descriptive flags, not detection FN or proven extraction failure",
+  "selected_visual_cases": [
+    {
+      "id": "1c10d6c020ebb1d1",
+      "filename": "N20080120G055940.jpg"
+    },
+    {
+      "id": "51271f1e2eabaebf",
+      "filename": "N20091126G065140.jpg"
+    },
+    {
+      "id": "0cb4e8652391e324",
+      "filename": "N20080111G052920.jpg"
+    },
+    {
+      "id": "5e26b4fab9ebbf22",
+      "filename": "N20080128G173840.jpg"
+    }
+  ],
+  "selection_rule": "User-discussed N20080120G055940 plus sourceSHA-first images from distinct dates, before extraction",
+  "visualization": {
+    "caseplates": 4,
+    "rows": "whole-image/GT-only posthoc detail",
+    "columns": "raw/E0/E1",
+    "extra_figures": 1,
+    "formats": [
+      "png300dpi",
+      "pdf",
+      "svg",
+      "grayscale_png"
+    ],
+    "no_gallery_or_all39_image_export": true
+  },
+  "figure_contract": {
+    "goal": "Assess where source image structure is absent, fragmented or branched in fixed skeletons; inspect fit information loss separately",
+    "evidence": "Fixed caseplates plus per-image perturbation repeatability scatter",
+    "style": "Image plate plus quantitative paired-method scatter; pixel units, fixed coordinate extents",
+    "statistics": "39images/28dates; no independent-event or significance claim; no detection F1"
+  },
+  "limits": {
+    "cpu_seconds": 1200,
+    "bytes": 104857600,
+    "threads": 1,
+    "preflight_cpu_seconds": 1.375
+  },
+  "original_binding": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\涡旋语义与亮度归一化对照_20261020\\results\\binding.json",
+    "sha256": "e33a8cd959b3d824cabfe8891b3d96f6aaa23d47093a15535069499f0f733e4c"
+  },
+  "legacy_manifest": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\涡旋语义与亮度归一化对照_20261020\\data\\legacy39.json",
+    "sha256": "362dd4120614e31ded065debc87bdeede7c22521ba01041ec720a4f8f00b2693"
+  },
+  "environment": {
+    "python": "3.10.22 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:15:38) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "1.23.5",
+    "scipy": "1.14.1",
+    "skimage": "0.24.0"
+  },
+  "sources": [
+    "https://scikit-image.org/docs/0.24.x/api/skimage.filters.html#skimage.filters.sato",
+    "https://scikit-image.org/docs/0.24.x/api/skimage.morphology.html#skimage.morphology.skeletonize"
+  ],
+  "stop_rule": "One fixed two-extractor pilot; no parameter sweep, human-label edits, neural training, synthetic classifier transfer scores or automatic extension",
+  "frozen_files": {
+    "real_core.py": "580394776fdfcbc3b9d04332127134350127ca8e08ab7622dd146640fe162d43",
+    "prepare_real.py": "394e6c6058057c1f2107237b48de9a6aebe762ea4d674ee874442807b8f3cea3",
+    "run_real.py": "6af4eaa86fff6de5491ad2027255224986c6196029955bcd80dbb096f67e2dfb",
+    "evaluate_real.py": "9ff998ec78c3f01434e4d8d89b0a1724c0a82e29c37482c5e839dda80a80802f",
+    "render_real.py": "6537dc51041414f4a9d8d6591f5b68379710fe6202b56892102a708f92989c26",
+    "images_manifest.json": "6355995b58149cac4eb9d64f20f45b581a06de8a26538208d2f55cf2b2581693",
+    "evaluation_boxes.json": "e47c707c79db8ac7d1750ac12f5bdf0828df6e688a80ac1b9dbf8f883d5183d3",
+    "source_profile.csv": "7763a7264339614e683fa0f4e02f7e2dbab0913161c2683da975911f99b4362c",
+    "preflight.json": "c65cd25b38cb40925c576359aeba92c0155f6a2600d9c006626cbb4a5c636b1a"
+  }
+}

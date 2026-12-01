@@ -1,0 +1,35 @@
+project:
+  name: AuroraAlign-HVRG
+  root: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG
+  seed: 20261115
+paths:
+  old_project: /root/autodl-tmp/aurora_hvrg_20261115/assets/legacy
+  msp_project: /root/autodl-tmp/aurora_hvrg_20261115/assets/unused_msp
+  csdm_project: /root/autodl-tmp/aurora_hvrg_20261115/assets/unused_csdm
+  cdg_project: /root/autodl-tmp/aurora_hvrg_20261115/assets/baseline
+  codex_dir: /root/autodl-tmp/aurora_hvrg_20261115/assets/native_audit
+  embeddings: /root/autodl-tmp/aurora_hvrg_20261115/assets/embeddings
+  old_cache: /root/autodl-tmp/aurora_hvrg_20261115/assets/window_cache
+  old_splits: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/splits/fixed_splits.csv
+  inner_splits: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/splits/inner_folds.csv
+  qwen_src: /root/autodl-tmp/aurora_hvrg_20261115/assets/embedding_src
+  qwen_instruct: /root/autodl-tmp/aurora_hvrg_20261115/models/Qwen3-VL-4B
+  qwen_embedding: /root/autodl-tmp/aurora_hvrg_20261115/models/Qwen3-VL-Embedding-2B
+  cdg_baseline_predictions: /root/autodl-tmp/aurora_hvrg_20261115/assets/baseline_predictions
+  cdg_baseline_runs: /root/autodl-tmp/aurora_hvrg_20261115/assets/baseline_runs.csv
+  cdg_checkpoints: /root/autodl-tmp/aurora_hvrg_20261115/assets/E3_checkpoints
+  out_manifests: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/manifests
+  out_splits: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/splits
+  out_proposals: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/proposal_lists
+  out_global: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/global_captions
+  out_patch: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/patch_captions
+  out_caption_emb: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/caption_embeddings
+  out_image_emb: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/image_embeddings
+  out_kb: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/text_knowledge_base
+  out_emb: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/data/image_embeddings
+  out_results: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/results
+  out_reports: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/reports
+  out_figures: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/figures
+  out_ckpt: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/checkpoints
+  out_pred: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/predictions
+  out_logs: /root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG/logs

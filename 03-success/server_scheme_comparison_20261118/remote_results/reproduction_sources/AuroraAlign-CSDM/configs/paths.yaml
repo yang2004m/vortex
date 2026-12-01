@@ -1,0 +1,50 @@
+# AuroraAlign-CSDM — all paths live here (no absolute paths in scripts)
+project:
+  name: AuroraAlign-CSDM
+  root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM
+  seed: 20261114
+
+paths:
+  # ---- read-only sources -------------------------------------------------
+  old_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign
+  msp_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-MSP
+  codex_dir: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/results/codex_native_vision_20261113
+  images_positive: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data/真实图片人工框_150张_20261111/images
+  annotations: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/annotations
+  embeddings: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings
+  old_cache: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/cached_embeddings
+  old_splits: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/manifests/outer_folds.csv
+  inner_splits: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/manifests/inner_validation_splits.csv
+  text_bank_v01: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/results/codex_native_vision_20261113/source_texts/v0.1_english.csv
+  text_bank_v02: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/results/codex_native_vision_20261113/source_texts/v0.2_english.csv
+  qwen_src: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/src
+  qwen_model: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/Qwen3-VL-Embedding-2B
+  msp_runs: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-MSP/results/phase4/runs_all.csv
+  msp_pairing: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-MSP/data/pair_matrices
+  # ---- this project's outputs -------------------------------------------
+  out_manifests: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/data/manifests
+  out_splits: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/data/splits
+  out_emb: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/data/embeddings
+  out_metadata: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/data/metadata
+  out_pairs: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/data/pair_matrices
+  out_results: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/results
+  out_reports: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/reports
+  out_figures: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/figures
+  out_ckpt: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/checkpoints
+  out_pred: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/predictions
+  out_logs: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-CSDM/logs
+
+codex:
+  annotations_csv: codex_native_vision_annotations.csv
+  compatibility_csv: codex_image_text_compatibility.csv
+  expected_regions: 354
+  expected_texts: 112
+
+encoder:
+  name: Qwen3-VL-Embedding-2B
+  dtype: float16
+  instruction: "Represent the user's input."
+  embed_dim: 2048
+  min_pixels: 4096
+  max_pixels: 1843200
+  max_length: 8192

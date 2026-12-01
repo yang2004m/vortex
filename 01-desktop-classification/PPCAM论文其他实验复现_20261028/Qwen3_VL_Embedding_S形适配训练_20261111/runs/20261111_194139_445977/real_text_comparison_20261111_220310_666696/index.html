@@ -1,0 +1,3231 @@
+<!doctype html><meta charset="utf-8"><title>真实极光：适配与文本作用</title>
+<style>body{font-family:Segoe UI,Microsoft YaHei,sans-serif;margin:24px;background:#f3f5f8;color:#203044}header,article{background:white;padding:20px;border-radius:10px;margin-bottom:20px}.panels{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:14px}figure{margin:0}img{width:100%}figcaption{font-weight:bold;margin-bottom:8px}p{font-size:13px;line-height:1.6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}@media(max-width:900px){.panels{grid-template-columns:repeat(2,1fr)}}</style>
+<header><h1>真实极光：轻量适配层与文本作用</h1><p>所有列使用相同原图、相同固定窗口。前三列寻找S形，第四列故意改为寻找普通弧带；第四列不同并不等于前三列准确。红框代表模型输出，未使用人工框参与搜索。</p><p>未校准的强制top1诊断：每张均显示一个最高分候选，分数不是概率；没有自动判断真伪，也没有计算真实定位F1。留出同义文本未参与训练。训练仅用简单合成图，因此真实域效果必须人工审查。</p><p>已完成 12/150 张。正在运行时请刷新页面。原始预测见 predictions.json；文件SHA和真实计数见 receipt.json。</p></header><article><h2>new50_positive_N0001</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0001/baseline.jpg"><p>形态差分 0.0062<br>框 [66, 66, 440, 440]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0001/adapted.jpg"><p>形态差分 -0.0072<br>框 [88, 176, 264, 352]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="new50_positive_N0001/paraphrase.jpg"><p>形态差分 0.0092<br>框 [88, 176, 264, 352]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="new50_positive_N0001/arc_query.jpg"><p>形态差分 0.2806<br>框 [275, 330, 385, 440]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;new50_positive_N0001&quot;,
+  &quot;image_sha256&quot;: &quot;6afbfc96e1d2ade1c256617acd9b8da351152162262307ced2d3d7cde693e659&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      66,
+      66,
+      440,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0077&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.00615924596786499,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6670743823051453,
+      &quot;ordinary_arc&quot;: 0.6609151363372803,
+      &quot;diffuse_patch&quot;: 0.6282434463500977
+    },
+    &quot;closest_text&quot;: &quot;The same continuous band passes through one bend and then an opposite bend, tracing an unequal S-shaped outline.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.00615924596786499
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          220,
+          385,
+          330
+        ],
+        &quot;margin&quot;: 0.0060577392578125
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: 0.003739774227142334
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: 0.0034929513931274414
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.0028213858604431152
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      88,
+      176,
+      264,
+      352
+    ],
+    &quot;candidate_id&quot;: &quot;c0058&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.007168889045715332,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6038961410522461,
+      &quot;ordinary_arc&quot;: 0.6110650300979614,
+      &quot;diffuse_patch&quot;: 0.5679376125335693
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.007168889045715332
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          220,
+          165,
+          330
+        ],
+        &quot;margin&quot;: -0.012736022472381592
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          220,
+          275,
+          330
+        ],
+        &quot;margin&quot;: -0.028660237789154053
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.06210869550704956
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.06399166584014893
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      88,
+      176,
+      264,
+      352
+    ],
+    &quot;candidate_id&quot;: &quot;c0058&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.009229123592376709,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6257128119468689,
+      &quot;ordinary_arc&quot;: 0.6164836883544922,
+      &quot;diffuse_patch&quot;: 0.5704996585845947
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: 0.009229123592376709
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          220,
+          165,
+          330
+        ],
+        &quot;margin&quot;: -0.005609989166259766
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          220,
+          275,
+          330
+        ],
+        &quot;margin&quot;: -0.011243820190429688
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.03184622526168823
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.04115563631057739
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      330,
+      385,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0047&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.2806076407432556,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.4661940634250641,
+      &quot;ordinary_arc&quot;: 0.7799864411354065,
+      &quot;diffuse_patch&quot;: 0.4993788003921509
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          330,
+          385,
+          440
+        ],
+        &quot;margin&quot;: 0.2806076407432556
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          176,
+          176
+        ],
+        &quot;margin&quot;: 0.21111154556274414
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          330,
+          165,
+          440
+        ],
+        &quot;margin&quot;: 0.20209282636642456
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.18299627304077148
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          0,
+          165,
+          110
+        ],
+        &quot;margin&quot;: 0.18123960494995117
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.22145328719723184,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>original100_target_T0001</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="original100_target_T0001/baseline.jpg"><p>形态差分 -0.0052<br>框 [0, 176, 176, 352]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="original100_target_T0001/adapted.jpg"><p>形态差分 -0.1192<br>框 [176, 88, 352, 264]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="original100_target_T0001/paraphrase.jpg"><p>形态差分 -0.0702<br>框 [165, 165, 275, 275]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="original100_target_T0001/arc_query.jpg"><p>形态差分 0.2514<br>框 [275, 330, 385, 440]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;original100_target_T0001&quot;,
+  &quot;image_sha256&quot;: &quot;be2a35c65d9942f5349bc857e69f99d550242b2dac91ff60c41a24b0602a3fc0&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      176,
+      176,
+      352
+    ],
+    &quot;candidate_id&quot;: &quot;c0057&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.00519639253616333,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6787025928497314,
+      &quot;ordinary_arc&quot;: 0.6838989853858948,
+      &quot;diffuse_patch&quot;: 0.6587424278259277
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          176,
+          352
+        ],
+        &quot;margin&quot;: -0.00519639253616333
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: -0.00638347864151001
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          132,
+          264,
+          396
+        ],
+        &quot;margin&quot;: -0.009568452835083008
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          165,
+          165,
+          275
+        ],
+        &quot;margin&quot;: -0.011636137962341309
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          220,
+          165,
+          330
+        ],
+        &quot;margin&quot;: -0.012536585330963135
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      176,
+      88,
+      352,
+      264
+    ],
+    &quot;candidate_id&quot;: &quot;c0055&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.11915206909179688,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.5350380539894104,
+      &quot;ordinary_arc&quot;: 0.6541901230812073,
+      &quot;diffuse_patch&quot;: 0.5531231164932251
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          88,
+          352,
+          264
+        ],
+        &quot;margin&quot;: -0.11915206909179688
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.12201112508773804
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.13530820608139038
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.14336884021759033
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.14821285009384155
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      165,
+      275,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0024&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.07022303342819214,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6395553350448608,
+      &quot;ordinary_arc&quot;: 0.709778368473053,
+      &quot;diffuse_patch&quot;: 0.5159308314323425
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.07022303342819214
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          88,
+          352,
+          264
+        ],
+        &quot;margin&quot;: -0.07926380634307861
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.0816260576248169
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.08534270524978638
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          0,
+          396,
+          264
+        ],
+        &quot;margin&quot;: -0.09534233808517456
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      330,
+      385,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0047&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.25138306617736816,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.42051711678504944,
+      &quot;ordinary_arc&quot;: 0.7766122221946716,
+      &quot;diffuse_patch&quot;: 0.5252291560173035
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          330,
+          385,
+          440
+        ],
+        &quot;margin&quot;: 0.25138306617736816
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          220,
+          220,
+          330
+        ],
+        &quot;margin&quot;: 0.2501821517944336
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.2436307668685913
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          0,
+          440,
+          110
+        ],
+        &quot;margin&quot;: 0.22356194257736206
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          55,
+          110,
+          165
+        ],
+        &quot;margin&quot;: 0.2187798023223877
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.0,
+    &quot;paraphrase&quot;: 0.29454545454545455,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>new50_positive_N0002</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0002/baseline.jpg"><p>形态差分 0.0017<br>框 [165, 165, 275, 275]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0002/adapted.jpg"><p>形态差分 -0.0390<br>框 [165, 165, 275, 275]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="new50_positive_N0002/paraphrase.jpg"><p>形态差分 -0.0122<br>框 [165, 165, 275, 275]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="new50_positive_N0002/arc_query.jpg"><p>形态差分 0.2693<br>框 [275, 330, 385, 440]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;new50_positive_N0002&quot;,
+  &quot;image_sha256&quot;: &quot;ed59aac665d2946e471e4fddb4626de6b20b5d744845aa02d7b4e35be502c008&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      165,
+      275,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0024&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.001727461814880371,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6840535998344421,
+      &quot;ordinary_arc&quot;: 0.6823261380195618,
+      &quot;diffuse_patch&quot;: 0.6572836637496948
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: 0.001727461814880371
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: -0.009747684001922607
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          0,
+          440,
+          264
+        ],
+        &quot;margin&quot;: -0.01193767786026001
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.012316346168518066
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          88,
+          440,
+          264
+        ],
+        &quot;margin&quot;: -0.01272273063659668
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      165,
+      275,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0024&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.038971543312072754,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.5387230515480042,
+      &quot;ordinary_arc&quot;: 0.5776945948600769,
+      &quot;diffuse_patch&quot;: 0.5580199956893921
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.038971543312072754
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          165,
+          220,
+          275
+        ],
+        &quot;margin&quot;: -0.05893057584762573
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.06898164749145508
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.07231444120407104
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          132,
+          264,
+          396
+        ],
+        &quot;margin&quot;: -0.1834472417831421
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      165,
+      275,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0024&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.012213051319122314,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.5758180618286133,
+      &quot;ordinary_arc&quot;: 0.5880311131477356,
+      &quot;diffuse_patch&quot;: 0.567653238773346
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.012213051319122314
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          165,
+          220,
+          275
+        ],
+        &quot;margin&quot;: -0.03647947311401367
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.05622589588165283
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.08322644233703613
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          132,
+          264,
+          396
+        ],
+        &quot;margin&quot;: -0.11816263198852539
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      330,
+      385,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0047&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.2692530155181885,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.4177551865577698,
+      &quot;ordinary_arc&quot;: 0.7910081148147583,
+      &quot;diffuse_patch&quot;: 0.5217550992965698
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          330,
+          385,
+          440
+        ],
+        &quot;margin&quot;: 0.2692530155181885
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: 0.17257452011108398
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          275,
+          110,
+          385
+        ],
+        &quot;margin&quot;: 0.15460985898971558
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.1272076964378357
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          55,
+          385,
+          165
+        ],
+        &quot;margin&quot;: 0.11719918251037598
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 1.0,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>original100_target_T0002</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="original100_target_T0002/baseline.jpg"><p>形态差分 -0.0042<br>框 [132, 176, 396, 440]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="original100_target_T0002/adapted.jpg"><p>形态差分 -0.0543<br>框 [176, 176, 352, 352]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="original100_target_T0002/paraphrase.jpg"><p>形态差分 -0.0243<br>框 [176, 176, 352, 352]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="original100_target_T0002/arc_query.jpg"><p>形态差分 0.2663<br>框 [110, 165, 220, 275]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;original100_target_T0002&quot;,
+  &quot;image_sha256&quot;: &quot;32c9d48399b46d850fca51c3d5ad8c98f54eee497c47dc8992f54ee8679d9c63&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      132,
+      176,
+      396,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0072&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.004234731197357178,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6992897987365723,
+      &quot;ordinary_arc&quot;: 0.7035245299339294,
+      &quot;diffuse_patch&quot;: 0.6751828193664551
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: -0.004234731197357178
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.004329562187194824
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          88,
+          440,
+          264
+        ],
+        &quot;margin&quot;: -0.006512820720672607
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          176,
+          440,
+          352
+        ],
+        &quot;margin&quot;: -0.0073868632316589355
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          0,
+          440,
+          374
+        ],
+        &quot;margin&quot;: -0.007718086242675781
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      176,
+      176,
+      352,
+      352
+    ],
+    &quot;candidate_id&quot;: &quot;c0059&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.05432623624801636,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.57778000831604,
+      &quot;ordinary_arc&quot;: 0.6321062445640564,
+      &quot;diffuse_patch&quot;: 0.5849754810333252
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.05432623624801636
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          220,
+          330,
+          330
+        ],
+        &quot;margin&quot;: -0.06344568729400635
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.07346707582473755
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          88,
+          352,
+          264
+        ],
+        &quot;margin&quot;: -0.09486418962478638
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.09557244181632996
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      176,
+      176,
+      352,
+      352
+    ],
+    &quot;candidate_id&quot;: &quot;c0059&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.024317681789398193,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6101053953170776,
+      &quot;ordinary_arc&quot;: 0.6344230771064758,
+      &quot;diffuse_patch&quot;: 0.5921167135238647
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.024317681789398193
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.029752254486083984
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.044203221797943115
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          220,
+          330,
+          330
+        ],
+        &quot;margin&quot;: -0.052521467208862305
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.05340456962585449
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      110,
+      165,
+      220,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0023&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.2662851810455322,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.5039582252502441,
+      &quot;ordinary_arc&quot;: 0.7706158757209778,
+      &quot;diffuse_patch&quot;: 0.5043306946754456
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          165,
+          220,
+          275
+        ],
+        &quot;margin&quot;: 0.2662851810455322
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          55,
+          110,
+          165
+        ],
+        &quot;margin&quot;: 0.19383329153060913
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          264,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.18114334344863892
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.1659882664680481
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          0,
+          440,
+          110
+        ],
+        &quot;margin&quot;: 0.16567659378051758
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.4444444444444444,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.1125
+  }
+}</pre></details></article><article><h2>new50_positive_N0003</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0003/baseline.jpg"><p>形态差分 0.0023<br>框 [132, 0, 396, 264]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0003/adapted.jpg"><p>形态差分 0.1237<br>框 [132, 0, 396, 264]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="new50_positive_N0003/paraphrase.jpg"><p>形态差分 0.1239<br>框 [132, 0, 396, 264]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="new50_positive_N0003/arc_query.jpg"><p>形态差分 0.3261<br>框 [275, 330, 385, 440]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;new50_positive_N0003&quot;,
+  &quot;image_sha256&quot;: &quot;0bab54f283cf60582ab9ca0a0dec6aa99195625615f1544eeb05a0ca3961e981&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      132,
+      0,
+      396,
+      264
+    ],
+    &quot;candidate_id&quot;: &quot;c0066&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.002303481101989746,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6835864782333374,
+      &quot;ordinary_arc&quot;: 0.6812829971313477,
+      &quot;diffuse_patch&quot;: 0.642950713634491
+    },
+    &quot;closest_text&quot;: &quot;The same continuous band passes through one bend and then an opposite bend, tracing an unequal S-shaped outline.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          0,
+          396,
+          264
+        ],
+        &quot;margin&quot;: 0.002303481101989746
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          132,
+          396,
+          396
+        ],
+        &quot;margin&quot;: 0.0007745027542114258
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.0005013942718505859
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: -0.0018028616905212402
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          0,
+          440,
+          264
+        ],
+        &quot;margin&quot;: -0.0018184781074523926
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      132,
+      0,
+      396,
+      264
+    ],
+    &quot;candidate_id&quot;: &quot;c0066&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.12370568513870239,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6249349117279053,
+      &quot;ordinary_arc&quot;: 0.47143664956092834,
+      &quot;diffuse_patch&quot;: 0.5012292265892029
+    },
+    &quot;closest_text&quot;: &quot;The same continuous band passes through one bend and then an opposite bend, tracing an unequal S-shaped outline.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          0,
+          396,
+          264
+        ],
+        &quot;margin&quot;: 0.12370568513870239
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: 0.049324631690979004
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          132,
+          396,
+          396
+        ],
+        &quot;margin&quot;: 0.03421926498413086
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.024239718914031982
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          0,
+          440,
+          374
+        ],
+        &quot;margin&quot;: 0.02115553617477417
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      132,
+      0,
+      396,
+      264
+    ],
+    &quot;candidate_id&quot;: &quot;c0066&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.1239202618598938,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6256296634674072,
+      &quot;ordinary_arc&quot;: 0.5017094016075134,
+      &quot;diffuse_patch&quot;: 0.48732560873031616
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          0,
+          396,
+          264
+        ],
+        &quot;margin&quot;: 0.1239202618598938
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: 0.05000746250152588
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.046601295471191406
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          0,
+          440,
+          374
+        ],
+        &quot;margin&quot;: 0.04626709222793579
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          132,
+          396,
+          396
+        ],
+        &quot;margin&quot;: 0.03986835479736328
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      330,
+      385,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0047&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.32607758045196533,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.42276158928871155,
+      &quot;ordinary_arc&quot;: 0.8214152455329895,
+      &quot;diffuse_patch&quot;: 0.49533766508102417
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          330,
+          385,
+          440
+        ],
+        &quot;margin&quot;: 0.32607758045196533
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          330,
+          165,
+          440
+        ],
+        &quot;margin&quot;: 0.3006693124771118
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          165,
+          440,
+          275
+        ],
+        &quot;margin&quot;: 0.2473570704460144
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: 0.246534526348114
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          275,
+          110,
+          385
+        ],
+        &quot;margin&quot;: 0.24521613121032715
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 1.0,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>original100_target_T0003</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="original100_target_T0003/baseline.jpg"><p>形态差分 -0.0073<br>框 [165, 165, 275, 275]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="original100_target_T0003/adapted.jpg"><p>形态差分 -0.0339<br>框 [165, 220, 275, 330]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="original100_target_T0003/paraphrase.jpg"><p>形态差分 -0.0127<br>框 [165, 220, 275, 330]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="original100_target_T0003/arc_query.jpg"><p>形态差分 0.3119<br>框 [0, 0, 110, 110]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;original100_target_T0003&quot;,
+  &quot;image_sha256&quot;: &quot;b54729ca0674810880a354daac587403bf226bedfb5ed4b97dea26216134061f&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      165,
+      275,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0024&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.007341265678405762,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.724605917930603,
+      &quot;ordinary_arc&quot;: 0.7319471836090088,
+      &quot;diffuse_patch&quot;: 0.6590510606765747
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.007341265678405762
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          220,
+          275,
+          330
+        ],
+        &quot;margin&quot;: -0.01064366102218628
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.013044357299804688
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          110,
+          275,
+          220
+        ],
+        &quot;margin&quot;: -0.014135003089904785
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          220,
+          220,
+          330
+        ],
+        &quot;margin&quot;: -0.014820277690887451
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      220,
+      275,
+      330
+    ],
+    &quot;candidate_id&quot;: &quot;c0031&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.03390920162200928,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6004887819290161,
+      &quot;ordinary_arc&quot;: 0.6343979835510254,
+      &quot;diffuse_patch&quot;: 0.5966065526008606
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          220,
+          275,
+          330
+        ],
+        &quot;margin&quot;: -0.03390920162200928
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.041693925857543945
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.0725167989730835
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.08655655384063721
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          0,
+          440,
+          374
+        ],
+        &quot;margin&quot;: -0.09132647514343262
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      165,
+      220,
+      275,
+      330
+    ],
+    &quot;candidate_id&quot;: &quot;c0031&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.012726008892059326,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6284463405609131,
+      &quot;ordinary_arc&quot;: 0.6411723494529724,
+      &quot;diffuse_patch&quot;: 0.6048369407653809
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          220,
+          275,
+          330
+        ],
+        &quot;margin&quot;: -0.012726008892059326
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.029346227645874023
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          165,
+          275,
+          275
+        ],
+        &quot;margin&quot;: -0.05022764205932617
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.052127957344055176
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.05710482597351074
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      0,
+      110,
+      110
+    ],
+    &quot;candidate_id&quot;: &quot;c0000&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.3118836283683777,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.4014888107776642,
+      &quot;ordinary_arc&quot;: 0.7804045081138611,
+      &quot;diffuse_patch&quot;: 0.4685208797454834
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          110,
+          110
+        ],
+        &quot;margin&quot;: 0.3118836283683777
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          0,
+          385,
+          110
+        ],
+        &quot;margin&quot;: 0.22511881589889526
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.21588462591171265
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          0,
+          165,
+          110
+        ],
+        &quot;margin&quot;: 0.20867061614990234
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: 0.20077842473983765
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.3333333333333333,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>new50_positive_N0004</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0004/baseline.jpg"><p>形态差分 0.0032<br>框 [0, 176, 264, 440]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0004/adapted.jpg"><p>形态差分 -0.0714<br>框 [220, 165, 330, 275]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="new50_positive_N0004/paraphrase.jpg"><p>形态差分 -0.0438<br>框 [220, 165, 330, 275]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="new50_positive_N0004/arc_query.jpg"><p>形态差分 0.2867<br>框 [0, 0, 110, 110]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;new50_positive_N0004&quot;,
+  &quot;image_sha256&quot;: &quot;dc549bf23632c189eb8d3523887506b0624a06f0b64a0dcbc3a63878070efa41&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      176,
+      264,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0071&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.003197610378265381,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7249550819396973,
+      &quot;ordinary_arc&quot;: 0.7217574715614319,
+      &quot;diffuse_patch&quot;: 0.6422886252403259
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: 0.003197610378265381
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          264,
+          176,
+          440
+        ],
+        &quot;margin&quot;: -0.0002913475036621094
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.0007110834121704102
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          176,
+          352
+        ],
+        &quot;margin&quot;: -0.002976357936859131
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.004030406475067139
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      165,
+      330,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0025&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.07141286134719849,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6394107937812805,
+      &quot;ordinary_arc&quot;: 0.710823655128479,
+      &quot;diffuse_patch&quot;: 0.4777820110321045
+    },
+    &quot;closest_text&quot;: &quot;One elongated auroral band curves gently in a single direction rather than forming an S-shaped transition.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.07141286134719849
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          220,
+          385,
+          330
+        ],
+        &quot;margin&quot;: -0.1057053804397583
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          110,
+          385,
+          220
+        ],
+        &quot;margin&quot;: -0.11589086055755615
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.12747329473495483
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: -0.13235002756118774
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      165,
+      330,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0025&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.043846845626831055,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6501893997192383,
+      &quot;ordinary_arc&quot;: 0.6940362453460693,
+      &quot;diffuse_patch&quot;: 0.4847501516342163
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.043846845626831055
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          110,
+          385,
+          220
+        ],
+        &quot;margin&quot;: -0.08324068784713745
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: -0.0843193531036377
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: -0.0851173996925354
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          88,
+          352,
+          264
+        ],
+        &quot;margin&quot;: -0.09896326065063477
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      0,
+      110,
+      110
+    ],
+    &quot;candidate_id&quot;: &quot;c0000&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.28671175241470337,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.3837254047393799,
+      &quot;ordinary_arc&quot;: 0.776060938835144,
+      &quot;diffuse_patch&quot;: 0.4893491864204407
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          110,
+          110
+        ],
+        &quot;margin&quot;: 0.28671175241470337
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.2664598822593689
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          55,
+          110,
+          165
+        ],
+        &quot;margin&quot;: 0.23769843578338623
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          220,
+          220,
+          330
+        ],
+        &quot;margin&quot;: 0.22668296098709106
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          330,
+          165,
+          440
+        ],
+        &quot;margin&quot;: 0.2260899543762207
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.05625,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>original100_target_T0004</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="original100_target_T0004/baseline.jpg"><p>形态差分 -0.0005<br>框 [132, 176, 396, 440]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="original100_target_T0004/adapted.jpg"><p>形态差分 0.0420<br>框 [220, 165, 330, 275]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="original100_target_T0004/paraphrase.jpg"><p>形态差分 0.0436<br>框 [220, 165, 330, 275]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="original100_target_T0004/arc_query.jpg"><p>形态差分 0.3014<br>框 [275, 165, 385, 275]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;original100_target_T0004&quot;,
+  &quot;image_sha256&quot;: &quot;24a07da6b6b528309c80786a659ea8567e983dd34a3b03a407d49cbfc87a0038&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      132,
+      176,
+      396,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0072&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.0005006790161132812,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7303589582443237,
+      &quot;ordinary_arc&quot;: 0.730859637260437,
+      &quot;diffuse_patch&quot;: 0.6865328550338745
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: -0.0005006790161132812
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.0028241872787475586
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: -0.005088150501251221
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.0052040815353393555
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.0052449703216552734
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      165,
+      330,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0025&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.04203003644943237,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7044129371643066,
+      &quot;ordinary_arc&quot;: 0.6623829007148743,
+      &quot;diffuse_patch&quot;: 0.38823461532592773
+    },
+    &quot;closest_text&quot;: &quot;The same continuous band passes through one bend and then an opposite bend, tracing an unequal S-shaped outline.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: 0.04203003644943237
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: 0.020830750465393066
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.01454460620880127
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: -0.017323970794677734
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          220,
+          275,
+          330
+        ],
+        &quot;margin&quot;: -0.04674404859542847
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      165,
+      330,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0025&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.043609440326690674,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6941654086112976,
+      &quot;ordinary_arc&quot;: 0.6505559682846069,
+      &quot;diffuse_patch&quot;: 0.39295756816864014
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: 0.043609440326690674
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: 0.024344921112060547
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: 0.008243083953857422
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.008847475051879883
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          88,
+          264,
+          264
+        ],
+        &quot;margin&quot;: -0.021574854850769043
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      165,
+      385,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0026&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.3014082908630371,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.43082767724990845,
+      &quot;ordinary_arc&quot;: 0.7647232413291931,
+      &quot;diffuse_patch&quot;: 0.463314950466156
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: 0.3014082908630371
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          165,
+          220,
+          275
+        ],
+        &quot;margin&quot;: 0.2982938587665558
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          110,
+          440,
+          220
+        ],
+        &quot;margin&quot;: 0.28497934341430664
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          0,
+          440,
+          264
+        ],
+        &quot;margin&quot;: 0.2829122543334961
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.2741585373878479
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.15358361774744028,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.3333333333333333
+  }
+}</pre></details></article><article><h2>new50_positive_N0005</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0005/baseline.jpg"><p>形态差分 -0.0100<br>框 [220, 110, 330, 220]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0005/adapted.jpg"><p>形态差分 -0.0923<br>框 [220, 110, 330, 220]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="new50_positive_N0005/paraphrase.jpg"><p>形态差分 -0.1061<br>框 [220, 110, 330, 220]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="new50_positive_N0005/arc_query.jpg"><p>形态差分 0.2512<br>框 [55, 0, 165, 110]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;new50_positive_N0005&quot;,
+  &quot;image_sha256&quot;: &quot;86618c2677a5d6b7a1d31f928e1820a2c6fb7ade94996d5439473f9ee03d36ac&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      110,
+      330,
+      220
+    ],
+    &quot;candidate_id&quot;: &quot;c0018&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.010044574737548828,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6650640368461609,
+      &quot;ordinary_arc&quot;: 0.6751086115837097,
+      &quot;diffuse_patch&quot;: 0.6479109525680542
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          110,
+          330,
+          220
+        ],
+        &quot;margin&quot;: -0.010044574737548828
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.02207702398300171
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.022304117679595947
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          110,
+          385,
+          220
+        ],
+        &quot;margin&quot;: -0.02261728048324585
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          0,
+          440,
+          374
+        ],
+        &quot;margin&quot;: -0.023600280284881592
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      110,
+      330,
+      220
+    ],
+    &quot;candidate_id&quot;: &quot;c0018&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.09227752685546875,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.5125651359558105,
+      &quot;ordinary_arc&quot;: 0.39431437849998474,
+      &quot;diffuse_patch&quot;: 0.6048426628112793
+    },
+    &quot;closest_text&quot;: &quot;A compact cloud-like auroral region lacks two connected opposing bends.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          110,
+          330,
+          220
+        ],
+        &quot;margin&quot;: -0.09227752685546875
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          55,
+          330,
+          165
+        ],
+        &quot;margin&quot;: -0.14040541648864746
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          0,
+          352,
+          176
+        ],
+        &quot;margin&quot;: -0.1530395746231079
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          0,
+          440,
+          176
+        ],
+        &quot;margin&quot;: -0.1705007553100586
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          55,
+          275,
+          165
+        ],
+        &quot;margin&quot;: -0.17748790979385376
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      110,
+      330,
+      220
+    ],
+    &quot;candidate_id&quot;: &quot;c0018&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.10609674453735352,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.517386794090271,
+      &quot;ordinary_arc&quot;: 0.43843209743499756,
+      &quot;diffuse_patch&quot;: 0.6234835386276245
+    },
+    &quot;closest_text&quot;: &quot;The auroral region resembles a diffuse cloud instead of an elongated band.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          110,
+          330,
+          220
+        ],
+        &quot;margin&quot;: -0.10609674453735352
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          0,
+          352,
+          176
+        ],
+        &quot;margin&quot;: -0.1180606484413147
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          55,
+          330,
+          165
+        ],
+        &quot;margin&quot;: -0.12599194049835205
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          0,
+          440,
+          176
+        ],
+        &quot;margin&quot;: -0.1312401294708252
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          88,
+          176,
+          264
+        ],
+        &quot;margin&quot;: -0.17259663343429565
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      55,
+      0,
+      165,
+      110
+    ],
+    &quot;candidate_id&quot;: &quot;c0001&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.2511955499649048,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.4113939106464386,
+      &quot;ordinary_arc&quot;: 0.7698974013328552,
+      &quot;diffuse_patch&quot;: 0.5187018513679504
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          0,
+          165,
+          110
+        ],
+        &quot;margin&quot;: 0.2511955499649048
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          330,
+          165,
+          440
+        ],
+        &quot;margin&quot;: 0.24961650371551514
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          110,
+          110
+        ],
+        &quot;margin&quot;: 0.22610771656036377
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          110,
+          110,
+          220,
+          220
+        ],
+        &quot;margin&quot;: 0.2086135745048523
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          0,
+          440,
+          110
+        ],
+        &quot;margin&quot;: 0.20624828338623047
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 1.0,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>original100_target_T0005</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="original100_target_T0005/baseline.jpg"><p>形态差分 0.0015<br>框 [275, 165, 385, 275]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="original100_target_T0005/adapted.jpg"><p>形态差分 0.1836<br>框 [275, 165, 385, 275]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="original100_target_T0005/paraphrase.jpg"><p>形态差分 0.1469<br>框 [275, 165, 385, 275]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="original100_target_T0005/arc_query.jpg"><p>形态差分 0.2601<br>框 [330, 275, 440, 385]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;original100_target_T0005&quot;,
+  &quot;image_sha256&quot;: &quot;7b3dc43665d088a57e7772bb1810efc9f8ae30aa26b22eea8d02d5386e27087d&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      165,
+      385,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0026&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.0014662742614746094,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6527273058891296,
+      &quot;ordinary_arc&quot;: 0.651261031627655,
+      &quot;diffuse_patch&quot;: 0.6029157042503357
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: 0.0014662742614746094
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.0005278587341308594
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          132,
+          440,
+          396
+        ],
+        &quot;margin&quot;: 0.0002447366714477539
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: -0.0016165971755981445
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          220,
+          385,
+          330
+        ],
+        &quot;margin&quot;: -0.0018826127052307129
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      165,
+      385,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0026&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.18358319997787476,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6442490220069885,
+      &quot;ordinary_arc&quot;: 0.46066582202911377,
+      &quot;diffuse_patch&quot;: 0.39991000294685364
+    },
+    &quot;closest_text&quot;: &quot;The same continuous band passes through one bend and then an opposite bend, tracing an unequal S-shaped outline.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: 0.18358319997787476
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          220,
+          385,
+          330
+        ],
+        &quot;margin&quot;: 0.14068442583084106
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          176,
+          440,
+          352
+        ],
+        &quot;margin&quot;: 0.12947672605514526
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          132,
+          440,
+          396
+        ],
+        &quot;margin&quot;: 0.02078455686569214
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: -0.01390230655670166
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      275,
+      165,
+      385,
+      275
+    ],
+    &quot;candidate_id&quot;: &quot;c0026&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.14692604541778564,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6280034780502319,
+      &quot;ordinary_arc&quot;: 0.4810774326324463,
+      &quot;diffuse_patch&quot;: 0.3934318423271179
+    },
+    &quot;closest_text&quot;: &quot;An auroral band traces two successive connected curves that bend in opposite directions.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          165,
+          385,
+          275
+        ],
+        &quot;margin&quot;: 0.14692604541778564
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          176,
+          440,
+          352
+        ],
+        &quot;margin&quot;: 0.10539817810058594
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          220,
+          385,
+          330
+        ],
+        &quot;margin&quot;: 0.10347306728363037
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          132,
+          440,
+          396
+        ],
+        &quot;margin&quot;: 0.022005796432495117
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.004728436470031738
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      330,
+      275,
+      440,
+      385
+    ],
+    &quot;candidate_id&quot;: &quot;c0041&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.2601146101951599,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.44075828790664673,
+      &quot;ordinary_arc&quot;: 0.7719982862472534,
+      &quot;diffuse_patch&quot;: 0.5118836760520935
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          275,
+          440,
+          385
+        ],
+        &quot;margin&quot;: 0.2601146101951599
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          0,
+          440,
+          110
+        ],
+        &quot;margin&quot;: 0.22843819856643677
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          110,
+          110
+        ],
+        &quot;margin&quot;: 0.22196274995803833
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.2182319164276123
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          0,
+          165,
+          110
+        ],
+        &quot;margin&quot;: 0.20542871952056885
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 1.0,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>new50_positive_N0006</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0006/baseline.jpg"><p>形态差分 0.0227<br>框 [0, 176, 264, 440]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="new50_positive_N0006/adapted.jpg"><p>形态差分 0.2221<br>框 [0, 176, 264, 440]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="new50_positive_N0006/paraphrase.jpg"><p>形态差分 0.1561<br>框 [0, 176, 264, 440]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="new50_positive_N0006/arc_query.jpg"><p>形态差分 0.2922<br>框 [0, 55, 110, 165]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;new50_positive_N0006&quot;,
+  &quot;image_sha256&quot;: &quot;fa3e3b6c94efabb776ab01345897fe1fdc0352b1af09aa0a50f9b86aa395d91e&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      176,
+      264,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0071&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.022698044776916504,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7509691715240479,
+      &quot;ordinary_arc&quot;: 0.7282711267471313,
+      &quot;diffuse_patch&quot;: 0.6506659984588623
+    },
+    &quot;closest_text&quot;: &quot;An elongated auroral ribbon changes its bending direction once, connecting the two opposite curves into an S shape.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: 0.022698044776916504
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: 0.004550635814666748
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          132,
+          176,
+          396,
+          440
+        ],
+        &quot;margin&quot;: 0.00421673059463501
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: 0.0038208961486816406
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          132,
+          264,
+          396
+        ],
+        &quot;margin&quot;: 0.000693202018737793
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      176,
+      264,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0071&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.22213661670684814,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7584691047668457,
+      &quot;ordinary_arc&quot;: 0.5363324880599976,
+      &quot;diffuse_patch&quot;: 0.4215969145298004
+    },
+    &quot;closest_text&quot;: &quot;An elongated auroral ribbon changes its bending direction once, connecting the two opposite curves into an S shape.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: 0.22213661670684814
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: 0.13909441232681274
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: 0.09672021865844727
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: 0.093650221824646
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          132,
+          264,
+          396
+        ],
+        &quot;margin&quot;: 0.09236800670623779
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      176,
+      264,
+      440
+    ],
+    &quot;candidate_id&quot;: &quot;c0071&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: 0.15610367059707642,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7172184586524963,
+      &quot;ordinary_arc&quot;: 0.5611147880554199,
+      &quot;diffuse_patch&quot;: 0.4187205135822296
+    },
+    &quot;closest_text&quot;: &quot;Two opposite bends belong to one uninterrupted ribbon and together form an asymmetric S.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          176,
+          264,
+          440
+        ],
+        &quot;margin&quot;: 0.15610367059707642
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          176,
+          352,
+          352
+        ],
+        &quot;margin&quot;: 0.11408019065856934
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: 0.07688671350479126
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          88,
+          176,
+          264,
+          352
+        ],
+        &quot;margin&quot;: 0.07476019859313965
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          132,
+          264,
+          396
+        ],
+        &quot;margin&quot;: 0.07418566942214966
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      55,
+      110,
+      165
+    ],
+    &quot;candidate_id&quot;: &quot;c0007&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.29215848445892334,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.37938976287841797,
+      &quot;ordinary_arc&quot;: 0.7637348771095276,
+      &quot;diffuse_patch&quot;: 0.47157639265060425
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          55,
+          110,
+          165
+        ],
+        &quot;margin&quot;: 0.29215848445892334
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          275,
+          440,
+          385
+        ],
+        &quot;margin&quot;: 0.28091031312942505
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          55,
+          440,
+          165
+        ],
+        &quot;margin&quot;: 0.26065075397491455
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          110,
+          110
+        ],
+        &quot;margin&quot;: 0.23471808433532715
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          264,
+          264,
+          440,
+          440
+        ],
+        &quot;margin&quot;: 0.2040582299232483
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 1.0,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article><article><h2>original100_target_T0006</h2><div class="panels"><figure><figcaption style="color:#00a8c6">未适配＋S形文本</figcaption><img loading="lazy" src="original100_target_T0006/baseline.jpg"><p>形态差分 -0.0114<br>框 [176, 132, 440, 396]</p></figure><figure><figcaption style="color:#ec3e40">适配后＋S形文本</figcaption><img loading="lazy" src="original100_target_T0006/adapted.jpg"><p>形态差分 -0.1230<br>框 [220, 110, 330, 220]</p></figure><figure><figcaption style="color:#9c59c8">适配后＋留出同义文本</figcaption><img loading="lazy" src="original100_target_T0006/paraphrase.jpg"><p>形态差分 -0.0894<br>框 [220, 110, 330, 220]</p></figure><figure><figcaption style="color:#ee9d24">适配后＋改为寻找普通弧带</figcaption><img loading="lazy" src="original100_target_T0006/arc_query.jpg"><p>形态差分 0.3197<br>框 [0, 0, 110, 110]</p></figure></div><details><summary>匹配文本、组分与前5候选</summary><pre>{
+  &quot;image_id&quot;: &quot;original100_target_T0006&quot;,
+  &quot;image_sha256&quot;: &quot;2f71110c0cfeeab5b36b3e4d68d6bdb981580c04733c10728ee8fa59f63b0a4b&quot;,
+  &quot;size&quot;: [
+    440,
+    440
+  ],
+  &quot;candidates&quot;: 79,
+  &quot;baseline&quot;: {
+    &quot;box_xyxy&quot;: [
+      176,
+      132,
+      440,
+      396
+    ],
+    &quot;candidate_id&quot;: &quot;c0070&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.01137077808380127,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.7114779949188232,
+      &quot;ordinary_arc&quot;: 0.7228487730026245,
+      &quot;diffuse_patch&quot;: 0.6742215156555176
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          176,
+          132,
+          440,
+          396
+        ],
+        &quot;margin&quot;: -0.01137077808380127
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.014821767807006836
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          66,
+          66,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.015380561351776123
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          374,
+          374
+        ],
+        &quot;margin&quot;: -0.016012072563171387
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          165,
+          110,
+          275,
+          220
+        ],
+        &quot;margin&quot;: -0.017056822776794434
+      }
+    ]
+  },
+  &quot;adapted&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      110,
+      330,
+      220
+    ],
+    &quot;candidate_id&quot;: &quot;c0018&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.12298530340194702,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.5879525542259216,
+      &quot;ordinary_arc&quot;: 0.7109378576278687,
+      &quot;diffuse_patch&quot;: 0.5166848301887512
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          110,
+          330,
+          220
+        ],
+        &quot;margin&quot;: -0.12298530340194702
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.1377936601638794
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.14288848638534546
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.15586957335472107
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          220,
+          165,
+          330
+        ],
+        &quot;margin&quot;: -0.15744715929031372
+      }
+    ]
+  },
+  &quot;paraphrase&quot;: {
+    &quot;box_xyxy&quot;: [
+      220,
+      110,
+      330,
+      220
+    ],
+    &quot;candidate_id&quot;: &quot;c0018&quot;,
+    &quot;target_group&quot;: &quot;s_fold&quot;,
+    &quot;margin&quot;: -0.08940917253494263,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.6083808541297913,
+      &quot;ordinary_arc&quot;: 0.6977900266647339,
+      &quot;diffuse_patch&quot;: 0.5231176018714905
+    },
+    &quot;closest_text&quot;: &quot;A single gently bending auroral arc lacks an opposing second curve.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          110,
+          330,
+          220
+        ],
+        &quot;margin&quot;: -0.08940917253494263
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          220,
+          165,
+          330,
+          275
+        ],
+        &quot;margin&quot;: -0.10519969463348389
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          440,
+          440
+        ],
+        &quot;margin&quot;: -0.1123056411743164
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          66,
+          374,
+          440
+        ],
+        &quot;margin&quot;: -0.1201818585395813
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          220,
+          165,
+          330
+        ],
+        &quot;margin&quot;: -0.12493234872817993
+      }
+    ]
+  },
+  &quot;arc_query&quot;: {
+    &quot;box_xyxy&quot;: [
+      0,
+      0,
+      110,
+      110
+    ],
+    &quot;candidate_id&quot;: &quot;c0000&quot;,
+    &quot;target_group&quot;: &quot;ordinary_arc&quot;,
+    &quot;margin&quot;: 0.31967484951019287,
+    &quot;group_scores&quot;: {
+      &quot;s_fold&quot;: 0.3942115306854248,
+      &quot;ordinary_arc&quot;: 0.7703844308853149,
+      &quot;diffuse_patch&quot;: 0.45070958137512207
+    },
+    &quot;closest_text&quot;: &quot;An auroral ribbon follows one broad smooth arc without a second opposing bend.&quot;,
+    &quot;top_candidates&quot;: [
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          0,
+          110,
+          110
+        ],
+        &quot;margin&quot;: 0.31967484951019287
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          0,
+          55,
+          110,
+          165
+        ],
+        &quot;margin&quot;: 0.28692466020584106
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          275,
+          330,
+          385,
+          440
+        ],
+        &quot;margin&quot;: 0.2568818926811218
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          330,
+          275,
+          440,
+          385
+        ],
+        &quot;margin&quot;: 0.25611841678619385
+      },
+      {
+        &quot;box_xyxy&quot;: [
+          55,
+          0,
+          165,
+          110
+        ],
+        &quot;margin&quot;: 0.2498587965965271
+      }
+    ]
+  },
+  &quot;model_box_overlap_only&quot;: {
+    &quot;baseline&quot;: 0.1342281879194631,
+    &quot;paraphrase&quot;: 1.0,
+    &quot;arc_query&quot;: 0.0
+  }
+}</pre></details></article>

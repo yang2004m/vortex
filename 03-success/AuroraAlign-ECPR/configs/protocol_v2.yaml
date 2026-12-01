@@ -1,0 +1,17 @@
+version: ecpr-v2
+seed: 20261115
+top_n: 10
+edge_budget: 18
+strategy: P4
+batch_size: 4
+max_new_tokens: 128
+delta_iou: 0.1
+nms_iou: 0.3
+bt_mu_grid: [0.1, 1.0, 10.0]
+bootstrap_samples: 2000
+min_probe_positive_images: 18
+min_parse_rate: 0.95
+min_order_consistency: 0.8
+min_decisive_coverage: 0.25
+min_pair_gain: 0.0
+min_localization_gain: 0.0

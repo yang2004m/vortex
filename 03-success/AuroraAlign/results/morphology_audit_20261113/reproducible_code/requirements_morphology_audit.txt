@@ -1,0 +1,8 @@
+# Optional frozen generative-VLM audit; original training requirements untouched.
+transformers==4.57.1
+torch==2.5.1
+bitsandbytes==0.50.2
+accelerate
+Pillow
+numpy
+opencv-python

@@ -1,0 +1,1374 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>涡旋极光定位阶段分析报告</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef2f6;color:#1c2e3f;font:16px/1.85 "Microsoft YaHei",sans-serif}main{max-width:1160px;margin:auto;padding:36px 50px;background:white}h1{font-size:30px;line-height:1.45;border-bottom:3px solid #176b9b;padding-bottom:22px}h2{font-size:23px;border-bottom:1px solid #ccd7df;padding-bottom:9px;margin-top:45px;scroll-margin-top:70px}h3{font-size:19px;margin-top:28px}a{color:#075f9d;overflow-wrap:anywhere}p,li{overflow-wrap:anywhere}li{margin:6px 0}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;margin:20px 0}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #d3dde5}th{background:#e8f0f6}tr:nth-child(even){background:#f6f9fb}.table-wrap{overflow:auto}img{width:100%;height:auto;display:block;margin:20px auto;border:1px solid #e2e8ee}strong{color:#132c42}code{font-size:13px;overflow-wrap:anywhere;white-space:normal}details{border:1px solid #b8c7d3;padding:14px;margin:20px 0}summary{cursor:pointer;font-weight:bold}header{position:sticky;top:0;z-index:3;background:#17334c;color:white;padding:9px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}header a{color:#fff}button{font:inherit;background:#fff;border:0;border-radius:4px;padding:6px 12px;color:#17334c;cursor:pointer}.toc{border:1px solid #c8d6e2;background:#f7fafc;padding:14px 22px}.toc ul{list-style:none;padding-left:16px}.toc>ul{padding:0}.toc li{margin:3px 0}.lead{padding:15px;background:#e7f1f7;border-left:4px solid #176b9b}.assets{background:#f8fafc;padding:10px}@media(max-width:760px){main{padding:18px 16px}h1{font-size:25px}h2{font-size:21px}table{font-size:13px;min-width:620px}td,th{padding:8px}header{position:static}}@media print{body{background:white;font-size:10pt;line-height:1.65}header{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}tr,img{break-inside:avoid}.table-wrap{overflow:visible}table{font-size:8pt;min-width:0}td,th{padding:5px}a{text-decoration:none;color:inherit}.toc{display:none}details:not([open]){display:none}@page{size:A4;margin:17mm}}</style></head><body><header><strong style="color:white">阶段分析报告</strong><a href="comparison.html">39图四版本预测</a><a href="../error_review_20261020/index.html">全部计分错误</a><a href="report_bundle.zip">下载报告包</a><button onclick="window.print()">打印 / 保存PDF</button></header><main><h1 id="_1">涡旋极光定位：方案、版本对照与逐图诊断报告</h1>
+<p><strong>报告日期：2026-10-20 17:15 +0800｜内部研究分析版 v1.0</strong><br />
+对象：历史39幅极光图、45个提供框、28个日期组。本文是现有结果的只读整理与事后分析；本次没有新训练、新模型推理或标注修改。</p>
+<p><a href="comparison.html">打开39图四版本逐图对照</a> · <a href="../error_review_20261020/index.html">打开全部计分错误图库</a> · <a href="涡旋极光定位阶段分析报告.md">下载报告Markdown</a> · <a href="report_bundle.zip">下载数据与图表包</a></p>
+<details class="contents"><summary>目录：16节分析与参考文献（点击展开）</summary><div class="toc">
+<ul>
+<li><a href="#1">1. 先回答目前最重要的几个问题</a></li>
+<li><a href="#2">2. 数据范围与哪些结果可以比较</a></li>
+<li><a href="#3">3. 当前模型究竟怎样工作</a><ul>
+<li><a href="#31">3.1 主干与检测路径</a></li>
+<li><a href="#32">3.2 最新四组只改变什么</a></li>
+</ul>
+</li>
+<li><a href="#4-f1">4. F1计算公式与三个不同的阈值</a></li>
+<li><a href="#5">5. 历史六个版本：真正的进展与负结果</a></li>
+<li><a href="#6">6. 最新四组：控制亮度和明确螺旋语义是否奏效</a></li>
+<li><a href="#7-iou">7. 框大小容忍度：IoU变化能解释多少</a></li>
+<li><a href="#8-13">8. 原对照13个漏框：低分与没有兼容提议分别多少</a></li>
+<li><a href="#9-17">9. 对照图片看：原对照全部17张计分错误图</a></li>
+<li><a href="#10-39">10. 最新四组全部39图逐图对照索引</a></li>
+<li><a href="#11-99">11. 为什么合成任务接近99%，真实却没有提升</a><ul>
+<li><a href="#111">11.1 已有的直接证据</a></li>
+<li><a href="#112">11.2 目前最具体的几类缺口</a></li>
+</ul>
+</li>
+<li><a href="#12-s">12. S形、半口形、圆环：先把科学目标与字母轮廓分开</a></li>
+<li><a href="#13">13. 下一轮建议：先补语义覆盖，再逐项检验迁移缺口</a><ul>
+<li><a href="#131">13.1 启动前先做三件事</a></li>
+<li><a href="#132">13.2 两个递进处理，避免又同时改很多东西</a></li>
+</ul>
+</li>
+<li><a href="#14">14. 论文该怎样使用这些结果</a></li>
+<li><a href="#15">15. 给你的逐图分析顺序与记录表</a></li>
+<li><a href="#16">16. 复核、文件和可复现范围</a></li>
+<li><a href="#_2">参考文献与来源边界</a></li>
+</ul>
+</div>
+</details><div class="lead">阅读顺序：第5–7节看版本与IoU，第8–10节对照图片，第11–13节分析迁移与下一轮草案。所有分数保留旧GT和固定阈值。</div><h2 id="1">1. 先回答目前最重要的几个问题</h2>
+<ol>
+<li><strong>目前最好的已复测基线仍是“几何回放＋整图448输入”v4。</strong> 三个微调种子的平均F1为74.81%，三个值为74.42%、70.45%、79.55%。这些是同一批历史图上的内部日期分组OOF结果，不能解释为对任意真实极光达到74.81%。</li>
+<li><strong>最新语义/亮度实验没有得到可替换基线的方案。</strong> seed26的原对照B00为74.42%；只加程序涡旋语义的B01也是74.42%；只加局部亮度归一化B10为64.29%；联合B11为68.29%。B11未通过预设门槛，已停止，没有追阈值、挑种子或继续确认轮。</li>
+<li><strong>合成任务学会了，真实收益尚未出现。</strong> B01在同生成器家族的固定程序诊断上F1为99.22%，在真实39图上却没有增益。这支持“当前生成任务和真实任务之间仍有缺口”，不能推出“合成迁移一定无效”或唯一原因已经找到。</li>
+<li><strong>你看到的“圈得对”与计分错误并不总是矛盾。</strong> 原对照9个未匹配预测中，3个与原GT有重叠但IoU不足0.5；另外6个与所有原GT的IoU为0。后6个仍需核对是否为真实误检、未标注目标或定位对象不一致，不能仅凭FP计数给自然形态下结论。</li>
+<li><strong>“半口形”“S形”“圆形”不能直接当作正负标签。</strong> N20080120G055940的中心目标四组都匹配原GT，是TP，不在错误图库中。文献不支持“非完整S形就不是卷曲极光”的排除法；该单帧也没有被检索到可核实的同事件专家鉴定。</li>
+</ol>
+<p><strong>当前建议：保留v4/B00作为数值基线，保留B01作为形态学习对照。先完成定位对象和逐框审阅，再冻结下一轮生成器。</strong> 不建议把本轮LCN直接用于更好模型，也不建议用放宽阈值替代特征学习。</p>
+<h2 id="2">2. 数据范围与哪些结果可以比较</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当前实际范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实定位样本</td>
+<td>39图、45个原提供框，全部为包含已标目标的图</td>
+</tr>
+<tr>
+<td>分组</td>
+<td>28个日期组，三折；各折13/12/14图，各15框</td>
+</tr>
+<tr>
+<td>OOF含义</td>
+<td>每图使用未用其整日期组进行本轮真实微调的模型预测</td>
+</tr>
+<tr>
+<td>历史六版本</td>
+<td>每版seed26/42/2026；每个seed跨39图池化计数后求F1</td>
+</tr>
+<tr>
+<td>最新四组</td>
+<td>仅seed26，三折；B00复用，另外9个模型新训练</td>
+</tr>
+<tr>
+<td>复用与泄漏边界</td>
+<td>整日期排除不等同独立物理事件；历史图片被反复查看和开发，仍有跨日期同事件、先验选择等风险</td>
+</tr>
+<tr>
+<td>新候选图</td>
+<td>48张未审候选没有作为负图或新的空间真值使用</td>
+</tr>
+<tr>
+<td>未完成的验证</td>
+<td>新日期/事件盲测、专家形态复核、真实纯负图误报率、部署表现</td>
+</tr>
+</tbody>
+</table></div>
+<p>原4380/1095分类划分、原始图像、旧定位标注和所有旧结果均保留。早期39图仅作诊断；用户后来明确允许在<strong>新的独立实验</strong>中进行39图日期分组交叉验证，该授权不把这些图变成新的盲测集。</p>
+<p>这份报告比较的是<strong>目标定位F1</strong>，不是1095张分类图的分类F1。所有“漏检”均以现有45个提供框为参照；框外有无其他自然目标尚未完整审定。</p>
+<h2 id="3">3. 当前模型究竟怎样工作</h2>
+<h3 id="31">3.1 主干与检测路径</h3>
+<p>当前模型以公开DINOv2 S/14作为通用视觉编码器。编码器冻结；微调更新细节路径、DINO适配层、几何适配层、融合模块和检测解码器等已有参数。不能把本轮训练写成“已经更新DINO的极光领域知识”。</p>
+<p>输入整幅真实图 → 缩放到448×448 → 冻结DINO特征与多尺度细节特征融合 → 曲线概率/无向方向表征及几何适配 → 检测融合 → 中心热图、宽高、中心偏移 → 固定解码与NMS → 原图坐标框。</p>
+<p>448路径的检测特征步长为4。方向表征采用无向方向，相关信息可参与检测，但当前损失<strong>没有显式提供真实极光实例的连接关系、旋转中心、累计转向或物理涡量真值</strong>。模型有全局视觉特征，不能笼统地说它“只能看局部”；更准确的问题是，监督是否要求它使用正确的全局关系。</p>
+<p>训练使用两类已知程序信息：原有曲线/方向几何回放，以及本轮可选的程序涡旋类别检测监督。真实图只使用提供的框，没有新增人工mask或人工曲线。程序标签准确描述生成过程，却不自动等价于自然极光的科学类别。</p>
+<p>推理是<strong>一次整图448前向</strong>，没有局部二次验证器、按图人工挑框或推理时形态规则过滤。本报告的SVG叠框只是呈现既有缓存，不参与模型推理。</p>
+<h3 id="32">3.2 最新四组只改变什么</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>原图/训练与推理输入</th>
+<th>原几何回放</th>
+<th>额外程序涡旋检测监督</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B00</td>
+<td>原始亮度</td>
+<td>有</td>
+<td>无</td>
+<td>复用的原448对照</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>固定局部对比归一化LCN</td>
+<td>有，同样归一化</td>
+<td>无</td>
+<td>观察LCN处理包的效果</td>
+</tr>
+<tr>
+<td>B01</td>
+<td>原始亮度</td>
+<td>有</td>
+<td>有</td>
+<td>观察额外语义训练包的效果</td>
+</tr>
+<tr>
+<td>B11</td>
+<td>固定LCN</td>
+<td>有，同样归一化</td>
+<td>有，同样归一化</td>
+<td>唯一预注册可进入确认轮的联合候选</td>
+</tr>
+</tbody>
+</table></div>
+<p>共同条件：G1A0源权重、真实图顺序、旧几何缓存、AdamW学习率1e-4、weight decay 0.01、600步、真实batch4/micro2、旧aux224 batch2/micro2、float32、不加真实增强。新final全部锁定后才进行本轮统一OOF推理。语义组每步另加4幅224程序图，损失权重0.25，<strong>额外算力更多，未设置等计算量安慰对照</strong>。</p>
+<p>LCN在固定圆形视场内，以局部均值和方差处理RGB；sigma=图尺寸的0.04、噪声下限0.03、截断±3标准单位，圆外保留原像素。它不读GT、不变换坐标，训练和推理规则一致。它不能把所有位置变成相同亮度并同时保留所有形态信息；预检中平坦噪声标准差约放大5.47倍。</p>
+<h2 id="4-f1">4. F1计算公式与三个不同的阈值</h2>
+<p><strong>Precision = TP / (TP + FP)</strong><br />
+<strong>Recall = TP / (TP + FN)</strong><br />
+<strong>F1 = 2 × Precision × Recall / (Precision + Recall) = 2TP / (2TP + FP + FN)</strong></p>
+<p><strong>IoU = 预测框与GT的交集面积 / 两者并集面积。</strong> 坐标使用连续xyxy，不额外加1像素。匹配采用严格IoU&gt;0.5的一对一最大匹配，先保证可匹配数量，再依据IoU处理对应关系；一个GT不能被多个预测重复算TP。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阈值/规则</th>
+<th style="text-align: right;">固定值</th>
+<th>决定什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预测得分阈值</td>
+<td style="text-align: right;">score≥0.3</td>
+<td>哪些候选进入正式输出；不是正确概率的校准证明</td>
+</tr>
+<tr>
+<td>NMS重叠阈值</td>
+<td style="text-align: right;">0.3</td>
+<td>抑制相互重叠的预测，避免多个重复框</td>
+</tr>
+<tr>
+<td>计分IoU阈值</td>
+<td style="text-align: right;">strict IoU&gt;0.5</td>
+<td>正式输出与提供框能否计为TP</td>
+</tr>
+<tr>
+<td>其他固定条件</td>
+<td style="text-align: right;">top10、peak window5、final600</td>
+<td>不按结果选择候选数量、峰窗口或权重</td>
+</tr>
+</tbody>
+</table></div>
+<p>原对照的复算为2×32/(64+9+13)=64/86=<strong>74.4186%</strong>。公式与当前记录是一致的。一个位置大致正确但IoU=0.399的框仍会产生<strong>一个FP和一个FN</strong>，这在检测计分中正常；它需要与完全画到其他位置的框分开解释。</p>
+<p>计分公式正确不代表原标注一定完整或任务定义无歧义。纯负图没有GT时，本项目约定recall/F1为null并报告FP/image。39图是正图集合，不能凭其9个FP估计在大量普通极光上的误报率。</p>
+<h2 id="5">5. 历史六个版本：真正的进展与负结果</h2>
+<p>下面每个点都先汇总同一seed全部39图的TP/FP/FN，再计算F1；表中的均值是三个seed的F1算术均值，标准差仅描述微调波动，不是事件泛化置信区间。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>seed26</th>
+<th>seed42</th>
+<th>seed2026</th>
+<th>均值</th>
+<th>样本标准差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1 合成框预训练→真实微调224</td>
+<td>58.97%</td>
+<td>57.14%</td>
+<td>58.23%</td>
+<td>58.12%</td>
+<td>0.92个百分点</td>
+</tr>
+<tr>
+<td>v2 合成几何预训练→真实微调224</td>
+<td>54.29%</td>
+<td>52.05%</td>
+<td>53.73%</td>
+<td>53.36%</td>
+<td>1.16个百分点</td>
+</tr>
+<tr>
+<td>v3 几何回放224</td>
+<td>55.07%</td>
+<td>61.33%</td>
+<td>60.27%</td>
+<td>58.89%</td>
+<td>3.35个百分点</td>
+</tr>
+<tr>
+<td>v4 几何回放448（原较好方案）</td>
+<td>74.42%</td>
+<td>70.45%</td>
+<td>79.55%</td>
+<td>74.81%</td>
+<td>4.56个百分点</td>
+</tr>
+<tr>
+<td>v5 真实图增强448</td>
+<td>73.68%</td>
+<td>70.45%</td>
+<td>70.97%</td>
+<td>71.70%</td>
+<td>1.74个百分点</td>
+</tr>
+<tr>
+<td>v6 完整路径配对448</td>
+<td>71.26%</td>
+<td>69.05%</td>
+<td>64.37%</td>
+<td>68.23%</td>
+<td>3.52个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="历史六版本：三个微调seed与均值" src="figures/history_f1.png" /></p>
+<p><strong>如何读这张表：</strong></p>
+<ul>
+<li>v3→v4的历史均值增加15.91个百分点，说明保留448高分辨率路径是当前最有实测支持的工程选择。这个结论限于所实施的整套分辨率适配，不是所有任务的普遍因果定律。</li>
+<li>v5真实增强并非完全没找回目标：三次重复的TP总计98→99、FN37→36；但FP29→42，F1均值下降3.10个百分点。三次是同一45框的重复计数，不能当135个独立目标。</li>
+<li>v6完整路径配对使F1均值再低于v4约6.58个百分点，未证明真实迁移收益。增加合成任务或对比损失不自动等价于学到了自然涡旋。</li>
+<li>v4在三个seed中仍有70.45%至79.55%的差异；不能只选79.55%作为稳定结果。三个seed共享一个预训练源，也不是三次独立大规模预训练。</li>
+</ul>
+<p>历史每seed的完整TP/FP/FN/P/R/F1： <a href="tables/historical_seed_metrics.csv">CSV</a>。历史按GT的持续漏检频率： <a href="tables/historical_gt_miss_frequency.csv">CSV</a>。v4有9个GT在三个seed都漏检，分布于8张图；至少一个seed漏检的有15个GT、14张图。</p>
+<h2 id="6">6. 最新四组：控制亮度和明确螺旋语义是否奏效</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>有错误的图数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B00 原对照</td>
+<td>32</td>
+<td>9</td>
+<td>13</td>
+<td>78.05%</td>
+<td>71.11%</td>
+<td>74.42%</td>
+<td>17</td>
+</tr>
+<tr>
+<td>B01 语义</td>
+<td>32</td>
+<td>9</td>
+<td>13</td>
+<td>78.05%</td>
+<td>71.11%</td>
+<td>74.42%</td>
+<td>18</td>
+</tr>
+<tr>
+<td>B10 LCN</td>
+<td>27</td>
+<td>12</td>
+<td>18</td>
+<td>69.23%</td>
+<td>60.00%</td>
+<td>64.29%</td>
+<td>24</td>
+</tr>
+<tr>
+<td>B11 联合</td>
+<td>28</td>
+<td>9</td>
+<td>17</td>
+<td>75.68%</td>
+<td>62.22%</td>
+<td>68.29%</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="最新四组：F1与TP、未匹配框、FN" src="figures/current_factorial.png" /></p>
+<p>B01和B00的45个GT匹配状态相同：恢复0个旧漏框，新增0个漏框，仍漏同13个GT。但FP位置不同，计分错误图从17张变成18张。因此“F1没变”不等于模型输出完全没变，也不能据此宣布亮部误检已解决。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>相对B00</th>
+<th>找回旧漏框</th>
+<th>新增漏框</th>
+<th>共同漏框</th>
+<th>最终FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01 语义</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr>
+<td>B10 LCN</td>
+<td>2</td>
+<td>7</td>
+<td>11</td>
+<td>18</td>
+</tr>
+<tr>
+<td>B11 联合</td>
+<td>4</td>
+<td>8</td>
+<td>9</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p>B11虽然找回4个原漏框，却新增8个原本能检出的漏框，净多4个FN。不能只展示找回的4幅图而忽略损失。B10也存在2个找回、7个新增漏检的交换。</p>
+<p>按留出折展开，单元格为TP/FP/FN与该折F1。折间样本不同，波动描述的是本地数据结构，不能拿最好的折替代整体结果。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>留出折</th>
+<th>B00 原对照</th>
+<th>B01 语义</th>
+<th>B10 LCN</th>
+<th>B11 联合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fold0</td>
+<td>9/6/6 · 60.00%</td>
+<td>9/4/6 · 64.29%</td>
+<td>7/6/8 · 50.00%</td>
+<td>7/3/8 · 56.00%</td>
+</tr>
+<tr>
+<td>fold1</td>
+<td>11/1/4 · 81.48%</td>
+<td>11/2/4 · 78.57%</td>
+<td>12/3/3 · 80.00%</td>
+<td>12/2/3 · 82.76%</td>
+</tr>
+<tr>
+<td>fold2</td>
+<td>12/2/3 · 82.76%</td>
+<td>12/3/3 · 80.00%</td>
+<td>8/3/7 · 61.54%</td>
+<td>9/4/6 · 64.29%</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如B11在fold1略有改善，却在fold0和fold2损失更多。主结果仍按全39图计数池化；上表不用于平均折F1或挑折报告。</p>
+<p>按冻结门槛，B11相对B00应F1至少增加0.02、FN不增加、FP最多+1且数值核验通过。实际F1下降6.13个百分点、FN增加4，因此<strong>NOT_QUALIFIED_STOP</strong>。不能把B01临时替换成主要成功候选，也没有因此补seed42/2026。</p>
+<h2 id="7-iou">7. 框大小容忍度：IoU变化能解释多少</h2>
+<p>得分阈值和全部预测框固定，只改变评价IoU，可得到：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>严格IoU</th>
+<th>B00</th>
+<th>B01</th>
+<th>B10</th>
+<th>B11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&gt;0.1</td>
+<td>81.40%</td>
+<td>79.07%</td>
+<td>69.05%</td>
+<td>70.73%</td>
+</tr>
+<tr>
+<td>&gt;0.2</td>
+<td>81.40%</td>
+<td>79.07%</td>
+<td>69.05%</td>
+<td>70.73%</td>
+</tr>
+<tr>
+<td>&gt;0.3</td>
+<td>81.40%</td>
+<td>79.07%</td>
+<td>69.05%</td>
+<td>70.73%</td>
+</tr>
+<tr>
+<td>&gt;0.4</td>
+<td>79.07%</td>
+<td>76.74%</td>
+<td>66.67%</td>
+<td>68.29%</td>
+</tr>
+<tr>
+<td>&gt;0.5</td>
+<td>74.42%</td>
+<td>74.42%</td>
+<td>64.29%</td>
+<td>68.29%</td>
+</tr>
+<tr>
+<td>&gt;0.6</td>
+<td>67.44%</td>
+<td>67.44%</td>
+<td>50.00%</td>
+<td>51.22%</td>
+</tr>
+<tr>
+<td>&gt;0.7</td>
+<td>48.84%</td>
+<td>46.51%</td>
+<td>35.71%</td>
+<td>41.46%</td>
+</tr>
+<tr>
+<td>&gt;0.75</td>
+<td>37.21%</td>
+<td>34.88%</td>
+<td>28.57%</td>
+<td>29.27%</td>
+</tr>
+<tr>
+<td>&gt;0.8</td>
+<td>11.63%</td>
+<td>18.60%</td>
+<td>9.52%</td>
+<td>14.63%</td>
+</tr>
+<tr>
+<td>&gt;0.9</td>
+<td>0.00%</td>
+<td>0.00%</td>
+<td>0.00%</td>
+<td>2.44%</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="固定score下的IoU敏感性" src="figures/iou_sensitivity.png" /></p>
+<p>原对照strict IoU&gt;0.5时TP32/FP9/FN13，降到&gt;0.3时TP35/FP6/FN10，F1从74.42%到81.40%。这3个匹配变化对应已有误差图11、13、14中有重叠的预测，IoU约0.399、0.428、0.462。</p>
+<p>这说明其中一部分损失来自框的覆盖、大小或位置偏差；<strong>不说明换了IoU就消除了所有真正漏检或误检</strong>。即使&gt;0.3仍有10个FN、6个FP。IoU&gt;0.7时原对照F1为48.84%，显示当前框几何仍不精确。所有IoU系列都保留，主指标仍固定&gt;0.5；不能在论文中只报告最有利阈值。</p>
+<p>还要注意：框放大可以增加交集，也会增加并集；大框不一定有更高IoU。对于“整条S形”还是“局部卷曲”的定位单元若没有统一，单靠框回归无法解决定义差异。</p>
+<h2 id="8-13">8. 原对照13个漏框：低分与没有兼容提议分别多少</h2>
+<p>在解码保留的阈值前raw top10候选中，按其与每个漏检GT是否IoU&gt;0.5划分：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>FN总数</th>
+<th>有兼容低分候选</th>
+<th>raw top10无兼容框</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B00 原对照</td>
+<td>13</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr>
+<td>B01 语义</td>
+<td>13</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>B10 LCN</td>
+<td>18</td>
+<td>8</td>
+<td>10</td>
+</tr>
+<tr>
+<td>B11 联合</td>
+<td>17</td>
+<td>9</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p>原对照7个漏框已经存在IoU合格候选，但得分低于0.3；另外6个在保留的raw top10中没有IoU合格候选。前者显示<strong>置信分配与位置能力可以脱节</strong>；后者可能涉及候选中心、框大小、排序或形态识别，不能直接宣称模型完全没看见。</p>
+<p>这7个低分并非全部只差一点：有约0.289、0.269、0.192、0.133、0.079、0.058、0.035。单纯把阈值从0.3降到0.2也不会找回全部7个，并可能引入更多错误框。本报告不重新搜索阈值或给出事后最优分数。</p>
+<h2 id="9-17">9. 对照图片看：原对照全部17张计分错误图</h2>
+<p>以下编号与现有错误图库三页完全一致。G1/G2指原GT框编号，P1/P2指得分过滤和NMS后的正式输出编号。每个文件名都能打开四版本对照；<strong>未匹配框≠已经过专家确认的自然误检</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>图片/四版本对照</th>
+<th>TP/FP/FN</th>
+<th>漏检GT</th>
+<th>未匹配预测</th>
+<th>缓存中的直接证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="comparison.html?image=07c8a25ce971c00e">N20051222G060220.jpg</a></td>
+<td>0/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1兼容候选score 0.289</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="comparison.html?image=db29edfc49954247">N20060303G040750.jpg</a></td>
+<td>2/0/1</td>
+<td>G2</td>
+<td>—</td>
+<td>G2兼容候选score 0.058</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="comparison.html?image=fc32cea58debe018">N20061223G045240.jpg</a></td>
+<td>1/1/0</td>
+<td>—</td>
+<td>P1</td>
+<td>P1 score 0.877，最大IoU 0.000</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="comparison.html?image=21efce1fd4c9baed">N20070122G043950.jpg</a></td>
+<td>0/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1兼容候选score 0.192</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="comparison.html?image=582a02db8b9f4660">N20070123G141150.jpg</a></td>
+<td>0/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1 raw最大IoU 0.210</td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="comparison.html?image=42b5e8585f87c7a1">N20071115G005200.jpg</a></td>
+<td>0/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1兼容候选score 0.079</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="comparison.html?image=f8751b0d957e21af">N20071126G130140.jpg</a></td>
+<td>1/1/0</td>
+<td>—</td>
+<td>P2</td>
+<td>P2 score 0.303，最大IoU 0.000</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="comparison.html?image=354478a7905437c5">N20071126G234900.jpg</a></td>
+<td>1/1/0</td>
+<td>—</td>
+<td>P1</td>
+<td>P1 score 0.769，最大IoU 0.000</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="comparison.html?image=1bd76e63bfb58481">N20080127G043930.jpg</a></td>
+<td>0/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1兼容候选score 0.269</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="comparison.html?image=7948bf096055770d">N20080128G164750.jpg</a></td>
+<td>1/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1 raw最大IoU 0.321</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="comparison.html?image=5e26b4fab9ebbf22">N20080128G173840.jpg</a></td>
+<td>0/1/1</td>
+<td>G1</td>
+<td>P1</td>
+<td>G1 raw最大IoU 0.399；P1 score 0.649，最大IoU 0.399</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="comparison.html?image=dd53861ef17632c6">N20080229G023200.jpg</a></td>
+<td>1/1/0</td>
+<td>—</td>
+<td>P2</td>
+<td>P2 score 0.584，最大IoU 0.000</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="comparison.html?image=7fa11977321309b4">N20081128G040700.jpg</a></td>
+<td>0/1/1</td>
+<td>G1</td>
+<td>P1</td>
+<td>G1兼容候选score 0.035；P1 score 0.471，最大IoU 0.428</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="comparison.html?image=921e9af604d57f77">N20091125G050710.jpg</a></td>
+<td>0/1/2</td>
+<td>G1,G2</td>
+<td>P1</td>
+<td>G1 raw最大IoU 0.139；G2 raw最大IoU 0.462；P1 score 0.547，最大IoU 0.462</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="comparison.html?image=8c5be2b93cb25cea">N20091125G051800.jpg</a></td>
+<td>1/1/0</td>
+<td>—</td>
+<td>P2</td>
+<td>P2 score 0.830，最大IoU 0.000</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="comparison.html?image=b8721f06f70240f2">N20091126G064210.jpg</a></td>
+<td>0/1/1</td>
+<td>G1</td>
+<td>P1</td>
+<td>G1 raw最大IoU 0.355；P1 score 0.789，最大IoU 0.000</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="comparison.html?image=6bc20ed63f759737">N20091126G064220.jpg</a></td>
+<td>0/0/1</td>
+<td>G1</td>
+<td>—</td>
+<td>G1兼容候选score 0.133</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个特别值得先看的例子：</p>
+<ul>
+<li><strong>11 N20080128G173840：</strong> P1得分0.649但IoU仅0.399。适合讨论“是否定位到了对象但边界定义不同”，不要把高分等同框准确。</li>
+<li><strong>08 N20071126G234900：</strong> 已匹配卷曲目标之外，还有一个高分、孤立亮区域预测。适合审查亮度捷径；单帧观感不能代替对其物体身份的核实。</li>
+<li><strong>01 N20051222G060220：</strong> 正式输出为空，但已有IoU约0.810、得分约0.289的兼容候选。适合研究为什么位置正确而得分偏低。</li>
+</ul>
+<details><summary>展开原对照全部17图缩略页（图像沿用已审阅版本）</summary>
+
+<p><img src="assets/baseline_all_errors_page1.png" alt="原对照全部计分错误图，第1页"></p>
+
+<p><img src="assets/baseline_all_errors_page2.png" alt="原对照全部计分错误图，第2页"></p>
+
+<p><img src="assets/baseline_all_errors_page3.png" alt="原对照全部计分错误图，第3页"></p>
+
+</details>
+
+<h2 id="10-39">10. 最新四组全部39图逐图对照索引</h2>
+<p>单元格为<strong>TP / 计分FP / FN</strong>，不是图像级分类结果。加粗只表示该图在对应组存在FP或FN。四组计分错误并集29张；原对照17张，B01为18张，B10为24张，B11为20张。逐图网页可切换原标注、阈值前兼容候选和灰度，所有坐标来自既有OOF缓存。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>序号</th>
+<th>文件名/打开图片</th>
+<th>fold</th>
+<th>GT数</th>
+<th>B00</th>
+<th>B01</th>
+<th>B10</th>
+<th>B11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="comparison.html?image=bcbccbc99106cc9a">N20031228G060010.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="comparison.html?image=dda00edc283ca76b">N20041231G173900.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="comparison.html?image=3dc10bda569bfb0a">N20051115G062100.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>0/1/1</strong></td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="comparison.html?image=07c8a25ce971c00e">N20051222G060220.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="comparison.html?image=03e29de720f54d0d">N20051222G141740.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="comparison.html?image=db29edfc49954247">N20060303G040750.jpg</a></td>
+<td>1</td>
+<td>3</td>
+<td><strong>2/0/1</strong></td>
+<td><strong>2/0/1</strong></td>
+<td><strong>2/0/1</strong></td>
+<td><strong>2/0/1</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="comparison.html?image=9a1ca351821e10ae">N20061103G013500.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="comparison.html?image=436fc5031b1177ad">N20061103G025820.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="comparison.html?image=462470e8a764b78b">N20061216G071200.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="comparison.html?image=e26d2a771b3731f6">N20061217G062910.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="comparison.html?image=fc32cea58debe018">N20061223G045240.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="comparison.html?image=f65ed637107b8373">N20061224G054610.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="comparison.html?image=21efce1fd4c9baed">N20070122G043950.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="comparison.html?image=582a02db8b9f4660">N20070123G141150.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="comparison.html?image=42b5e8585f87c7a1">N20071115G005200.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="comparison.html?image=f8751b0d957e21af">N20071126G130140.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+<td><strong>1/2/0</strong></td>
+<td><strong>1/1/0</strong></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="comparison.html?image=354478a7905437c5">N20071126G234900.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/1/1</strong></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="comparison.html?image=c9ee4ffc2ff3379f">N20071221G080010.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="comparison.html?image=0cb4e8652391e324">N20080111G052920.jpg</a></td>
+<td>2</td>
+<td>2</td>
+<td>2/0/0</td>
+<td>2/0/0</td>
+<td><strong>1/0/1</strong></td>
+<td><strong>1/0/1</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="comparison.html?image=64cd590701111048">N20080111G054410.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="comparison.html?image=1c10d6c020ebb1d1">N20080120G055940.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="comparison.html?image=dc642ad1d692e4d3">N20080126G145840.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="comparison.html?image=e440a1b799ac6d64">N20080127G025810.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="comparison.html?image=1bd76e63bfb58481">N20080127G043930.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="comparison.html?image=7948bf096055770d">N20080128G164750.jpg</a></td>
+<td>0</td>
+<td>2</td>
+<td><strong>1/0/1</strong></td>
+<td><strong>1/0/1</strong></td>
+<td><strong>1/0/1</strong></td>
+<td><strong>0/0/2</strong></td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="comparison.html?image=5e26b4fab9ebbf22">N20080128G173840.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="comparison.html?image=0350131305d76fe4">N20080130G031740.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="comparison.html?image=dd53861ef17632c6">N20080229G023200.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>0/2/1</strong></td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="comparison.html?image=afc595360afa32ea">N20080304G010750.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="comparison.html?image=d0db3bbca1ca4a25">N20080304G034400.jpg</a></td>
+<td>1</td>
+<td>2</td>
+<td>2/0/0</td>
+<td>2/0/0</td>
+<td>2/0/0</td>
+<td>2/0/0</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="comparison.html?image=355e5150502613a8">N20080311G023700.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="comparison.html?image=7fa11977321309b4">N20081128G040700.jpg</a></td>
+<td>1</td>
+<td>1</td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="comparison.html?image=358de55cb0a2a6c6">N20081129G005320.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="comparison.html?image=921e9af604d57f77">N20091125G050710.jpg</a></td>
+<td>0</td>
+<td>2</td>
+<td><strong>0/1/2</strong></td>
+<td><strong>0/0/2</strong></td>
+<td><strong>0/0/2</strong></td>
+<td><strong>0/0/2</strong></td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="comparison.html?image=8c5be2b93cb25cea">N20091125G051800.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td><strong>1/1/0</strong></td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="comparison.html?image=5efc13c98c8f0ca6">N20091125G054530.jpg</a></td>
+<td>0</td>
+<td>1</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="comparison.html?image=b8721f06f70240f2">N20091126G064210.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/1/1</strong></td>
+<td><strong>0/1/1</strong></td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="comparison.html?image=6bc20ed63f759737">N20091126G064220.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td><strong>0/0/1</strong></td>
+<td>1/0/0</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="comparison.html?image=51271f1e2eabaebf">N20091126G065140.jpg</a></td>
+<td>2</td>
+<td>1</td>
+<td>1/0/0</td>
+<td><strong>1/1/0</strong></td>
+<td>1/0/0</td>
+<td>1/0/0</td>
+</tr>
+</tbody>
+</table></div>
+<p>下载：<a href="tables/all39_image_comparison.csv">39图逐组对照CSV</a> · <a href="tables/predictions_native.csv">全部逐预测框明细CSV</a> · <a href="tables/baseline17_review_checklist.csv">原对照17图审阅表CSV</a> · <a href="tables/missed_GT_diagnosis.csv">全部FN逐框诊断CSV</a>。</p>
+<h2 id="11-99">11. 为什么合成任务接近99%，真实却没有提升</h2>
+<h3 id="111">11.1 已有的直接证据</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>程序TP/FP/FN</th>
+<th>程序F1</th>
+<th>程序负图FP/image</th>
+<th>真实F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B00 原对照</td>
+<td>4/161/188</td>
+<td>2.24%</td>
+<td>0.2448</td>
+<td>74.42%</td>
+</tr>
+<tr>
+<td>B01 语义</td>
+<td>190/1/2</td>
+<td>99.22%</td>
+<td>0.0000</td>
+<td>74.42%</td>
+</tr>
+<tr>
+<td>B10 LCN</td>
+<td>2/60/190</td>
+<td>1.57%</td>
+<td>0.0469</td>
+<td>64.29%</td>
+</tr>
+<tr>
+<td>B11 联合</td>
+<td>191/1/1</td>
+<td>99.48%</td>
+<td>0.0000</td>
+<td>68.29%</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些程序计数来自32组固定生成参数，明暗两种视图并由三个折模型重复观察；每组统计有依赖。每组192个正GT与192个程序负视图的重复观察，不能称384个独立自然事件。程序纯负图的recall/F1为null，上表的F1是正负混合集合的检测F1。</p>
+<p>语义组能检出生成器定义的螺旋、压低生成器负类输出，说明新增监督在该程序分布上有效。但“程序分布有效”和“真实目标有效”是两件待连接的事情。B00在这套程序诊断上很低，也不能反向说明其真实模型只有2%能力。</p>
+<h3 id="112">11.2 目前最具体的几类缺口</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>因素</th>
+<th>已知事实</th>
+<th>解释力度与下一步证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正例定义窄</td>
+<td>当前程序正例是0.8–1.55圈、单调半径的Archimedean/log/elliptic螺旋；普通S曲线列为程序负例</td>
+<td>没有专门覆盖“S形中含局部回卷”的正例。是明确的覆盖缺口，不是所有真实S都负例的证据</td>
+</tr>
+<tr>
+<td>结构关系</td>
+<td>程序实例是已知路径；真实只有框，没有实例路径对应、连接或演化监督</td>
+<td>可能学到局部弯曲/纹理而没学好整体连接关系，须通过成对结构任务与真实审阅验证</td>
+</tr>
+<tr>
+<td>尺度</td>
+<td>45真实框中位面积占图1.04%；32固定程序诊断组正框中位面积14.15%</td>
+<td>中位尺度差显著，但这里是诊断组统计，不冒称全600训练组的完整分布，也未证明唯一主因</td>
+</tr>
+<tr>
+<td>外观/背景</td>
+<td>额外语义使用简单梯度噪声背景，没有真实背景合成</td>
+<td>极光细丝、多弧、饱和和成像纹理不充分，仍有域差异</td>
+</tr>
+<tr>
+<td>残余捷径</td>
+<td>同组正负前景面积和前/背景亮度分布相同，但路径长短不同、有效线宽可能不同</td>
+<td>排除部分亮度统计捷径，不代表所有捷径都被消除</td>
+</tr>
+<tr>
+<td>亮度处理</td>
+<td>当前LCN改变输入分布并可放大平坦噪声；真实表现下降</td>
+<td>不能继续宣称“亮度越一致越好”，应把弱结构保真和真实收益一起考察</td>
+</tr>
+<tr>
+<td>监督完整性</td>
+<td>39图只有45框，未完成全场专家穷举复核；训练把其他中心按背景处理</td>
+<td>若存在漏标可能产生监督冲突。当前不能凭模型预测自己补真值或据此重新算优分</td>
+</tr>
+<tr>
+<td>预算/表征</td>
+<td>DINO冻结，当前增量是短程适配，不是重新训练视觉基础模型</td>
+<td>迁移容量和优化相互影响仍待区分，不能先把无效结果归咎于样本数量不足</td>
+</tr>
+</tbody>
+</table></div>
+<p>尺度的直观换算：真实框中位宽高约为图的10.87%×9.88%，在448输入上约48.7×44.3像素；程序诊断组中位为39.06%×38.39%，在224图中约87.5×86像素。程序224与真实448的输入差异、以及目标相对尺度差异是两个相关但不同的问题。</p>
+<p>该尺度统计由45个真实框，以及同一fold0诊断缓存中去除明暗重复后的32个程序正框计算，原始摘要另附 <a href="tables/scale_descriptive.csv">CSV</a>。</p>
+<p>这些因素可以同时存在。当前实验没有把它们逐一隔离，报告将其列为<strong>有依据的候选解释</strong>，不写成已确定的因果排名。</p>
+<h2 id="12-s">12. S形、半口形、圆环：先把科学目标与字母轮廓分开</h2>
+<p>用户提出的关键观察是：部分预测更像两段曲线拼成的半口形，也有圆形亮部，而期待的S形卷曲没有充分被识别。这个观察值得转成可检验任务，但现在45个框并没有正式的S/半口/圆环类别。</p>
+<p>用户给出的具体半口实例是 <strong>N20080120G055940.jpg</strong>。原GT将其中心结构标为目标，四组计分如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>P1得分</th>
+<th>IoU</th>
+<th>计分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B00 原对照</td>
+<td>0.928227</td>
+<td>0.761137</td>
+<td>TP1 / FP0 / FN0</td>
+</tr>
+<tr>
+<td>B01 语义</td>
+<td>0.899992</td>
+<td>0.750200</td>
+<td>TP1 / FP0 / FN0</td>
+</tr>
+<tr>
+<td>B10 LCN</td>
+<td>0.611039</td>
+<td>0.787864</td>
+<td>TP1 / FP0 / FN0</td>
+</tr>
+<tr>
+<td>B11 联合</td>
+<td>0.599869</td>
+<td>0.878266</td>
+<td>TP1 / FP0 / FN0</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此这张图不是降低当前F1的案例。文献检索未发现这个文件的同事件专家判定；单帧观察可保留为卷曲候选，不能把模型高分或旧GT当作物理鉴定。Kataoka等讨论curls、folds与spirals及其演化；Li等说明curl形态具有尺度与形式差异；Keiling等记录弧波动、折叠到螺旋的动态过程。它们共同支持：<strong>不能用“必须像完整S”作为所有卷曲极光的统一判据</strong>。[1–3]</p>
+<p>对当前方案的修正是：保留该图及原标注，不自动把半口形全部加入负例；新增的难负例必须是生成关系已知、不具备目标卷曲联系的程序组合。圆环、亮斑、两弧靠近也应分别审查，不能仅凭外轮廓统一判负。用户“剩下符合S”的反馈保留为意见，不展开成其余38图/44框都已获专家S形确认。</p>
+<p>还需要先约定<strong>定位单元</strong>：一条跨越多个局部卷曲的S结构是一个目标，还是每个局部卷曲各一个框？不同答案会改变GT、训练目标和IoU含义，不能训练后才为了高分选择定义。</p>
+<h2 id="13">13. 下一轮建议：先补语义覆盖，再逐项检验迁移缺口</h2>
+<p><strong>状态：讨论草案，尚未实现、冻结或启动。</strong> 当前四组实验已结束，本报告不把草案算作正在训练的进度。以下内容吸收了半口实例的文献复核修正。</p>
+<h3 id="131">13.1 启动前先做三件事</h3>
+<ol>
+<li>在逐图对照页按“文件名＋P/G编号”审阅：确认目标、确认非目标、不确定；明确整条S还是局部卷曲。意见单独版本化，不覆盖旧45框。</li>
+<li>固定生成器的正负语义：增加含局部卷曲的S形、变形/不完整回卷；保留原螺旋；普通S波纹不因字母S自动转正；真实半口不因轮廓自动转负。</li>
+<li>在新根完成少量合成预览、框/可见性检查、full/micro一致、CUDA最小更新与完整恢复、数据/代码签名和存储核验，之后才能正式冻结训练。</li>
+</ol>
+<h3 id="132">13.2 两个递进处理，避免又同时改很多东西</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照/处理</th>
+<th>拟比较的问题</th>
+<th style="text-align: right;">新训练量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复用B00</td>
+<td>原448基线</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>复用B01</td>
+<td>原程序螺旋语义监督、同额外训练量</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>A：扩展正例覆盖</td>
+<td>增加约定的S形卷曲和变形卷曲是否减少遗漏</td>
+<td style="text-align: right;">3日期折×600步</td>
+</tr>
+<tr>
+<td>B：A＋结构难负例</td>
+<td>相近局部曲率下，程序连接/组合关系是否有额外帮助</td>
+<td style="text-align: right;">3日期折×600步</td>
+</tr>
+</tbody>
+</table></div>
+<p>拟合计6个新模型、3600正式步，仅seed26。真实448、旧aux224、语义224、样本顺序、损失权重0.25、模型结构、冻结编码器、推理一次整图和计分规则均保持。A/B在固定配额内替换家族，额外图数相同；不自动开第三处理、追加seed或搜索阈值。</p>
+<p>拟将B作为主要候选，A作为增量对照；相对B00和B01的旧45框F1至少增加0.02，FN与FP均不增加，并通过本地数值复核。此门槛只是草案，必须在新实验训练前正式锁定，不能事后改为“只看某类图提高”。</p>
+<p>本轮先保持合成输入和尺度设置，以区分语义覆盖作用；因此即使失败也不能排除尺度缺口。若未来要检验目标尺度、真实背景或解冻编码器，应各建一个有上限的独立对照，避免把多项改动揉成一次无法解释的搜索。</p>
+<h2 id="14">14. 论文该怎样使用这些结果</h2>
+<p>可以据实写：公开通用视觉特征、少量真实框的日期OOF适配、高分辨率带来的内部收益、多个增量任务的负结果，以及程序性能与真实迁移收益的分离。<strong>负结果不能删除</strong>，它们正好说明“合成图上学得好”不是充分条件。</p>
+<p>不能据目前结果写：首次提出合成到真实迁移、已证明物理涡量、已解决亮度shortcut、自然S/半口/圆环的必要充分定义、跨独立事件泛化、部署真实负图误报率、独立P2验收或保证一区发表。</p>
+<p>更有潜力的研究问题是：<strong>控制外观因素后，哪些连接与卷曲关系能够在少量真实标注下迁移，并能否通过明确干预和标签效率实验支持其作用？</strong> 这目前是候选贡献，不是已证明创新。需要补充等预算对照、标签数量曲线、专家定义、新日期/事件验证，以及残余捷径诊断；单靠再增加合成图数量或在39图上提高几个百分点不足以支撑强泛化结论。</p>
+<h2 id="15">15. 给你的逐图分析顺序与记录表</h2>
+<p>建议先看原对照17图，再在同图四版本间切换，最后看半口TP实例。每次尽量只判断一个问题：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>审阅字段</th>
+<th>推荐填写方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指向</td>
+<td>文件名＋G编号或P编号，必要时补原图坐标</td>
+</tr>
+<tr>
+<td>目标身份</td>
+<td>确认卷曲目标 / 确认非目标 / 不确定；注明依据</td>
+</tr>
+<tr>
+<td>结构</td>
+<td>局部回卷、跨段连接、普通波纹、环、亮斑等描述，不强制所有图已有类别</td>
+</tr>
+<tr>
+<td>定位范围</td>
+<td>整体结构或局部卷曲；框偏大、偏小、偏移、范围合理</td>
+</tr>
+<tr>
+<td>评分类型</td>
+<td>低分兼容候选 / IoU不够 / 无兼容raw top10 / 未匹配GT的额外框</td>
+</tr>
+<tr>
+<td>建议操作</td>
+<td>保留原GT、提出补充标注、提出变更；不直接覆盖旧GT</td>
+</tr>
+<tr>
+<td>置信与来源</td>
+<td>用户判断 / 专家确认 / 文献类比 / 暂不能确定</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如“11号图P1是同一目标，范围偏宽，保留为几何误差”与“08号图P1是非极光亮物，作为待确认难例”比只说“这幅图对/错”更有助于下一轮定义与监督。已附可填写的 <a href="tables/baseline17_review_checklist.csv">CSV审阅表</a>，保留所有原计分。</p>
+<h2 id="16">16. 复核、文件和可复现范围</h2>
+<p>当前实验已完成9个新模型、5400正式优化步、117新OOF＋39旧对照记录、1536程序诊断预测。进程正常退出，本地数值复核PASS：final严格完整重建与全state SHA、所有5400步样本/aux/语义/日期排除、第二实现解码匹配、有限值、null和签名事务均检查；实际像素仅重建每run第1/200/400/600步，共36个run-step。</p>
+<p>这属于<strong>同作者本地复核，不是独立P2</strong>。此前错误图库的17张对照图已实际读过彩色/灰度共34个病例视图；不能把这一记录说成四组全部79个错误面板都已被专家逐框审定。本报告的新对比图另存本次导出和实际读图记录。</p>
+<p>本次报告从既有缓存重新汇总计数和IoU系列，验证源SHA与39幅原图，导出可复核表格，不调用模型或优化器。源代码、参数、权重、原始图和标注没有改动。报告是受签的新增review扩展，不替换既有实验验收或复现清单。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>位置/标识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整报告</td>
+<td><a href="index.html">HTML</a> / <a href="涡旋极光定位阶段分析报告.md">Markdown</a></td>
+</tr>
+<tr>
+<td>逐图对照</td>
+<td><a href="comparison.html">39图×4组，156面板</a></td>
+</tr>
+<tr>
+<td>计分错误图库</td>
+<td><a href="../error_review_20261020/index.html">29图错误并集，默认原对照17图</a></td>
+</tr>
+<tr>
+<td>本报告源表</td>
+<td>tables目录内13份CSV；原图坐标、逐框分数、FN及版本全精度数据</td>
+</tr>
+<tr>
+<td>图表</td>
+<td>figures目录内3图×PNG/PDF/SVG及灰度PNG</td>
+</tr>
+<tr>
+<td>实验训练绑定SHA</td>
+<td><code>e33a8cd959b3d824cabfe8891b3d96f6aaa23d47093a15535069499f0f733e4c</code></td>
+</tr>
+<tr>
+<td>共同预训练源SHA</td>
+<td><code>79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a</code></td>
+</tr>
+<tr>
+<td>本地数值复核SHA</td>
+<td><code>3ef39772395fe24e8af9a43baeeb880967dd79db6786675369e1d72dbef6523d</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>完整报告输入与交付文件的SHA、软件版本、图表契约、导出检查见 <a href="report_manifest.json">report_manifest.json</a>、<a href="source_binding.json">source_binding.json</a>、<a href="figure_contract.json">figure_contract.json</a> 和 <a href="display_review.json">display_review.json</a>。CSV保留全精度；正文百分比通常四舍五入到两位。</p>
+<h2 id="_2">参考文献与来源边界</h2>
+<ol>
+<li>Kataoka R, et al. (2011). <em>Turbulent microstructures and formation of folds in auroral breakup arc</em>. JGR. <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010JA016334">DOI:10.1029/2010JA016334</a>。支持卷曲/折叠/螺旋的形态与演化讨论，不是本地图片的同事件鉴定。</li>
+<li>Li, et al. (2024). <em>Mesoscale Auroral Curls in Antarctica</em>. GRL. <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023GL107889">DOI:10.1029/2023GL107889</a>。支持curl形态及尺度差异；不把其观测事件移植为本图结论。</li>
+<li>Keiling A, et al. (2009). <em>THEMIS ground-space observations during the development of auroral spirals</em>. Annales Geophysicae, 27, 4317–4332. <a href="https://angeo.copernicus.org/articles/27/4317/2009/angeo-27-4317-2009.pdf">出版方PDF</a>。已读文本讨论演化，未声称本次取得其PDF图像并逐图鉴定本地样本。</li>
+</ol>
+<p>论文引用文献的角色与本地实验数值不同：文献用于约束定义和科学表述，本文所有F1、TP/FP/FN和逐图位置来自本地已绑定结果。</p></main></body></html>

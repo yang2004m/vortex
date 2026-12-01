@@ -1,0 +1,161 @@
+{
+  "date": "2026-10-23",
+  "authorization": "Latest user explicitly said 可以，，继续完成项目 after completed prior bounded trials. This is a new separately frozen comparison; old no-automatic-next-round remains unchanged in old roots.",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false,
+    "runtime_bias_normalization": "Two no-grad fixture forwards before frozen digest; only exact float16-to-float32 bias promotions allowed and proven equal values; subsequent full state stable.",
+    "frozen_guard": "canonical SHA for all frozen tensors, with exact fp16/fp32 numerical equivalence only on signed80 bias keys; also persist raw terminal digest before checks"
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "supervision": {
+    "kind": "answer-only causal language cross entropy",
+    "target": "all provided boxes, normalized 0..1000 rounded to nearest integer, sorted by x1,y1,x2,y2; im_end included",
+    "augmentation": "none; proposed box paste rejected by actual four-view visual QA before training",
+    "negative_data": "no new negatives; existing provided-box completeness assumption retained; added targets inherit original annotations under translation, not new real expert labels",
+    "loss_normalization": "mean answer-token CE per image +0.25 times class-balanced boundary-token CE per image; then mean four images"
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "training": {
+    "seed": 26,
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "updates_each": 60,
+    "total_formal_updates": 180,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "schedule": "fixed constant lr",
+    "amp": "float16 GradScaler initial128",
+    "gradient_checkpointing": "non-reentrant",
+    "final_step": 60,
+    "checkpoints": [
+      20,
+      40,
+      60
+    ],
+    "weight_selection": "final60 only, no heldout score selection",
+    "sample_order": "seed26+100*fold; consecutive deterministic shuffled epochs of fold train records"
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; one-to-one global highest IoU greedy; counts pooled over all39 before F1",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "eval": {
+    "new_oof_predictions": 39,
+    "images_each_arm": 39,
+    "primary_iou": 0.5,
+    "supplementary_iou": [
+      0.3,
+      0.7
+    ],
+    "fixed_candidate": "boundary_only; no candidate selection",
+    "all_three_final60_locked_before_any_eval": true
+  },
+  "preflight": {
+    "artificial_only_optimizer_updates_max": 3,
+    "real_preflight_updates": 0,
+    "full_disk_restore_next_step_exact_required": true,
+    "all39_original_CPU_inputs_and_boundary_tokens_checked": true,
+    "not_independent_P1": true
+  },
+  "budget": {
+    "formal_optimizer_updates_max": 180,
+    "artificial_preflight_updates_max": 3,
+    "new_disk_GiB": 3,
+    "free_disk_floor_GiB": 20,
+    "formal_wall_seconds_max": 7200,
+    "generation_call_limit": 39,
+    "no_search": true,
+    "no_automatic_additional_trial": true,
+    "no_replay_without_new_budget": true
+  },
+  "limitations": [
+    "39historical images/45provided boxes/28date groups repeatedly developed, not fresh blind/event validation",
+    "single seed26 and common pretrained source; no new expert negative-only evaluation",
+    "box-region paste carries background and seams; not segmentation-mask copy-paste, not physical aurora simulation or new natural observations",
+    "boundary auxiliary term is supervised token reweighting, not new set matching or a demonstrated novel algorithm",
+    "this does not implement Visual-RFT/GRPO; no reward sampling",
+    "no pretrained vision/merger update, only original language q/v LoRA",
+    "360 candidate box-paste images were generated only in CPU preflight metadata, rejected before optimization; only four QA views actually opened, not eight accepted"
+  ],
+  "experiment": "continuation_boundary_training_on_original_real_images_only",
+  "reference_root": "D:\\classification\\大模型少样本定位后训练_20261023",
+  "reference_initial_adapter_sha256": "8f1ec5bfed703d6ee4f3130701fd2b196f92b743939120b0e6cdc76f56ff064d",
+  "arms": [
+    "boundary_only"
+  ],
+  "treatment": {
+    "boundary_lambda": 0.25,
+    "boundary_definition": "for each inner bbox close bracket, supervise token containing the NEXT character: comma=continue or outer]=stop; strict fast-tokenizer offset match to actual answer tokens",
+    "class_balance": "fixed per arm/fold signed full240-image plan; continue coefficient0.5*240/total_continue_events, stop0.5, no heldout data",
+    "inference": "one whole448 image, same prompt, no count supplied, no second pass"
+  },
+  "pre_training_revision": {
+    "reason": "actual visual QA rejected rectangular seams, not selected by model scores",
+    "original_proposed_limit": 360,
+    "current_actual_limit": 180,
+    "old_protocol_preserved": "D:\\classification\\多目标完整输出对照_20261023\\review\\rejected_boxpaste_v1\\protocol.json",
+    "new_real_optimizer_steps_so_far": 0
+  },
+  "mechanism": {
+    "teacher_forced_forward_limit": 78,
+    "models": "original uniform3finals vs new3finals",
+    "GT_answer_input": "offline diagnostic only after real39 inference complete; never passed to generate",
+    "metrics": "true boundary-token NLL for six continue events and39stop events per arm; teacher-forced confidence is not free-generation recall",
+    "no_selection_or_new_optimizer_updates": true
+  }
+}

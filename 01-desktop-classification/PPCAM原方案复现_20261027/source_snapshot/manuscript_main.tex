@@ -1,0 +1,590 @@
+%%
+%% PPCAM: Patch-Pattern Coupled Attention Map for Weakly-Supervised
+%% Location of Aurora Vortex Structures
+%%
+%% Converted from PPCAM_1.06.docx to Elsevier elsarticle format
+%% Formula numbers (1)-(10) then (13)-(17) reflect the source document.
+%%
+
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Elsevier template packages
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{placeins}
+%% For the \times symbol in tables
+\usepackage{textcomp}
+
+\journal{}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title
+\title{Patch-Pattern Coupled Attention Map for Weakly-Supervised Localization of Aurora Vortex Structures}
+
+%% Authors
+\author[1]{Qian Wang\corref{cor1}}
+\ead{wqabby@xupt.edu.cn}
+
+\author[1]{Zhuoqiang Yang}
+\ead{*********@stu.xupt.edu.cn}
+
+\author[1]{Zhenpei Liu}
+\ead{230121151@stu.xupt.edu.cn}
+
+\author[1]{Haonan Fang}
+\ead{fanglolo@stu.xupt.edu.cn}
+
+\cortext[cor1]{Corresponding author: Qian Wang.}
+
+%% Affiliation
+\affiliation[1]{organization={School of Communication and Information Engineering, Xi'an University of Posts \& Telecommunications},
+            addressline={},
+            city={Xi'an},
+            postcode={710121},
+            state={Shaanxi},
+            country={China}}
+
+%% Abstract
+\begin{abstract}
+Auroral vortex structures are dynamic and localized phenomena shaped by large-scale arc emissions in all-sky imagery, making them challenging to localize under weak supervision.
+To address this, we propose the Patch-Pattern Coupled Attention Map (PPCAM) framework for weakly supervised localization of auroral vortex structures, requiring only image-level labels.
+Our method introduces a Transformer-based feature extractor with alternating spatial and channel-wise attention, enabling joint modeling of local patch and global pattern dependencies, both of which are critical for distinguishing vortex patterns shaped by sky-wide arcs.
+Furthermore, we design a Pattern-Selective Attention Module (PSAM) that fuses pattern-level context into spatial attention computation, enhancing the semantic consistency of attention across regions.
+Extensive evaluations demonstrate that PPCAM effectively localizes auroral vortices, outperforming existing methods in capturing both the fine-grained structural details of vortex regions and the large-scale contextual patterns that drive their formation.
+\end{abstract}
+
+%% Keywords
+\begin{keyword}
+Aurora vortex structures \sep patch-pattern coupled attention map \sep weakly supervised object localization \sep Transformer
+\end{keyword}
+
+\end{frontmatter}
+
+%% ================================================================
+%% 1. Introduction
+%% ================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+Aurora is one of the most visually striking phenomena in near-Earth space, originating from interactions between high-energy charged particles and atmospheric constituents in the polar ionosphere.
+These interactions are governed by complex coupling processes among the solar wind, magnetosphere, and ionosphere, and are closely tied to the dynamics of space weather
+\cite{enengl2023ionospheric,frey2019dayside,qian2023physical}.
+Ground-based all-sky imagers provide continuous wide-field observations of auroral morphology and generate large image archives for the analysis of local auroral structures
+\cite{wang2023automatic}.
+Among the diverse auroral forms, auroral vortex structures have attracted increasing attention because of their dynamic morphology, short lifetimes, and potential connections to plasma instabilities and energy transport within the magnetosphere--ionosphere system
+\cite{dahlgren2008morphology,streltsov2004multiscale}.
+In all-sky images, auroral vortices usually appear as small, locally twisted structures embedded within broader auroral arcs.
+This multiscale appearance poses particular challenges for spatial localization because vortex regions are often subtle, short-lived, and affected by surrounding auroral activity and other curved structures.
+Their diffuse boundaries also make precise pixel-level or bounding-box annotation labor-intensive and prone to omission.
+When vortex structures are missed during annotation, the corresponding target regions may be incorrectly treated as background, introducing inaccurate supervision into fully supervised localization models.
+
+To reduce the dependence on costly spatial annotations, recent studies have explored weakly supervised learning for auroral image analysis.
+In particular, auroral vortex classification based only on image-level labels has shown that learning-based models can recognize global structural patterns associated with vortex-containing images
+\cite{han2023few}.
+However, an image-level classifier is optimized to determine whether a vortex-related pattern is present in the image, rather than to identify its precise spatial region.
+Classification results alone therefore cannot directly support localized morphological analysis.
+A common alternative is to derive pseudo-labels from class activation maps (CAMs)
+\cite{zhou2016learning},
+as adopted in previous auroral vortex studies
+\cite{wang2024weakly},
+and then use the estimated regions as additional supervision for localization.
+Because CAMs reflect the discriminative evidence required for image classification, they do not necessarily represent the complete spatial extent of a target.
+In all-sky auroral images, conventional CAMs may respond to broad portions of an auroral arc or other high-intensity regions, producing coarse or semantically ambiguous pseudo-labels that extend beyond the actual vortex structure
+\cite{zhu2023background,chen2025clip}.
+Temporal consistency filtering can suppress some unstable responses by retaining activations that persist across adjacent frames
+\cite{wang2024weakly}.
+However, auroral vortices are transient and may undergo rapid morphological changes.
+Consequently, strict temporal consistency may also remove valid vortex responses that appear only briefly or shift substantially between successive images.
+
+These limitations motivate a localization framework that uses only image-level supervision, avoids additional dependence on CAM-derived pseudo-label training, and jointly models fine-grained local structures and global arc-scale pattern dependencies.
+Such joint modeling is particularly important for auroral vortex localization because a vortex usually occupies a relatively small spatial region while being embedded within a much larger auroral arc.
+Local patch information is required to describe curvature, edge variation, and brightness changes, whereas broader pattern information is needed to distinguish vortex structures from surrounding auroral emissions with similar local appearances.
+
+To address these challenges, we propose the Patch-Pattern Coupled Attention Map (PPCAM), a Transformer-based framework for weakly supervised localization of auroral vortex structures.
+PPCAM contains a Patch-Pattern Transformer, a Pattern-Selective Attention Module (PSAM), and a coupling mechanism between the Pattern-Selective Attention map (PSA map) and the Semantic-Aware Feature map (SAF map).
+The Patch-Pattern Transformer alternates spatial and channel-wise self-attention to model patch-level spatial dependencies and pattern-level feature relationships.
+Spatial self-attention captures interactions among patch tokens, whereas channel-wise self-attention models correlations among feature patterns across the patch set.
+After classification training, PSAM uses the learned pattern relationships to modulate the spatial query and key representations and recomputes pattern-selective spatial attention.
+The resulting PSA map is then coupled element-wise with the class-specific SAF map to generate the final vortex localization response.
+
+The main contributions of this work are summarized as follows:
+
+\begin{enumerate}
+    \item
+    We propose the Patch-Pattern Coupled Attention Map (PPCAM) for weakly supervised localization of auroral vortex structures.
+    PPCAM derives vortex localization responses using only image-level labels during classification training, reducing the dependence on costly and potentially incomplete spatial annotations.
+
+    \item
+    We design a Patch-Pattern Transformer that alternates spatial and channel-wise self-attention to jointly model local patch-level structures and global pattern-level relationships.
+    The class token participates in spatial attention to aggregate image-level information but is separated before channel-wise attention, allowing channel-wise pattern modeling to operate only on patch tokens.
+
+    \item
+    We propose a Pattern-Selective Attention Module (PSAM) that uses learned channel-wise pattern relationships to modulate and recompute spatial attention from the trained model.
+    The resulting PSA map is coupled with the class-specific SAF map, combining pattern-selective spatial information with category-discriminative semantic information for auroral vortex localization.
+\end{enumerate}
+
+%% ================================================================
+%% 2. Related Work
+%% ================================================================
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Aurora Image Analysis}
+\label{subsec:aurora_analysis}
+
+Automated analysis of all-sky auroral images has been widely used to reduce the manual effort required to examine long-term observation archives.
+Existing studies have addressed whole-image classification, image retrieval, and auroral event recognition, allowing large numbers of images to be organized according to their dominant morphological characteristics
+\cite{wang2023automatic}.
+Recent learning-based methods have further investigated the classification of specific auroral forms, including auroral vortex structures, using image-level observations together with visual or space-physics information
+\cite{han2023few}.
+Although whole-image classification is useful for identifying whether a particular auroral form occurs in an image, it describes the auroral scene mainly through global features.
+Consequently, small-scale structures embedded within broader auroral emissions may receive insufficient attention, particularly when several morphological patterns coexist in the same all-sky image
+\cite{wang2023automatic}.
+This limitation has motivated increasing interest in the automatic analysis of local auroral structures rather than treating the entire auroral field as a single visual entity.
+
+Fine-scale auroral analysis has increasingly focused on local structures whose spatial characteristics cannot be adequately represented by a single image-level category.
+Observational studies have examined the morphology and dynamics of fine-scale auroral emissions, indicating that local structural changes provide information beyond the dominant appearance of the overall auroral scene
+\cite{dahlgren2008morphology}.
+Learning-based methods have also been developed to identify local auroral forms, such as fold structures, directly from all-sky images
+\cite{wang2023automatic}.
+Compared with whole-image classification, however, local-structure analysis requires the model to determine where a target pattern occurs, and obtaining precise spatial annotations for transient auroral structures is substantially more demanding than assigning image-level labels.
+To reduce this annotation requirement, weakly supervised auroral vortex localization has been investigated using CAM-derived pseudo-labels and temporal information from adjacent observations
+\cite{wang2024weakly}.
+This approach provides a practical connection between image-level recognition and spatial localization, but the resulting localization supervision remains dependent on the quality and completeness of the initial CAM responses.
+PPCAM instead derives the localization response from the spatial and pattern-level relationships learned by an image-level classifier, without introducing an additional pseudo-label-based localization training stage.
+
+Taken together, auroral image analysis has gradually progressed from whole-scene recognition toward the identification and localization of local morphological structures.
+However, a practical gap remains between the available supervision and the required output.
+Image-level labels are comparatively easy to obtain but do not directly provide spatial information, whereas precise spatial annotations are more costly and may be incomplete for transient auroral structures.
+CAM-based weakly supervised approaches provide an intermediate solution by extracting localization cues from image classifiers
+\cite{zhou2016learning,wang2024weakly}.
+Nevertheless, their localization quality is closely related to the completeness and semantic reliability of the underlying activation maps.
+These considerations motivate a closer examination of weakly supervised object localization methods and their applicability to auroral vortex structures.
+
+\subsection{Weakly Supervised Object Localization}
+\label{subsec:wsol}
+
+Weakly supervised object localization aims to identify the spatial regions of target objects while using only image-level category labels during classifier training.
+Class activation mapping (CAM) established a widely used framework by combining convolutional feature maps with the weights of a global-average-pooling classifier to generate class-specific localization responses
+\cite{zhou2016learning}.
+However, the image classification objective can often be satisfied by identifying only the most discriminative part of an object.
+As a result, CAM responses may cover only a limited portion of the target or extend to surrounding regions that are strongly correlated with the predicted category.
+Subsequent methods have attempted to recover more complete object regions by modifying the classification process.
+For example, the Attention-based Dropout Layer suppresses highly activated regions during training and encourages the classifier to discover complementary evidence
+\cite{choe2019attention},
+whereas the Spatially Attentive Output Layer preserves spatial information in the classification output to improve the correspondence between recognition and localization
+\cite{kim2020spatially}.
+Although these approaches can expand the activated regions, the resulting localization maps are still derived primarily from discriminative classification evidence.
+
+Another line of WSOL research focuses on reducing the confusion between foreground objects and background regions.
+The Background-Aware Classification Activation Map (B-CAM) explicitly learns object and background localization scores from image-level labels, allowing background responses to be suppressed while preserving class-related object regions
+\cite{zhu2023background}.
+This strategy improves the distinction between target and non-target areas, but foreground--background separation is particularly difficult in all-sky auroral images.
+An auroral vortex is not an isolated object with a clearly different appearance from its surroundings; instead, it is often a local deformation embedded within an auroral arc that shares similar intensity, texture, and emission characteristics.
+Consequently, regions belonging to the surrounding arc may contain strong category-related responses even when they do not form a vortex.
+Background suppression alone therefore cannot fully describe the relationship between local vortex evidence and the larger auroral pattern.
+For this task, localization requires not only category-discriminative features but also a representation that associates local patch structures with pattern-level dependencies across the auroral image.
+
+\subsection{Transformer-Based Weakly Supervised Localization}
+\label{subsec:transformer_wsol}
+
+Vision Transformers provide a useful architecture for weakly supervised localization because self-attention can model long-range dependencies among image patches.
+Compared with convolutional features constructed mainly through local receptive fields, token interactions allow spatial information to be exchanged across distant image regions.
+TS-CAM applies this property to WSOL by combining a Transformer attention map with category-specific Semantic-Aware Feature maps generated from patch-token representations
+\cite{gao2021ts}.
+The attention map provides spatial dependency information without directly distinguishing object categories, whereas the semantic feature maps associate individual patch regions with the target class.
+Their element-wise coupling produces a class-specific localization response that integrates spatial attention with category semantics.
+This attention--semantic coupling provides an important basis for Transformer-based WSOL and is also closely related to the construction of the SAF map adopted in PPCAM.
+
+Subsequent Transformer-based WSOL methods have further considered the category ambiguity of attention maps.
+CATR observes that category-agnostic attention may produce confused or noisy localization responses when multiple object-related patterns are present.
+It therefore learns category-aware representations and generates category-aware attention maps through category-guided stimulation and object-region constraints
+\cite{chen2023category}.
+These methods improve the association between Transformer attention and target categories, but their localization mechanisms remain primarily focused on spatial token interactions, semantic feature assignment, or category-aware attention allocation.
+For auroral vortex localization, however, spatial attention alone may not fully describe the relationship between a small twisted structure and similar arc patterns distributed across the surrounding auroral image.
+PPCAM addresses this issue by alternating spatial and channel-wise self-attention in the feature extractor.
+The channel-wise attention captures pattern-level relationships across the patch representations, and PSAM uses these learned relationships to modulate the spatial query and key representations before recomputing the localization attention.
+The resulting PSA map is then combined with the class-specific SAF map so that pattern-selected spatial evidence is associated with the vortex category.
+Therefore, PPCAM differs from existing Transformer-based WSOL methods not only in coupling attention with semantic features, but also in reconstructing spatial attention according to learned pattern-level relationships.
+
+\section{Method}
+\label{sec:method}
+
+Auroral vortex structures often exhibit complex, arc-shaped patterns that evolve dynamically across time and space.
+These structures are typically embedded within broader auroral forms, making them difficult to localize based solely on local features.
+Unlike prior weakly supervised localization (WSOL) \cite{choe2019attention,kim2020spatially} methods that primarily rely on spatial attention to capture short-range or local dependencies, our proposed Patch-Pattern Coupled Attention Map (PPCAM) for weakly-supervised location of auroral vortex structures introduces channel-wise self-attention to explicitly model pattern-level (i.e., global and position-invariant) dependencies, which are particularly critical for auroral vortex localization.
+
+To this end, we construct a Patch-Pattern Transformer, where each attention block alternates between spatial attention and channel-wise attention.
+This design allows the model to jointly capture: fine-grained spatial dependencies via spatial attention (patch-token level), and high-level pattern correlations via channel attention (pattern-token level).
+The design enables the network to discern vortex structures that arise from recurring arc-shaped auroral patterns regardless of absolute position.
+
+\subsection{Overview of the Framework}
+\label{sec:overview}
+
+The overall architecture of our proposed PPCAM framework is summarized in Fig.~\ref{fig:ppcam_overview}, which outlines its key components: a Patch-Pattern Transformer with alternating spatial and channel-wise attention, a Pattern-Selective Attention Module (PSAM), and a final localization mechanism.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth,pagebox=cropbox]{figures/main/fig01_ppcam_overview.pdf}
+\caption{Overview of the proposed Patch-Pattern Coupled Attention Map (PPCAM) for the weakly-supervised location of auroral vortex structures.
+The network alternately applies spatial and channel-wise self-attention to jointly capture local spatial details and global pattern-level dependencies.
+The resulting Pattern-Selective Attention maps (PSA map) are combined with Semantic-Aware Feature maps (SAF map) to generate the final Patch-Pattern Coupled Attention, enabling effective weakly supervised localization of auroral vortex structure.}
+\label{fig:ppcam_overview}
+\end{figure}
+
+Let the output of the attention encoder be a set of tokens $\mathbf{Z} = \allowbreak\{\mathbf{z}_0,\allowbreak \mathbf{z}_1,\allowbreak \ldots,\allowbreak \mathbf{z}_N\}\allowbreak \in \mathbb{R}^{(1+N)\times D}$, where $\mathbf{Z}$ is the frozen representation extracted from a trained model and $\mathbf{z}_0$ is the class token and $\mathbf{z}_1, \ldots, \mathbf{z}_N$ are patch tokens, and $D$ is the embedding dimension.
+Following TS-CAM \cite{gao2021ts}, we compute the Semantic-Aware Feature maps (SAF maps) as:
+%
+\begin{equation}
+\mathbf{M}_{\text{SAF}}
+= \operatorname{Conv}_{3\times3}\!\left(
+\operatorname{reshape}\!\left(
+[\mathbf{z}_0, \mathbf{z}_1, \ldots, \mathbf{z}_N]
+\right)
+\right),
+\qquad
+\mathbf{M}_{\text{SAF}} \in \mathbb{R}^{H'\times W'\times C}
+\label{eq:saf_map}
+\end{equation}
+%
+where the reshape operation converts the sequence into 2D spatial layout, and the $3 \times 3$ convolution maps the token embedding dimension $D$ into the number of target categories $C$ (e.g., two classes for vortex vs.\ non-vortex).
+
+Next, we generate the Pattern-Selective Attention map (PSA map) $\mathbf{M}_{\text{PSA}}$ from our proposed PSAM, which incorporates channel-wise attention to modulate the spatial attention calculation.
+To form the final PPCAM, we perform an element-wise multiplication between the SAF map and the PSA map:
+%
+\begin{equation}
+\mathbf{M}_{\text{PPCAM}}
+= \mathbf{M}_{\text{SAF}} \odot
+\mathbf{M}_{\text{PSA}}\bigl[:, :, \mathrm{unsqueeze}\bigr]
+\label{eq:ppcam}
+\end{equation}
+
+Finally, for each class $c \in \{1, \ldots, C\}$, we apply Global Average Pooling (GAP) to estimate the class activation weights $\delta_c$, and reconstruct the class-specific attention maps by:
+%
+\begin{equation}
+\mathbf{A}_c = \alpha_c \cdot \mathbf{M}_{\text{PPCAM}}^c
+\label{eq:class_activation}
+\end{equation}
+
+The final vortex localization map is derived by applying thresholding to identify the most relevant spatial regions.
+
+\subsection{Patch-Pattern Transformer}
+\label{sec:patch_pattern}
+
+To effectively model the characteristics of auroral vortex structures, we design a Transformer-based backbone that alternately applies spatial and channel-wise self-attention, referred to as the Patch-Pattern Transformer (see Fig.~\ref{fig:patch_pattern_transformer}).
+Spatial attention captures patch-dependent features, such as local curvature and brightness variations of auroral arcs, while channel-wise attention models global pattern-level dependencies, which are crucial for identifying vortex structures composed of recurring arc patterns.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth,pagebox=cropbox]{figures/main/fig02_patch_pattern_transformer.pdf}
+\caption{Overview of the Patch-Pattern Transformer architecture.
+Each Transformer layer alternates between spatial and channel-wise self-attention modules.
+Class tokens are extracted before channel-wise attention and re-inserted afterward.}
+\label{fig:patch_pattern_transformer}
+\end{figure}
+
+We denote the layer-wise evolving token embeddings during training as $\mathbf{Z}^{(l)}$, where $l$ indicates the Transformer layer index.
+These features are learned and updated during training:
+%
+\begin{equation}
+\mathbf{Z}^{(l)}
+= [\mathbf{z}_0^{(l)}, \mathbf{z}_1^{(l)}, \ldots, \mathbf{z}_N^{(l)}]
+\in \mathbb{R}^{(1+N)\times D}
+\label{eq:token_embeddings}
+\end{equation}
+%
+where $\mathbf{z}_0^{(l)} \in \mathbb{R}^{1\times D}$ is the class token and $\mathbf{z}_1^{(l)}, \ldots, \mathbf{z}_N^{(l)}$ are the patch tokens.
+$N$ is the number of patches, and $D$ is the embedding dimension.
+We first apply spatial self-attention, where the class token is involved in the attention computation..
+This allows the class token to aggregate spatial context:
+%
+\begin{equation}
+\tilde{\mathbf{Z}}^{(l)}
+= \operatorname{MSA}_{\text{spatial}}\!\left(
+\operatorname{LN}\!\left(\mathbf{Z}^{(l)}\right)
+\right)
+\label{eq:spatial_attention}
+\end{equation}
+%
+where $\text{MSA}_{\text{spatial}}$ denotes multi-head spatial self-attention.
+Before applying channel-wise self-attention, we split $\tilde{\mathbf{Z}}^{(l)}$ to separate the class token from the patch tokens
+%
+\begin{equation}
+\tilde{\mathbf{Z}}^{(l)}
+= [\tilde{\mathbf{z}}_0^{(l)}, \mathbf{X}^{(l)}]
+\in \mathbb{R}^{(1+N)\times D}
+\label{eq:split_tokens}
+\end{equation}
+%
+where $\tilde{\mathbf{z}}_0^{(l)}$ is the class token and $\mathbf{X}^{(l)} = [\tilde{\mathbf{z}}_1^{(l)}, \ldots, \tilde{\mathbf{z}}_N^{(l)}] \in \mathbb{R}^{N\times D}$ are the patch tokens.
+This separation allows the channel-wise self-attention to operate only on patch tokens:
+%
+\begin{equation}
+\tilde{\mathbf{X}}^{(l)}
+= \operatorname{MSA}_{\text{channel}}\!\left(\mathbf{X}^{(l)}\right)
+\label{eq:channel_attention}
+\end{equation}
+%
+where $\text{MSA}_{\text{channel}}$ denotes multi-head channel self-attention.
+Re-combine the class token with updated patch tokens:
+%
+\begin{equation}
+\mathbf{Y}^{(l)}
+= [\tilde{\mathbf{z}}_0^{(l)}, \tilde{\mathbf{X}}^{(l)}]
+\in \mathbb{R}^{(1+N)\times D}
+\label{eq:recombine}
+\end{equation}
+
+Finally, pass through a residual connection and FFN block (with LayerNorm and MLP layer):
+%
+\begin{equation}
+\mathbf{Z}^{(l+1)}
+= \operatorname{FFN}\!\left(\mathbf{Y}^{(l)} + \mathbf{Z}^{(l)}\right)
+\label{eq:ffn}
+\end{equation}
+
+This alternating mechanism, combined with the careful handling of the class token, lays the foundation for our proposed PSAM introduced in the next section.
+
+\subsection{Pattern-Selective Attention Module}
+\label{sec:psam}
+
+We design a Pattern-Selective Attention Module (PSAM) to leverage both spatial and pattern-level cues from a trained model.
+As illustrated in Fig.~\ref{fig:ppcam_overview}, PSAM is computed on the trained Patch-Pattern Transformer model and operates over all Transformer layers to extract attention signals indicative of auroral vortex structures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth,pagebox=cropbox]{figures/main/fig03_psam_architecture.pdf}
+\caption{The architecture of the Pattern-Selective Attention Module (PSAM).}
+\label{fig:psam_architecture}
+\end{figure}
+
+In each layer, as illustrated in Fig.~\ref{fig:psam_architecture}, after computing spatial self-attention, we extract the query and key matrices for the spatial attention $\mathbf{Q}_s^{(l)},\allowbreak \mathbf{K}_s^{(l)}\allowbreak \in \mathbb{R}^{(1+N)\times d}$, where $N$ is the number of patches, and $d$ is the embedding dimension for computing attention.
+
+We also obtain the attention map $\mathbf{A}_c^{(l)} \in \mathbb{R}^{d\times d}$ from channel-wise self-attention, which captures pattern-level (position-invariant) dependencies.
+
+We construct the pattern-selective query and key by element-wise multiplication between $\mathbf{A}_c^{(l)}$ and the spatial $\mathbf{Q}_s^{(l)}$ and $\mathbf{K}_s^{(l)}$:
+%
+\begin{equation}
+\mathbf{Q}_{\text{PS}}^{(l)}
+= \mathbf{Q}_s^{(l)}\mathbf{A}_c^{(l)}, \qquad
+\mathbf{K}_{\text{PS}}^{(l)}
+= \mathbf{A}_c^{(l)}\bigl(\mathbf{K}_s^{(l)}\bigr)^T
+\label{eq:pattern_selective_qk}
+\end{equation}
+
+This mechanism allows the model to selectively emphasize certain spatial queries and keys based on learned pattern dependencies.
+The new attention map is then computed as:
+%
+\begin{equation}
+\mathbf{A}_{\text{PS}}^{(l)}
+=
+\operatorname{Softmax}\!\left(
+\frac{
+\mathbf{Q}_{\text{PS}}^{(l)}
+\cdot
+\bigl(\mathbf{K}_{\text{PS}}^{(l)}\bigr)^T
+}{
+\sqrt{d}
+}
+\right)
+\label{eq:psa_attention}
+\end{equation}
+
+We extract the first row of $\mathbf{A}_{\text{PS}}^{(l)}$, corresponding to the class token, which reflects the attention from the class token to each patch.
+This is reshaped into the original spatial layout to form the PSA map at layer $l$, $\mathbf{M}_{\text{PSA}}^{(l)} \in \mathbb{R}^{H\times W}$.
+To aggregate multi-level cues, we sum the PSA map from all Transformer layers:
+%
+\begin{equation}
+\mathbf{M}_{\text{PSA}} = \sum_{l=1}^{L} \mathbf{M}_{\text{PSA}}^{(l)}
+\label{eq:aggregate_psa}
+\end{equation}
+
+The final PPCAM is obtained by element-wise multiplication between this pattern-selective map $\mathbf{M}_{\text{PSA}}$ and the semantic-aware feature map $\mathbf{M}_{\text{SAF}}$.
+
+%% ================================================================
+%% 3. Experiments
+%% ================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate the proposed PPCAM from both image classification and auroral vortex structure localization perspectives. First, PPCAM is compared with representative weakly supervised object localization methods to evaluate its overall classification and localization performance. Ablation experiments are then conducted to examine the effect of PSAM on localization and to further compare the localization results obtained from the PSA map, the SAF map, and their coupled response. Through these experiments, PPCAM is evaluated from three complementary aspects: overall performance, module contribution, and localization map construction.
+
+For the experimental configuration, PPCAM is constructed using a DeiT-S-based Transformer backbone. The input auroral images are resized to $440 \times 440$, and the patch size is set to 22. The Transformer encoder consists of eight Transformer layers, with an embedding dimension of 512 and eight attention heads in each layer. The model is optimized using AdamW for 100 epochs with an initial learning rate of $1\times10^{-4}$. Random horizontal flipping and color jittering are applied during training for data augmentation, and a class-weighted cross-entropy loss is adopted to alleviate class imbalance. All experiments are conducted on an NVIDIA RTX 4090 GPU using PyTorch 1.9.1.
+
+\subsection{Datasets and Evaluation Metrics}
+\label{sec:datasets}
+
+The auroral images used in this study were acquired by an all-sky imager at YRS (78.92$^{\circ}$N, 11.93$^{\circ}$E; geomagnetic latitude 76.24$^{\circ}$) in Ny-{\AA}lesund, Svalbard. The dataset consists of 557.7~nm all-sky auroral images collected between 2003 and 2009. Among these images, 5475 images are used for model training and 603 images are used for validation. In addition, a set of 150 auroral images with spatial annotations is used as the localization evaluation set to assess the localization performance for auroral vortex structures.
+
+Both image classification and object localization results are reported. Classification performance is evaluated using classification accuracy (Acc). For localization evaluation, the generated class-specific localization map is first normalized using min--max normalization. A fixed threshold of $t=0.2$ is then applied to convert the continuous response into binary regions. Connected-component analysis is subsequently performed to identify individual response regions, and a tight enclosing rectangle is generated for each component as the predicted bounding box.
+
+A predicted bounding box is considered correctly localized when its intersection over union (IoU) with a ground-truth vortex annotation exceeds 0.5 according to the adopted matching protocol. For images containing multiple vortex structures, the individual vortex instances are considered during localization evaluation. Unmatched predicted boxes are counted as false positives (FP), whereas ground-truth boxes without matched predictions are counted as false negatives (FN). Based on the resulting numbers of true positives (TP), false positives (FP), and false negatives (FN), localization precision ($P_{\text{Loc}}$), localization recall ($R_{\text{Loc}}$), and F1-score are calculated as follows:
+
+\begin{equation}
+P_{\text{Loc}} = \frac{TP}{TP + FP},
+\label{eq:precision}
+\end{equation}
+
+\begin{equation}
+R_{\text{Loc}} = \frac{TP}{TP + FN},
+\label{eq:recall}
+\end{equation}
+
+\begin{equation}
+F1 = \frac{2 P_{\text{Loc}} R_{\text{Loc}}}
+{P_{\text{Loc}} + R_{\text{Loc}}},
+\label{eq:f1}
+\end{equation}
+
+\subsection{Performance Comparison in Aurora Vortex Structure Localization}
+\label{sec:performance}
+
+To evaluate the overall performance of PPCAM for auroral vortex structure localization, we compare it with four representative weakly supervised object localization methods, including CAM \cite{zhou2016learning}, B-CAM \cite{zhu2023background}, TS-CAM \cite{gao2021ts}, and CATR \cite{chen2023category}. These methods represent different strategies for weakly supervised localization. CAM is a classical class activation mapping approach that derives spatial localization responses from category-discriminative information learned by an image classification network. B-CAM further considers background information to improve the distinction between object-related and background responses. TS-CAM combines Transformer attention with category-related semantic information to generate localization responses, while CATR investigates weakly supervised localization through category-aware Transformer representations. Together, these methods provide comparisons ranging from conventional class activation mapping to Transformer-based WSOL approaches. Table~\ref{tab:location_results} reports their classification and localization results on the current auroral vortex structure dataset.
+
+\begin{table}[t]
+\centering
+\caption{The location result of aurora vortex structures}
+\label{tab:location_results}
+\begin{tabular}{l c c c c}
+\toprule
+Method & Acc (\%) & $P_{\text{Loc}}$ (\%) & $R_{\text{Loc}}$ (\%) & F1 (\%) \\
+\midrule
+CAM \cite{zhou2016learning}      & 78.26 & 59.13 & 62.03 & 60.55 \\
+B-CAM \cite{zhu2023background}   & 80.37 & 63.97 & 66.11 & 65.02 \\
+TS-CAM \cite{gao2021ts}          & 81.78 & 68.16 & 70.23 & 69.18 \\
+CATR \cite{chen2023category}     & 82.85 & 73.17 & 76.67 & 74.88 \\
+PPCAM (Ours)                     & 87.36 & 76.03 & 83.46 & 79.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:location_results}, PPCAM achieves a classification accuracy of 87.36\%, while the localization precision, recall, and F1-score reach 76.03\%, 83.46\%, and 79.51\%, respectively. These results are higher than those of the other methods listed under the current evaluation setting. Compared with CATR, which achieves the closest localization performance among the compared methods, PPCAM improves localization precision, recall, and F1-score by 2.86, 6.79, and 4.63 percentage points, respectively. The improvement is more pronounced in localization recall, indicating that PPCAM localizes a larger proportion of the annotated vortex instances under the adopted evaluation protocol. Meanwhile, the increase in localization precision indicates that correctly matched predictions account for a larger proportion of the predicted results. The resulting improvement in F1-score reflects the combined improvement in precision and recall.
+
+Figure~\ref{fig:visual_comparison} further presents qualitative comparisons under different visual conditions, including large-, medium-, and small-scale vortex structures, multiple vortex structures, and images affected by noise.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/main/fig04_visual_comparison.pdf}
+\caption{Visual comparative results for auroral vortex structures.}
+\label{fig:visual_comparison}
+\end{figure}
+
+In the illustrated examples, CAM produces relatively dispersed responses, with some localization boxes extending beyond the annotated regions or showing spatial offsets. B-CAM reduces part of the background response, although broad activation regions remain in several examples. TS-CAM produces more concentrated responses, while extended activations can still be observed along thin auroral structures. CATR obtains concentrated responses in several cases but shows localization deviations in the illustrated multi-vortex and noisy scenes. In comparison, the PPCAM responses in these examples are generally more concentrated around the annotated vortex structures.
+
+The quantitative and qualitative results describe the localization behavior of PPCAM from complementary perspectives. The improvements in localization recall and F1-score reported in Table~\ref{tab:location_results} are consistent with the more concentrated vortex responses observed in Fig.~\ref{fig:visual_comparison}. In particular, the localization results for the illustrated multi-vortex and noisy examples suggest that combining local spatial responses with pattern-related information may help reduce interference from surrounding non-target auroral regions.
+
+
+
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+
+
+
+\subsubsection{Effect of PSAM}
+\label{subsubsec:psam_ablation}
+
+To examine the effect of PSAM on PPCAM localization performance, we compare the experimental results obtained with and without PSAM. The quantitative results are reported in Table~\ref{tab:ablation}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ablation results of PSAM on the auroral vortex dataset.}
+\label{tab:ablation}
+\begin{tabular}{c c c c c}
+\toprule
+PSAM & Acc (\%) & $P_{\text{Loc}}$ (\%) & $R_{\text{Loc}}$ (\%) & F1 (\%) \\
+\midrule
+$\times$ & 87.36 & 71.09 & 76.42 & 73.66 \\
+$\surd$  & 87.36 & 76.03 & 83.46 & 79.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:ablation}, both settings achieve the same classification accuracy of 87.36\%. After introducing PSAM, localization precision increases from 71.09\% to 76.03\%, localization recall increases from 76.42\% to 83.46\%, and the F1-score increases from 73.66\% to 79.51\%. These correspond to improvements of 4.94, 7.04, and 5.85 percentage points in localization precision, recall, and F1-score, respectively, while the classification accuracy remains unchanged. These results indicate that the performance difference associated with PSAM in this ablation is primarily reflected in localization.
+
+Among the localization metrics, the improvement in recall is the largest, indicating that more annotated vortex instances are localized after PSAM is introduced under the current evaluation protocol. Localization precision also increases, suggesting that the additional localized responses are not obtained simply at the cost of a large increase in unmatched predictions. The simultaneous improvements in precision and recall are consequently reflected in the higher F1-score.
+
+Figure~\ref{fig:psam_ablation} presents the corresponding qualitative comparison.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/main/fig05_psam_ablation.pdf}
+\caption{Visual ablation results of PSAM.}
+\label{fig:psam_ablation}
+\end{figure}
+
+In the illustrated examples, the responses obtained without PSAM are relatively dispersed, and some response regions deviate from the annotated vortex structures. After PSAM is introduced, the response regions are generally more concentrated around the vortex locations. Although these visual examples do not represent all evaluation images, the observed changes in response distribution are consistent with the localization metric trends reported in Table~\ref{tab:ablation}, providing complementary qualitative evidence for the effect of PSAM.
+
+
+\subsubsection{Analysis of Localization Map Components}
+\label{subsubsec:map_component_ablation}
+
+To further examine the roles of the different maps used to construct PPCAM, we separately evaluate the Pattern-Selective Attention map (PSA map), the Semantic-Aware Feature map (SAF map), and their element-wise coupled response. The PSA map is reconstructed from the spatial and channel-wise attention relationships extracted from the trained Patch-Pattern Transformer. It provides spatial cues selected according to the learned pattern-level relationships. In contrast, the SAF map is generated from the patch-token representations through the convolutional classification head and provides class-specific semantic information. The final PPCAM combines the PSA and vortex-class SAF maps through element-wise multiplication.
+
+The quantitative results of the different map construction strategies are reported in Table~\ref{tab:map_component_ablation}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Localization performance of different map construction strategies.}
+\label{tab:map_component_ablation}
+\begin{tabular}{lccc}
+\toprule
+Map construction & Precision (\%) & Recall (\%) & F1-score (\%) \\
+\midrule
+PSA only & 44.32 & 71.56 & 54.74 \\
+SAF only & 23.44 & 27.78 & 12.71 \\
+PPCAM    & 76.03 & 83.46 & 79.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:map_component_ablation}, neither the PSA map nor the SAF map alone achieves the localization performance of their coupled response. The PSA map identifies candidate regions that are consistent with the learned auroral patterns, but it does not independently provide explicit category semantics. The SAF map provides category-discriminative responses, but its activation may extend to broad auroral regions that share similar visual features. Their coupling retains regions supported by both pattern-level spatial information and vortex-related semantic information, producing the final PPCAM localization response.
+
+Figure~\ref{fig:map_component_visualization} further visualizes the intermediate maps involved in the construction of PPCAM. Each column corresponds to one auroral sample and presents the input image and annotation, the PSA map, the class-specific SAF maps for the non-vortex and vortex categories, the corresponding element-wise coupled responses, and the final vortex localization result.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{figures/main/fig06_attention_map_visualization.pdf}
+\caption{Visualization of the localization maps used to construct PPCAM. Each column represents one auroral sample. The rows show the input image and annotation, the Pattern-Selective Attention map (PSA map), the Semantic-Aware Feature maps (SAF maps) for the non-vortex and vortex categories, their element-wise coupled responses, and the final vortex localization result.}
+\label{fig:map_component_visualization}
+\end{figure}
+
+The PSA maps generally exhibit relatively sparse spatial responses associated with the learned pattern-level relationships. In contrast, the SAF maps contain more explicit category-related semantic responses but may also activate broader portions of the surrounding auroral emission. After element-wise coupling, responses that are not jointly supported by pattern-selective spatial information and vortex-related semantic information are reduced, while vortex-related regions supported by both types of information are retained. The resulting response distributions illustrate the complementary roles of the PSA and SAF maps in the construction of PPCAM.
+
+\FloatBarrier
+
+
+%% ================================================================
+%% 4. Conclusion and Discussion
+%% ================================================================
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+This work addresses weakly supervised localization of auroral vortex structures under image-level supervision and proposes the Patch-Pattern Coupled Attention Map (PPCAM). The proposed method models spatial and channel-wise attention relationships through the Patch-Pattern Transformer and employs PSAM to obtain pattern-selective attention responses. The PSA map and SAF map are further combined to construct the final localization response. Under the current auroral dataset and evaluation setting, PPCAM achieves favorable classification and localization performance. The main comparison, the PSAM ablation, and the comparison of different localization maps evaluate the proposed method from the perspectives of overall performance, module contribution, and localization map construction, respectively.
+
+The design of PPCAM is motivated by the visual characteristics of auroral vortex structures. Auroral vortices often appear as local curved or rotational structures while being embedded within larger auroral arcs and complex surrounding emissions. Therefore, local spatial responses alone may not always be sufficient to distinguish vortex structures from surrounding auroral regions with similar local appearances. By considering both local spatial relationships and pattern-related information, PPCAM allows localization responses to be interpreted in the context of broader auroral structures. The results in Table~\ref{tab:location_results} and Fig.~\ref{fig:visual_comparison} show that, under the current experimental setting, PPCAM produces relatively concentrated localization responses across different vortex scales and in several multi-vortex and noisy examples. In addition, the PSAM ablation and the comparison among PSA, SAF, and PPCAM indicate that different types of response information contribute differently to the final localization result, and their combination can provide a more complete localization response.
+
+Several limitations remain. The current experiments are mainly based on auroral observations from the YRS station, and the generalization of PPCAM to other observation sites and imaging conditions requires further evaluation. In addition, this study focuses on weakly supervised localization in individual auroral images and does not explicitly model the temporal evolution of auroral structures. Future work may therefore investigate cross-site and cross-condition evaluation, as well as the integration of temporal information with PPCAM. A more systematic analysis of localization errors across different vortex scales, complex background conditions, and challenging samples would also help clarify the applicability and limitations of the proposed method.
+
+%% ================================================================
+%% Acknowledgments
+%% ================================================================
+\section*{Acknowledgments}
+
+This research was supported by the National Natural Science Foundation of China (41874173) and Aviation Key Laboratory of Science and Technology on Aerospace Vehicle (Grants J2025-STAV-03-001).
+The authors also would like to thank the Polar Research Institute of China for providing the auroral data.
+
+%% ================================================================
+%% References
+%% ================================================================
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

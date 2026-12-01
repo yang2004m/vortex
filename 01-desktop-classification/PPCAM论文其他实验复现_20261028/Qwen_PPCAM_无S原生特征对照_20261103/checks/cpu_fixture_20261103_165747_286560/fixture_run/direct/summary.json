@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "state": {
+    "phase": "real",
+    "epoch": 1,
+    "updates": 2,
+    "source_selected_epoch": 1,
+    "real_selected_epoch": 1,
+    "source_best_f1": 0.0,
+    "best_real_selection_loss": 1.2740241885185242,
+    "threshold": 0.7
+  },
+  "counts": {
+    "attempts_started": 2,
+    "attempts_completed": 2,
+    "optimization_updates": 2,
+    "amp_skips": 0,
+    "source_updates": 1,
+    "real_updates": 1,
+    "source_training_head_images": 4,
+    "real_training_head_images": 4,
+    "evaluation_head_images": 26,
+    "encoder_forwards": 0
+  },
+  "sample_order_sha256": "691eb5020f8f811b66efd416c53b4b661d62dc322241f2a231eac4c5b396d2f9",
+  "schedule_sha256": "8594778da6987c89414929d9c8ccfd48dc628c28a546d362e6ffee97977156f6",
+  "parameters": 53768,
+  "S_branch_exists": false,
+  "real_boxes_used_in_loss_or_selection": false,
+  "qwen_encoder_forwards": 0,
+  "fixture_only": true,
+  "peak_cuda_allocated_bytes": 0
+}

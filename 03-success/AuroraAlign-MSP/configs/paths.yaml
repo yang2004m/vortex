@@ -1,0 +1,54 @@
+# AuroraAlign-MSP — all paths live here (no absolute paths in scripts)
+project:
+  name: AuroraAlign-MSP
+  root: D:/success/AuroraAlign-MSP
+  seed: 20261113
+
+paths:
+  # ---- read-only sources -------------------------------------------------
+  old_project: D:/success/AuroraAlign
+  codex_dir: D:/success/AuroraAlign/results/codex_native_vision_20261113
+  images_positive: D:/success/data/真实图片人工框_150张_20261111/images
+  images_negative: D:/success/data/0
+  annotations: D:/success/aurora_qwen_embedding_study/data/annotations
+  embeddings: D:/success/aurora_qwen_embedding_study/embeddings
+  old_cache: D:/success/AuroraAlign/data/cached_embeddings
+  text_bank_v01: D:/success/AuroraAlign/results/codex_native_vision_20261113/source_texts/v0.1_english.csv
+  text_bank_v02: D:/success/AuroraAlign/results/codex_native_vision_20261113/source_texts/v0.2_english.csv
+  old_splits: D:/success/AuroraAlign/data/manifests/outer_folds.csv
+  inner_splits: D:/success/AuroraAlign/data/manifests/inner_validation_splits.csv
+  qwen_src: D:/success/aurora_qwen_embedding_study/src
+  qwen_model: D:/success/Qwen3-VL-Embedding-2B
+  # ---- this project's outputs -------------------------------------------
+  out_manifests: D:/success/AuroraAlign-MSP/data/manifests
+  out_splits: D:/success/AuroraAlign-MSP/data/splits
+  out_pairs: D:/success/AuroraAlign-MSP/data/pair_matrices
+  out_weak: D:/success/AuroraAlign-MSP/data/weak_annotations
+  out_textbank: D:/success/AuroraAlign-MSP/data/text_bank
+  out_cache: D:/success/AuroraAlign-MSP/data/cached_embeddings
+  out_review: D:/success/AuroraAlign-MSP/data/review_subset
+  out_results: D:/success/AuroraAlign-MSP/results
+  out_reports: D:/success/AuroraAlign-MSP/reports
+  out_figures: D:/success/AuroraAlign-MSP/figures
+  out_ckpt: D:/success/AuroraAlign-MSP/checkpoints
+  out_pred: D:/success/AuroraAlign-MSP/predictions
+  out_logs: D:/success/AuroraAlign-MSP/logs
+
+codex:
+  annotations_csv: codex_native_vision_annotations.csv
+  compatibility_csv: codex_image_text_compatibility.csv
+  descriptions_jsonl: codex_visual_descriptions.jsonl
+  manifest_json: native_manifest.json
+  repeat_csv: native_repeat_consistency.csv
+  review_csv: review_priority.csv
+  expected_regions: 354
+  expected_texts: 112
+
+encoder:
+  name: Qwen3-VL-Embedding-2B
+  dtype: float16
+  instruction: "Represent the user's input."
+  embed_dim: 2048
+  min_pixels: 4096
+  max_pixels: 1843200
+  max_length: 8192

@@ -1,0 +1,22 @@
+# AuroraAlign-CDG — evaluation protocol (identical for every method)
+evaluation:
+  iou_thresholds: [0.1, 0.3, 0.5, 0.75]
+  recall_k: [1, 5]
+  nms_iou: 0.3
+  primary_metric: recall@5_iou0.5
+  # image-level rejection: threshold chosen on inner-val F1 only
+  threshold: inner_val_f1
+  bootstrap:
+    n: 2000
+    cluster: date_group
+    seed: 0
+  # multimodal diagnostics
+  probes:
+    Q01: spiral
+    Q02: curl
+    Q03: hook
+    Q04: fold
+    Q05: smooth_arc
+    Q06: diffuse
+  weak_label_note: "all morphology / compatibility metrics are weak-label consistency, not expert truth"
+

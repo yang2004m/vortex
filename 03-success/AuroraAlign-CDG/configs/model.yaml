@@ -1,0 +1,33 @@
+# AuroraAlign-CDG — model definitions
+frozen:
+  encoder: Qwen3-VL-Embedding-2B
+  dim: 2048
+  trainable: false
+
+baseline:
+  hidden: 256
+  dropout: 0.1
+  gamma_init: 0.1
+  kind: [image, dual, prototype]
+
+low_rank_metric:
+  # M = I + Q diag(a) Q^T, Q^T Q = I, 1 + a_j > 0
+  r_grid: [8, 16, 32, 64]
+  bound: 0.95          # a_j = bound * tanh(theta_j)  -> 1+a_j >= 0.05
+  init: [pca_diff, joint_diff, random_orth]
+  random_seed: 0
+  # gradient check: loss must change when only the metric is updated
+  grad_check_atol: 1.0e-8
+
+fusion:
+  mode: global_lambda
+  lambda_grid: [0.0, 0.1, 0.25, 0.5, 1.0]
+
+box_refinement:
+  hidden: 128
+  dropout: 0.1
+  smooth_l1_beta: 0.1
+  lambda_iou: 0.5
+  # XYWH parameterisation, bounded to the image
+  max_scale: 2.0
+  min_size: 16

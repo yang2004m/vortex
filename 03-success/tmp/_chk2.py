@@ -1,0 +1,16 @@
+import pandas as pd, json
+W = r"D:\success\predict_boxes_all_schemes"
+a = pd.read_csv(W + r"\preds\AuroraAlign-SP_A.csv")
+print("SP A", a.shape, a.image_id.nunique(), a.groupby("fold").size().to_dict())
+print(a.head(3).to_string())
+b = pd.read_csv(W + r"\preds\AuroraAlign-SP_B.csv")
+print("SP B", b.shape, b.image_id.nunique(), b.fold.unique())
+h = pd.read_csv(W + r"\preds\AuroraAlign-HVRG_A.csv")
+print("HVRG A rows", h.shape, "per image", h.groupby("image_id").size().unique())
+hb = pd.read_csv(W + r"\preds\AuroraAlign-HVRG_B.csv")
+print("HVRG B", hb.shape)
+s = json.load(open(W + r"\reports\_sp_run.json"))
+print(json.dumps({k: v for k, v in s.items() if k not in ("checkpoints",)}, indent=1, ensure_ascii=False)[:2500])
+print("n ckpt hashes", len(s["checkpoints"]))
+v = json.load(open(W + r"\reports\_hvrg_run.json"))
+print(json.dumps(v["A"]["verify"], indent=1, ensure_ascii=False)[:2500])

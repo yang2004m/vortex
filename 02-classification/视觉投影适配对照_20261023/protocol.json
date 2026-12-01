@@ -1,0 +1,161 @@
+{
+  "date": "2026-10-23",
+  "authorization": "User approved improving performance after discussion: first multi-target balancing, then separately test small visual projection adaptation if insufficient. The completed balancing comparison was null. This is the second and last bounded improvement trial, no third search.",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false,
+    "runtime_bias_normalization": "Two no-grad fixture forwards before frozen digest; only exact float16-to-float32 bias promotions allowed and proven equal values; subsequent full state stable.",
+    "frozen_guard": "exact canonical numerical hash, only80 signed bias dtype equivalents and removal of two newly wrapped merger base_layer name segments; no actual weight value conversions by this guard"
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "supervision": {
+    "kind": "answer-only causal language cross entropy",
+    "target": "all provided boxes, normalized 0..1000 rounded to nearest integer, sorted by x1,y1,x2,y2; im_end included",
+    "augmentation": "none",
+    "negative_data": "none; legacy provided boxes kept unchanged; completeness assumption disclosed",
+    "loss_normalization": "mean answer-token CE per image, then arithmetic mean over four micro-images"
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "(model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)|model\\.visual\\.merger\\.(linear_fc1|linear_fc2))",
+    "expected_target_modules": 74,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true,
+    "language_target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "visual_main_merger_lora_trainable": true,
+    "visual_deepstack_mergers_frozen": true,
+    "language_init_identical_to_uniform_reference": true
+  },
+  "training": {
+    "seed": 26,
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "updates_each": 60,
+    "total_formal_updates": 180,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "schedule": "fixed constant lr",
+    "amp": "float16 GradScaler initial128",
+    "gradient_checkpointing": "non-reentrant",
+    "final_step": 60,
+    "checkpoints": [
+      20,
+      40,
+      60
+    ],
+    "weight_selection": "final60 only, no heldout score selection",
+    "sample_order": "seed26+100*fold; consecutive deterministic shuffled epochs of fold train records"
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; one-to-one global highest IoU greedy; counts pooled over all39 before F1",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "eval": {
+    "new_oof_images": 39,
+    "old_uniform_reused_images": 39,
+    "old_dedicated_reused_images": 39,
+    "generation_call_limit": 39,
+    "all_new_finals_locked_before_new_inference": true,
+    "primary_iou": 0.5,
+    "supplementary_iou": [
+      0.3,
+      0.7
+    ]
+  },
+  "preflight": {
+    "artificial_only_optimizer_updates_max": 3,
+    "real_preflight_updates": 0,
+    "exact_disk_resume_next_step": true,
+    "visual_merger_nonzero_gradients_required": true,
+    "both_mode_frozen_values_required": true,
+    "not_used_as_initialization": true
+  },
+  "budget": {
+    "formal_optimizer_updates_max": 180,
+    "artificial_preflight_updates_max": 3,
+    "new_disk_GiB": 2,
+    "free_disk_floor_GiB": 20,
+    "formal_wall_seconds_max": 7200,
+    "generation_call_limit": 39,
+    "no_search": true
+  },
+  "limitations": [
+    "historical39 positive images/45 existing boxes,28 dates; repeatedly developed/viewed, not fresh blind or event-independent proof",
+    "single common pretrained model and one fine-tuning seed; no negative-only expert-labelled evaluation",
+    "raw baseline same model,prompt,input,quantization; historical specialized detector is a practical reference with different architecture/training budget",
+    "no overall research completion or independent P2 claim; improvements require new-event replication before publication claims",
+    "Visual transformer body and original projector weights frozen; only2main-merger LoRA modules and original72language modules learn. Pre-merger visual features remain untrained. Historical internal development only."
+  ],
+  "experiment": "uniform_SFT60_plus_main_visual_merger_LoRA_vs_reused_uniform_SFT60",
+  "reference_root": "D:\\classification\\大模型少样本定位后训练_20261023",
+  "prior_null_weighted_root": "D:\\classification\\多目标均衡_IO恢复_20261023",
+  "reference_initial_adapter_sha256": "8f1ec5bfed703d6ee4f3130701fd2b196f92b743939120b0e6cdc76f56ff064d",
+  "treatment": {
+    "only_learning_change": "additional rank8 LoRA on the two existing MAIN visual-merger linear layers; language q/v LoRA initialization exactly identical to original reference; all per-image loss weights1",
+    "expected_means": {
+      "0": 1.1538461538461537,
+      "1": 1.1111111111111112,
+      "2": 1.2
+    },
+    "no_multi_target_reweighting": true,
+    "no_new_branch": true,
+    "vision_body_frozen": true,
+    "extra_adapter_init_seed": 20261023
+  },
+  "whole_improvement_work_budget": {
+    "completed_weighted_actual_updates": 190,
+    "this_visual_actual_updates_limit": 180,
+    "total_actual_formal_limit": 370,
+    "total_artificial_updates_limit": 6,
+    "total_new_generate_limit": 78,
+    "no_third_round": true
+  }
+}

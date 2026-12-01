@@ -1,0 +1,20 @@
+{
+  "accepted": 465,
+  "frames_with_accepted": 252,
+  "verdicts": {
+    "other_shape": 2817,
+    "supports_vortex": 465,
+    "invalid": 58
+  },
+  "frames": 433,
+  "candidates": 3340,
+  "dates": [
+    "20180324",
+    "20180326",
+    "20180328",
+    "20180419",
+    "20180421",
+    "20180423",
+    "20180425"
+  ]
+}

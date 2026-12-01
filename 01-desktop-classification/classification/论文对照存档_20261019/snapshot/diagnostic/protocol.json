@@ -1,0 +1,13 @@
+{
+  "purpose": "既有模型定位瓶颈的只读事后诊断，分析达到F1>=0.70需要解决什么问题",
+  "formal_optimizer_updates": 0,
+  "new_model_inference": 0,
+  "data": "历史39图45框，3个日期fold，3个微调seed，当前几何回放与既有对照缓存",
+  "primary_metric": "每seed池化39图TP/FP/FN，score>=0.3，严格IoU>0.5；主结果不改变",
+  "threshold_diagnostics": "仅用冻结top10候选，穷举全局标量阈值断点，明确为事后乐观上限，不采纳新阈值或冒充验证成绩",
+  "ground_truth_oracles": "分别用真值修正候选框中心或尺寸的最大一对一匹配，仅为不能部署的反事实瓶颈诊断，不是模型实测改进",
+  "other_diagnostics": ["日期fold差异", "每GT配对得失", "低置信度与框不准分解", "真实框与合成目标尺度", "训练损失窗口", "真实GT区域辅助曲线响应（非曲线准确率）"],
+  "frozen_inputs": "所有旧实验代码、数据、checkpoint、预测、绑定与验收只读，所有本次新产物限本目录",
+  "limitations": "39图已被反复看过，跨fold是日期组而非确认独立物理事件，只有阳性图，不能当外部验证、专家新标注或真实负例部署检验；本次是同作者局部重算，非独立P2",
+  "training": "本次不进行新训练、不改预算、不选checkpoint、不搜新seed追分"
+}

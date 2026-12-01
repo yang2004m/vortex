@@ -1,0 +1,7 @@
+{
+  "annotation": {
+    "definition_version": "local_vortex_v1"
+  },
+  "scope": "human-only independent mutable annotation workspace; all images read-only; no model prediction prefill; train24/dev12/test12 candidate split preserved; not external blind data",
+  "current_model_training_uses_this_workspace": false
+}

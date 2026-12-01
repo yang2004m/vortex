@@ -1,0 +1,67 @@
+%%
+%% Supplementary Information for
+%% PPCAM: Patch-Pattern Coupled Attention Map for Weakly-Supervised
+%% Location of Aurora Vortex Structures
+%%
+%% Converted from PPCAM_Supplementary Information (1).docx
+%% This is a standalone, independently compilable document.
+%%
+
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\journal{}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Supplementary Information}
+
+\end{frontmatter}
+
+%% ================================================================
+%% Supplementary Content
+%% ================================================================
+
+\section*{Patch-Pattern Coupled Attention Map for Weakly-Supervised Location of Aurora Vortex Structures}
+
+To verify the effectiveness of adding the three levels of attention maps, We separately evaluate the performance of the semantic-aware feature map (SAF maps), the pattern-selective attention map (PSA map), and the final fused output, as reported in the Table.~\ref{tab:S1}.
+We also provide qualitative visualizations of the three-level attention maps, as shown in Fig.~\ref{fig:S1}.
+$\mathbf{M}_{\text{PSA}}$ denotes the pattern-selective attention map, while $\mathbf{M}_{\text{SAF}}^{1}$ and $\mathbf{M}_{\text{SAF}}^{2}$ represent the semantic-aware feature maps corresponding to the non-vortex and vortex classes, respectively.
+$\mathbf{M}_{\text{PPCAM}}$ shown in the Fig.~\ref{fig:S1} indicate an element-wise multiplication between the SAF map and the PSA map.
+The last row presents the final localization results.
+This figure intuitively demonstrates that PSAM extracts sparse, pattern-selective attention cues from the trained model to highlight vortex-related regions, while SAF provides class-discriminative semantic information.
+Their element-wise coupling yields the final PPCAM, which preserves semantic consistency and effectively suppresses background interference, thereby improving the localization quality of auroral vortex structures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{figures/supplementary/figS1_attention_map_visualization.png}
+\caption{Visualization Results of three levels of attention maps}
+\label{fig:S1}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The effectiveness of adding the three levels of attention maps}
+\label{tab:S1}
+\begin{tabular}{l c c c}
+\toprule
+ & $P_{\text{Loc}}$ (\%) & $R_{\text{Loc}}$ (\%) & F1 (\%) \\
+\midrule
+$\mathbf{M}_{\text{PSA}}$ & 44.32 & 71.56 & 54.74 \\
+$\mathbf{M}_{\text{SAF}}$ & 23.44 & 27.78 & 12.71 \\
+PPCAM                      & 76.03 & 83.46 & 79.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

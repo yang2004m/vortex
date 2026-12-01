@@ -1,0 +1,28 @@
+{
+  "images": 2,
+  "threshold": 0.7,
+  "classification": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "micro_f1": 1.0,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      {
+        "class": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      }
+    ]
+  },
+  "localization_f1": null,
+  "limitation": "Image labels only; no real localization ground truth"
+}

@@ -1,0 +1,42 @@
+{
+  "version": "wording-pilot-v1",
+  "status": "PROVISIONAL_NEEDS_HUMAN_WORDING_CONFIRMATION",
+  "scope": "Descriptions of visible single-frame appearance inside the blue region, not universal physical definitions.",
+  "labels": {
+    "supports": "支持",
+    "refutes": "反驳",
+    "unclear": "看不清 / 证据不足",
+    "wording_issue": "这句话不合适"
+  },
+  "claims": [
+    {
+      "id": "bend",
+      "zh": "蓝框内的亮带在局部出现了明显弯折或回勾。",
+      "en": "Inside the marked region, a bright band shows a clear local bend or hook.",
+      "help": "只看这一局部的走向变化；不要求S形、闭环或旋转。若只是普通缓弯、难分辨，可选证据不足。"
+    },
+    {
+      "id": "trace",
+      "zh": "蓝框内能看出一段连续延伸的带状轮廓。",
+      "en": "Inside the marked region, a band-like contour can be visually followed over a continuous segment.",
+      "help": "只说可见的轮廓，不要求整个目标完整；过曝、模糊、断开的地方不要靠想象补齐。"
+    },
+    {
+      "id": "blob",
+      "zh": "蓝框内主要是一个孤立亮团，看不出连贯的带状轮廓。",
+      "en": "The marked region is dominated by an isolated bright patch without a discernible coherent band-like contour.",
+      "help": "亮不亮本身不决定目标类别；这句话可能被支持，也可能被反驳。无法确定就保留不确定。"
+    }
+  ],
+  "evidence": {
+    "box": "Draw an explicit visible evidence rectangle in original coordinates.",
+    "entire_focus": "Explicitly choose the whole blue region as the scope of the judgment; not a positive pixel mask."
+  },
+  "not_allowed": [
+    "Infer physical rotation, vorticity, current, lifetime, or winding dynamics from a single frame.",
+    "Treat an existing target box, bright candidate, or model opinion as a new morphology label.",
+    "Treat uncertain or wording-issue labels as negative examples."
+  ],
+  "no_default_answers": true,
+  "no_automatic_training": true
+}

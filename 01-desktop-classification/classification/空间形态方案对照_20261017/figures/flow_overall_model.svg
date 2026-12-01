@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="367.2pt" viewBox="0 0 518.4 367.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-18T04:44:24.197156</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 367.2 
+L 518.4 367.2 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.554199 59.708565 
+L 471.845801 59.708565 
+Q 477.994595 59.708565 477.994595 55.37417 
+L 477.994595 15.642223 
+Q 477.994595 11.307829 471.845801 11.307829 
+L 46.554199 11.307829 
+Q 40.405405 11.307829 40.405405 15.642223 
+L 40.405405 55.37417 
+Q 40.405405 59.708565 46.554199 59.708565 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #f0f0f0; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 42.455003 123.27968 
+L 475.944997 123.27968 
+L 475.944997 77.768541 
+L 42.455003 77.768541 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #f0f0f0; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 42.455003 188.295594 
+L 475.944997 188.295594 
+L 475.944997 142.784454 
+L 42.455003 142.784454 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #f0f0f0; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 42.455003 253.311507 
+L 475.944997 253.311507 
+L 475.944997 207.800368 
+L 42.455003 207.800368 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #f0f0f0; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 37.331008 323.745414 
+L 265.861194 323.745414 
+L 265.861194 274.622279 
+L 37.331008 274.622279 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #f0f0f0; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 278.158782 323.745414 
+L 506.688968 323.745414 
+L 506.688968 274.622279 
+L 278.158782 274.622279 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #f0f0f0; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 259.2 59.177524 
+Q 259.2 66.206881 259.2 72.230007 
+" clip-path="url(#p7ff618bea5)" style="fill: none; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 261.2 68.230007 
+L 259.2 72.230007 
+L 257.2 68.230007 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #555555; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 259.2 124.193437 
+Q 259.2 131.222794 259.2 137.245921 
+" clip-path="url(#p7ff618bea5)" style="fill: none; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 261.2 133.245921 
+L 259.2 137.245921 
+L 257.2 133.245921 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #555555; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 259.2 189.209351 
+Q 259.2 196.238708 259.2 202.261835 
+" clip-path="url(#p7ff618bea5)" style="fill: none; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 261.2 198.261835 
+L 259.2 202.261835 
+L 257.2 198.261835 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #555555; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 257.22643 256.171143 
+Q 205.39607 264.870224 154.55806 273.402752 
+" clip-path="url(#p7ff618bea5)" style="fill: none; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 158.833929 274.713074 
+L 154.55806 273.402752 
+L 158.171839 270.76825 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #555555; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 261.179981 256.108312 
+Q 325.81063 264.869715 389.444168 273.495948 
+" clip-path="url(#p7ff618bea5)" style="fill: none; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 385.749088 270.976745 
+L 389.444168 273.495948 
+L 385.211758 274.940491 
+z
+" clip-path="url(#p7ff618bea5)" style="fill: #555555; stroke: #555555; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 8px 'Arial'" transform="translate(210.18625 33.244572)">Original split + historical GT</text>
+    <text style="font: 8px 'Arial'" transform="translate(186.045625 41.916822)">4380 train /1095 val;39 images /45 boxes</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 8px 'Arial'" transform="translate(179.61875 98.34911)">Same source start;8 weakly supervised arms</text>
+    <text style="font: 8px 'Arial'" transform="translate(220.949375 106.93286)">12 epochs, seed2026</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 8px 'Arial'" transform="translate(189.16375 163.318149)">Development only:27 images /32 boxes</text>
+    <text style="font: 8px 'Arial'" transform="translate(188.639375 171.901899)">M3 F1 + TP + shared negative guardrail</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 8px 'Arial'" transform="translate(180.27 228.289813)">Stage1: lock up to2 candidates (or1 fallback)</text>
+    <text style="font: 8px 'Arial'" transform="translate(172.601875 236.962063)">first candidate = diagnostic object; retain controls</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 8px 'Arial'" transform="translate(77.337976 292.670096)">Internal confirmation:12 images /13 boxes</text>
+    <text style="font: 8px 'Arial'" transform="translate(82.452976 301.253846)">3 seeds: stability review, no reselection</text>
+    <text style="font: 8px 'Arial'" transform="translate(104.677351 309.837596)">budget &lt;=192 arm-epochs</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 8px 'Arial'" transform="translate(333.725125 292.682471)">First locked candidate, seed2026</text>
+    <text style="font: 8px 'Arial'" transform="translate(331.053875 301.172471)">same-weight alpha:0,0.25,0.5,0.75</text>
+    <text style="font: 8px 'Arial'" transform="translate(340.172 309.727721)">no alpha or object reselection</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 8px 'Arial'; text-anchor: middle" x="259.2" y="350.018282" transform="rotate(-0 259.2 350.018282)">Outputs: completed metrics, frozen caches, nine data figures and six preregistered case plates</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7ff618bea5">
+   <rect x="3.00024" y="3.00024" width="512.39952" height="361.19952"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "purpose": "Adapt the existing synthetic geometry detector to real auroral localization",
+  "source_assets": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\assets",
+  "arms": [
+    {
+      "name": "box_pretrained",
+      "checkpoint": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G0A0\\seed_2026\\final.pt",
+      "sha256": "e599f432048402d6bd7dc1c838d44e7ec59628cd4bba91fa4fb012d579f521e9"
+    },
+    {
+      "name": "geometry_pretrained",
+      "checkpoint": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G1A0\\seed_2026\\final.pt",
+      "sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a"
+    }
+  ],
+  "source_choice": "Controlled G0 versus G1 at A0, fixed before new labels; not selection on real F1. Neither arm used real-aurora A1 reconstruction.",
+  "training": {
+    "seed": 2026,
+    "steps": 600,
+    "effective_batch": 4,
+    "microbatch": 2,
+    "learning_rate": 0.0001,
+    "checkpoint_every": 100,
+    "encoder_frozen": true,
+    "primary_checkpoint": "final600",
+    "new_real_curve_loss": false,
+    "augmentation": "none in first bridge contrast; identical deterministic real-image sampling"
+  },
+  "inference": {
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "iou_threshold": 0.5,
+    "matching": "maximum one-to-one cardinality then IoU; strict IoU>0.5"
+  },
+  "annotation": {
+    "definition_version": "local_vortex_v1",
+    "source": "named human review only",
+    "coordinates": "native continuous xyxy",
+    "whole_image_review_required": true,
+    "definition": "Human-identified local auroral curling/winding structure. Full270degree spiral is NOT required. A bright or ordinary arc alone is not automatically a vortex. Mark uncertain if not identifiable; curves optional, not yet used for real geometric supervision."
+  },
+  "readiness": {
+    "minimum": {
+      "train": {
+        "reviewed": 8,
+        "positive_images": 4,
+        "date_groups": 8
+      },
+      "dev": {
+        "reviewed": 4,
+        "positive_images": 2,
+        "date_groups": 4
+      },
+      "test": {
+        "reviewed": 4,
+        "positive_images": 2,
+        "date_groups": 4
+      }
+    }
+  },
+  "evaluation": {
+    "scope": "internal date-group holdout; not external expert-defined new-event validation",
+    "test_only_after_both_finals_locked": true,
+    "select_weights_on_test": false,
+    "historical39_and40": "excluded by exact hash AND complete date; never used as new supervision",
+    "original_split": "untouched on disk; this is a separate spatial-annotation experiment"
+  },
+  "budget": {
+    "arms": 2,
+    "optimizer_steps_total": 1200,
+    "automatic_search": false,
+    "next_round": "requires analysis and a new versioned protocol; never optimize held-out test F1"
+  }
+}

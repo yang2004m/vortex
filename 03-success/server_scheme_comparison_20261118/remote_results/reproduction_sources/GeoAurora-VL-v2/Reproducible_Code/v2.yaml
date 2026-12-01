@@ -1,0 +1,86 @@
+# GeoAurora-VL v2 — Geometry-Regularized Local Cross-Modal Alignment
+# Reuses the frozen Qwen3-VL-Embedding cache and the frozen geometry features.
+project:
+  name: GeoAurora-VL-v2
+  root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL-v2
+  seed: 20261113
+  baseline_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study   # embeddings + text banks
+  v1_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL                       # splits, geometry features, metrics
+
+paths:
+  data_root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data
+  annotated_dir: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data/真实图片与人工框_150张_20261111
+  annotations_json: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data/真实图片与人工框_150张_20261111/annotations.json
+  base_emb: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings
+  base_texts: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/texts
+  base_annotations: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/annotations
+  v1_splits: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/data/splits/data_split.csv
+  v1_geom_regions: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/results/phase1_geometry/geometry_features_regions.csv
+  v1_geom_windows: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/results/phase1_geometry
+  v1_metrics_src: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/src
+  cache: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL-v2/data/cache
+
+model:
+  name_or_path: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/Qwen3-VL-Embedding-2B
+  short_name: Qwen3-VL-Embedding-2B
+  dtype: float16
+  embed_dim: 2048
+
+text:
+  pos_bank: T1_balanced      # v0.1 morphology, 24 pos / 24 neg
+  primary_bank: T1_balanced
+
+regions:
+  # positives: GT box at 4 context expansions (1.0 = exact box)
+  pos_factors: [1.0, 1.25, 1.5, 2.0]
+  base_factor: 1.0
+  # negatives: size-matched random crops of non-vortex whole images (reliable label)
+  use_neg_random: true
+  # unverified regions -> IGNORE (never used as negatives)
+  ignore_within_image_random: true
+  hard_negative_fraction: 0.5   # top 50% of reliable negatives by base semantic score
+
+augment:
+  views: 4
+  # transformations that do not destroy the vortex morphology
+  transforms: [hflip, rot90, rot_minus90, gamma]
+  gamma: 1.25
+
+adapter:
+  hidden: 256
+  dropout: 0.1
+  residual: true
+  dual_side: true          # image + text projectors
+  temperature: 0.07
+  learnable_temperature: true
+
+train:
+  epochs: 120
+  batch_images: 30
+  lr: 0.001
+  text_lr_mult: 0.5
+  weight_decay: 0.0005
+  seeds: [0, 1, 2]
+  consistency_weight: 0.5
+  geometry_weight: 0.3
+  geometry_margin: 0.15
+  hard_negative_weight: 2.0
+  grad_clip: 1.0
+
+localization:
+  scales: [small, medium, large]
+  nms_iou: 0.3
+  topk: 5
+  score_mode: proto_diff    # cos(h,cV)-cos(h,cN) after adapter
+  threshold_objective: f1_image_level
+  box_search:
+    shifts: [-6, 0, 6]
+    scales: [0.9, 1.0, 1.1]
+    only_top: 3
+
+eval:
+  folds: 5
+  iou_thresholds: [0.3, 0.5, 0.75]
+  recall_k: [1, 5]
+
+

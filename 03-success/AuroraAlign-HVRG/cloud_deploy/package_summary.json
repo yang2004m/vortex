@@ -1,0 +1,9 @@
+{
+  "files": 597,
+  "bytes": 539696870,
+  "sha256": "d14b1106a6145c2c11447ab4762500a46526577821c8967029ef73b25eae17eb",
+  "remote_project": "/root/autodl-tmp/aurora_hvrg_20261115/AuroraAlign-HVRG",
+  "original_images": 354,
+  "generation_precision": "fp16 (cloud profile, separate from local NF4)",
+  "generation_batch": 16
+}

@@ -1,0 +1,53 @@
+{
+  "protocol": "hvrg_corrected_v2",
+  "quality": [
+    {
+      "condition": "C",
+      "n": 14344,
+      "json_rate": 1.0,
+      "schema_rate": 1.0,
+      "mean_words": 15.711238148354713,
+      "spiral_mention": 0.0,
+      "motion_mention": 6.971556051310653e-05
+    },
+    {
+      "condition": "G",
+      "n": 354,
+      "json_rate": 1.0,
+      "schema_rate": 1.0,
+      "mean_words": 19.14406779661017,
+      "spiral_mention": 0.0,
+      "motion_mention": 0.0
+    },
+    {
+      "condition": "H",
+      "n": 14344,
+      "json_rate": 1.0,
+      "schema_rate": 1.0,
+      "mean_words": 17.743377021751254,
+      "spiral_mention": 0.0007668711656441718,
+      "motion_mention": 0.0
+    },
+    {
+      "condition": "H9",
+      "n": 31860,
+      "json_rate": 1.0,
+      "schema_rate": 1.0,
+      "mean_words": 18.004551161330824,
+      "spiral_mention": 0.0008160703075957313,
+      "motion_mention": 0.0
+    },
+    {
+      "condition": "L",
+      "n": 14344,
+      "json_rate": 1.0,
+      "schema_rate": 1.0,
+      "mean_words": 27.655883993307306,
+      "spiral_mention": 0.0,
+      "motion_mention": 0.0
+    }
+  ],
+  "expert_accuracy": null,
+  "stability": "not_executed",
+  "weak_label_agreement": "not_computed: candidate crops differ from original annotated ROIs"
+}

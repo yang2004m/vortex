@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>body{background:#111820;color:#eee;font:17px system-ui;max-width:1100px;margin:30px auto;padding:20px}td,th{padding:12px}img{max-width:100%}a{color:#9df}pre{white-space:pre-wrap;line-height:1.7}</style><h1>人工参考衍生合成定位对照</h1><p>以下是程序标注的合成定位F1；真实迁移请逐图查看。</p><table><tr><th>编码器</th><th>正式更新</th><th>合成定位F1</th><th>Precision</th><th>Recall</th></tr><tr><td>mobilenet</td><td>900</td><td>0.6345</td><td>0.9388</td><td>0.4792</td></tr><tr><td>qwen</td><td>900</td><td>0.7928</td><td>0.9362</td><td>0.6875</td></tr></table><p><a href="real_preview/真实极光20张核查.html">查看全部20张真实迁移</a> · <a href="全部新合成图.html">全部2304张输入</a> · <a href="comparison.csv">结果表</a></p><h2>MobileNet合成测试预览</h2><img src="mobilenet/test_gallery.png"><h2>Qwen合成测试预览</h2><img src="qwen/test_gallery.png"><details><summary>完整说明</summary><pre># 人工参考衍生合成数据：Qwen与MobileNet定位对照
+
+使用用户已查看并认可的2304张440×440合成图；1536训练、384验证、384测试。384个几何变体来自5个真实设计参考，按参考父图严格分开：训练原序1/6/19、验证3、测试7。测试仍属已展示的开发留出集，不是独立真实事件测试。
+
+| 视觉编码器 | 定位头更新 | 验证定位F1 | 合成留出定位F1 | Precision | Recall | 阈值 |
+|---|---:|---:|---:|---:|---:|---:|
+| mobilenet | 900 | 0.7537 | 0.6345 | 0.9388 | 0.4792 | 0.2 |
+| qwen | 900 | 0.8031 | 0.7928 | 0.9362 | 0.6875 | 0.35 |
+
+两个编码器冻结，输入448×448；共同定位头结构及其初始权重一致，输入投影因通道数不同。批量16、AdamW 0.001、每阶段300次更新，训练池32→128→256个组；记录两组实际抽样序列并核验SHA一致。预训练来源和容量不同，不能将差异单独归因为跨模态机制。
+门槛0.75仅作记录；按既定预算扩容，未达到不能称为过关。权重与阈值仅由验证集选出，测试结束后不回调参数。
+定位F1使用连续原图xyxy、IoU≥0.5、一对一匹配，计入空输出和程序无目标图。框是指定局部折返范围；负样本由局部平滑桥替换，有可能残留歧义轮廓。该指标只反映本程序标注任务，不能当作真实物理涡旋F1。
+固定20张真实图仅作全图冻结推理展示，阈值沿用各自合成验证选择；保留无框、最高候选和统一0—1响应图。没有真实域优化，不计算存在漏标疑虑的真实定位F1。
+本轮没有恢复旧实验、没有加载旧定位头适配器。CPU自检的1次合成优化另记，不计入两组正式900次。
+
+所有384张合成测试图的预测保存在两组test_predictions.json；真实20张完整图册在real_preview/真实极光20张核查.html。</pre></details></html>

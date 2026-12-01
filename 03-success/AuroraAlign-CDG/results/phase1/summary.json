@@ -1,0 +1,47 @@
+{
+  "oracle": {
+    "n_positive_images": 150,
+    "mean_oracle_iou": 0.598,
+    "median_oracle_iou": 0.5869,
+    "frac_oracle_ge_0.3": 1.0,
+    "frac_oracle_ge_0.5": 0.88,
+    "frac_oracle_ge_0.75": 0.06,
+    "note": "mean Oracle IoU is NOT a Recall upper bound; it is the per-image maximum"
+  },
+  "geometry": [
+    {
+      "method": "E0_frozen",
+      "iou": 0.3484,
+      "centre_offset_rel": 0.3998,
+      "width_ratio": 1.3393,
+      "height_ratio": 1.3988,
+      "aspect_error": 0.0702,
+      "covers_gt_centre": 0.8533
+    },
+    {
+      "method": "E3_strong_D8",
+      "iou": 0.505,
+      "centre_offset_rel": 0.1955,
+      "width_ratio": 0.9758,
+      "height_ratio": 1.0178,
+      "aspect_error": 0.0702,
+      "covers_gt_centre": 0.98
+    }
+  ],
+  "failure": [
+    {
+      "method": "E0_frozen",
+      "A_geometry": 18,
+      "B_ranking": 100,
+      "hit": 32
+    },
+    {
+      "method": "E3_strong_D8",
+      "A_geometry": 18,
+      "B_ranking": 64,
+      "hit": 68
+    }
+  ],
+  "n_top5_rows": 300,
+  "gate1_priority": "B"
+}

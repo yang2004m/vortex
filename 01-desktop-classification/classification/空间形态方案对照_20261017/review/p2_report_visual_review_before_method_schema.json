@@ -1,0 +1,1007 @@
+{
+  "status": "PASS",
+  "scope": "Independent P2 actual visual review of the 10 raw/process/result/flow report figures only; six case plates are reviewed separately by the root reviewer.",
+  "reviewer": "/root/p2_report_visual",
+  "reviewed_utc": "2026-10-18T00:06:59.092354+00:00",
+  "actual_views": 20,
+  "logical_figures": 10,
+  "actual_image_open_events_including_superseded_views": 32,
+  "method": "Personally opened and visually inspected each original color/grayscale preview using tools.view_image. Reopened every changed preview after each signed isolated repair. The final 20 hashes below were explicitly matched to the final files and manifest after the final actual image reads. Programmatic layout/hash checks were supporting evidence, not substitutes for actual image inspection. No P1 visual decisions were reused.",
+  "skill": {
+    "path": "C:\\Users\\DeepLearningGroup\\.codex\\skills\\math-modeling\\tools\\figure\\SKILL.md",
+    "visual_review_standard": "C:\\Users\\DeepLearningGroup\\.codex\\skills\\math-modeling\\tools\\figure\\references\\quality\\visual_review.md",
+    "checklist": [
+      "glyphs",
+      "cropping",
+      "text_overlap",
+      "panel_alignment",
+      "panel_spacing",
+      "color_or_grayscale",
+      "data_coverage",
+      "cross_panel_scales"
+    ]
+  },
+  "scientific_semantic_review": {
+    "status": "PASS",
+    "primary_metric": "Fixed vortex class1, ungated M3_PSA_x_SAF, per-map image normalization, map>=0.2, IoU strictly>0.5, pooled box-level TP/FP/FN F1. Classification accuracy/F1 are separate measures; negative-image candidate rate is separate from positive GT F1.",
+    "units_and_uncertainty": "Image counts, normalized intensities, dimensionless GT area/aspect ratios, classification accuracy, cross-entropy, pooled localization F1, and negative candidates/image are labeled consistently. Individual seed markers are descriptive observations; no inferential error bars, confidence intervals, p values, or independent-cohort claims are introduced.",
+    "selection_contract": "Eight screen arms use seed2026 and fixed final12. Stage1 development alone locks candidates; no candidate qualifies, so c4 is an unqualified fallback. Baseline/highres/c4 receive the planned additional26/42 seeds. Three-seed internal results do not rerank candidates, alter the diagnostic object, or select an alpha. The flow agrees with this fixed contract.",
+    "history_and_scope": "Report and contracts disclose the retained4380/1095 split and same-source/leakage risk;39 localization images/45boxes were historically observed. Development27images/32boxes and confirmation12images/13boxes are internal comparisons. The40 historical AI-selected negative images are not expert spatial annotations or additional positive GT boxes. Neither blind testing, external generalization, removal of shortcut behavior, nor original-algorithm superiority is established.",
+    "actual_results_consistency": "Every figure source CSV was parsed and compared with the visible data patterns/counts. C4 stage1 F1=.048387 versus baseline=.047244 with the same TP3 does not meet the improvement gate. Confirmation c4 F1 values=.039216/.1/0 versus baseline0/0/0 vary by seed. PSA-only higher values in the four-map figure do not replace M3. Same-weight alpha diagnostics include all four prespecified strengths and are not a new search.",
+    "conclusion": "The figures support a bounded internal comparison and descriptive stability/diagnostic review. Their presentation does not establish a qualified or statistically confirmed improvement."
+  },
+  "repair_history": [
+    {
+      "round": "v1",
+      "status": "RESOLVED_AND_ACTUALLY_REVIEWED",
+      "targets": [
+        "process_q1_validation_trajectory",
+        "process_q1_training_ce"
+      ],
+      "original_observation": "Epoch12 was at x-axis right boundary, clipping the right half of endpoint markers in both panels and both views.",
+      "repair": "Separate signed review helper changed only x upper bound12->12.35; source CSV and data arrays preserved.",
+      "actual_reopened_views": 4,
+      "evidence": "review/fix_figure_margins_v1_result.json",
+      "final_note": "Validation retained v1; CE was reopened again after v3 and is bound only to the v3 final hashes."
+    },
+    {
+      "round": "v2",
+      "status": "RESOLVED_AND_ACTUALLY_REVIEWED",
+      "targets": [
+        "result_q1_internal_confirmation",
+        "result_q1_four_maps",
+        "process_q1_fixed_strength"
+      ],
+      "original_observation": "Zero localization F1 markers were clipped at the lower axes boundary, including all nine SAF dots; the fixed-strength uppermost alpha.75 circle was suspected near the boundary and confirmed clipped by2.0498px at150dpi.",
+      "repair": "Separate signed review helper set target scatter/line clip_on=False and zorder3, preserving coordinates, axis limits, tick arrays, style, and CSV bytes.",
+      "actual_reopened_views": 6,
+      "evidence": "review/fix_zero_markers_v2_result.json",
+      "final_note": "All zero circles/squares/triangles and the alpha.75 circle were actually re-seen as complete; no label collision or altered scale."
+    },
+    {
+      "round": "v3",
+      "status": "RESOLVED_AND_ACTUALLY_REVIEWED",
+      "targets": [
+        "process_q1_training_ce"
+      ],
+      "original_observation": "After v1 the shared CE upper limit0.2888245266 still excluded Ridge BCE epoch3 center CE0.2908984346 and clipped its marker.",
+      "repair": "Separate signed review helper changed only the shared CE y upper limit to0.31, retaining zero lower limit, x0..12.35, all data/style/source CSV bytes.",
+      "actual_reopened_views": 2,
+      "evidence": "review/fix_ce_range_v3_result.json",
+      "final_note": "Both final color/grayscale views were actually reopened; the Ridge BCE peak and all markers are fully inside the axes with visible upper margin."
+    }
+  ],
+  "all_final_preview_hashes_verified_against_actual_files_and_manifest": true,
+  "all_10_source_csv_hashes_verified": true,
+  "all_30_export_artifact_hashes_verified": true,
+  "reference_bindings_at_review": [
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\figure_manifest.json",
+      "sha256": "20dfa84a4e5ec9a01714e554d0f65519678ca9033bd0e9f4cee1b3518b413f54"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\figure_contracts.json",
+      "sha256": "a7aae8b5cee5960f8be6c5be92ee398f5cb60a2874dce6a869510df1a6cf2cc3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\figure_contracts.md",
+      "sha256": "1476cd9008a43f3e32200471042e76f0bd673b12d4dd468cd7c9aa6edf73002d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\report_source_manifest.json",
+      "sha256": "7d61df3188f3b6529a2b63ef5b29393d909a245c21d25edb7243275f3d123528"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\空间形态方案对照报告.md",
+      "sha256": "2b684ac94444267cbb9d87d05bae257d23b863ee83c7f6c99570e38cee1c2201"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\实验说明.md",
+      "sha256": "53bac0da0e437fc640abc92f38070be4ee53e1040ea15759b6602fdab31aa364"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\review\\后续检查说明.md",
+      "sha256": "1344fc2a5d28665a89f98de417b05d13fa762661500f84f0ea3bb93b34bc1862"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\review\\preregistration_resolution.md",
+      "sha256": "0b310dae3f3566f2de6cfe4c06a090420285dd84768cecb061c07a9e601c1a32"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\review\\fix_figure_margins_v1_result.json",
+      "sha256": "1e93642d21c861641d77b9baaebd07af0826d60056dda90af0bf2b0eb4c30466"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\review\\fix_zero_markers_v2_result.json",
+      "sha256": "e33b405e20a565c43bcf7dd6a44a244b7aff9723e2d452e2b92addcf5396e7b5"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\review\\fix_ce_range_v3_result.json",
+      "sha256": "346bf1fff947675372396ca2c3f4949972ba6ceaefb5396b8d586641691f0cdc"
+    }
+  ],
+  "remaining_visual_failures": [],
+  "scope_exclusions": "This visual PASS does not itself replace the independent NPZ/GT metric recomputation, frozen-source/checkpoint verification, PDF font inspection, or root final acceptance. This reviewer edited no frozen code/config/protocol/assets/models, metrics, source CSVs, original image bitmaps, or report files; only these review evidence files are authored here.",
+  "items": [
+    {
+      "stem": "raw_q1_split_counts",
+      "category": "raw",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\raw_q1_split_counts.png",
+      "sha256": "8ffe4473ed170e8501bae31a52a184073a5a030cf7fa30f6b87e7b3cda088867",
+      "dimensions": [
+        1080,
+        420
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Four horizontal image-count bars read 1922, 2458, 460, and 635; train totals 4380 and validation totals 1095. Zero-based count axis and outside value labels are fully visible; direct row labels avoid a detached legend. Gray hatched class0 and blue solid class1 remain distinct, including their train/validation pairs.",
+      "source_consistency": "CSV has exactly four rows matching all four printed counts. Counts describe the retained split and are not replicated uncertainty estimates.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\raw_q1_split_counts.csv",
+        "sha256": "2a8d23de8002f09562e2b942e731d3a9efdf16ab08bed57e416152dec7ac048f"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_split_counts.png",
+          "sha256": "bb18ac6f7a98a6441a9064fff65a6759fc9ff5278606a1fda2f9a1a8c48b2106"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_split_counts.pdf",
+          "sha256": "7cc96c35a6a9a292438a8df3c1006841d8a79b2c975318b3ed17345c0cd692a2"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_split_counts.svg",
+          "sha256": "7b03ea8d534f1d2bf806f712b499bcb31bde452838da469035428f749047bc87"
+        }
+      ]
+    },
+    {
+      "stem": "raw_q1_split_counts",
+      "category": "raw",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\raw_q1_split_counts_grayscale.png",
+      "sha256": "3274e4ab90cbd606f55bc42e7b81c77a288a32881feba58f1819ab2a5a308ac1",
+      "dimensions": [
+        1080,
+        420
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Four horizontal image-count bars read 1922, 2458, 460, and 635; train totals 4380 and validation totals 1095. Zero-based count axis and outside value labels are fully visible; direct row labels avoid a detached legend. Hatching versus solid fill preserves class distinction without color.",
+      "source_consistency": "CSV has exactly four rows matching all four printed counts. Counts describe the retained split and are not replicated uncertainty estimates.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\raw_q1_split_counts.csv",
+        "sha256": "2a8d23de8002f09562e2b942e731d3a9efdf16ab08bed57e416152dec7ac048f"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_split_counts.png",
+          "sha256": "bb18ac6f7a98a6441a9064fff65a6759fc9ff5278606a1fda2f9a1a8c48b2106"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_split_counts.pdf",
+          "sha256": "7cc96c35a6a9a292438a8df3c1006841d8a79b2c975318b3ed17345c0cd692a2"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_split_counts.svg",
+          "sha256": "7b03ea8d534f1d2bf806f712b499bcb31bde452838da469035428f749047bc87"
+        }
+      ]
+    },
+    {
+      "stem": "raw_q1_intensity_distribution",
+      "category": "raw",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\raw_q1_intensity_distribution.png",
+      "sha256": "fca7522a8924d3fbe668ce3b4091e8736c40cd1ee30732509a35aef486229e06",
+      "dimensions": [
+        1080,
+        420
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Panels a/b align. Mean-intensity and intensity-SD histograms each contain 32 images per class; the legends, n=32 labels, [0,1] normalization labels, and bin boundaries are readable. The isolated high-mean class1 observation near0.60 and high-SD observations near0.37 remain visible. Blue class1 outlines and gray hatched class0 outlines distinguish the overlaid distributions.",
+      "source_consistency": "CSV has64 fixed images,32 per class. Mean bin counts class0=[1,11,11,2,4,2,0,1,0,0], class1=[8,6,9,5,1,2,0,0,0,1]. SD counts class0=[0,3,8,4,6,4,4,1,1,1], class1=[0,6,5,6,9,3,1,1,0,1]. Descriptive illustration subset; brightness is not vortex truth.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\raw_q1_intensity_distribution.csv",
+        "sha256": "f1042998a3512c1c7d781b07465ac45608d97e028615e55eecc364b15d56b9b2"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_intensity_distribution.png",
+          "sha256": "4e8690ef250e6966d4f92105785026236eb174deb2172561ab42223f50dcad03"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_intensity_distribution.pdf",
+          "sha256": "c7ebfa1b5fe58bf83e44f46d424f5ab814b5d58394cd08960c3824bb1e6c01a1"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_intensity_distribution.svg",
+          "sha256": "2f5c29d9e1454994b9e7548dee17a0175b7420f91176ad753262766313e86bc9"
+        }
+      ]
+    },
+    {
+      "stem": "raw_q1_intensity_distribution",
+      "category": "raw",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\raw_q1_intensity_distribution_grayscale.png",
+      "sha256": "b2aef1c252bbe5400efcc93c17dd6ae8dc3eabf90a32b8acba7288285920bef0",
+      "dimensions": [
+        1080,
+        420
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Panels a/b align. Mean-intensity and intensity-SD histograms each contain 32 images per class; the legends, n=32 labels, [0,1] normalization labels, and bin boundaries are readable. The isolated high-mean class1 observation near0.60 and high-SD observations near0.37 remain visible. Class0 hatching and class1 unhatched outline remain readable in both panels even where bins overlap.",
+      "source_consistency": "CSV has64 fixed images,32 per class. Mean bin counts class0=[1,11,11,2,4,2,0,1,0,0], class1=[8,6,9,5,1,2,0,0,0,1]. SD counts class0=[0,3,8,4,6,4,4,1,1,1], class1=[0,6,5,6,9,3,1,1,0,1]. Descriptive illustration subset; brightness is not vortex truth.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\raw_q1_intensity_distribution.csv",
+        "sha256": "f1042998a3512c1c7d781b07465ac45608d97e028615e55eecc364b15d56b9b2"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_intensity_distribution.png",
+          "sha256": "4e8690ef250e6966d4f92105785026236eb174deb2172561ab42223f50dcad03"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_intensity_distribution.pdf",
+          "sha256": "c7ebfa1b5fe58bf83e44f46d424f5ab814b5d58394cd08960c3824bb1e6c01a1"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_intensity_distribution.svg",
+          "sha256": "2f5c29d9e1454994b9e7548dee17a0175b7420f91176ad753262766313e86bc9"
+        }
+      ]
+    },
+    {
+      "stem": "raw_q1_box_geometry",
+      "category": "raw",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\raw_q1_box_geometry.png",
+      "sha256": "fe4512c24e57590bbf4f769068d47829f0cbc59cf8c27892d6fa005e44afc95d",
+      "dimensions": [
+        1080,
+        465
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Area fraction versus width/height aspect ratio scatter has readable dimensionless axis labels and separate development/confirmation legend counts32/13. The small-area cluster, upper aspect-ratio square near1.885, and rightmost development circle near0.0361 are visible; the legend does not cover a point. Blue development circles and orange confirmation squares provide redundant fold encoding.",
+      "source_consistency": "CSV contains45 accepted boxes:32 development and13 confirmation. Area-fraction range0.0032691..0.0361277 and aspect-ratio range0.379487..1.884615 match the visible extent. Boxes come from39 historically observed images, not45 independent images.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\raw_q1_box_geometry.csv",
+        "sha256": "cd9aa47fadec1541574a6c83788cf24adee534ac592249f45bc92e6ad7f16f32"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_box_geometry.png",
+          "sha256": "c3601dca7633f612379ddc132780c17becef1fac609afd62381391c07cdd5fb7"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_box_geometry.pdf",
+          "sha256": "f5d191a8ece3c98100a3df4b7d0c194ab0d428c2fdf92cd482f5376755d7cf8f"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_box_geometry.svg",
+          "sha256": "dd8bd51cda36e09f534110cd8620eb1f9e39251549ae815190bfb33308b2c670"
+        }
+      ]
+    },
+    {
+      "stem": "raw_q1_box_geometry",
+      "category": "raw",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\raw_q1_box_geometry_grayscale.png",
+      "sha256": "5580cf9f554ca74797fde4a12e51d3f7ca0e30e3ac094f6ad06b3ecf9268e650",
+      "dimensions": [
+        1080,
+        465
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Area fraction versus width/height aspect ratio scatter has readable dimensionless axis labels and separate development/confirmation legend counts32/13. The small-area cluster, upper aspect-ratio square near1.885, and rightmost development circle near0.0361 are visible; the legend does not cover a point. Circles and squares retain fold identity despite similar gray tones; no color-only distinction is required.",
+      "source_consistency": "CSV contains45 accepted boxes:32 development and13 confirmation. Area-fraction range0.0032691..0.0361277 and aspect-ratio range0.379487..1.884615 match the visible extent. Boxes come from39 historically observed images, not45 independent images.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\raw_q1_box_geometry.csv",
+        "sha256": "cd9aa47fadec1541574a6c83788cf24adee534ac592249f45bc92e6ad7f16f32"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_box_geometry.png",
+          "sha256": "c3601dca7633f612379ddc132780c17becef1fac609afd62381391c07cdd5fb7"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_box_geometry.pdf",
+          "sha256": "f5d191a8ece3c98100a3df4b7d0c194ab0d428c2fdf92cd482f5376755d7cf8f"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\raw_q1_box_geometry.svg",
+          "sha256": "dd8bd51cda36e09f534110cd8620eb1f9e39251549ae815190bfb33308b2c670"
+        }
+      ]
+    },
+    {
+      "stem": "flow_overall_model",
+      "category": "flow",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\flow_overall_model.png",
+      "sha256": "c617950f8985008ff97dd247167e938f4959cc48a379760e87c6bea541a7e785",
+      "dimensions": [
+        1080,
+        765
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "All boxes and arrows are readable and separate. The flow states original4380/1095 and39images/45boxes, same-source8arms/12epochs/seed2026, development27images/32boxes, then stage1 candidate lock. It branches to3-seed internal confirmation12images/13boxes with no reselection and fixed same-weight alpha0/0.25/0.5/0.75 for the first locked candidate. Budget<=192 is visible. The method uses neutral gray fill and dark outlines; arrowheads and branch directions remain clear.",
+      "source_consistency": "Flow CSV has6 nodes matching the displayed labels. It agrees with preregistration_resolution: stage1 locks the diagnostic object; three-seed results do not select it again. Fallback is explicitly allowed rather than claimed as a qualified improvement.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\flow_overall_model.csv",
+        "sha256": "25fcc7f8cff66593179d39a6f298d1162e6f38fa1da2629012ceb2a0ff0e294d"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\flow_overall_model.png",
+          "sha256": "b4c193de755a485a81e1853153b290a638861364ec0f5e9e8723060ebf9130c2"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\flow_overall_model.pdf",
+          "sha256": "511935b47b260263cd0705cb9959431908f8d86b8fd732c6e11d8b309db9cba4"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\flow_overall_model.svg",
+          "sha256": "d887fd770aed0df573773c7ca8df0ac7d6a826559915851c0af67a178cb55bb8"
+        }
+      ]
+    },
+    {
+      "stem": "flow_overall_model",
+      "category": "flow",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\flow_overall_model_grayscale.png",
+      "sha256": "00294b5d6c4a9698757623ccea826e080ed2b5fa48ec95ea8592f8e022c5d0ee",
+      "dimensions": [
+        1080,
+        765
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "All boxes and arrows are readable and separate. The flow states original4380/1095 and39images/45boxes, same-source8arms/12epochs/seed2026, development27images/32boxes, then stage1 candidate lock. It branches to3-seed internal confirmation12images/13boxes with no reselection and fixed same-weight alpha0/0.25/0.5/0.75 for the first locked candidate. Budget<=192 is visible. Gray fills, black text, and arrowheads preserve exactly the same workflow without a color key.",
+      "source_consistency": "Flow CSV has6 nodes matching the displayed labels. It agrees with preregistration_resolution: stage1 locks the diagnostic object; three-seed results do not select it again. Fallback is explicitly allowed rather than claimed as a qualified improvement.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\flow_overall_model.csv",
+        "sha256": "25fcc7f8cff66593179d39a6f298d1162e6f38fa1da2629012ceb2a0ff0e294d"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\flow_overall_model.png",
+          "sha256": "b4c193de755a485a81e1853153b290a638861364ec0f5e9e8723060ebf9130c2"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\flow_overall_model.pdf",
+          "sha256": "511935b47b260263cd0705cb9959431908f8d86b8fd732c6e11d8b309db9cba4"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\flow_overall_model.svg",
+          "sha256": "d887fd770aed0df573773c7ca8df0ac7d6a826559915851c0af67a178cb55bb8"
+        }
+      ]
+    },
+    {
+      "stem": "process_q1_validation_trajectory",
+      "category": "process",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\process_q1_validation_trajectory.png",
+      "sha256": "07dcca7e70604221c51af22a40f5552c4dd6cb6343f4f0544e74ff3d26fff3c0",
+      "dimensions": [
+        1080,
+        690
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Two panels contain four arms each and all12 ordered epoch observations. Classification-validation-accuracy axis is0..1, with all curves near0.78..0.817. Legends avoid data, a/b align, and fixed final checkpoint at12 is explicit. After v1 the epoch12 markers sit inside a visible right margin. Arm colors plus circle/square/triangle/diamond and solid/dashed/dash-dot/dotted styles distinguish the four lines in each panel. Close curves reflect close source values.",
+      "source_consistency": "96CSV rows=8arms x12epochs, seed2026. Read all val_accuracy series; e.g.final baseline0.8109589,c4=0.8063927,cldice=0.8127854. This is classification accuracy, not localization F1, and one screen seed supplies no error bars.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\process_q1_validation_trajectory.csv",
+        "sha256": "9f53d383cd6f6327ff69831e65eb0adafb744e62560b3b22021f01533edfb56f"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_validation_trajectory.png",
+          "sha256": "ffbedf3a13e7cdedae1b8184bba2bc2de3f89dfab75c645ad29d389b1b0146dc"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_validation_trajectory.pdf",
+          "sha256": "af0090f0d195559be88ce1cd19a9fee81210b185655ebda7e7de0e6dcb70f178"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_validation_trajectory.svg",
+          "sha256": "0047081fd3c53d43755fdd6ed33a4bbad1ec0a002913f8300e68ef39b2b38be7"
+        }
+      ]
+    },
+    {
+      "stem": "process_q1_validation_trajectory",
+      "category": "process",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\process_q1_validation_trajectory_grayscale.png",
+      "sha256": "7a9a8c36088a4b7882874d2c1ab4b84fe2101a29eb95cfbfe16d6fc17641f210",
+      "dimensions": [
+        1080,
+        690
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Two panels contain four arms each and all12 ordered epoch observations. Classification-validation-accuracy axis is0..1, with all curves near0.78..0.817. Legends avoid data, a/b align, and fixed final checkpoint at12 is explicit. After v1 the epoch12 markers sit inside a visible right margin. Marker shapes and line styles remain available when gray tones converge; legends still identify every arm. Genuine overlaps at almost equal values are not omitted curves.",
+      "source_consistency": "96CSV rows=8arms x12epochs, seed2026. Read all val_accuracy series; e.g.final baseline0.8109589,c4=0.8063927,cldice=0.8127854. This is classification accuracy, not localization F1, and one screen seed supplies no error bars.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\process_q1_validation_trajectory.csv",
+        "sha256": "9f53d383cd6f6327ff69831e65eb0adafb744e62560b3b22021f01533edfb56f"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_validation_trajectory.png",
+          "sha256": "ffbedf3a13e7cdedae1b8184bba2bc2de3f89dfab75c645ad29d389b1b0146dc"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_validation_trajectory.pdf",
+          "sha256": "af0090f0d195559be88ce1cd19a9fee81210b185655ebda7e7de0e6dcb70f178"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_validation_trajectory.svg",
+          "sha256": "0047081fd3c53d43755fdd6ed33a4bbad1ec0a002913f8300e68ef39b2b38be7"
+        }
+      ]
+    },
+    {
+      "stem": "process_q1_training_ce",
+      "category": "process",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\process_q1_training_ce.png",
+      "sha256": "02b1a120fe978e071b70081478c4eef197dbe2d720f10ab544454b02e9c07f91",
+      "dimensions": [
+        1080,
+        690
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Two panels show classification cross-entropy for all8arms across12epochs. Legends stay below the data, labels and a/b align, and epoch12 markers have the repaired right margin. After v3 the shared0..0.31 y range fully contains the Ridge BCE epoch3 CE0.29090 peak and all markers; both .30 ticks and complete uppermost squares are visible. The same arm colors and four marker/line styles used by the accuracy figure carry through to CE; auxiliary BCE/clDice/DINO losses are not incorrectly pooled as CE.",
+      "source_consistency": "96CSV rows=8arms x12epochs, seed2026. Read all train_ce series. Ridge BCE epoch3 is0.29090; baseline final0.24246898,c4 final0.25229782. CE is a loss, not an F1/proportion or a pooled auxiliary-loss measure.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\process_q1_training_ce.csv",
+        "sha256": "9f53d383cd6f6327ff69831e65eb0adafb744e62560b3b22021f01533edfb56f"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_training_ce.png",
+          "sha256": "da1bb36ce44fa148d8917c0e142032dec801c0af41a11303a407097c2604a589"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_training_ce.pdf",
+          "sha256": "0d5bd15aae10ab061542bbe7fa35ad6f4ee2ac9d6b5a9fca6cafbc206cb9493d"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_training_ce.svg",
+          "sha256": "034466b77e1603d468f9cc1e4b905c32de1b0cd844eba2d523c73fba150a006f"
+        }
+      ]
+    },
+    {
+      "stem": "process_q1_training_ce",
+      "category": "process",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\process_q1_training_ce_grayscale.png",
+      "sha256": "23f448b57bf1807d24a756a47ae43b36a6769b9f53709748729b147a8157f880",
+      "dimensions": [
+        1080,
+        690
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Two panels show classification cross-entropy for all8arms across12epochs. Legends stay below the data, labels and a/b align, and epoch12 markers have the repaired right margin. After v3 the shared0..0.31 y range fully contains the Ridge BCE epoch3 CE0.29090 peak and all markers; both .30 ticks and complete uppermost squares are visible. Circle/square/triangle/diamond plus solid/dashed/dash-dot/dotted styles preserve arm identities. Near overlaps are supported by the paired source values.",
+      "source_consistency": "96CSV rows=8arms x12epochs, seed2026. Read all train_ce series. Ridge BCE epoch3 is0.29090; baseline final0.24246898,c4 final0.25229782. CE is a loss, not an F1/proportion or a pooled auxiliary-loss measure.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\process_q1_training_ce.csv",
+        "sha256": "9f53d383cd6f6327ff69831e65eb0adafb744e62560b3b22021f01533edfb56f"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_training_ce.png",
+          "sha256": "da1bb36ce44fa148d8917c0e142032dec801c0af41a11303a407097c2604a589"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_training_ce.pdf",
+          "sha256": "0d5bd15aae10ab061542bbe7fa35ad6f4ee2ac9d6b5a9fca6cafbc206cb9493d"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_training_ce.svg",
+          "sha256": "034466b77e1603d468f9cc1e4b905c32de1b0cd844eba2d523c73fba150a006f"
+        }
+      ]
+    },
+    {
+      "stem": "result_q1_development_screen",
+      "category": "result",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\result_q1_development_screen.png",
+      "sha256": "108b316c1dd9f2eb03a358d89304997bb562dec78b48f3c6756a39f5554e9705",
+      "dimensions": [
+        1080,
+        570
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Aligned panels retain source plus all8screen arms. Panel a explicitly labels pooled box F1 for27images/32boxes on0..1; panel b separately labels candidates per negative image n=40. Tiny F1 values remain near0.02..0.05 and are not exaggerated by a truncated axis. Panel/row alignment and labels are clear. Stable arm colors and direct y-axis arm names make both panels easy to match; source uses a square.",
+      "source_consistency": "M3 ungated development rows match the dots: source F1=.033333,baseline=.047244,c4=.048387,highres=.016667; c4 TP3 equals baseline TP3 and its negative FP/image=.625 versus baseline=.75. The tiny numerical F1 increase does not qualify c4 under the locked engineering rule.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\result_q1_development_screen.csv",
+        "sha256": "950426e88736fc9f292066fd79d3308e138b0dc1ff5e8de755b285a5aa26f1d2"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_development_screen.png",
+          "sha256": "7372af9f004c74b335cf0dce27143c5f700d7925463c3e5eb1779209ff0cfa7b"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_development_screen.pdf",
+          "sha256": "b2cb8b229cd50dd896af163e363d63f7969badc0d9121fdd4775768abc279d22"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_development_screen.svg",
+          "sha256": "c7010b3515dd0dd8f4ca933bc8f759e824224a120c6395781ff7d41c5deecc60"
+        }
+      ]
+    },
+    {
+      "stem": "result_q1_development_screen",
+      "category": "result",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\result_q1_development_screen_grayscale.png",
+      "sha256": "3dca1d766140f682f79c778b986d15322e650f364e68d3a089c303cfeb22a377",
+      "dimensions": [
+        1080,
+        570
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Aligned panels retain source plus all8screen arms. Panel a explicitly labels pooled box F1 for27images/32boxes on0..1; panel b separately labels candidates per negative image n=40. Tiny F1 values remain near0.02..0.05 and are not exaggerated by a truncated axis. Panel/row alignment and labels are clear. Every arm remains identifiable through its labeled row, and source retains the square marker, so similar gray tones do not erase identity.",
+      "source_consistency": "M3 ungated development rows match the dots: source F1=.033333,baseline=.047244,c4=.048387,highres=.016667; c4 TP3 equals baseline TP3 and its negative FP/image=.625 versus baseline=.75. The tiny numerical F1 increase does not qualify c4 under the locked engineering rule.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\result_q1_development_screen.csv",
+        "sha256": "950426e88736fc9f292066fd79d3308e138b0dc1ff5e8de755b285a5aa26f1d2"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_development_screen.png",
+          "sha256": "7372af9f004c74b335cf0dce27143c5f700d7925463c3e5eb1779209ff0cfa7b"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_development_screen.pdf",
+          "sha256": "b2cb8b229cd50dd896af163e363d63f7969badc0d9121fdd4775768abc279d22"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_development_screen.svg",
+          "sha256": "c7010b3515dd0dd8f4ca933bc8f759e824224a120c6395781ff7d41c5deecc60"
+        }
+      ]
+    },
+    {
+      "stem": "result_q1_internal_confirmation",
+      "category": "result",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\result_q1_internal_confirmation.png",
+      "sha256": "d399c1b40f5e56014e5d9bef0282e58222595e696de30d54db64ea76084c04a0",
+      "dimensions": [
+        1080,
+        480
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Panel a is localization pooled box F1 for12images/13boxes and panel b is classification accuracy for1095images; these measures are explicitly separated. Nine individual training-seed observations use horizontal offsets. After v2 all zero-valued baseline/highres42/c4_42 symbols are complete at y=0; labels and legend remain unobstructed. Baseline blue, highres orange, c4 pink and seed circle/square/triangle provide redundant arm/seed cues.",
+      "source_consistency": "CSV primary ungated confirmation: baseline seeds2026/26/42 all0; highres=.040816/.044444/0;c4=.039216/.100000/0. Accuracies remain~.805..815. Three seeds reuse the same historical image set; individual dots are descriptive stability evidence, not independent cohort replicates or CIs.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\result_q1_internal_confirmation.csv",
+        "sha256": "cc31de4d03f7a975fcb3a4554e7f8813444771dfa04c9ecf058b6e4c92c2eba1"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_internal_confirmation.png",
+          "sha256": "d0e40d3b5e43913d2e999e90c121e995230e81cb43fea930d112204ee43d22cf"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_internal_confirmation.pdf",
+          "sha256": "34fac43988a625aa1af771ee5541b9a60d3d2c0ad98187c9dbeecc2b584ad81d"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_internal_confirmation.svg",
+          "sha256": "db39d6c27fc37698ab76ff8e6155185dfa9c250b8eaad00a85050571ec75e42b"
+        }
+      ]
+    },
+    {
+      "stem": "result_q1_internal_confirmation",
+      "category": "result",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\result_q1_internal_confirmation_grayscale.png",
+      "sha256": "5b577d6108977799c6882ec462ffc288af5cb3061e459ec507f78949acdeadd1",
+      "dimensions": [
+        1080,
+        480
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Panel a is localization pooled box F1 for12images/13boxes and panel b is classification accuracy for1095images; these measures are explicitly separated. Nine individual training-seed observations use horizontal offsets. After v2 all zero-valued baseline/highres42/c4_42 symbols are complete at y=0; labels and legend remain unobstructed. Arm categories are spelled out on x, while circle/square/triangle plus consistent offsets preserve the three seed identities, including zero observations.",
+      "source_consistency": "CSV primary ungated confirmation: baseline seeds2026/26/42 all0; highres=.040816/.044444/0;c4=.039216/.100000/0. Accuracies remain~.805..815. Three seeds reuse the same historical image set; individual dots are descriptive stability evidence, not independent cohort replicates or CIs.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\result_q1_internal_confirmation.csv",
+        "sha256": "cc31de4d03f7a975fcb3a4554e7f8813444771dfa04c9ecf058b6e4c92c2eba1"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_internal_confirmation.png",
+          "sha256": "d0e40d3b5e43913d2e999e90c121e995230e81cb43fea930d112204ee43d22cf"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_internal_confirmation.pdf",
+          "sha256": "34fac43988a625aa1af771ee5541b9a60d3d2c0ad98187c9dbeecc2b584ad81d"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_internal_confirmation.svg",
+          "sha256": "db39d6c27fc37698ab76ff8e6155185dfa9c250b8eaad00a85050571ec75e42b"
+        }
+      ]
+    },
+    {
+      "stem": "result_q1_four_maps",
+      "category": "result",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\result_q1_four_maps.png",
+      "sha256": "26e1259206706385a403749713f84a6a0c4e9773d614939ace9de053949bffa0",
+      "dimensions": [
+        1080,
+        735
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Four aligned panels a SAF,b SAxSAF,c PSA,d PSAxSAF share F1 scale0..1 and retain three arms x three seed observations each. No response map is visually substituted for the preregistered M3. After v2 the nine SAF zeros and all other zero observations are fully drawn; map titles, seed legend, and axes do not overlap data. Stable arm colors and circle/square/triangle seed shapes are consistent across all four panels.",
+      "source_consistency": "CSV confirms SAF nine zeros. PSA F1 baseline=.166667/.140351/.135593;highres=.096774/.093750/.060606;c4=.093750/.156250/.119403. M3 matches the internal-confirmation figure (.0 baseline; highres .040816/.044444/0; c4 .039216/.1/0). All four panels are fixed-class1 ungated, and larger PSA values do not reselect the primary map.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\result_q1_four_maps.csv",
+        "sha256": "cc31de4d03f7a975fcb3a4554e7f8813444771dfa04c9ecf058b6e4c92c2eba1"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_four_maps.png",
+          "sha256": "c9a63d94737ced7d8c5924dbee96871259d32cd7ab100a5103d7ec8c4fbc265d"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_four_maps.pdf",
+          "sha256": "e570e2b7b3c5772f2276fb78986f7daa364ee0f964fc4490700c31b5f4cab011"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_four_maps.svg",
+          "sha256": "e8ad7d86ef748b8310e4e394b2f328236881b17523f8e4c218fd60c308ba4c3d"
+        }
+      ]
+    },
+    {
+      "stem": "result_q1_four_maps",
+      "category": "result",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\result_q1_four_maps_grayscale.png",
+      "sha256": "a21c898f879fac30e28df0d324ccf1bb34ea8df76cf0ef73afafa951caa66554",
+      "dimensions": [
+        1080,
+        735
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Four aligned panels a SAF,b SAxSAF,c PSA,d PSAxSAF share F1 scale0..1 and retain three arms x three seed observations each. No response map is visually substituted for the preregistered M3. After v2 the nine SAF zeros and all other zero observations are fully drawn; map titles, seed legend, and axes do not overlap data. Arm category positions and seed marker shapes/offsets preserve identity. SAF zeros remain visible as nine complete symbols rather than clipped slivers.",
+      "source_consistency": "CSV confirms SAF nine zeros. PSA F1 baseline=.166667/.140351/.135593;highres=.096774/.093750/.060606;c4=.093750/.156250/.119403. M3 matches the internal-confirmation figure (.0 baseline; highres .040816/.044444/0; c4 .039216/.1/0). All four panels are fixed-class1 ungated, and larger PSA values do not reselect the primary map.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\result_q1_four_maps.csv",
+        "sha256": "cc31de4d03f7a975fcb3a4554e7f8813444771dfa04c9ecf058b6e4c92c2eba1"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_four_maps.png",
+          "sha256": "c9a63d94737ced7d8c5924dbee96871259d32cd7ab100a5103d7ec8c4fbc265d"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_four_maps.pdf",
+          "sha256": "e570e2b7b3c5772f2276fb78986f7daa364ee0f964fc4490700c31b5f4cab011"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\result_q1_four_maps.svg",
+          "sha256": "e8ad7d86ef748b8310e4e394b2f328236881b17523f8e4c218fd60c308ba4c3d"
+        }
+      ]
+    },
+    {
+      "stem": "process_q1_fixed_strength",
+      "category": "process",
+      "kind": "color",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\process_q1_fixed_strength.png",
+      "sha256": "60bac02c2009b29f01a5b48d5abcbbff581963af423547bbbae135df7e9343de",
+      "dimensions": [
+        1080,
+        465
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Panels a/b show all four fixed alpha values0,.25,.5,.75 in their true order. The labels say same weights; the legend identifies C4 adapter/2026. Left pooled-confirmation F1 stays on0..1; right candidates-per-negative-image uses its own stated count-rate scale. After v2 the alpha.75 uppermost circle is complete and all labels/legend remain clear. One pink line with circle markers intentionally represents one fixed checkpoint, avoiding an unsupported multi-arm comparison.",
+      "source_consistency": "FourCSV rows share checkpoint SHA16078a68facf960ac43b464cf654086106b5c074afe350b42a44ff3737193308. Confirmation F1=.078431,.039216,.039216,.037736;negative FP/image=.600,.650,.625,.700. It is a fixed same-weight diagnostic: alpha0 is not the separately trained baseline, and no best-alpha or object reselection is licensed.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\process_q1_fixed_strength.csv",
+        "sha256": "f3b62da6cdb92e78162817d283233332549e6a1525aa1d0f7c985e75f57956c5"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_fixed_strength.png",
+          "sha256": "a168e0b71a763f68d521abc95ed05d5338883a53860d2dbbc24bdc8f8e66d3a2"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_fixed_strength.pdf",
+          "sha256": "9948cc6adbac68bbc10b755eae1970435a2595de3fe56da3a02ff78fe412c490"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_fixed_strength.svg",
+          "sha256": "1140359f679b8d8b19c4b93e4f0c910fa574be4a23c287f7654db9af8923a69c"
+        }
+      ]
+    },
+    {
+      "stem": "process_q1_fixed_strength",
+      "category": "process",
+      "kind": "grayscale",
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\visual_review\\process_q1_fixed_strength_grayscale.png",
+      "sha256": "69fca7937180e0b607585e58f6d1aa778f92986d0938cd8b236923e36351e7d9",
+      "dimensions": [
+        1080,
+        465
+      ],
+      "status": "PASS",
+      "actually_opened": true,
+      "tool": "tools.view_image",
+      "checks": {
+        "glyphs": "PASS",
+        "cropping": "PASS",
+        "text_overlap": "PASS",
+        "panel_alignment": "PASS",
+        "panel_spacing": "PASS",
+        "color_or_grayscale": "PASS",
+        "data_coverage": "PASS",
+        "cross_panel_scales": "PASS"
+      },
+      "observation": "Panels a/b show all four fixed alpha values0,.25,.5,.75 in their true order. The labels say same weights; the legend identifies C4 adapter/2026. Left pooled-confirmation F1 stays on0..1; right candidates-per-negative-image uses its own stated count-rate scale. After v2 the alpha.75 uppermost circle is complete and all labels/legend remain clear. The single gray line and circle markers are fully legible; no color key is necessary.",
+      "source_consistency": "FourCSV rows share checkpoint SHA16078a68facf960ac43b464cf654086106b5c074afe350b42a44ff3737193308. Confirmation F1=.078431,.039216,.039216,.037736;negative FP/image=.600,.650,.625,.700. It is a fixed same-weight diagnostic: alpha0 is not the separately trained baseline, and no best-alpha or object reselection is licensed.",
+      "source_csv": {
+        "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\reports\\source_data\\process_q1_fixed_strength.csv",
+        "sha256": "f3b62da6cdb92e78162817d283233332549e6a1525aa1d0f7c985e75f57956c5"
+      },
+      "export_artifacts": [
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_fixed_strength.png",
+          "sha256": "a168e0b71a763f68d521abc95ed05d5338883a53860d2dbbc24bdc8f8e66d3a2"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_fixed_strength.pdf",
+          "sha256": "9948cc6adbac68bbc10b755eae1970435a2595de3fe56da3a02ff78fe412c490"
+        },
+        {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\空间形态方案对照_20261017\\figures\\process_q1_fixed_strength.svg",
+          "sha256": "1140359f679b8d8b19c4b93e4f0c910fa574be4a23c287f7654db9af8923a69c"
+        }
+      ]
+    }
+  ]
+}

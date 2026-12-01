@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "state": {
+    "arm": "C_init",
+    "epoch": 10,
+    "updates": 520,
+    "selected_epoch": 4,
+    "best_macro_f1": 0.847326454033771,
+    "best_bce": 0.4793752431869507
+  },
+  "counts": {
+    "attempts_started": 520,
+    "attempts_completed": 520,
+    "optimization_updates": 520,
+    "amp_skips": 0,
+    "training_head_images": 12460,
+    "real_training_head_images": 8300,
+    "synthetic_training_head_images": 4160,
+    "evaluation_head_images": 7056,
+    "new_encoder_forwards": 0
+  },
+  "frozen_before": "b1be6042c7993dc9712b118bb6af82731a296e8197addb8f1e62e052ed979462",
+  "frozen_after": "b1be6042c7993dc9712b118bb6af82731a296e8197addb8f1e62e052ed979462",
+  "trainable_parameters": 1154,
+  "sample_order_sha256": "0ef17887ebc9c0879f8c8addc85b984f41d40335d421b4bfa985bd18e34393b1",
+  "schedule_sha256": "e264adf2d6f752cbcc652a73e9189b8047954a6ca7066f5de045afccc21bb11e",
+  "real_boxes_used": false,
+  "fixture_only": false,
+  "peak_cuda_allocated_bytes": 132948480
+}

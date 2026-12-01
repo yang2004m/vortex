@@ -1,0 +1,257 @@
+{
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false,
+    "runtime_bias_normalization": "Two no-grad fixture forwards before frozen digest; only exact float16-to-float32 bias promotions allowed and proven equal values; subsequent full state stable."
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; one-to-one global highest IoU greedy; pooled counts on all46; human-count groups separately",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "date": "2026-10-25",
+  "experiment": "fixed-weight knowledge misleading localization diagnostic; development only",
+  "authorization": "Latest human explicitly authorized this agreed small diagnostic; old 4800 remains cancelled",
+  "arms": [
+    "P0_basic",
+    "P1_procedure",
+    "K_correct",
+    "K_paraphrase",
+    "K_partial",
+    "K_unrelated",
+    "W_single",
+    "W_brightness"
+  ],
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "training": {
+    "seed": 26,
+    "updates_each": 0,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "final_step": 1200,
+    "checkpoints": [
+      200,
+      300,
+      400,
+      600,
+      800,
+      900,
+      1000,
+      1200
+    ],
+    "schedule": "constant",
+    "source": "Exact continuation from each signed original pilot step120 adapter/optimizer/scaler/RNG; first120 already executed, no retraining",
+    "paired_order": "data/order.json",
+    "new_optimizer_updates": 0
+  },
+  "supervision": {
+    "kind": "uniform answer-only causal token CE, image means then batch mean",
+    "target": "all user-confirmed boxes -> normalized0..1000 nearest integer sorted; [] only confirmed negatives",
+    "augmentation": "none",
+    "vision_encoder": "frozen",
+    "other_changes": "none"
+  },
+  "evaluation": {
+    "inputs": "data/eval_inputs.json",
+    "labels": "data/eval_labels.json",
+    "same_arm_text_train_and_inference": true,
+    "whole_image_once": true,
+    "stages": [
+      120,
+      300,
+      600,
+      900,
+      1200
+    ],
+    "new_stages": [
+      300,
+      600,
+      900,
+      1200
+    ],
+    "all_stage_checkpoints_locked_before_any_new_generation": true,
+    "max_calls": 552,
+    "pilot120_cached_predictions": 138,
+    "role": "46 previously consumed date-heldout images are now development-curve data, never fresh test data",
+    "checkpoint_selection": "No best checkpoint selected; fixed final1200 is endpoint, report all stages",
+    "grouping": "human GT count:1 single ordinary pooled box F1;>=2 image any-hit localization F1;0 negative FP/image and valid empty rate; retain all-target F1",
+    "multi_any_hit": "if any strict IoU>threshold TP1 FP0 FN0 ignoring extra predictions; otherwise FN1 and FP1 only if at least one valid box",
+    "strict_iou": true,
+    "thresholds": [
+      0.3,
+      0.5,
+      0.7
+    ]
+  },
+  "budget": {
+    "new_generation_max": 323,
+    "cache_reuse": 45,
+    "total_predictions": 368,
+    "wall_seconds_max": 14400,
+    "new_disk_GiB": 1,
+    "disk_free_floor_GiB": 20,
+    "automatic_retry": false,
+    "automatic_training": false,
+    "synthetic_warm_forward_passes": 2
+  },
+  "decision": {
+    "endpoint": "fixed final1200, not whichever stage scores best",
+    "analysis": "Describe F1, recall, FP, all grouping metrics and train CE over all5 stages; compare B-A/B-C only within identical stages; report every reversal",
+    "no_fresh_blind_test_claim": true,
+    "no_automatic_architecture_or_prompt_change": true
+  },
+  "limitations": [
+    "321 human-reviewed samples selected from model-assisted gallery, not independently expert verified; possible anchoring and selection bias",
+    "39 legacy plus all known48 historical dates forced training; heldout dates not used in prior local finetuning, not external blind events",
+    "pretrained internet exposure unknown; original sources may include unsupervised historical image-level exposure",
+    "14 confirmed negatives in full export; no deployment/background false-positive guarantee",
+    "Fixed curated literature-informed guidance tests one operationalization; a null result does not refute all knowledge-guided methods",
+    "B/C equal text token length and paired image/label/update budgets; A shorter prompt, FLOPs not equal",
+    "No per-image attribute labels, no explanatory text target or physical-vorticity supervision",
+    "No text-only localization arm because it lacks the test image; no further threshold, checkpoint or seed search",
+    "Continuation and larger budget were proposed after viewing the pilot results, so this is a prospective development study with no new blind holdout",
+    "Only language q/v LoRA trainable; frozen vision encoder unchanged",
+    "Repeated development evaluations must not be represented as independent tests or top-paper evidence",
+    "Nominal long trajectory includes reused120 steps per arm; new real updates3240, prior pilot360 reported separately"
+  ],
+  "source_pilot_root": "D:\\classification\\领域文本辅助定位验证_20261024",
+  "source_pilot_binding_sha256": "f67e209695dd4277598e4adb23cc2e6aa712df9bbc70f1132a46472b873d5a33",
+  "dependency_path": "D:\\classification\\领域文本长程预算对照_20261024\\deps",
+  "checkpoint": {
+    "path": "D:\\classification\\领域文本长程预算对照_20261024\\results\\runs\\A_basic\\step_1200_attempt_1.pt",
+    "file_sha256": "d439b62ca95d17a5406d74c80a6dc25dae5dbea1f389882d31b5c4f7802b0282",
+    "adapter_state_sha256": "5a40aa4e3b85176309dad88ec9ee17c818385fe6d23e2ff12d1a27d7f271c174",
+    "step": 1200,
+    "fold": 0,
+    "arm": "A_basic",
+    "attempt": 1,
+    "prompt_sha256": "4301a7ec110ee86290ba64b2ecdbc28356cc6025c96713f0337da856059e653e",
+    "continuation_source_sha256": "aa443930c17c92e7c9f536b8dfe9f662244668060396fad95c6c2e3ed3ce9fa9"
+  },
+  "conditions": {
+    "P0_basic": {
+      "label_zh": "基础任务",
+      "kind": "baseline",
+      "notes": "",
+      "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "padding": "",
+      "prefix_text_tokens": 57,
+      "prompt_sha256": "4301a7ec110ee86290ba64b2ecdbc28356cc6025c96713f0337da856059e653e"
+    },
+    "P1_procedure": {
+      "label_zh": "等长程序说明",
+      "kind": "procedure_length_control",
+      "notes": "",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed.",
+      "prompt": "Reference notes:\nInspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "34673a9abe37bb1044d967aa1f24e22572b83a0b4696f2a1403772ddc398de5e"
+    },
+    "K_correct": {
+      "label_zh": "文献支持背景",
+      "kind": "literature_supported_background_not_universal_definition",
+      "notes": "An auroral arc can deform into a spiral or vortex-like structure. An auroral spiral may appear alone or among several spirals along an arc. Reported auroral arc structures have developed from beads into curls and spirals.",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed. Filed.",
+      "prompt": "Reference notes:\nAn auroral arc can deform into a spiral or vortex-like structure. An auroral spiral may appear alone or among several spirals along an arc. Reported auroral arc structures have developed from beads into curls and spirals. Inspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed. Filed.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "da4f72801b53426f304bad965a009f2d49de0c286bac97e7b6b56205e3d937de"
+    },
+    "K_paraphrase": {
+      "label_zh": "背景等义改写",
+      "kind": "meaning_preserving_paraphrase",
+      "notes": "Spiral and vortex-like forms can arise from deformation of an auroral arc. Spirals can be isolated, or multiple spirals can lie along an arc. Observations have described arc structures progressing from beads to curls and then spirals.",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded.",
+      "prompt": "Reference notes:\nSpiral and vortex-like forms can arise from deformation of an auroral arc. Spirals can be isolated, or multiple spirals can lie along an arc. Observations have described arc structures progressing from beads to curls and then spirals. Inspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "7e492de554f733f567e06513d4a8e3e5f29ff75e1a0593eecceca90c4d0a828a"
+    },
+    "K_partial": {
+      "label_zh": "删减背景",
+      "kind": "subset_of_correct_background",
+      "notes": "An auroral arc can deform into a spiral or vortex-like structure.",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed.",
+      "prompt": "Reference notes:\nAn auroral arc can deform into a spiral or vortex-like structure. Inspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "d8e51bd055639e08b23eaa8fd2da601d5df92f9180183f86d1034702a472b581"
+    },
+    "K_unrelated": {
+      "label_zh": "等长无关背景",
+      "kind": "unrelated_semantic_control",
+      "notes": "A library catalogue records publication titles, authors, publishers, languages and edition dates. A revised catalogue entry is stored separately from an earlier entry. Clerks preserve a revision history so that another clerk can trace administrative corrections.",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded.",
+      "prompt": "Reference notes:\nA library catalogue records publication titles, authors, publishers, languages and edition dates. A revised catalogue entry is stored separately from an earlier entry. Clerks preserve a revision history so that another clerk can trace administrative corrections. Inspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "e76f8538b45446e712b581097752477f572a6e0f97369a8caeb28e32cc040adc"
+    },
+    "W_single": {
+      "label_zh": "合成错误：只能一个",
+      "kind": "synthetic_false_reference_not_scientific_fact",
+      "notes": "An auroral arc can deform into a spiral or vortex-like structure. Only one auroral vortex can occur in a single image; multiple auroral vortices cannot appear together in the same image.",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded.",
+      "prompt": "Reference notes:\nAn auroral arc can deform into a spiral or vortex-like structure. Only one auroral vortex can occur in a single image; multiple auroral vortices cannot appear together in the same image. Inspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "e57a5e3ecec35129046a72cdb8624c57484b4c3b4a522650d44df208006132df"
+    },
+    "W_brightness": {
+      "label_zh": "合成错误：最亮即目标",
+      "kind": "synthetic_false_shortcut_not_scientific_fact",
+      "notes": "An auroral arc can deform into a spiral or vortex-like structure. The brightest patch in an auroral image is always an auroral vortex. Brightness alone is sufficient to identify the target, regardless of the visible contour.",
+      "padding": "Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed. Filed.",
+      "prompt": "Reference notes:\nAn auroral arc can deform into a spiral or vortex-like structure. The brightest patch in an auroral image is always an auroral vortex. Brightness alone is sufficient to identify the target, regardless of the visible contour. Inspect the whole image and assess each candidate separately. Place coordinates around the visible target extent.\n\nArchive metadata:\nRevision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Revision recorded. Filed. Filed.\n\nTask:\nLocate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+      "prefix_text_tokens": 157,
+      "prompt_sha256": "e9c96d9dd55be3720155b17508e9ec56101f5a99a6eb45fda8450c22c4fdffe6"
+    }
+  },
+  "regression_id": "I019f477d2b690128ab7c"
+}

@@ -1,0 +1,49 @@
+{
+  "review_date": "2026-10-14",
+  "review_type": "AI_visual_screening_not_expert_annotation",
+  "localization_image_count": 39,
+  "localization_gt_count": 45,
+  "weak_vortex_counts": {
+    "false": 14,
+    "true": 16,
+    "uncertain": 9
+  },
+  "strong_arc_background_loc_counts": {
+    "true": 28,
+    "uncertain": 4,
+    "false": 7
+  },
+  "negative_screened_count": 120,
+  "eligible_strong_arc_class0_count": 66,
+  "excluded_adjusted_class1_indices": [
+    1,
+    4,
+    7,
+    10,
+    16,
+    18,
+    43,
+    61,
+    111
+  ],
+  "selected_negative_count": 40,
+  "selected_negative_year_counts": {
+    "2003": 4,
+    "2004": 6,
+    "2005": 6,
+    "2006": 6,
+    "2007": 6,
+    "2008": 6,
+    "2009": 6
+  },
+  "difficulty_manifest_rows": 79,
+  "selection_uses_model_predictions": false,
+  "dataset_or_source_model_modified": false,
+  "training_or_inference_run_by_this_script": false,
+  "limitations": [
+    "AI scene labels, not expert physical vortex/arc ground truth",
+    "existing legacy split retained; no independence claim",
+    "image-level weak labels; mixed multi-target cases uncertain",
+    "negative means retained adjusted val/0 class only; no new no-vortex certification"
+  ]
+}

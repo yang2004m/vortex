@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed aurora evidence annotation, not existing GT",
+  "$comment": "No existing annotation has been migrated. Geometry, object meaning and exhaustive coverage require human confirmation. Derived turn relations are not physical vorticity. External validator must check coordinate bounds, order, references, shared path, provenance and coverage.",
+  "type": "object",
+  "required": [
+    "image_sha256",
+    "image_size",
+    "observation_coverage",
+    "instances",
+    "evidence_segments",
+    "paths",
+    "relations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "xy": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number"
+      }
+    },
+    "polygon": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/xy"
+      }
+    }
+  },
+  "properties": {
+    "image_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "image_size": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "observation_coverage": {
+      "type": "object",
+      "required": [
+        "status",
+        "domains"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "exhaustive",
+            "partial",
+            "not_reviewed",
+            "not_visible"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/polygon"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "instance_id",
+          "decision",
+          "evidence_ids",
+          "canonical_bbox_status"
+        ],
+        "properties": {
+          "instance_id": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "human_supported_vortex_like",
+              "human_rejected_candidate",
+              "uncertain"
+            ]
+          },
+          "canonical_bbox_status": {
+            "enum": [
+              "adjudicated",
+              "draft",
+              "unavailable"
+            ]
+          },
+          "canonical_bbox_xyxy": {
+            "$ref": "#/$defs/bbox"
+          },
+          "edge_intervals": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/xy"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "relation_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "uncertainty": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence_segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "visibility",
+          "anchors",
+          "source"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "visibility": {
+            "enum": [
+              "clear",
+              "weak",
+              "partly_occluded",
+              "unobservable"
+            ]
+          },
+          "anchors": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "$ref": "#/$defs/xy"
+            }
+          },
+          "tolerance_corridor": {
+            "$ref": "#/$defs/polygon"
+          },
+          "endpoint_angle_intervals_unwrapped_rad": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/$defs/xy"
+            }
+          },
+          "smoothing_definition": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "human_draft",
+              "human_confirmed",
+              "derived_from_confirmed_geometry",
+              "model_suggestion_unconfirmed"
+            ]
+          }
+        }
+      }
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path_id",
+          "ordered_evidence_ids",
+          "continuity_status"
+        ],
+        "properties": {
+          "path_id": {
+            "type": "string"
+          },
+          "ordered_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "continuity_status": {
+            "enum": [
+              "visibly_continuous",
+              "unknown",
+              "visibly_separate"
+            ]
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relation_id",
+          "type",
+          "evidence_ids",
+          "value",
+          "source"
+        ],
+        "properties": {
+          "relation_id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "turn_relation_on_shared_path",
+              "visibly_connected",
+              "same_annotated_instance"
+            ]
+          },
+          "shared_path_id": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "value": {
+            "enum": [
+              "same_turn",
+              "opposite_turn",
+              "yes",
+              "no",
+              "unknown"
+            ]
+          },
+          "source": {
+            "enum": [
+              "human_confirmed",
+              "derived_from_confirmed_geometry",
+              "draft"
+            ]
+          },
+          "uncertainty_basis": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

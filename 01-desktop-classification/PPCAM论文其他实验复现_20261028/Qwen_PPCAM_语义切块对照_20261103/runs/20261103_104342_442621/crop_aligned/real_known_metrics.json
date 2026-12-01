@@ -1,0 +1,36 @@
+{
+  "images": 142,
+  "classification": {
+    "accuracy": 0.7676056338028169,
+    "macro_f1": 0.6172506738544474,
+    "weighted_f1": 0.7861888310998063,
+    "micro_f1": 0.7676056338028169,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.3125,
+        "recall": 0.47619047619047616,
+        "f1": 0.37735849056603776,
+        "support": 21
+      },
+      {
+        "class": 1,
+        "precision": 0.9,
+        "recall": 0.8181818181818182,
+        "f1": 0.8571428571428571,
+        "support": 121
+      }
+    ]
+  },
+  "threshold": 0.3,
+  "known_targets": 129,
+  "known_matches": 39,
+  "known_recall": 0.3023255813953488,
+  "known_mean_best_iou": 0.3888860422816221,
+  "boxes_output_on_registered_negative_images": 27,
+  "localization_f1": null,
+  "limitation": "Potentially incomplete real boxes; development diagnostic only; unmatched boxes are not declared FP",
+  "P_mean": 0.03885864466428757,
+  "S_mean": 0.28214967250823975,
+  "R_mean": 0.03786521777510643
+}

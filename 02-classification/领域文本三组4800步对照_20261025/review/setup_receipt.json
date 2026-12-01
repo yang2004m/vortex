@@ -1,0 +1,61 @@
+{
+  "state": "preflight_PASS_ready_to_freeze",
+  "time": "2026-10-24T19:20:20.194731+00:00",
+  "human_authorization": "三种都进行4800的训练",
+  "root": "D:\\classification\\领域文本三组4800步对照_20261025",
+  "source_root": "D:\\classification\\领域文本长程预算对照_20261024",
+  "source_binding_sha256": "bab14f7c9b8f4a322e0212ed635c6a09eb11cb5924ac45d82226d3d9956dd20b",
+  "source_complete_receipt_sha256": "00b4621ac0416ad8894332e5d7c2571252a333884dfcbee2db86683ba1bf746d",
+  "new_updates_nominal": 10800,
+  "prior_trajectory_updates": 3600,
+  "fixed_end": 4800,
+  "source_start": 1200,
+  "first1200_order_exact": true,
+  "all_arms_paired": true,
+  "same_numerical_common_sha256": "c382b724148ebcd4a40ac4ccba62eb7cea001853504afcd9fdc3e4e4e9d63055",
+  "new_generations": 414,
+  "prior_outputs_bound_for_reuse": 690,
+  "no_earlier_conditional_gate": true,
+  "originals_modified": false,
+  "train_images": 275,
+  "development_images": 46,
+  "preflight_protocol_sha256": "9bf0fadd119eebbefc9bf12ec7dd4f648bdeb9c40db7938d7f566c4402c106de",
+  "source1200_states": [
+    {
+      "arm": "A_basic",
+      "file_sha256": "d439b62ca95d17a5406d74c80a6dc25dae5dbea1f389882d31b5c4f7802b0282",
+      "strict_144_keys": true,
+      "optimizer_steps_all1200": true,
+      "roundtrip_exact": {
+        "adapter": true,
+        "optimizer": true,
+        "scaler": true,
+        "rng": true
+      }
+    },
+    {
+      "arm": "B_knowledge",
+      "file_sha256": "a7fc908090b22cb4ff391812b10f4a64c636c518aa374e023edfd2b5d3638ffa",
+      "strict_144_keys": true,
+      "optimizer_steps_all1200": true,
+      "roundtrip_exact": {
+        "adapter": true,
+        "optimizer": true,
+        "scaler": true,
+        "rng": true
+      }
+    },
+    {
+      "arm": "C_unrelated_length_control",
+      "file_sha256": "9d500e517371c24a268c6ae3d1daa7ab2fcc765d342c497b47ffd7dace7894b0",
+      "strict_144_keys": true,
+      "optimizer_steps_all1200": true,
+      "roundtrip_exact": {
+        "adapter": true,
+        "optimizer": true,
+        "scaler": true,
+        "rng": true
+      }
+    }
+  ]
+}

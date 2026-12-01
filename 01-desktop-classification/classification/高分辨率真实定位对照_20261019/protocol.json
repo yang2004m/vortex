@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "name": "448-resolution adaptation versus frozen224 geometry replay",
+  "hypothesis": "More native image detail and a finer output grid may improve true real-target recall without increasing false detections.",
+  "scope": "Exploratory historical date-group OOF:39 positive images/45 provided boxes, 28 date groups and 3 shared-source fine-tuning seeds. Historical cases have been repeatedly viewed. Not new expert labels, independent physical events, external blind validation, or real-negative deployment validation.",
+  "user_authorization": "User explicitly accepted this improvement sequence and had authorized GPU training; historical39 grouped CV reuse remains authorized.",
+  "source": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G1A0\\seed_2026\\final.pt",
+    "sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a"
+  },
+  "parent_binding_sha256": "11d234a07cd50ec238531ea3616605b11868fc1489cbbba8e6db9f83ff5b06cf",
+  "formal_arms": [
+    "geometry_replay224_reused",
+    "geometry_replay448"
+  ],
+  "folds": 3,
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "real_input_sizes": [
+    224,
+    448
+  ],
+  "source_and_aux_reference_size": 224,
+  "output_stride": 4,
+  "output_grids": [
+    56,
+    112
+  ],
+  "dino_token_grids": [
+    16,
+    32
+  ],
+  "wh_units": "At both resolutions, wh tensor is in224-reference pixels. Decode multiplies wh by input_size/224; loss targets use the same reference units.",
+  "focal_negative_density": "Keep positive focal term per-object. Scale negative numerator by (56/output_grid)^2:1 at224 and0.25 at448, avoiding fourfold background-pressure solely from denser queries.",
+  "peak_neighborhood": "Maxpool3 at224, maxpool5 at448; same relative-image radius. Top10 and IoU NMS0.30 unchanged.",
+  "interpretation": "Resolution adaptation includes necessary coordinate/grid/negative-density/peak-window conventions. Not evidence isolating higher input pixels alone from those conventions.",
+  "steps": 600,
+  "real_batch": 4,
+  "real_microbatch": 2,
+  "aux_batch": 2,
+  "aux_microbatch": 2,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "geometry_weight": 1.0,
+  "encoder_frozen": true,
+  "precision": "float32; no AMP or gradient clipping; deterministic algorithms; 4CPU threads",
+  "augmentation": "none",
+  "objective": "full-real-batch normalized center focal +10*wh L1/224reference +offset smoothL1 +same balanced synthetic curve BCE/valid axial loss; no synthetic detection loss",
+  "controls": {
+    "reused": 9,
+    "required_224_compatibility": "Exact224 forward and two consecutive optimizer updates equal the frozen reference; source/initial state, all5400sample orders and cache SHAs also equal.",
+    "automatic_retrain_on_compatibility_failure": false
+  },
+  "selection": {
+    "checkpoint": "fixed final600",
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "topk": 10,
+    "strict_iou": 0.5,
+    "supplementary_strict_ious": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.75,
+      0.8,
+      0.9
+    ],
+    "center_inside_gt": "supplementary approximate-localization criterion; not box-IoU F1",
+    "threshold_search": false,
+    "checkpoint_selection": false,
+    "all9_new_finals_locked_before_new_real_inference": true
+  },
+  "budget": {
+    "formal_new_models": 9,
+    "formal_new_updates": 5400,
+    "control_models_reused": 9,
+    "synthetic_only_preflight_optimizer_calls_maximum": 20,
+    "formal_actual_real_image_presentations": 21600,
+    "equal_optimizer_updates": true,
+    "equal_real_image_order": true,
+    "equal_FLOPs": false,
+    "no_automatic_seed_search": true,
+    "no_automatic_local_verifier_or_extra_training": true
+  },
+  "evaluation": {
+    "real": "Per-seed pool39OOF images/45GT; never averagefoldF1 as pooledF1",
+    "retention": "Same256 held-out synthetic arch_spiral cases at224 after all finals locked; diagnostic only",
+    "real_negative_evaluation": false,
+    "geometry_targets_on_real": false,
+    "case_selection": "Hash-preselect4cases before training; report both224/448 under identical views after all finals lock",
+    "final_independent_reviewer": false,
+    "independent_review_status": "Not yet assigned; local executable checks do not count as independent P1/P2"
+  },
+  "frozen_local_paths": [
+    "code",
+    "snapshots",
+    "data",
+    "protocol.json",
+    "实验说明.md",
+    "review/后续检查说明.md",
+    "review/preflight.json"
+  ],
+  "immutable_prior_experiments": true,
+  "checkpoints": "signed100-step resume transactions, final600 byte-copied from step600; strict reload; no deletion of unknown partial files"
+}

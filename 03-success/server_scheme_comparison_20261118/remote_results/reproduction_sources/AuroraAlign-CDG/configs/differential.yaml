@@ -1,0 +1,84 @@
+# AuroraAlign-CDG — candidate-conditioned visual reference and text contrast.
+reference:
+  # R0  no reference (Δv = v)
+  # R1  fixed per-image mean of all candidate embeddings (candidate-independent)
+  # R1g fixed global mean from the training folds (negative control)
+  # R2  candidate-conditioned local ring reference
+  # R3  candidate-conditioned robust reference (trimmed mean over a wider ring)
+  # R4  random other candidate from the same image (negative control)
+  methods: [R0, R1, R1g, R2, R3, R4]
+  fixed:
+    per_image: true
+    global_from_training: true
+  local:
+    k: 6
+    radius_min: 1.15       # × max(box_w, box_h)
+    radius_max: 2.6
+    max_iou: 0.05
+    min_centre_dist_frac: 0.25
+  robust:
+    k: 16
+    radius_min: 1.5
+    radius_max: 4.0
+    max_iou: 0.02
+    min_centre_dist_frac: 0.3
+    trim_frac: 0.2
+  random:
+    k: 1
+    seed: 0
+  # difference direction normalisation is a *different score*, ablate both
+  variants: [raw, norm]
+  # reference reliability gate (Phase 3)
+  gate:
+    rule:
+      min_centre_dist_frac: 0.5
+      max_ref_iou_gt: 0.01     # used only when GT is available (training folds)
+      max_dispersion: 0.35
+    learned:
+      features: [dist_frac, dispersion, contrast, box_area_frac, ref_similarity]
+      hidden: 32
+      epochs: 200
+      lr: 0.01
+
+text:
+  # target (positive) morphology groups
+  targets: [spiral, curl]
+  # semantically valid distractors; hook_fold is NEVER used as a negative
+  distractors: [smooth_arc, crossing, diffuse]
+  hard_negative_optional: [hard_negative]
+  # T1: single canonical pair per target group (target_id, distractor_id)
+  T1:
+    spiral: [T001, T031]     # spiral vs smooth open arc
+    curl: [T011, T031]       # curl vs smooth open arc
+  # T2: multiple explicit pairs (audited one by one)
+  T2:
+    - [T001, T031]
+    - [T002, T032]
+    - [T003, T033]
+    - [T011, T031]
+    - [T012, T032]
+    - [T013, T033]
+    - [T071, T076]
+    - [T072, T077]
+    - [T073, T078]
+    - [T006, T051]
+    - [T016, T052]
+  # T3: random target/distractor pairs, same count as T2, 3 seeds
+  T3:
+    n_pairs: 11
+    seeds: [0, 1, 2]
+    pool: [positive]         # target pool
+    distractor_pool: [negative]
+  tau: 0.07
+  # score aggregation for multi-pair T2: mean of pair scores (raw) / mean of
+  # unit-normalised pair differences (norm)
+  aggregate: mean
+
+fusion:
+  # s = s_base + lambda * zscore(s_diff per image)
+  lambda_grid: [0.0, 0.1, 0.25, 0.5, 1.0, 2.0]
+  zscore_per_image: true
+
+diagnostics:
+  ranking_change_topk: [1, 5, 10]
+  n_random_reference_draws: 3

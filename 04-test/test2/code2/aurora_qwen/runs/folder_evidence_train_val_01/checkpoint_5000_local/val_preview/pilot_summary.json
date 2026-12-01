@@ -1,0 +1,19 @@
+{
+  "requested": 4,
+  "completed": 4,
+  "errors": [],
+  "last_frame": "1_r_N20070217G031350",
+  "elapsed_seconds": 406.8,
+  "outcome": {
+    "0_无框": 1,
+    "0_有框": 1,
+    "1_有框": 1,
+    "1_无框": 1
+  },
+  "final_boxes": 3,
+  "scene_outcome": {
+    "0_非涡旋": 2,
+    "1_涡旋": 2
+  },
+  "validation_same_timestamp_in_train": 4
+}

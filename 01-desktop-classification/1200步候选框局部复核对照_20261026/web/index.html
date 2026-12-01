@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1200步候选框局部复核对照</title><link rel="stylesheet" href="/style.css"><body>
+<header><h1>框出来之后，再看一次</h1><p>固定三组1200步模型 · 旧定位严格复用 · 本轮追加训练0步</p></header>
+<main><section><h2>当前进度</h2><p id="status">正在读取追加日志…</p><p id="counts"></p><p class="notice">旧标注可能漏掉真实目标。这里的“计分FP”表示未匹配原标注，不等于专家确认的误报；二次模型回答也不是人工真值。</p></section>
+<section><h2>与原结果比较</h2><p>主规则：仅明确否定才删框；不确定、格式错误或超时保留并单列。单框、多框任意命中和全部目标F1分别报告。</p><div id="table">完成推理与数值核验后显示。</div><p><a href="/comparison.csv">对比CSV</a> · <a href="/decisions.csv">全部复核回答</a> · <a href="/coordinates.csv">原图坐标CSV</a> · <a href="/report.md">报告</a></p></section>
+<section><h2>原图对照</h2><label>病例 <select id="case"></select></label> <label>模型 <select id="arm"><option>A_basic</option><option>B_knowledge</option><option>C_unrelated_length_control</option></select></label>
+<label>筛选 <select id="group"><option value="all">全部46图</option><option value="single">单框</option><option value="multi">多框</option><option value="negative">原标注负图</option><option value="fixed">4个预选病例</option></select></label><p>绿色：原人工框。其他面板仅显示同一模型旧框经过不同复核后的保留结果，坐标保持原样。</p><div id="gallery"></div><div id="details"></div></section></main><script src="/app.js"></script></body></html>

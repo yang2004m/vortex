@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>验证目录涡旋推理</title><style>
+*{box-sizing:border-box}body{background:#f3f7f9;color:#142b3a;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1370px;margin:auto;padding:24px 18px}h1{font-size:clamp(1.7rem,4vw,3rem)}
+header p{color:#40576b}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button,select{font:inherit;padding:5px 10px;background:white;border:1px solid #adbec8;border-radius:6px}
+button:enabled{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+article{background:white;border:1px solid #d5e0e5;border-radius:9px;padding:9px;overflow:hidden}
+article img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#192631}
+article h2{margin:1px 0 5px;font-size:.94rem;overflow-wrap:anywhere}
+article p{margin:7px 0;font-size:.88rem}a{color:#136979;text-underline-offset:3px}small{color:#3d5b6e}
+</style>
+<main><header><h1>验证目录涡旋推理</h1><p>完成 4/4 张。目录 0 有框 1 张，目录 1 无框 1 张。</p>
+<p>标签来自目录 0／1。橙框由实际复核输出，逐图结果中保留候选紧图和宽图。</p></header>
+<div class="controls">
+<label>筛选 <select id="filter"><option value="">全部图</option><option value="0">目录 0</option><option value="1">目录 1</option>
+<option value="0_有框">目录 0 有框</option><option value="1_无框">目录 1 无框</option></select></label>
+<button id="prev">上一页</button><button id="next">下一页</button><span id="page" aria-live="polite"></span>
+</div><div id="view" class="grid"></div></main>
+<script id="records" type="application/json">[{"frame_id": "0_r_N20031221G125001", "image": "Aurora-tscam调整后/val/0/r_N20031221G125001.jpg", "date": "20031221", "label": 0, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 10, "reviewed_count": 2, "status": "0_无框", "reasons": ["other_shape"], "output": "frames/0/0_r_N20031221G125001", "crop": "frames/0/0_r_N20031221G125001/04_review/C001", "seconds": 189.817, "candidate_iou": null, "review_top_iou": null, "final_iou": null, "scene_vortex": false, "same_timestamp_in_train": true}, {"frame_id": "0_N20071123G011650", "image": "Aurora-tscam调整后/val/0/N20071123G011650.jpg", "date": "20071123", "label": 0, "seen_in_finetuning": false, "output_boxes": 1, "candidate_count": 11, "reviewed_count": 2, "status": "0_有框", "reasons": [], "output": "frames/0/0_N20071123G011650", "crop": "frames/0/0_N20071123G011650/04_review/C002", "seconds": 58.338, "candidate_iou": null, "review_top_iou": null, "final_iou": null, "scene_vortex": false, "same_timestamp_in_train": true}, {"frame_id": "1_h_N20031219G033143", "image": "Aurora-tscam调整后/val/1/h_N20031219G033143.jpg", "date": "20031219", "label": 1, "seen_in_finetuning": false, "output_boxes": 2, "candidate_count": 11, "reviewed_count": 2, "status": "1_有框", "reasons": [], "output": "frames/1/1_h_N20031219G033143", "crop": "frames/1/1_h_N20031219G033143/04_review/C001", "seconds": 55.797, "candidate_iou": null, "review_top_iou": null, "final_iou": null, "scene_vortex": true, "same_timestamp_in_train": true}, {"frame_id": "1_r_N20070217G031350", "image": "Aurora-tscam调整后/val/1/r_N20070217G031350.jpg", "date": "20070217", "label": 1, "seen_in_finetuning": false, "output_boxes": 0, "candidate_count": 10, "reviewed_count": 2, "status": "1_无框", "reasons": ["other_shape"], "output": "frames/1/1_r_N20070217G031350", "crop": "frames/1/1_r_N20070217G031350/04_review/C001", "seconds": 65.263, "candidate_iou": null, "review_top_iou": null, "final_iou": null, "scene_vortex": true, "same_timestamp_in_train": true}]</script>
+<script>
+const rows = JSON.parse(document.getElementById('records').textContent);
+const view = document.getElementById('view');
+const filter = document.getElementById('filter');
+let page = 0;
+const count = 40;
+const node = (name, text) => {
+  const element = document.createElement(name);
+  element.textContent = text;
+  return element;
+};
+function render() {
+  const value = filter.value;
+  const items = rows.filter(row => !value || String(row.label) === value || row.status === value);
+  const pages = Math.max(1, Math.ceil(items.length / count));
+  view.replaceChildren();
+  for (const row of items.slice(page * count, (page + 1) * count)) {
+    const container = node('article', '');
+    const link = node('a', '');
+    const overlay = node('img', '');
+    link.href = row.output + '/overlay.png';
+    overlay.src = link.href;
+    overlay.alt = row.frame_id + ' 的原图叠框';
+    overlay.loading = 'lazy';
+    link.append(overlay);
+    const raw = node('a', '复核结果和框坐标');
+    raw.href = row.output + '/05_result.json';
+    container.append(node('h2', row.frame_id), link, node('p', '目录 ' + row.label + ' · 输出 ' + row.output_boxes + ' 框'), raw);
+    if ('scene_vortex' in row) {
+      const scene = node('a', '整图判定 ' + (row.scene_vortex === null ? '无法解析' : row.scene_vortex ? '涡旋' : '非涡旋'));
+      scene.href = row.output + '/frame_classification.json';
+      const summary = node('p', '');
+      summary.append(scene);
+      container.append(summary);
+    }
+    if (row.crop) {
+      const tight = node('a', '紧裁剪');
+      const wide = node('a', '宽裁剪');
+      tight.href = row.crop + '/tight.png';
+      wide.href = row.crop + '/wide.png';
+      const crops = node('p', '');
+      crops.append(tight, ' · ', wide);
+      container.append(crops);
+    }
+    view.append(container);
+  }
+  document.getElementById('page').textContent = (page + 1) + ' / ' + pages + ' 页 · ' + items.length + ' 张';
+  document.getElementById('prev').disabled = page <= 0;
+  document.getElementById('next').disabled = page >= pages - 1;
+}
+filter.onchange = () => { page = 0; render(); };
+document.getElementById('prev').onclick = () => { page--; render(); };
+document.getElementById('next').onclick = () => { page++; render(); };
+render();
+</script></html>

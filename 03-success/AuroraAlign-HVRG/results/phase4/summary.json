@@ -1,0 +1,47 @@
+{
+  "quality": [
+    {
+      "condition": "C",
+      "n": 750,
+      "validity": 0.0,
+      "desc_available": 0.98,
+      "mean_missing_fields": 9.0,
+      "mean_words": 16.7,
+      "motion_claim_rate": 0.0,
+      "spiral_claim_rate": 0.0
+    },
+    {
+      "condition": "G",
+      "n": 354,
+      "validity": 0.0,
+      "desc_available": 1.0,
+      "mean_missing_fields": 8.0,
+      "mean_words": 23.2,
+      "motion_claim_rate": 0.0,
+      "spiral_claim_rate": 0.0085
+    },
+    {
+      "condition": "H",
+      "n": 750,
+      "validity": 0.0,
+      "desc_available": 0.996,
+      "mean_missing_fields": 11.0,
+      "mean_words": 19.8,
+      "motion_claim_rate": 0.0,
+      "spiral_claim_rate": 0.0013
+    },
+    {
+      "condition": "L",
+      "n": 954,
+      "validity": 0.0,
+      "desc_available": 1.0,
+      "mean_missing_fields": 9.0,
+      "mean_words": 38.9,
+      "motion_claim_rate": 0.0,
+      "spiral_claim_rate": 0.001
+    }
+  ],
+  "weak_label_agreement_L": 0.5649,
+  "global_local_conflict_rate": 0.0,
+  "n_rows": 2808
+}

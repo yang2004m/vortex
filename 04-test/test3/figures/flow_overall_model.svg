@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1065.6pt" height="741.6pt" viewBox="0 0 1065.6 741.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T10:03:52.538877</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 741.6 
+L 1065.6 741.6 
+L 1065.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.84 85.68 
+L 1031.76 85.68 
+Q 1039.68 85.68 1039.68 93.6 
+L 1039.68 280.8 
+Q 1039.68 288.72 1031.76 288.72 
+L 33.84 288.72 
+Q 25.92 288.72 25.92 280.8 
+L 25.92 93.6 
+Q 25.92 85.68 33.84 85.68 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #f5f8fa; stroke: #c3ced5; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 33.84 306 
+L 1031.76 306 
+Q 1039.68 306 1039.68 313.92 
+L 1039.68 554.4 
+Q 1039.68 562.32 1031.76 562.32 
+L 33.84 562.32 
+Q 25.92 562.32 25.92 554.4 
+L 25.92 313.92 
+Q 25.92 306 33.84 306 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #f5f8fa; stroke: #c3ced5; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 33.84 579.6 
+L 1031.76 579.6 
+Q 1039.68 579.6 1039.68 587.52 
+L 1039.68 712.08 
+Q 1039.68 720 1031.76 720 
+L 33.84 720 
+Q 25.92 720 25.92 712.08 
+L 25.92 587.52 
+Q 25.92 579.6 33.84 579.6 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #f5f8fa; stroke: #c3ced5; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 203.76 189.36 
+L 233.322458 189.36 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 228.522458 186.96 
+L 233.322458 189.36 
+L 228.522458 191.76 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 417.6 189.36 
+L 446.4 189.36 
+L 446.4 155.52 
+L 473.082458 155.52 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 468.282458 153.12 
+L 473.082458 155.52 
+L 468.282458 157.92 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 417.6 189.36 
+L 446.4 189.36 
+L 446.4 236.88 
+L 473.082458 236.88 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 468.282458 234.48 
+L 473.082458 236.88 
+L 468.282458 239.28 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 692.64 155.52 
+L 740.202458 155.52 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 735.402458 153.12 
+L 740.202458 155.52 
+L 735.402458 157.92 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 692.64 236.88 
+L 740.202458 236.88 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 735.402458 234.48 
+L 740.202458 236.88 
+L 735.402458 239.28 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 199.44 396 
+L 225.402458 396 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 220.602458 393.6 
+L 225.402458 396 
+L 220.602458 398.4 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 418.32 396 
+L 445.002458 396 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 440.202458 393.6 
+L 445.002458 396 
+L 440.202458 398.4 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 606.24 396 
+L 632.202458 396 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 627.402458 393.6 
+L 632.202458 396 
+L 627.402458 398.4 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 812.16 396 
+L 838.842458 396 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 834.042458 393.6 
+L 838.842458 396 
+L 834.042458 398.4 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #768894; stroke: #768894; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 473.04 508.32 
+L 519.162458 508.32 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke-dasharray: 4.625,2; stroke-dashoffset: 0; stroke: #20577d; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 514.362458 505.92 
+L 519.162458 508.32 
+L 514.362458 510.72 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #20577d; stroke-dasharray: 4.625,2; stroke-dashoffset: 0; stroke: #20577d; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 722.88 475.2 
+L 722.88 439.157542 
+" clip-path="url(#pdea6321f03)" style="fill: none; stroke-dasharray: 4.625,2; stroke-dashoffset: 0; stroke: #20577d; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 720.48 443.957542 
+L 722.88 439.157542 
+L 725.28 443.957542 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #20577d; stroke-dasharray: 4.625,2; stroke-dashoffset: 0; stroke: #20577d; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 49.68 150.48 
+L 197.28 150.48 
+Q 203.76 150.48 203.76 156.96 
+L 203.76 221.76 
+Q 203.76 228.24 197.28 228.24 
+L 49.68 228.24 
+Q 43.2 228.24 43.2 221.76 
+L 43.2 156.96 
+Q 43.2 150.48 49.68 150.48 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 234.72 150.48 
+L 417.6 150.48 
+L 417.6 228.24 
+L 234.72 228.24 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 474.48 120.96 
+L 692.64 120.96 
+L 692.64 190.08 
+L 474.48 190.08 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 474.48 202.32 
+L 692.64 202.32 
+L 692.64 271.44 
+L 474.48 271.44 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 741.6 120.96 
+L 1020.96 120.96 
+L 1020.96 190.08 
+L 741.6 190.08 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #edf5fa; stroke: #20577d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 741.6 202.32 
+L 1020.96 202.32 
+L 1020.96 271.44 
+L 741.6 271.44 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ecf6f2; stroke: #205e55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 49.68 354.96 
+L 192.96 354.96 
+Q 199.44 354.96 199.44 361.44 
+L 199.44 431.28 
+Q 199.44 437.76 192.96 437.76 
+L 49.68 437.76 
+Q 43.2 437.76 43.2 431.28 
+L 43.2 361.44 
+Q 43.2 354.96 49.68 354.96 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 226.8 354.96 
+L 418.32 354.96 
+L 418.32 437.76 
+L 226.8 437.76 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 446.4 354.96 
+L 606.24 354.96 
+L 606.24 437.76 
+L 446.4 437.76 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 633.6 354.96 
+L 812.16 354.96 
+L 812.16 437.76 
+L 633.6 437.76 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ecf6f2; stroke: #205e55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 846.72 354.96 
+L 1014.48 354.96 
+Q 1020.96 354.96 1020.96 361.44 
+L 1020.96 431.28 
+Q 1020.96 437.76 1014.48 437.76 
+L 846.72 437.76 
+Q 840.24 437.76 840.24 431.28 
+L 840.24 361.44 
+Q 840.24 354.96 846.72 354.96 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 288 475.2 
+L 473.04 475.2 
+L 473.04 542.16 
+L 288 542.16 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 520.56 475.2 
+L 760.32 475.2 
+L 760.32 542.16 
+L 520.56 542.16 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #edf5fa; stroke: #20577d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 43.2 625.68 
+L 351.36 625.68 
+L 351.36 699.12 
+L 43.2 699.12 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #edf5fa; stroke: #20577d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 377.28 625.68 
+L 686.16 625.68 
+L 686.16 699.12 
+L 377.28 699.12 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ecf6f2; stroke: #205e55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 712.8 625.68 
+L 1020.96 625.68 
+L 1020.96 699.12 
+L 712.8 699.12 
+z
+" clip-path="url(#pdea6321f03)" style="fill: #ffffff; stroke: #c3ced5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #152737; font: 700 28px 'Microsoft YaHei'; text-anchor: start" x="30.24" y="42.990937" transform="rotate(-0 30.24 42.990937)">基于 Qwen 的极光涡旋检测与复核</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #435767; font: 12px 'Microsoft YaHei'; text-anchor: start" x="30.96" y="65.424375" transform="rotate(-0 30.96 65.424375)">按图片随机划分 · Qwen 双 LoRA 训练 · 冻结 Grounding DINO</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #152737; font: 700 16px 'Microsoft YaHei'; text-anchor: start" x="43.2" y="111.68625" transform="rotate(-0 43.2 111.68625)">离线训练</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #435767; font: 10.5px 'Microsoft YaHei'; text-anchor: start" x="145.44" y="110.171602" transform="rotate(-0 145.44 110.171602)">两种训练任务使用同一训练集</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="54" y="171.340078" transform="rotate(-0 54 171.340078)">原图与人工标注</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="54" y="189.288984" transform="rotate(-0 54 189.288984)">5,475 张极光图</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="54" y="204.408984" transform="rotate(-0 54 204.408984)">框坐标、类别、逐图说明</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="245.52" y="171.340078" transform="rotate(-0 245.52 171.340078)">按图片全局随机划分</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="245.52" y="189.288984" transform="rotate(-0 245.52 189.288984)">训练 3,039 · 验证 1,218</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="245.52" y="204.408984" transform="rotate(-0 245.52 204.408984)">测试 1,218 · 种子 43</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="485.28" y="142.0425" transform="rotate(-0 485.28 142.0425)">Embedding 三元组</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="485.28" y="159.768984" transform="rotate(-0 485.28 159.768984)">查询图 + 正例 + 反例</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="485.28" y="174.888984" transform="rotate(-0 485.28 174.888984)">图搜图、图搜文 · 3,316 条/轮</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="485.28" y="223.180078" transform="rotate(-0 485.28 223.180078)">Instruct 监督样本</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="485.28" y="241.128984" transform="rotate(-0 485.28 241.128984)">图块定位 6,126 条/轮</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="485.28" y="256.248984" transform="rotate(-0 485.28 256.248984)">候选复核 3,081 条/轮</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #20577d; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="752.4" y="141.788594" transform="rotate(-0 752.4 141.788594)">Qwen3-VL Embedding LoRA</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="752.4" y="159.768984" transform="rotate(-0 752.4 159.768984)">对比学习，拉大正反例相似度差</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="752.4" y="174.888984" transform="rotate(-0 752.4 174.888984)">BF16 · 每步 8 条 · 2 轮</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #205e55; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="752.4" y="223.180078" transform="rotate(-0 752.4 223.180078)">Qwen3-VL Instruct LoRA</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="752.4" y="241.128984" transform="rotate(-0 752.4 241.128984)">监督生成，学习输出框与复核判定</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="752.4" y="256.248984" transform="rotate(-0 752.4 256.248984)">BF16 · 每步 8 条 · 2 轮</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #152737; font: 700 16px 'Microsoft YaHei'; text-anchor: start" x="43.2" y="332.00625" transform="rotate(-0 43.2 332.00625)">整帧推理</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #435767; font: 10.5px 'Microsoft YaHei'; text-anchor: start" x="145.44" y="330.491602" transform="rotate(-0 145.44 330.491602)">Qwen 复核固定候选，动态参考可作对照</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="54" y="375.820078" transform="rotate(-0 54 375.820078)">输入极光整帧</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="54" y="393.768984" transform="rotate(-0 54 393.768984)">重叠多尺度切块</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="54" y="408.888984" transform="rotate(-0 54 408.888984)">几何选窗或检索辅助选窗</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="237.6" y="375.820078" transform="rotate(-0 237.6 375.820078)">产生定位候选</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="237.6" y="393.938719" transform="rotate(-0 237.6 393.938719)">冻结 Grounding DINO</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="237.6" y="408.888984" transform="rotate(-0 237.6 408.888984)">可选 Instruct 框与定位短语</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="457.2" y="375.820078" transform="rotate(-0 457.2 375.820078)">合并与排序</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="457.2" y="393.768984" transform="rotate(-0 457.2 393.768984)">坐标映射、IoU 去重</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="457.2" y="409.048359" transform="rotate(-0 457.2 409.048359)">保留 Top-K 候选</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #205e55; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="644.4" y="375.820078" transform="rotate(-0 644.4 375.820078)">Instruct LoRA 复核</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="644.4" y="393.768984" transform="rotate(-0 644.4 393.768984)">候选紧裁 + 上下文宽裁</text>
+   </g>
+   <g id="text_36">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="644.4" y="408.888984" transform="rotate(-0 644.4 408.888984)">输出判定、证据、参考编号</text>
+   </g>
+   <g id="text_37">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="851.04" y="375.820078" transform="rotate(-0 851.04 375.820078)">输出涡旋检测框</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="851.04" y="393.768984" transform="rotate(-0 851.04 393.768984)">保留支持涡旋的候选</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="851.04" y="408.888984" transform="rotate(-0 851.04 408.888984)">整帧标记与逐框复核记录</text>
+   </g>
+   <g id="text_40">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="298.8" y="496.060078" transform="rotate(-0 298.8 496.060078)">参考图库</text>
+   </g>
+   <g id="text_41">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="298.8" y="514.008984" transform="rotate(-0 298.8 514.008984)">训练集图卡与文本判据</text>
+   </g>
+   <g id="text_42">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="298.8" y="529.128984" transform="rotate(-0 298.8 529.128984)">排除同日期的图像参考</text>
+   </g>
+   <g id="text_43">
+    <text style="fill: #20577d; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="531.36" y="496.257109" transform="rotate(-0 531.36 496.257109)">Embedding LoRA 动态检索</text>
+   </g>
+   <g id="text_44">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="531.36" y="514.008984" transform="rotate(-0 531.36 514.008984)">按形态相似度选正反例参考</text>
+   </g>
+   <g id="text_45">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="531.36" y="529.128984" transform="rotate(-0 531.36 529.128984)">可在图块和候选框阶段启用</text>
+   </g>
+   <g id="text_46">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="768.24" y="510.408984" transform="rotate(-0 768.24 510.408984)">虚线为可选参考支路</text>
+   </g>
+   <g id="text_47">
+    <text style="fill: #152737; font: 700 16px 'Microsoft YaHei'; text-anchor: start" x="43.2" y="605.60625" transform="rotate(-0 43.2 605.60625)">评估口径</text>
+   </g>
+   <g id="text_48">
+    <text style="fill: #435767; font: 10.5px 'Microsoft YaHei'; text-anchor: start" x="145.44" y="604.091602" transform="rotate(-0 145.44 604.091602)">在固定验证集或测试集上比较模型与数据划分</text>
+   </g>
+   <g id="text_49">
+    <text style="fill: #20577d; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="54" y="646.737109" transform="rotate(-0 54 646.737109)">Embedding 检索</text>
+   </g>
+   <g id="text_50">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="54" y="664.488984" transform="rotate(-0 54 664.488984)">图搜图 / 图搜文</text>
+   </g>
+   <g id="text_51">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="54" y="679.608984" transform="rotate(-0 54 679.608984)">成对排序准确率与相似度差</text>
+   </g>
+   <g id="text_52">
+    <text style="fill: #205e55; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="388.08" y="646.540078" transform="rotate(-0 388.08 646.540078)">Instruct 候选框复核</text>
+   </g>
+   <g id="text_53">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="388.08" y="664.488984" transform="rotate(-0 388.08 664.488984)">固定人工候选或固定 DINO 候选</text>
+   </g>
+   <g id="text_54">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="388.08" y="679.608984" transform="rotate(-0 388.08 679.608984)">复核准确率、漏判与误判</text>
+   </g>
+   <g id="text_55">
+    <text style="fill: #152737; font: 700 13px 'Microsoft YaHei'; text-anchor: start" x="723.6" y="646.540078" transform="rotate(-0 723.6 646.540078)">整帧检测</text>
+   </g>
+   <g id="text_56">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="723.6" y="664.488984" transform="rotate(-0 723.6 664.488984)">候选 Recall@K · AP50</text>
+   </g>
+   <g id="text_57">
+    <text style="fill: #435767; font: 10.2px 'Microsoft YaHei'; text-anchor: start" x="723.6" y="679.608984" transform="rotate(-0 723.6 679.608984)">整帧召回率与每帧误报</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdea6321f03">
+   <rect x="0" y="0" width="1065.6" height="741.6"/>
+  </clipPath>
+ </defs>
+</svg>

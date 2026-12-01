@@ -1,0 +1,30 @@
+{
+  "protocol": {
+    "class_index": 1,
+    "normalization": "per-image per-map minmax after bilinear resize",
+    "heatmap_threshold": 0.2,
+    "threshold_comparison": ">=",
+    "connectivity": 8,
+    "minimum_component_area": 1,
+    "iou_threshold": 0.5,
+    "iou_comparison": ">",
+    "box_coordinates": "continuous xyxy-exclusive; no +1",
+    "matching": "max-cardinality, then max-total-IoU, then deterministic tie",
+    "primary": "fixed vortex class 1, no classification gate",
+    "secondary": "same fixed-class map, predictions emptied when predicted class != 1"
+  },
+  "scope": "Single-seed paired fine-tuning pilot, not a from-scratch reproduction or a validated improvement claim",
+  "primary": [
+    "source",
+    "baseline_final",
+    "geometry_final"
+  ],
+  "diagnostic": "geometry_prior_off localization only",
+  "image_size": 440,
+  "classification_count": 1095,
+  "localization_image_count": 39,
+  "localization_box_count": 45,
+  "negative_count": 40,
+  "source_checkpoint_sha256": "4f3aa4fd88777d36f6d7da0ff596a12e5858ad90c39907725229b531d2caa85e",
+  "config_sha256": "ad88c4f88111f290cf0c90a970b42186451c8d9a01dec5379de04c2751a767f8"
+}

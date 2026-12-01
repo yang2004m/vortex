@@ -1,0 +1,23 @@
+{
+  "scope": "qualitative development diagnosis, not independent test",
+  "fixed_candidate_cases": 3,
+  "instruct": {
+    "base": {
+      "decisions_equal_to_visual_review": 1,
+      "localization_valid_json": 2,
+      "localization_with_boxes": 0,
+      "best_localization_iou": 0.0
+    },
+    "adapted": {
+      "decisions_equal_to_visual_review": 2,
+      "localization_valid_json": 2,
+      "localization_with_boxes": 1,
+      "best_localization_iou": 0.5730515791865485
+    }
+  },
+  "embedding_one_image_query": {
+    "base": 0.053382694721221924,
+    "projection": 1.5217163562774658,
+    "lora": 0.8404180482029915
+  }
+}

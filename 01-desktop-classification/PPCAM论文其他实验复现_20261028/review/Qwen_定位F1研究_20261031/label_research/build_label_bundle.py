@@ -1,0 +1,48 @@
+"""Research artifact writer and deterministic geometry checks. No model use."""
+import json,csv,hashlib,datetime,math
+from pathlib import Path
+O=Path(__file__).resolve().parent
+def write(n,v):(O/n).write_text(json.dumps(v,ensure_ascii=False,indent=2),encoding='utf-8')
+known=json.loads((O/'math_fixture_results.json').read_text(encoding='utf-8'))
+v=known['bending_turns']['positive_turn_rad'];delta=.08
+negative=[-v-2*delta,-v+2*delta];positive=[v-2*delta,v+2*delta]
+product=[x*y for x in negative for y in positive]
+assert max(product)<0
+ambiguous=[.1-2*delta,.1+2*delta];p2=[x*y for x in ambiguous for y in positive]
+assert min(p2)<0<max(p2)
+write('relation_margin_fixture.json',{'scope':'synthetic analytic example, not annotation or aurora measurement','endpoint_angle_halfwidth_rad':delta,'negative_turn_interval':negative,'positive_turn_interval':positive,'product_interval':[min(product),max(product)],'opposite_relation_stable_under_assumed_bounds':True,'small_turn_interval':ambiguous,'small_turn_product_interval':[min(p2),max(p2)],'small_turn_relation':'unknown','conditions':'shared ordered visible path; valid unwrapped angle bounds; mathematical sign only, not physical rotation','small_position_large_curvature_counterexample':[{'n':n,'position_amplitude':n**(-1.5),'first_derivative_amplitude':n**(-.5),'second_derivative_amplitude':math.sqrt(n)} for n in [4,16,64,256]],'new_model_forwards':0,'new_optimizer_updates':0})
+defs={'xy':{'type':'array','minItems':2,'maxItems':2,'items':{'type':'number'}},'bbox':{'type':'array','minItems':4,'maxItems':4,'items':{'type':'number'}},'polygon':{'type':'array','minItems':3,'items':{'$ref':'#/$defs/xy'}}}
+schema={'$schema':'https://json-schema.org/draft/2020-12/schema','title':'Proposed aurora evidence annotation, not existing GT','$comment':'No existing annotation has been migrated. Geometry, object meaning and exhaustive coverage require human confirmation. Derived turn relations are not physical vorticity. External validator must check coordinate bounds, order, references, shared path, provenance and coverage.','type':'object','required':['image_sha256','image_size','observation_coverage','instances','evidence_segments','paths','relations'],'additionalProperties':False,'$defs':defs,'properties':{
+ 'image_sha256':{'type':'string','pattern':'^[a-f0-9]{64}$'},'image_size':{'type':'array','minItems':2,'maxItems':2,'items':{'type':'integer','minimum':1}},
+ 'observation_coverage':{'type':'object','required':['status','domains'],'properties':{'status':{'enum':['exhaustive','partial','not_reviewed','not_visible']},'domains':{'type':'array','items':{'$ref':'#/$defs/polygon'}},'notes':{'type':'string'}}},
+ 'instances':{'type':'array','items':{'type':'object','required':['instance_id','decision','evidence_ids','canonical_bbox_status'],'properties':{'instance_id':{'type':'string'},'decision':{'enum':['human_supported_vortex_like','human_rejected_candidate','uncertain']},'canonical_bbox_status':{'enum':['adjudicated','draft','unavailable']},'canonical_bbox_xyxy':{'$ref':'#/$defs/bbox'},'edge_intervals':{'type':'array','minItems':4,'maxItems':4,'items':{'$ref':'#/$defs/xy'}},'evidence_ids':{'type':'array','items':{'type':'string'}},'explanation':{'type':'object','properties':{'text':{'type':'string'},'evidence_ids':{'type':'array','items':{'type':'string'}},'relation_ids':{'type':'array','items':{'type':'string'}},'uncertainty':{'type':'string'}}}}}},
+ 'evidence_segments':{'type':'array','items':{'type':'object','required':['evidence_id','visibility','anchors','source'],'properties':{'evidence_id':{'type':'string'},'visibility':{'enum':['clear','weak','partly_occluded','unobservable']},'anchors':{'type':'array','minItems':2,'items':{'$ref':'#/$defs/xy'}},'tolerance_corridor':{'$ref':'#/$defs/polygon'},'endpoint_angle_intervals_unwrapped_rad':{'type':'array','minItems':2,'maxItems':2,'items':{'$ref':'#/$defs/xy'}},'smoothing_definition':{'type':'string'},'source':{'enum':['human_draft','human_confirmed','derived_from_confirmed_geometry','model_suggestion_unconfirmed']}}}},
+ 'paths':{'type':'array','items':{'type':'object','required':['path_id','ordered_evidence_ids','continuity_status'],'properties':{'path_id':{'type':'string'},'ordered_evidence_ids':{'type':'array','items':{'type':'string'}},'continuity_status':{'enum':['visibly_continuous','unknown','visibly_separate']}}}},
+ 'relations':{'type':'array','items':{'type':'object','required':['relation_id','type','evidence_ids','value','source'],'properties':{'relation_id':{'type':'string'},'type':{'enum':['turn_relation_on_shared_path','visibly_connected','same_annotated_instance']},'shared_path_id':{'type':'string'},'evidence_ids':{'type':'array','minItems':2,'maxItems':2,'items':{'type':'string'}},'value':{'enum':['same_turn','opposite_turn','yes','no','unknown']},'source':{'enum':['human_confirmed','derived_from_confirmed_geometry','draft']},'uncertainty_basis':{'type':'string'}}}}}}
+write('annotation_schema_proposal.json',schema)
+sources=[
+ ('同域骨架与形变','Automatic Identification of Aurora Fold Structure in All-Sky Images',2023,'https://www.mdpi.com/2218-1997/9/2/79','第一方索引可读方法2.2–2.3；正文直接打开受限','骨架与局部RF已有极光先例','不能把骨架或单个形变指标称首创'),
+ ('同域骨架不确定性','Automatically Sketching Auroral Skeleton Structure in All-Sky Image for Measuring Aurora Arcs',2024,'https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023JA031778','第一方全文方法与讨论核读','骨架并非简单掩膜中轴，标注不一致已被讨论','不能把人工唯一骨架默认成可靠真值'),
+ ('曲线表达','TextSnake: A Flexible Representation for Detecting Text of Arbitrary Shapes',2018,'https://arxiv.org/html/1807.01544v2','方法3.1/3.5/3.6核读','中心线、方向与局部宽度已有先例','额外点和曲线不自动成为标签创新'),
+ ('拓扑监督','clDice - a Novel Topology-Preserving Loss Function for Tubular Structure Segmentation',2021,'https://arxiv.org/html/2003.07311v7','方法与定理段核读','连通性可作为结构约束','同拓扑不等于同形态，定理条件不能省略'),
+ ('拓扑先验','A Topological Loss Function for Deep-Learning based Image Segmentation using Persistent Homology',2020,'https://arxiv.org/html/1910.01877v2','作者摘要和方法目录核查','Betti数先验已有方法','不能硬设开放S形必有孔'),
+ ('边界不确定性','Bounding Box Regression with Uncertainty for Accurate Object Detection',2019,'https://arxiv.org/abs/1809.08545','作者摘要与正式会议元数据核查','预测边界方差已有先例','区间框单独不是本方案独有创新'),
+ ('同域不确定边界','Uncertain active contour model based on rough and fuzzy sets for auroral oval segmentation',2019,'https://doi.org/10.1016/j.ins.2019.04.017','出版机构摘要和方法概览可读；全文未核读','极光不确定边界已有研究','椭圆全局分割不是局部涡旋实例监督'),
+ ('不完整目标标注','Object Detection as a Positive-Unlabeled Problem',2020,'https://arxiv.org/html/2002.04672v2','方法2.2–2.3及先验估计核读','未标区域不能一律当背景','PU估计依赖先验/采样假设'),
+ ('选择偏差','Learning from Positive and Unlabeled Data under the Selected At Random Assumption',2018,'https://arxiv.org/abs/1808.08755','作者摘要核查','采样机制需有假设','旧人工选择样本不能自动视为随机正例'),
+ ('物理观测','Auroral Morphological Changes to the Formation of Auroral Spiral during the Late Substorm Recovery Phase: Polar UVI and Ground All-Sky Camera Observations',2023,'https://arxiv.org/abs/2205.00244','作者摘要、观测范围和出版DOI核查','形态研究可结合多源观测','单帧形态标签不等于恢复流体参数'),
+ ('物理模拟','Auroral Spiral Structure Formation Through Magnetic Reconnection in the Auroral Acceleration Region',2022,'https://doi.org/10.1029/2022GL100466','第一方摘要、引言和结果机制段核查','成因模型涉及额外物理观测和数值假设','S形外观不自动证明特定成因')]
+keys=['role','title','year','primary_url','reading_depth','established_prior','novelty_limit']
+records=[dict(zip(keys,r)) for r in sources];write('primary_sources.json',records)
+with (O/'novelty_neighbors.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(records)
+md=['# 标签创新近邻与边界','','本表记录已核查的相关先例，不认证穷尽检索或首创。数学反例为本次独立构造，不是文献中的极光实测。','','|近邻|已存在的内容|本方案须额外证明|','|---|---|---|']
+for r in records:md.append(f"|[{r['title']}]({r['primary_url']}) ({r['year']})|{r['established_prior']}|{r['novelty_limit']}|")
+md+=['','候选差异：允许曲线集合上可判定的局部转向关系、可见连接与实例归属的分离、未知观测域、图像证据绑定解释。其单项有近邻，联合设计及收益均待验证。','', '检索限制：双引擎4主题；AnySearch均为0，部分OpenAlex查询因SSL失败返回0，cross_validated均为0；另使用第一方网页发现并核查近邻。不能把未命中当无人研究的证据。首次结果序列化失败后修正，只发生文献检索，模型使用0。']
+(O/'查新边界.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
+write('visual_acceptance.json',{'status':'PASS_FOR_ANALYTIC_EXPLANATION','actually_viewed':['box_vs_bending.png','box_vs_bending_gray.png'],'observations':['A equal-aspect unit box contains two distinguishable curves with identical endpoints/bounds','B tangent angle changes while endpoint angle agrees','C signed turn returns to zero but absolute turn remains positive','labels, units, legends and panel headings visible; no clipped text found','gray preview separates solid and dashed lines'],'program_layout_audit':[],'format_check':'PNG and SVG passed file checker; 3180x1020 at approximately300dpi','interpretation':'deterministic analytic illustration; no statistical sample/error bars, no model output'})
+receipt={'state':'MATHEMATICAL_LABEL_PROPOSAL_COMPLETE_NOT_EXPERIMENT','created_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'user_focus':'mathematical/domain foundations and label innovation','new_model_forwards':0,'new_optimizer_updates':0,'new_real_annotations':0,'new_localization_metrics':0,'all_training_remains_paused':True,'novelty_certified':False,'mathematical_fixture_checks':True,'original_files_modified':False,'primary_neighbors':len(records),'files':{}}
+for p in O.iterdir():
+ if p.is_file() and p.name!='completion_receipt.json':receipt['files'][p.name]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
+write('completion_receipt.json',receipt)
+print(json.dumps({'state':receipt['state'],'bound_files':len(receipt['files']),'sources':len(records),'relation_fixture':'PASS','training':'PAUSED'},ensure_ascii=False))

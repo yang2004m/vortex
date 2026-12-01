@@ -1,0 +1,7 @@
+# Read-only reuse of the existing local Qwen runtime is the default; the launcher does not install packages.
+# These are the actually tested versions, not a command to modify an existing environment.
+torch==2.5.1+cu124
+torchvision==0.20.1+cu124
+transformers==4.57.1
+# accelerate, safetensors, numpy, scipy and Pillow are also required; actual versions are recorded per run.
+# Optional Qwen3.5 vision support requires a separate compatible Transformers >=5.3 runtime and is untested here.

@@ -1,0 +1,156 @@
+{
+  "images": 384,
+  "counts": {
+    "positive_images": 192,
+    "negative_images": 192,
+    "positive_no_box": 7,
+    "negative_with_box": 9,
+    "positive_iou_below_05": 88,
+    "positive_match_05": 97,
+    "positive_match_075": 10,
+    "wrong_top1_but_gt_cell_matches_05": 11,
+    "oracle_gt_cell_matches_05": 107,
+    "gt_centers_outside_valid_grid": 0
+  },
+  "localization_iou05": {
+    "tp": 97,
+    "fp": 97,
+    "fn": 95,
+    "precision": 0.5,
+    "recall": 0.5052083333333334,
+    "f1": 0.5025906735751295,
+    "mean_best_iou": 0.4848332688612759
+  },
+  "classification": {
+    "accuracy": 0.5572916666666666,
+    "macro_f1": 0.44937413542967036,
+    "weighted_f1": 0.4493741354296703,
+    "micro_f1": 0.5572916666666666,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 1.0,
+        "recall": 0.11458333333333333,
+        "f1": 0.205607476635514,
+        "support": 192
+      },
+      {
+        "class": 1,
+        "precision": 0.5303867403314917,
+        "recall": 1.0,
+        "f1": 0.6931407942238267,
+        "support": 192
+      }
+    ]
+  },
+  "distributions": {
+    "iou_all_positive_empty_as_zero": {
+      "count": 192,
+      "mean": 0.4848332688612759,
+      "p10": 0.3086545669563382,
+      "median": 0.5021520085038094,
+      "p90": 0.6566883356487442,
+      "min": 0.0,
+      "max": 0.8726060105202522
+    },
+    "center_error_pixels": {
+      "count": 185,
+      "mean": 11.25908798785299,
+      "p10": 4.843039222491737,
+      "median": 11.015417056817862,
+      "p90": 17.845621569389994,
+      "min": 0.6467775185627732,
+      "max": 23.117114022743728
+    },
+    "center_error_over_gt_diagonal": {
+      "count": 185,
+      "mean": 0.06326577507593831,
+      "p10": 0.028713713593441437,
+      "median": 0.06246334751251519,
+      "p90": 0.09827750498607965,
+      "min": 0.004868381462348564,
+      "max": 0.13143556574986928
+    },
+    "width_ratio": {
+      "count": 185,
+      "mean": 0.7389606655538641,
+      "p10": 0.575721657890298,
+      "median": 0.7381658031295739,
+      "p90": 0.893670203085771,
+      "min": 0.4566305968262914,
+      "max": 1.0834955000938273
+    },
+    "height_ratio": {
+      "count": 185,
+      "mean": 0.6957622533451417,
+      "p10": 0.561187069317892,
+      "median": 0.6809563771836779,
+      "p90": 0.8340257300930489,
+      "min": 0.5216697458192888,
+      "max": 1.1362879805493673
+    },
+    "absolute_log_width_ratio": {
+      "count": 185,
+      "mean": 0.32229706607857656,
+      "p10": 0.11241854046352195,
+      "median": 0.3035868141279483,
+      "p90": 0.5521309833105856,
+      "min": 0.008093553579311855,
+      "max": 0.7838805369994762
+    },
+    "absolute_log_height_ratio": {
+      "count": 185,
+      "mean": 0.3784648997942288,
+      "p10": 0.18149409546769701,
+      "median": 0.38425703188336646,
+      "p90": 0.5777037864831502,
+      "min": 0.010380044754326006,
+      "max": 0.6507205621644249
+    },
+    "positive_max_objectness": {
+      "count": 192,
+      "mean": 0.5794048605797192,
+      "p10": 0.39196984767913823,
+      "median": 0.6004009246826172,
+      "p90": 0.7170069813728333,
+      "min": 0.2331218421459198,
+      "max": 0.8307784199714661
+    },
+    "negative_max_objectness": {
+      "count": 192,
+      "mean": 0.15451252586596334,
+      "p10": 0.07616152688860893,
+      "median": 0.14137332141399384,
+      "p90": 0.2545186698436738,
+      "min": 0.050013139843940735,
+      "max": 0.5066688656806946
+    },
+    "oracle_gt_cell_iou": {
+      "count": 192,
+      "mean": 0.5117865385486718,
+      "p10": 0.325126574204462,
+      "median": 0.5205428311395583,
+      "p90": 0.7006960244944375,
+      "min": 0.24864651120237188,
+      "max": 0.8726060105202522
+    }
+  },
+  "geometry_distribution_scope": "Positive images with an emitted prediction only; IoU distribution separately includes empty positives as zero.",
+  "oracle_scope": "GT cell is selected using ground truth for diagnosis only, not valid detection performance.",
+  "localization_iou075": {
+    "tp": 10,
+    "fp": 184,
+    "fn": 182,
+    "precision": 0.05154639175257732,
+    "recall": 0.052083333333333336,
+    "f1": 0.05181347150259067
+  },
+  "arm": "direct",
+  "checkpoint": "source_best",
+  "checkpoint_epoch": 3,
+  "split": "validation",
+  "threshold": 0.3,
+  "max_detections": 1,
+  "evaluation_device": "cpu",
+  "original_multibox_selection_preserved": true
+}

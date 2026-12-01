@@ -1,0 +1,16 @@
+# Candidate budget and selection strategies (no test GT anywhere)
+budgets: [5, 10, 20, 30, 40, 60]
+development_budget: 5
+strategies:
+  S0: D8 top-N
+  S1: D8 top-N + NMS
+  S2: D8 top scores + spatial diversity
+  S3: D8 top scores + multi-scale exploration
+  S4: fixed spatial/scale stratified sample
+selection:
+  nms_iou: 0.3
+  diversity_min_centre_dist: 0.35   # × max(box size)
+  per_scale_quota: {small: 2, medium: 2, large: 1}
+  random_seed: 20261115
+candidate_oracle:
+  iou_thresholds: [0.3, 0.5, 0.75]

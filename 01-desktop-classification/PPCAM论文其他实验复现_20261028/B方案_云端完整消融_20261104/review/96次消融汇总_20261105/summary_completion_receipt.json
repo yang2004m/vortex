@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-05T07:19:28.698716+00:00",
+  "source_run": "/root/autodl-tmp/aurora_ablation_20261104/aurora_b_cloud/runs/20261104_234002",
+  "configs": 32,
+  "initialization_seeds": [
+    26,
+    27,
+    28
+  ],
+  "formal_training_jobs": 96,
+  "formal_updates": 673920,
+  "new_optimizer_updates": 0,
+  "new_head_forwards": 0,
+  "new_encoder_forwards": 0,
+  "raw_remote_local_sha_match": true,
+  "real_localization_metrics_computed": false,
+  "metric_policy": "Fixed final weights; mean and sample SD of3 initializations; no selection",
+  "files_sha256": {
+    "ablation_metrics_96_raw.json": "386c391718478e22a8a6b9db0569be4bb5fd6be4968f899c9d00d275b09e9c3f",
+    "96次消融结果汇总.md": "c65cea9dc7b3db3a36b5e907f7c3addfb92e1f4837624c94c603ca73c749cf91",
+    "96次逐种子结果.csv": "e57ce53e952484ea26c1f7d82d99bb4ac284a43eb43942f168cd549d6c1c66c1",
+    "32组均值与标准差.csv": "551a4e48c3bc0ef2fd543944ef7f115c725048594ef24ad8fce47734cf0decf0",
+    "summary_by_config.json": "991b476b83e8321503a5382366eac82252e86a928d6ac3242111199a0b0244df",
+    "paired_seed_differences.json": "3bc1fd9384eccc9fd5d4889492756e9cb25d92e384fe53ede12f12aea863c683",
+    "index.html": "00918b892f8ef4a8da0aeb5d0c827a38ad04ccd7f1b60bf3a8e51a0bf1a7e630",
+    "build_summary.py": "6b31b15258f4a0ae3beec54ba34bab3ac3b79b16c61ed0dfd139510029e171b9"
+  }
+}

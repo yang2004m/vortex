@@ -1,0 +1,87 @@
+{
+  "accuracy": [
+    {
+      "mode": "direct",
+      "n": 360,
+      "decisive": 245,
+      "accuracy": 0.7306,
+      "tie_rate": 0.1194,
+      "uncertain_rate": 0.0056,
+      "first_position_rate": 0.6389
+    },
+    {
+      "mode": "evidence",
+      "n": 360,
+      "decisive": 0,
+      "accuracy": NaN,
+      "tie_rate": 1.0,
+      "uncertain_rate": 0.0,
+      "first_position_rate": 0.0
+    },
+    {
+      "mode": "knowledge",
+      "n": 360,
+      "decisive": 249,
+      "accuracy": 0.751,
+      "tie_rate": 0.0861,
+      "uncertain_rate": 0.0,
+      "first_position_rate": 0.7556
+    },
+    {
+      "mode": "neutral",
+      "n": 360,
+      "decisive": 263,
+      "accuracy": 0.7034,
+      "tie_rate": 0.0028,
+      "uncertain_rate": 0.0,
+      "first_position_rate": 0.6028
+    },
+    {
+      "mode": "wrong_knowledge",
+      "n": 360,
+      "decisive": 32,
+      "accuracy": 0.9062,
+      "tie_rate": 0.8778,
+      "uncertain_rate": 0.0,
+      "first_position_rate": 0.1111
+    }
+  ],
+  "paired": [
+    {
+      "comparison": "knowledge_vs_neutral",
+      "n": 249,
+      "knowledge_acc": 0.751,
+      "other_acc": 0.7149,
+      "k_only": 32,
+      "o_only": 23,
+      "mcnemar_p": 0.2806
+    },
+    {
+      "comparison": "knowledge_vs_wrong_knowledge",
+      "n": 31,
+      "knowledge_acc": 0.8065,
+      "other_acc": 0.9032,
+      "k_only": 1,
+      "o_only": 4,
+      "mcnemar_p": 0.375
+    },
+    {
+      "comparison": "knowledge_vs_direct",
+      "n": 237,
+      "knowledge_acc": 0.7553,
+      "other_acc": 0.7257,
+      "k_only": 26,
+      "o_only": 19,
+      "mcnemar_p": 0.3713
+    },
+    {
+      "comparison": "knowledge_vs_evidence",
+      "n": 0,
+      "knowledge_acc": NaN,
+      "other_acc": NaN,
+      "k_only": 0,
+      "o_only": 0,
+      "mcnemar_p": 1.0
+    }
+  ]
+}

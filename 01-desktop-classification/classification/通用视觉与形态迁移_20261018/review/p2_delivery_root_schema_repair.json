@@ -1,0 +1,7 @@
+{
+  "change": "Minimal schema-only closure of independently authored delivery gate; accepts20 actual rereads, unchanged2 original views by original SHA, actualfrozen_binding schema, and final report/current dependency closure. No change to numerical matching, plots or source data.",
+  "old_script_sha256": "275dc42d4a378abb8f1e5fa6c924d1a3bc930da31cf3f5b5c18db69d9705f4e5",
+  "new_script_sha256": "675cb6deb38f08de9678618556ce04de517d15499df200c2274f5d4b74ec1af1",
+  "original_binding_sha256": "8e36c09a14e59edf36e936920ffb6e256cfc2c1715f86028c7c05c2723422941",
+  "training_or_inference": false
+}

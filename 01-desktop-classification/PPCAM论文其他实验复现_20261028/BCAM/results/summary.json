@@ -1,0 +1,33 @@
+{
+  "status": "TRAINING_AND_EXPORT_COMPLETE_AWAITING_AUDIT",
+  "time": "2026-10-28T07:27:11.186094+08:00",
+  "epochs": 100,
+  "attempts": 68400,
+  "actual_optimizer_updates": 68367,
+  "AMP_skips": 33,
+  "best_epoch": 100,
+  "best_validation_accuracy": 0.9917081260364843,
+  "final_validation": {
+    "images": 603,
+    "accuracy_existing_image_labels": 0.9917081260364843,
+    "correct_image_labels": 598,
+    "legacy_batch_weighted_CE": 0.021886186456296378,
+    "global_class_weighted_CE": 0.02192224542294577
+  },
+  "final_unaugmented_training": {
+    "images": 5475,
+    "accuracy_existing_image_labels": 0.9926940639269406,
+    "correct_image_labels": 5435,
+    "legacy_batch_weighted_CE": 0.014311384933670521,
+    "global_class_weighted_CE": 0.013952081083028197
+  },
+  "original_edited_prediction_agreement": 0.9983416252072969,
+  "method": "BCAM_author_ResNet50_stagger",
+  "maps_per_checkpoint": {
+    "final": 39,
+    "best": 39
+  },
+  "localization_correctness": "manual_pending",
+  "automatic_localization_F1": false,
+  "independent_validation": false
+}

@@ -1,0 +1,843 @@
+{
+  "version": 1,
+  "created_utc": "2026-10-21T05:19:29.381692+00:00",
+  "name": "Local structural-edit response versus same-data relation baselines",
+  "arms": [
+    "A_bag",
+    "B_gnn",
+    "C_path",
+    "D_local_edit",
+    "E_global_edit",
+    "F_wrong_edit"
+  ],
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "steps": 360,
+  "pair_batch": 24,
+  "graphs_per_pair": 2,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "clip_norm": 5.0,
+    "dtype": "float32",
+    "AMP": false
+  },
+  "objective": {
+    "node_pos_weight": 2.0,
+    "image_pos_weight": 0.3333333333333333,
+    "image_weight": 0.25,
+    "edit_weight": 0.1,
+    "margin": 1.0,
+    "D": "Affected-atom logit contrast + unaffected-atom probability consistency",
+    "E": "Global contrast only if image label changes; image consistency otherwise",
+    "F": "Wrong disjoint affected set; diagnostic only"
+  },
+  "input": {
+    "physical_arcs": 24,
+    "orientations": 2,
+    "node_dimensions": 12,
+    "neighbors": 2,
+    "max_gap": 0.22,
+    "min_tangent_dot": -0.25,
+    "path_beam_per_root": 4,
+    "path_length_max": 4,
+    "path_features": 70,
+    "primitive_and_intrinsic_noisy_geometry_supplied": true,
+    "actual_image_frontend": false,
+    "invariant_pairs": "Intrinsic curvature/length/confidence unchanged per physical atom; unedited observations identical",
+    "nonmatched": "Global spatial extent, orientation distribution and relative arrangement not matched"
+  },
+  "semantics": "Program max same-sign turn run>=3 on eight-arc structures, not natural auroral semantics or physical vorticity",
+  "classifier": "Same per-atom logits define max-pooled image class and thresholded spatial support; no separate image head",
+  "CDEF_shared_initialization": true,
+  "all_arms_paired_batch_order": true,
+  "split_description": {
+    "train": {
+      "groups": 384,
+      "graphs": 768,
+      "positive_graph_fraction": 0.7421875,
+      "positive_node_fraction": 0.328125,
+      "fields": {
+        "nodes": {
+          "shape": [
+            384,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            384,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            384,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            384,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            384,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            384,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            384,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            384,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            384,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            384,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            384,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "4d59783bd3e273ea8a2ec92a2bbb12475ba11520454e08c1a2f85dc1d8cefa1c"
+    },
+    "dev": {
+      "groups": 96,
+      "graphs": 192,
+      "positive_graph_fraction": 0.765625,
+      "positive_node_fraction": 0.34375,
+      "fields": {
+        "nodes": {
+          "shape": [
+            96,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            96,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            96,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            96,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            96,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            96,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            96,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            96,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            96,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            96,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            96,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "0f0ee6e3a41ffd649fbc60f3950ddb4ee8df05e9f95ba3ff867ebae4c294fc80"
+    },
+    "test_iid": {
+      "groups": 128,
+      "graphs": 256,
+      "positive_graph_fraction": 0.75390625,
+      "positive_node_fraction": 0.3359375,
+      "fields": {
+        "nodes": {
+          "shape": [
+            128,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            128,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            128,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            128,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            128,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            128,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            128,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "f2e8ce0d321b35f11efec6cff7d8574e7e727caaea8bff99b7336c9ad8235aa8"
+    },
+    "test_order": {
+      "groups": 128,
+      "graphs": 256,
+      "positive_graph_fraction": 0.78125,
+      "positive_node_fraction": 0.3541666567325592,
+      "fields": {
+        "nodes": {
+          "shape": [
+            128,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            128,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            128,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            128,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            128,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            128,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            128,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "dc9864bb421a41096635fa2759ad76006e21b04e55a01d0aeba44703fc0dbbfc"
+    },
+    "test_angle": {
+      "groups": 128,
+      "graphs": 256,
+      "positive_graph_fraction": 0.7265625,
+      "positive_node_fraction": 0.3177083432674408,
+      "fields": {
+        "nodes": {
+          "shape": [
+            128,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            128,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            128,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            128,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            128,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            128,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            128,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "b3fca473b453c1d914396f76be582a85871de50cf47cbe08a7a46d08d044adf4"
+    },
+    "test_gap": {
+      "groups": 128,
+      "graphs": 256,
+      "positive_graph_fraction": 0.71484375,
+      "positive_node_fraction": 0.3098958432674408,
+      "fields": {
+        "nodes": {
+          "shape": [
+            128,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            128,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            128,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            128,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            128,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            128,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            128,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "4f5244013504cf49a569b914dd6e249d1fe789b74df05972b71579fe485693c1"
+    },
+    "test_clutter": {
+      "groups": 128,
+      "graphs": 256,
+      "positive_graph_fraction": 0.734375,
+      "positive_node_fraction": 0.3229166567325592,
+      "fields": {
+        "nodes": {
+          "shape": [
+            128,
+            2,
+            48,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "neighbors": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "edge_mask": {
+          "shape": [
+            128,
+            2,
+            48,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "edges": {
+          "shape": [
+            128,
+            2,
+            48,
+            2,
+            6
+          ],
+          "dtype": "float32"
+        },
+        "path_flat": {
+          "shape": [
+            128,
+            2,
+            48,
+            4,
+            70
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            128,
+            2,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "observed_boxes": {
+          "shape": [
+            128,
+            2,
+            24,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_boxes": {
+          "shape": [
+            128,
+            2,
+            2,
+            4
+          ],
+          "dtype": "float32"
+        },
+        "true_box_mask": {
+          "shape": [
+            128,
+            2,
+            2
+          ],
+          "dtype": "bool"
+        },
+        "affected": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        },
+        "wrong": {
+          "shape": [
+            128,
+            24
+          ],
+          "dtype": "float32"
+        }
+      },
+      "sha256": "287f2e11e14251f68cdcbf13261a11d7ab72b9d089a99d0dedb528a2e046a3cc"
+    }
+  },
+  "primary_test": "test_order",
+  "threshold": 0.5,
+  "selection": "final360 only, no dev/model/threshold selection",
+  "primary_metric": "J=(image binary macroF1 + atom positiveF1)/2",
+  "gate": {
+    "mean_J_D_minus_C_min": 0.03,
+    "mean_J_D_minus_E_min": 0.02,
+    "seeds_D_better_C_min": 2,
+    "IID_image_macroF1_D_minus_C_min": -0.02,
+    "other_tests_cannot_replace_primary": true
+  },
+  "limits": {
+    "formal_gpu_wall_seconds": 1200,
+    "artifact_bytes": 268435456,
+    "formal_optimizer_steps": 6480,
+    "preparation_cpu_seconds": 44.984375,
+    "microbatch": false
+  },
+  "original_binding": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\涡旋语义与亮度归一化对照_20261020\\results\\binding.json",
+    "sha256": "e33a8cd959b3d824cabfe8891b3d96f6aaa23d47093a15535069499f0f733e4c"
+  },
+  "environment": {
+    "python": "3.10.22",
+    "torch": "2.5.1+cu124",
+    "numpy": "1.23.5",
+    "GPU": "NVIDIA GeForce RTX2060",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "limitations": [
+    "Not original PathNN reproduction; lightweight path-aggregation baseline only",
+    "Margin/MSE/common MIL readout not new by themselves; originality not proven",
+    "D/F use known program edit correspondence as extra structured supervision",
+    "No real data, RGB, photometric noise, extracted skeleton or unseen renderer",
+    "All seeds are training repeats on one frozen program distribution"
+  ],
+  "stop_rule": "One bounded round. Failed gate stops candidate; passed gate only supports further study, never automatic real training or novelty claim",
+  "frozen_files": {
+    "geometry.py": "6e1abad1f6b92281ca15c69917df1b730af804d24cef9e29671321ef055a1e02",
+    "models.py": "b13003bc5f23cc054de1acf85124e341a40810a35af95ea6c0aa16c77f2a94fa",
+    "prepare_study.py": "ce987995ca7cd1e07cb110b67d2fb128d62d05c7c9c45b2fa81681ff6667e551",
+    "run_study.py": "25c9a07e7dc2a8dbe898e4e008e89016fb435646ce90fb0a22816c5315d523ac",
+    "audit_report.py": "9b7ae74b871691d3d564455af58b329388b07a0a684b51efedf3138342765e12",
+    "方法草案.md": "a363a8ee21ae1e82e3d834ee51a02286cd3542226c5bfeb4cd2cc73f852d1fb3",
+    "preflight.json": "e85263f7c643155e5bb503545850dd5a1c8529618014f8213379932c84e6cc38",
+    "data/batch_plans.npz": "d20a957536d380b894728380dc18c49c679dccadb9c009e23fffbe82cfe2b696",
+    "data/dev.npz": "0f0ee6e3a41ffd649fbc60f3950ddb4ee8df05e9f95ba3ff867ebae4c294fc80",
+    "data/groups.json": "3021770d15bd0075e7fabeff7c510e615e8d4d723e710f0f0493692c6610478b",
+    "data/test_angle.npz": "b3fca473b453c1d914396f76be582a85871de50cf47cbe08a7a46d08d044adf4",
+    "data/test_clutter.npz": "287f2e11e14251f68cdcbf13261a11d7ab72b9d089a99d0dedb528a2e046a3cc",
+    "data/test_gap.npz": "4f5244013504cf49a569b914dd6e249d1fe789b74df05972b71579fe485693c1",
+    "data/test_iid.npz": "f2e8ce0d321b35f11efec6cff7d8574e7e727caaea8bff99b7336c9ad8235aa8",
+    "data/test_order.npz": "dc9864bb421a41096635fa2759ad76006e21b04e55a01d0aeba44703fc0dbbfc",
+    "data/train.npz": "4d59783bd3e273ea8a2ec92a2bbb12475ba11520454e08c1a2f85dc1d8cefa1c"
+  }
+}

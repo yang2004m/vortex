@@ -1,0 +1,50 @@
+{
+  "conditions": [
+    {
+      "condition": "C",
+      "pos_mean": 0.5005,
+      "pos_std": 0.0799,
+      "neg_mean": 0.4956,
+      "neg_std": 0.0662,
+      "margin_mean": 0.0049,
+      "margin_std": 0.0285
+    },
+    {
+      "condition": "G",
+      "pos_mean": 0.6414,
+      "pos_std": 0.0498,
+      "neg_mean": 0.6214,
+      "neg_std": 0.0441,
+      "margin_mean": 0.0199,
+      "margin_std": 0.0145
+    },
+    {
+      "condition": "H",
+      "pos_mean": 0.5748,
+      "pos_std": 0.1019,
+      "neg_mean": 0.562,
+      "neg_std": 0.0902,
+      "margin_mean": 0.0128,
+      "margin_std": 0.0264
+    },
+    {
+      "condition": "H9",
+      "pos_mean": 0.5789,
+      "pos_std": 0.1027,
+      "neg_mean": 0.5648,
+      "neg_std": 0.0902,
+      "margin_mean": 0.0142,
+      "margin_std": 0.0264
+    },
+    {
+      "condition": "L",
+      "pos_mean": 0.5223,
+      "pos_std": 0.0688,
+      "neg_mean": 0.5396,
+      "neg_std": 0.0634,
+      "margin_mean": -0.0173,
+      "margin_std": 0.0235
+    }
+  ],
+  "n7_margin_mean": 0.0153
+}

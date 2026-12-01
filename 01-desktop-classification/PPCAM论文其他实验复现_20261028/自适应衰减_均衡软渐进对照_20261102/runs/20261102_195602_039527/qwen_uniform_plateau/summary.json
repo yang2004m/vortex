@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "updates": 900,
+  "attempts_started": 900,
+  "arm": "qwen",
+  "policy": "uniform",
+  "lr_mode": "plateau",
+  "variant": "v1",
+  "best_validation_f1": 0.9242819843342036,
+  "threshold": 0.35,
+  "best_update": 50,
+  "counters": {
+    "train_head_forward_images": 14400,
+    "validation_head_forward_images": 6912,
+    "test_head_forward_images": 768,
+    "new_encoder_forward_images": 0
+  },
+  "sample_order_sha256": "337358bc5fc85fe128f03d54771401a3e181f82e35147fca8076a691937a335c",
+  "initial_head_sha256": "ad40ad93ee82bcebba9254a749fc72d038b03289da118a7cb7529b2d8c2ffe61",
+  "final_head_sha256": "784818765bb20664f49e42c9897615f8b537928cd1d28043a4f579513d91fdce",
+  "peak_cuda_allocated_bytes": 103180800,
+  "amp": false,
+  "replay": false,
+  "encoder_frozen": true,
+  "real_inference": 0,
+  "lr_control": {
+    "mode": "plateau",
+    "ema": 0.8428881845605051,
+    "validation_checks": 18,
+    "scheduler": {
+      "factor": 0.5,
+      "min_lrs": [
+        1e-05
+      ],
+      "patience": 2,
+      "verbose": false,
+      "cooldown": 1,
+      "cooldown_counter": 0,
+      "mode": "min",
+      "threshold": 0.005,
+      "threshold_mode": "rel",
+      "eps": 1e-08,
+      "last_epoch": 18,
+      "_last_lr": [
+        6.25e-05
+      ],
+      "mode_worse": {
+        "scheduler_sentinel": "+inf"
+      },
+      "best": 0.5307431730131308,
+      "num_bad_epochs": 1
+    }
+  }
+}

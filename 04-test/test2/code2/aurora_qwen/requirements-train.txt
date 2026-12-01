@@ -1,0 +1,2 @@
+# LoRA dependency for the existing Qwen_Model_Kit runtime.
+peft==0.17.1

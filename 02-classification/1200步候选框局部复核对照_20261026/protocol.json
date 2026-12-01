@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-26",
+  "authorization": "User approved testing cropped-region second verification at1200 and comparison with prior results; current clarification: first test without additional post-training.",
+  "source_root": "D:\\classification\\领域文本长程预算对照_20261024",
+  "source_binding_sha256": "bab14f7c9b8f4a322e0212ed635c6a09eb11cb5924ac45d82226d3d9956dd20b",
+  "source_stage": 1200,
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "peft_dependency_root": "D:\\classification\\领域文本长程预算对照_20261024\\deps",
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "arms": [
+    "A_basic",
+    "B_knowledge",
+    "C_unrelated_length_control"
+  ],
+  "conditions": [
+    "baseline",
+    "same_global",
+    "same_local",
+    "base_local"
+  ],
+  "primary_condition": "same_local",
+  "primary_policy": "reject_only",
+  "secondary_policy": "support_only_sensitivity",
+  "interpretation": "Only exact reject removes a candidate; uncertain, invalid, timeout and token cap preserve it in the primary policy. No changes to coordinates or new candidates.",
+  "verifier_prompt": "Assess a candidate region using only the supplied photograph. This is not a request to confirm a previous answer.\nTwo views show the same photograph. View 1 is the full image. View 2 may repeat the full image or show an expanded local crop. The thin cyan rectangle marks the candidate in each view. Judge the photographic content inside that rectangle; use its surroundings only to trace connected contours. The rectangle itself is not evidence.\nAn auroral vortex-like structure can appear as a curled, folded, twisted, or winding distortion of an auroral band. Consider coherent visible contour organization rather than brightness alone. A perfect S, closed loop, or full circle is not required. A bright isolated fragment alone is insufficient evidence. Single-frame appearance cannot establish physical rotation, vorticity, lifetime, or current direction.\nUse support when visible morphology provides sufficient positive evidence; reject only when the visible region clearly does not fit; use uncertain when resolution, visibility, context, or morphology is insufficient or ambiguous. Do not guess.\nReturn exactly one JSON object with keys decision and evidence. decision must be support, reject, or uncertain. evidence must describe the visible basis in at most 15 English words. Do not give coordinates, additional keys, or markdown.",
+  "verifier_prompt_shared_across_all_arms_and_conditions": true,
+  "input": {
+    "views": 2,
+    "canvas_each": [
+      448,
+      448
+    ],
+    "letterbox": "bicubic without enhancement; original-resolution information only",
+    "expanded_crop_factor": 1.5,
+    "marker": "thin cyan candidate outline in both views; never human GT",
+    "global_control": "repeat same marked full image twice; same text and vision-token budget as local condition",
+    "image_grid_thw_each": [
+      1,
+      28,
+      28
+    ]
+  },
+  "generation": {
+    "max_new_tokens": 80,
+    "max_seconds_each": 60,
+    "do_sample": false,
+    "num_beams": 1,
+    "no_reasks": true,
+    "fresh_conversation_each_call": true
+  },
+  "evaluation": {
+    "images": 46,
+    "role": "previously consumed development set, not independent blind test",
+    "labels_incomplete_possible": true,
+    "labels_not_given_to_verifier": true,
+    "single": 36,
+    "multi": 6,
+    "negative": 4,
+    "iou": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "strict_iou": true,
+    "matching": "one-to-one global highest-IoU greedy; single/multi-any/all-target kept separate",
+    "reference": "Old annotation version retained; unmatched predictions are scoring FPs, not expert-verified false targets."
+  },
+  "counts": {
+    "cached_baseline_outputs": 138,
+    "candidate_boxes": 138,
+    "by_arm": {
+      "A_basic": 47,
+      "B_knowledge": 45,
+      "C_unrelated_length_control": 46
+    },
+    "unique_new_generation_tasks": 412,
+    "candidate_decisions_with_cache_reuse": 414
+  },
+  "budget": {
+    "new_optimizer_updates": 0,
+    "new_training_examples": 0,
+    "real_preflight_forwards": 0,
+    "synthetic_preflight_forwards": 2,
+    "preflight_generations": 0,
+    "new_generation_max": 412,
+    "wall_seconds": 10800,
+    "new_bytes_max": 2147483648,
+    "free_floor_bytes": 21474836480,
+    "automatic_resume": false,
+    "no_automatic_followup_training": true
+  },
+  "limitations": [
+    "Same-model verifier is not independent evidence. Base verifier shares the same pretrained backbone and is not an independent expert.",
+    "All verifier conditions receive identical morphology guidance, including A/C; baseline-to-verifier gain cannot be attributed solely to cropping. Same_global versus same_local isolates the changed view.",
+    "Possible missing GT makes true biological precision/recall unknown; no verifier answer becomes human truth.",
+    "Previously coordinate-tuned adapter may not follow classification output format; invalid output rates and retained boxes are reported.",
+    "Only candidate filtering, no localization rerun or threshold tuning; no score-derived AP claim.",
+    "No rotation or physical-vorticity inference from a single photograph.",
+    "Known46 development set and one fixed checkpoint per arm; no top-journal proof claim."
+  ]
+}

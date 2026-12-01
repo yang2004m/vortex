@@ -1,0 +1,567 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdfauthor={Research manuscript draft}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.4em}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\begin{document}
+\title{Residual Pattern Adaptation of Qwen Visual Features for Auroral Vortex Localization\\\large Synthetic Spatial Pretraining and Image-Level Real-Data Adaptation}
+\author{Research manuscript draft}
+\date{6 November 2026}
+\maketitle
+\begin{abstract}
+Auroral vortices appear as local folds embedded in extended luminous bands. Image-level recognition does not, by itself, identify the spatial extent of these structures, while real bounding boxes are expensive and sometimes incomplete. We study a localization framework that combines Qwen3-VL visual features, a full-width feature bypass, a low-rank residual pattern-selective attention module (PSAM), and separate image-classification and objectness/box-regression heads. Synthetic images provide generated boxes and local curve masks during pretraining; real-data adaptation uses image labels and synthetic replay, without real spatial training labels. We derive the actual loss and gradient routes, including the real image-level presence objective that directly updates objectness. The empirical study comprises 32 prespecified configurations at three initialization seeds, followed by three encoder-adaptation settings at the same seeds: 105 model results in total. Zero-update diagnostics show that the frozen baseline fits synthetic training boxes with a localization F1 of 100\%, whereas synthetic validation F1 is 42.71\%$\pm$5.80\%. On 354 subsequently reviewed real images, full visual-path adaptation attains classification macro F1 of 95.37\%$\pm$0.29\% and localization F1 of 87.65\%$\pm$1.94\%. These real localization scores measure agreement with candidate-assisted primary-box annotations rather than independent blind-test performance. Ablations support explicit objectness and geometric supervision, but do not establish universal superiority of PSAM over a capacity-matched MLP. The study identifies the roles, interactions, and current limitations of synthetic-to-real spatial transfer.
+\end{abstract}
+\noindent\textbf{Keywords:} auroral vortex; weak supervision in the real domain; synthetic spatial supervision; residual attention; visual encoder adaptation; ablation study.
+
+\section{Introduction}
+All-sky auroral imagery contains extended arcs, irregular folds, local curls, and substantial variations in intensity. The target in this project is a designated local vortex-like fold, including S-shaped configurations and some spiral appearances, rather than the entire bright arc. A useful system must distinguish image-level target presence from the location and extent of the selected structure. These tasks require related but different evidence: an image classifier can exploit context, whereas a localization model must also place a compact and geometrically appropriate box.
+
+The project began with the Patch-Pattern Coupled Attention Map (PPCAM) framework described in the supplied preprint~\cite{ppcam}. Its pattern and semantic maps motivate structural attention, but the current system changes the feature pathway, supervision, and final readout. It is therefore not simply a reproduction of PPCAM under another backbone. Nor does replacing a custom vision transformer by Qwen replace transformers with a non-transformer architecture: Qwen's visual component is itself transformer-based~\cite{qwen}. The substantive question is how a pretrained visual representation, task-specific structural correction, and synthetic spatial information should interact.
+
+We formulate three design hypotheses. First, preserving the complete pretrained representation may reduce information loss from a compulsory low-dimensional task neck. Second, center selection and box geometry should receive explicit spatial supervision somewhere in training instead of relying entirely on a classification heatmap. Third, image-level real-domain adaptation should retain a synthetic spatial anchor, while the encoder adaptation depth should be tested rather than assumed. These hypotheses motivate a two-stage framework and controlled module, loss, transfer, geometry, capacity, optimization, and encoder experiments.
+
+The contributions of this manuscript are threefold. (1) We specify an additive residual PSAM pathway with independent classification and localization readouts, including exact supervision routes. (2) We document synthetic spatial pretraining followed by real image-level adaptation, with explicit limits on the meaning of weak supervision and synthetic annotation. (3) We provide an extensive, source-bound ablation and diagnostic study that separates fitting failure, transfer limitations, geometric priors, and annotation-assisted agreement. The evidence supports some components more strongly than others. We do not claim a new generic attention principle, a first use of synthetic-to-weak transfer, or state-of-the-art performance on an independently curated benchmark.
+
+\section{Related Work}
+\subsection{Classification-derived localization and auroral structure}
+Class activation mapping connects image classification with spatial evidence~\cite{cam}, but classification supervision need not recover the entire object or a specific local substructure. The supplied PPCAM preprint couples pattern-selective and semantic-aware responses~\cite{ppcam}. Auroral skeleton extraction also shows that structural targets require explicit definitions beyond generic bright-region segmentation~\cite{auross}. Our model uses the earlier pattern-selection idea as a structural prior, while replacing semantic-map multiplication by learned objectness and continuous box prediction. The original PPCAM and the present 32-configuration suite have different architectures and supervision budgets; the suite is an internal mechanism study, not a fair external-method leaderboard.
+
+\subsection{Pretrained representations and residual adaptation}
+Vision transformers represent spatial patches through attention~\cite{vit}. Qwen3-VL additionally contains visual-to-language merging and multimodal components~\cite{qwen}; our inference graph uses the visual encoder and its main merger, not language generation or text-conditioned grounding. Residual formulations preserve an identity route while learning a correction~\cite{resnet}. Here the residual is implemented at native output width, with a low-rank trainable branch. The construction is a task-specific use of established ideas, not a claim that residual learning or low-rank projection is new.
+
+\subsection{Synthetic transfer and center-based detection}
+Domain randomization uses controlled rendering variation to facilitate transfer~\cite{domainrandom}. Fully supervised synthetic source data combined with image-level target labels has prior precedent in D2DF2WOD~\cite{d2df2wod}. Thus, the present training regime is best described as synthetic-supervised source learning with weak supervision in the real target domain. Center-based detectors motivate separating a center response from box geometry~\cite{centernet}; GIoU supplies an overlap-aware regression term~\cite{giou}. Our contribution lies in their particular integration and empirical evaluation for auroral folds, rather than invention of these individual losses.
+
+\section{Method}
+The architecture and supervision routes are shown in Figures~\ref{fig:architecture} and~\ref{fig:training}; Table~\ref{tab:data} defines the data scopes.
+\label{sec:method}
+\subsection{Problem definition and supervision boundary}
+Let $\mathcal D_s=\{(x_i^s,y_i^s,b_i^s,m_i^s)\}$ denote the synthetic source set. Here $y\in\{0,1\}$ indicates a designated local target, $b=(x_1,y_1,x_2,y_2)$ is a continuous box, and $m$ is a rasterized curve-region mask. Negative synthetic images have no designated target box. Real adaptation uses $\mathcal D_r=\{(x_j^r,y_j^r)\}$ only. The real training interface explicitly accepts labels and excludes boxes and masks.
+
+The desired prediction is $(\hat p_{\rm cls},\hat B)$, where $\hat B$ contains zero or one box. Empty output is a legitimate model decision. We do not force one box on every image, and image classification does not gate box decoding. Real boxes assembled after training are used for the reviewed evaluation only. This does not make the entire procedure purely weakly supervised: the source stage and replay are spatially supervised.
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figures/architecture_en.pdf}
+\caption{Full B11 architecture with residual PSAM and auxiliary pattern supervision. The complete native feature tensor bypasses the low-rank correction; an independent classifier reads G, while local features feed objectness and box regression. Attention tensors are schematic. The red box is a saved B11 seed26 prediction on the displayed real image, not ground truth. B11 freezes vision; U3/U6 use the visual parameters specified in Methods.}\label{fig:architecture}\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figures/training_en.pdf}
+\caption{Two-stage B11 training. Synthetic images are procedurally rendered with ChatGPT assistance from user descriptions and morphology references, rather than observations or individually sampled image-generator outputs. Synthetic labels, boxes and masks provide spatial constraints. Real images supply image labels for classification and presence; synthetic replay retains spatial supervision. The visual encoder remains frozen in this base configuration.}\label{fig:training}\end{figure}
+
+
+\subsection{Synthetic data: provenance and target construction}
+The synthetic data were produced by a procedural renderer whose design and code were developed with ChatGPT assistance from user descriptions and human-boxed auroral morphology references. They are artificial images, not real observations; the evaluated batch was not generated by asking an image-generation model to independently draw every image. Five real design parents supplied reference morphology. Their descendants were assigned at parent level to training/validation/test in a 3/1/1 split. All rendering variants of one geometric group remain in its assigned split.
+
+The renderer transforms reference centerlines with rotation, scale, and translation, renders emission bands against a circular all-sky background, and varies contrast, haze, blur, and noise. Each geometric group contains three acquisition/difficulty variants with target-present and target-absent counterparts. A negative counterpart replaces the designated local fold with a smooth bridge while retaining much of the scene. This encourages sensitivity to the local fold rather than only scene identity. Nevertheless, absence of all accidental vortex-like structures was not independently verified in every synthetic negative.
+
+The generated box encloses the designated \emph{local fold}, not the full extended band. A local curve mask is formed from the rendered band intersected with that neighborhood. Its grid target has values $1$, $0$, and $-1$ (ignore). The mask is eroded by two source pixels to define a positive core and dilated by six pixels to define a conservative exclusion zone. A $14\times14$ cell is positive when the core occupancy is at least 0.05, negative when it does not intersect the dilated region, and otherwise ignored. Circular-field invalid cells are also ignored. The BOXMASK ablation substitutes the generated box mask for the curve mask using the same target-conversion rules.
+
+These targets are precise with respect to the generator, but not guaranteed to match a unique physical definition of a real auroral vortex. Parent separation prevents sharing the same design parent across splits; only five parents and design-exposed holdouts do not constitute broad independent morphological coverage.
+
+\subsection{Native Qwen visual features and valid field}
+Each RGB image is resized to $448\times448$ with bicubic interpolation and passed to the official Qwen3-VL-4B visual encoder. A $28\times28$ visual patch grid is merged into $14\times14$ tokens of dimension $C=2560$:
+\begin{equation}
+ F=\Phi_\theta(x)\in\mathbb R^{C\times H\times W},\qquad H=W=14.
+ \label{eq:features}
+\end{equation}
+Only the final main visual-merger output is used. The language decoder and intermediate DeepStack outputs are not inputs to the task heads. The label ``4B'' names the original checkpoint family and must not be interpreted as four billion trainable parameters in our detector.
+
+The discrete circular field is
+\begin{equation}
+ v_{ij}=\mathbb 1[(j-6.5)^2+(i-6.5)^2<6.9^2],\quad
+ \mathcal V=\{(i,j):v_{ij}=1\},\quad M=|\mathcal V|.
+ \label{eq:valid}
+\end{equation}
+It is used for classifier pooling, objectness loss, attention-key masking, presence aggregation, and final candidate selection. The neighborhood box-regression support follows its own in-grid rule; it must not be silently redefined as a different circular mask when reproducing the code.
+
+\subsection{Full-width bypass and low-rank structural correction}
+The complete feature $F$ reaches the task representation through an identity bypass. Only the correction branch is reduced to rank $r=128$:
+\begin{align}
+ Z&=W_\downarrow\operatorname{LN}(F),\\
+ T_0&=[t_{\rm cls};\operatorname{flatten}(Z)+E],\\
+ T_L,a&=\operatorname{PSAM}(T_0;v),\\
+ \Delta F&=\gamma W_\uparrow\operatorname{unflatten}(T_L^{\rm patch}),\qquad
+ G=F+\Delta F.
+ \label{eq:residual}
+\end{align}
+Here $W_\downarrow$ and $W_\uparrow$ are $1\times1$ convolutions, and $t_{\rm cls}$ is a trainable structural token. The positional encoding $E$ repeats four components: $x$, $y$, $\sin(\pi x)$, and $\sin(\pi y)$, each scaled by 0.02. The scalar $\gamma$ is initialized to one. Both weight and bias of $W_\uparrow$ are initialized to zero, so $G=F$ at initialization. The classifier token is internal to PSAM; image classification uses the pooled corrected feature rather than this token directly.
+
+This design removes a compulsory information bottleneck in the \emph{main} feature route, but it does not remove every adaptation operation: normalization and down/up projections remain in the correction branch. Zero output initialization provides an identity starting point, not a theorem of convergence or preservation after training. Initially, gradients can reach the up-projection immediately while earlier correction layers can receive zero gradient through the zero up-projection; their adaptation develops as that projection changes.
+
+\subsection{Spatial/channel attention and pattern-selective prior}
+Two PPBlocks are used, each with four heads and head width $d_h=r/4$. For one head, spatial attention is
+\begin{equation}
+ A=\operatorname{softmax}_{\rm key}\!\left(\frac{QK^\top}{\sqrt{d_h}}+\mathcal M_v\right),\qquad
+ T'=T+W_o(AV),
+ \label{eq:spatial}
+\end{equation}
+where $\mathcal M_v$ masks invalid patch keys while retaining the structural token. Channel attention is computed from patch tokens after the spatial update. With $Q_c,K_c,V_c\in\mathbb R^{HW\times d_h}$ and diagonal validity mask $D_v$,
+\begin{equation}
+ C_h=\operatorname{softmax}\!\left(\frac{Q_c^\top D_vK_c}{\sqrt M}\right),\qquad
+ T''_{\rm patch}=T'_{\rm patch}+W_c(V_c C_h^\top).
+ \label{eq:channel}
+\end{equation}
+The block then applies a normalized two-layer GELU feed-forward residual. Layer normalization precedes each attention and feed-forward operation.
+
+Following the implemented pattern-selection route, the spatial queries and keys are modulated by channel relations:
+\begin{equation}
+ \widetilde A_h=\operatorname{softmax}_{\rm key}\!\left(
+ \frac{(Q_hC_h)(K_hC_h)^\top}{\sqrt{d_h}}+\mathcal M_v\right).
+ \label{eq:coupled-attn}
+\end{equation}
+The structural-token-to-patch row is averaged over heads and blocks to obtain $a_u$. This is a learned attention prior, not a calibrated localization probability or independent ground truth. The spatial-only and channel-only ablations disable the corresponding update paths while retaining declared feed-forward operations; their interpretation is narrower than replacing the entire block by identity.
+
+\subsection{Independent image and spatial readouts}
+Image classification reads the masked average of $G$:
+\begin{equation}
+ z_{\rm cls}=w^\top\operatorname{LN}\!\left(\frac1M\sum_{u\in\mathcal V}G_u\right)+b,
+ \qquad \hat p_{\rm cls}=\sigma(z_{\rm cls}).
+ \label{eq:class}
+\end{equation}
+The localization feature is $H=\operatorname{GELU}(\operatorname{GN}(\operatorname{DWConv}_{3\times3}(G)))$, with 32 normalization groups. Separate $1\times1$ heads produce objectness logits $O\in\mathbb R^{14\times14}$ and box parameters $R\in\mathbb R^{4\times14\times14}$. Objectness selects a grid location from which a box is decoded; it is not the independent image-classification probability.
+
+The auxiliary pattern map is
+\begin{equation}
+ P_u=\sigma\{w_P^\top H_u+b_P+\sigma(\eta)\log[\max(Ma_u,10^{-8})]\}.
+ \label{eq:pattern}
+\end{equation}
+The attention-prior weight starts at $\sigma(\eta)=0.1$. Mask supervision on $P$ influences shared local features and the residual branch. $P$ is not multiplied with objectness, does not directly decode the final box, and is not the removed semantic $S$ branch. A useful-looking $P$ visualization alone is therefore insufficient evidence of accurate box regression.
+
+\subsection{Continuous box parameterization}
+At cell $(i,j)$, let $R_u=(d_x,d_y,s_w,s_h)$. The baseline uses unconstrained center offsets:
+\begin{align}
+ \hat c_x&=(j+0.5+d_x)/14,&\hat c_y&=(i+0.5+d_y)/14,\\
+ \hat w&=\sigma(s_w),&\hat h&=\sigma(s_h),\\
+ \hat b_u&=(\hat c_x-\hat w/2,\hat c_y-\hat h/2,
+ \hat c_x+\hat w/2,\hat c_y+\hat h/2).
+ \label{eq:box}
+\end{align}
+The OFFSET\_BOUND ablation substitutes $0.5\tanh(d)$ for $d$. Box weights and center biases start at zero; size biases start at $-1.4$. Initial un-clipped width and height are therefore $\sigma(-1.4)\simeq0.1978$ of the image. Continuous normalized boxes are clipped to $[0,1]$ for output and mapped to the original image dimensions. For the current $440\times440$ data, multiplication by 440 is used, with no inclusive-pixel $+1$ area convention.
+
+\subsection{Synthetic center and geometry losses}
+For a positive source box, the continuous center is mapped to a clamped integer grid center $u^*$. Its objectness target is $Y_u=\exp(-\|u-u^*\|^2/2)$; a negative image has $Y_u=0$. With $p_u=\sigma(O_u)$, the modified focal objective is
+\begin{equation}
+ \mathcal L_{\rm obj}=-\frac{1}{\max(1,N_+)}
+ \sum_{n,u}v_u\begin{cases}
+ (1-p_{nu})^2\log p_{nu},&Y_{nu}=1,\\
+ p_{nu}^2(1-Y_{nu})^4\log(1-p_{nu}),&Y_{nu}<1.
+ \end{cases}
+ \label{eq:focal}
+\end{equation}
+This CenterNet-style target/loss construction~\cite{centernet} assigns the exact center as positive and downweights nearby negative cells. $N_+$ counts positive images in the effective source batch; all-negative batches still contribute negative supervision with denominator one.
+
+Box regression is applied on a radius-one square neighborhood around $u^*$, retaining in-grid cells for positive images. Gaussian weights $w_{nu}\propto\exp(-\|u-u^*\|^2/2)$ are normalized within each image. The geometry loss is
+\begin{equation}
+ \mathcal L_{\rm box}=\frac1{\max(1,N_+)}\sum_{n\in +}\sum_{u\in\mathcal N_n}w_{nu}
+ \left[5\,\operatorname{SmoothL1}(\hat b_{nu},b_n)
+       +1-\operatorname{GIoU}(\hat b_{nu},b_n)\right].
+ \label{eq:regression}
+\end{equation}
+SmoothL1 is averaged over the four coordinates. GIoU penalizes enclosure as well as overlap~\cite{giou}. REG\_CENTER uses only the center cell, and GIOU0 removes the GIoU term. Neighbor supervision is a design to test, not an established improvement: requiring neighboring cells to recover the same box interacts with the center-offset parameterization.
+
+\subsection{Auxiliary mask and source objective}
+Let $\Omega_+$ and $\Omega_-$ contain confirmed positive and negative mask cells; ignored cells contribute no loss. For each image with a positive mask,
+\begin{equation}
+ \ell_P=\tfrac12\left[
+ \frac{\sum_{u\in\Omega_+}\operatorname{BCE}(P_u,1)}{\max(1,|\Omega_+|)}+
+ \frac{\sum_{u\in\Omega_-}\operatorname{BCE}(P_u,0)}{\max(1,|\Omega_-|)}\right].
+ \label{eq:mask}
+\end{equation}
+For negative masks, only the negative mean is used; $\mathcal L_P$ averages images. Image classification uses binary cross entropy with logits, $\mathcal L_{s,\rm cls}=\operatorname{BCELogit}(z_{\rm cls},y_s)$. The complete source loss is
+\begin{equation}
+ \mathcal L_s=\mathcal L_{\rm obj}+\mathcal L_{\rm box}
+             +0.5\mathcal L_{s,\rm cls}+0.2\mathcal L_P.
+ \label{eq:source}
+\end{equation}
+Source boxes update the box head and shared features through $\mathcal L_{\rm box}$; center targets update objectness and shared features through $\mathcal L_{\rm obj}$; masks update the auxiliary pattern route and shared features; image labels update the independent classifier and $G$. In frozen-encoder experiments none of these gradients changes Qwen parameters. In unfreezing experiments they also propagate to the enabled visual parameters.
+
+\subsection{Real image-level loss, presence gradients, and replay}
+Real adaptation combines classification with a multiple-instance-style presence logit:
+\begin{align}
+ q&=\log\sum_{u\in\mathcal V}\exp(O_u)-\log M,\\
+ \mathcal L_r&=\operatorname{BCELogit}(z_{\rm cls},y_r)
+             +0.5\operatorname{BCELogit}(q,y_r),\\
+ \mathcal L_{\rm adapt}&=\mathcal L_r+\lambda_{\rm replay}\mathcal L_s(\widetilde{\mathcal B}_s),
+ \qquad\lambda_{\rm replay}=1.
+ \label{eq:adapt}
+\end{align}
+An effective update uses eight real images and eight replay images; the two forwards can be separate, with gradients combined before one optimizer step. Replay has complete source supervision and does not require real boxes.
+
+For one real image, the presence gradient is
+\begin{equation}
+ \frac{\partial\mathcal L_{r,\rm pres}}{\partial O_u}
+   =[\sigma(q)-y_r]\frac{\exp(O_u)}{\sum_{v\in\mathcal V}\exp(O_v)}.
+ \label{eq:presence-gradient}
+\end{equation}
+Thus, real images \emph{do} directly train objectness through an image-level objective. They do not supply center coordinates, widths, heights, or curve masks. Real classification and presence losses can also change the shared representation, altering predicted boxes even without a real box-regression loss. Under R0, box-head parameters receive no supervised box gradient in adaptation, but changing shared features can still change the boxes.
+
+Equation~\eqref{eq:presence-gradient} explains both utility and risk: the model receives target-presence information in the real domain, but gradient mass concentrates on currently high-response cells, which may reinforce a bright shortcut. Replay maintains synthetic spatial constraints in the joint objective; it is not a guarantee that real-domain drift or shortcut learning is eliminated. P0, R0, and REPLAY025 directly test these mechanisms.
+
+\subsection{Why remove multiplicative semantic gating?}
+For a schematic coupled response $R=P\odot S$, derivatives satisfy $\partial R/\partial P=S$ and $\partial R/\partial S=P$. A weak semantic map can therefore suppress otherwise useful structural evidence. This algebra motivates avoiding an obligatory multiplicative gate; it does not prove every trained PPCAM coupling is harmful. Our additive feature route has
+\begin{equation}
+ \frac{\partial G}{\partial F}=I+\frac{\partial\Delta F}{\partial F}.
+ \label{eq:identity-route}
+\end{equation}
+The identity term supplies a direct feature/gradient path, although the residual can still change useful information after learning. Separate classification and localization parameters permit their losses to be varied independently. They remain coupled through shared features, so ``independent heads'' does not mean statistical or optimization independence.
+
+\section{Training Protocol and Inference}
+\label{sec:protocol}
+\subsection{Two fixed training stages}
+The default task model is freshly initialized for each seed; the official pretrained visual checkpoint is the common starting representation. Synthetic training lasts 20 epochs with batch size 16, giving $20\lfloor1536/16\rfloor=1920$ updates. Real adaptation lasts 100 epochs with batch size 8, giving $100\lfloor415/8\rfloor=5100$ updates. The final seven real images in each epoch permutation are dropped, so an epoch uses 408 real examples; the shared epoch-wise permutation changes which samples are omitted. The default total is 7020 updates. Replay accompanies each of the 5100 real updates without adding a second optimizer step.
+
+AdamW~\cite{adamw} is recreated at the phase boundary. Task learning rates are $10^{-4}$ for source and $3\times10^{-5}$ for adaptation, weight decay is $10^{-4}$, and the global gradient norm is clipped at one. Except CONSTANT\_LR, each phase uses a cosine schedule from its initial rate to 10\% of that rate. Initialization seeds are 26, 27, and 28; the sampling seed is fixed at 126, using matched batch-order rules across configurations. All reported checkpoints are fixed phase-final weights. Validation curves were recorded but were not used here to choose a best F1 checkpoint.
+
+\subsection{Frozen and adaptive encoder experiments}
+The 96-run suite freezes Qwen and reuses signed FP16 feature caches; task training operates on float32 features. The additional core comparison uses U0, U3, and U6 with the same task structure and effective batches. U0 freezes the encoder. U3 enables the last four of 24 visual blocks and the main merger. U6 enables the full visual output path, excluding unused DeepStack merger parameters; it does not unfreeze the language model. Enabled visual blocks use learning rate $10^{-6}$ and the main merger $10^{-5}$, with the same phase-wise decay. The first two synthetic epochs keep the encoder frozen as a task warm-up.
+
+The online core suite uses BF16 visual arithmetic with float32 master parameters and float32 task computation. Its acceleration preserves visual microbatch size two, memoizes only frozen prefixes, and groups task-head work. Effective microbatch loss scaling respects positive-count normalization for objectness/regression and image-count normalization for classification/pattern losses. A larger-batch attempt that exceeded numerical tolerance was rejected and retained in history. The accepted acceleration passed feature/gradient tolerance checks; this is not bitwise equivalence. U0 seed26 is reused from the earlier online implementation, while the remaining eight runs use the accepted accelerated execution. B11 and U0 are therefore both frozen controls, but differ in numerical/execution routes; their complete difference cannot be attributed to unfreezing.
+
+\subsection{Fixed single-box decoding}
+At inference, valid cells are stably sorted by sigmoid objectness. Candidates below 0.3 are excluded; the first candidate whose clipped box has positive width and height is returned. If none is valid, the output is empty. The auxiliary $P$ map and classification probability do not gate this selection. The objectness value is a learned center score, not an IoU prediction or calibrated probability that the entire box is correct.
+
+The original worker diagnostic used top-one-then-validity checking, while saved inference uses first-valid search. Their outputs agreed on all 357120 original synthetic candidate decodings checked in the post-training audit, but the algorithms are not identical for every possible degenerate input. Reviewed real metrics use the saved first-valid outputs. All raw logits, coordinates, and empty outputs are retained.
+
+\section{Experiments}
+\label{sec:experiments}
+Table~\ref{tab:core} and Figure~\ref{fig:performance} report core results; Figure~\ref{fig:ablation} shows paired ablations. Tables~\ref{tab:fit} and~\ref{tab:pairs} give fitting and perturbation diagnostics. Full definitions and results appear in Tables~\ref{tab:configs}--\ref{tab:synthetic}.
+\subsection{Data partitions and evaluation cohorts}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{Training partitions and subsequent evaluation cohorts. The reviewed cohort is not independent of the training partitions.}\label{tab:data}
+\begin{tabular}{@{}lrrrp{59mm}@{}}\toprule
+Partition & Positive & Negative & Total & Use \\ 
+\midrule
+Synthetic train & 768 & 768 & 1536 & Source training/replay \\
+Synthetic validation & 192 & 192 & 384 & Diagnostics; fixed final weights \\
+Synthetic test & 192 & 192 & 384 & Partition recorded; no new scores here \\
+Real train & 219 & 196 & 415 & Image-level adaptation \\
+Real validation & 47 & 46 & 93 & Historical classification \\
+Real unboxed subset & 39 & 38 & 77 & Existing inference, no box truth \\
+Reviewed cohort & 150 & 204 & 354 & Candidate-assisted agreement \\
+Known-overlap excluded & 105 & 129 & 234 & Sensitivity analysis \\
+\bottomrule\end{tabular}\end{table}
+
+Synthetic training, validation, and test sets contain 1536, 384, and 384 images, each balanced between designated positive and negative examples. Real training contains 415 images (219 positive), validation contains 93 (47 positive), and an additional unboxed real subset contains 77 (39 positive). The 93-image validation classification accuracy is the historical metric in the original 96-run summary; it is not the later 354-image classification macro F1. We do not invent held-out synthetic-test results when the source-bound tables only support training/validation diagnostics.
+
+The reviewed real cohort combines 100 earlier positive display images, 50 newly reviewed positives, and 204 user-confirmed negatives. There are no exact image-SHA duplicates in this 354-image cohort. Each positive has one reviewed \emph{primary} box, not necessarily an exhaustive annotation of every physical structure. Of 150 boxes, 140 retain a model candidate's coordinates and ten were edited or drawn. Model-candidate selection affects evaluation dependence and can favor candidate-source models even when human acceptance is genuine.
+
+Known training/validation frame-name overlap occurs in 24 of the earlier positives, 21 of the new positives, and 75 negatives. Removing these 120 images leaves 234 images: 105 positives and 129 negatives. This exclusion is a sensitivity analysis, not proof of independent events, nights, or acquisition conditions. The 354/234 annotations were assembled after training and are not reused as real localization training targets in this study.
+
+\subsection{Metrics and statistical unit}
+Classification uses $z_{\rm cls}\ge0$ for a positive decision and reports two-class macro F1 as its main metric:
+\begin{equation}
+ F_{1,\rm cls}^{\rm macro}=\tfrac12(F_{1,0}+F_{1,1}),\qquad
+ F_1=\frac{2TP}{2TP+FP+FN}.
+ \label{eq:metrics}
+\end{equation}
+Per-class precision/recall/F1/support and micro/weighted F1 are retained in the result tables. Localization uses objectness 0.3 and IoU at least 0.5. A matched positive is TP; an unmatched emitted box is FP; an unmatched primary target is FN. An incorrect positive-image box therefore contributes both FP and FN. An empty positive contributes FN, and any box on a user-negative image contributes FP. Negative empty outputs do not contribute localization TN to F1.
+
+Mean positive IoU assigns zero to empty outputs. Negative box rate is the fraction of negative images receiving a box, regardless of classification. All configuration summaries are means and sample standard deviations across the three initialization seeds. Seeds share data and are not three independent datasets. We report no uncomputed confidence intervals or significance tests. CLASS0 has an untrained image classifier; its classification output is diagnostic and is excluded from performance claims.
+
+\subsection{Experimental organization and completed computation}
+The 32 prespecified frozen-encoder configurations cover (i) core architecture and auxiliary masks, (ii) parameter capacity and attention components, (iii) pretraining/adaptation/replay, (iv) center and geometry objectives, and (v) hyperparameters and diagnostic loss removal. Three seeds give 96 completed runs and 673920 official optimization updates. The core online comparison adds nine completed results at U0/U3/U6, totaling 63180 core updates; one U0 execution was reused, so the eight newly executed core runs contributed 56160 updates. The separately paused, incomplete U1 experiment is not counted among these 105 results.
+
+Post-training diagnostics made zero optimizer updates and inspected 186 model states: 96 final and 90 available source-final states. They recorded 375552 completed head-image forwards and 192 completed new visual encodings for frozen paired tests. The present 354-image aggregation reuses saved predictions for 37170 model-image pairs and introduces no training or inference. These counts describe distinct tasks and must not be added as if all were independent training experiments.
+
+\subsection{Core frozen/unfrozen results on reviewed real images}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{Core results on 354 reviewed images and the 234-image subset (\%, mean$\pm$sample SD across three seeds). Localization measures primary-box agreement.}\label{tab:core}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Images & ID & Cls. macro F1 & Loc. P & Loc. R & Loc. F1 & Neg. boxes \\ 
+\midrule
+354 & B11 & 86.39$\pm$2.37 & 62.33$\pm$3.94 & 72.22$\pm$2.78 & 66.90$\pm$3.42 & 19.77$\pm$1.98 \\
+354 & U0 & 88.25$\pm$0.90 & 64.87$\pm$4.60 & 74.22$\pm$2.69 & 69.20$\pm$3.52 & 18.14$\pm$3.53 \\
+354 & U3 & 89.69$\pm$0.58 & 71.41$\pm$3.32 & 78.00$\pm$1.33 & 74.55$\pm$2.40 & 13.56$\pm$2.79 \\
+354 & U6 & 95.37$\pm$0.29 & 84.26$\pm$2.73 & 91.33$\pm$1.15 & 87.65$\pm$1.94 & 9.15$\pm$1.02 \\
+234 & B11 & 82.40$\pm$3.32 & 60.43$\pm$4.03 & 73.97$\pm$3.06 & 66.51$\pm$3.66 & 28.17$\pm$2.49 \\
+234 & U0 & 85.22$\pm$1.71 & 62.83$\pm$4.00 & 75.24$\pm$1.90 & 68.44$\pm$2.89 & 25.32$\pm$4.27 \\
+234 & U3 & 86.22$\pm$0.43 & 67.83$\pm$3.47 & 76.83$\pm$2.91 & 72.04$\pm$3.15 & 19.38$\pm$2.69 \\
+234 & U6 & 93.96$\pm$0.43 & 79.11$\pm$3.26 & 89.84$\pm$1.45 & 84.12$\pm$2.46 & 14.47$\pm$1.61 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth]{figures/performance_354_en.pdf}
+\caption{Core encoder comparison. Bars, error bars and points denote means, sample SD and all three initializations. B11 is the historical frozen control; U0 is the online frozen control, with a different numerical execution route.}\label{fig:performance}\end{figure}
+
+Within the online core comparison, U3 improves over U0 from 69.20\% to 74.55\% localization F1 on the full reviewed cohort, while U6 reaches 87.65\%. Classification macro F1 rises from 88.25\% through 89.69\% to 95.37\%. Negative box rate decreases from 18.14\% to 13.56\% and 9.15\%. These are consistent descriptive changes across the retained seeds, not proof that every image improves or that labels are independent of the predictions.
+
+After removing known overlapping frames, U6 retains classification macro F1 93.96\%$\pm$0.43\% and localization F1 84.12\%$\pm$2.46\%; U0 obtains 85.22\%$\pm$1.71\% and 68.44\%$\pm$2.89\%, respectively. The ordering persists on this filtered cohort, but candidate-assisted annotation and possible event correlation remain. The manuscript therefore describes reviewed-cohort agreement rather than generalization to an independently boxed real population.
+
+\subsection{Architecture and capacity: what does PSAM contribute?}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{Historical classification and training cost on the fixed 93-image real validation set. Lower BCE is better; these are not the 354-image macro F1 scores.}\label{tab:historical}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ID & Accuracy (\%) & BCE & Task parameters & Updates/seed \\ 
+\midrule
+B00 & 65.95$\pm$1.64 & 0.5856$\pm$0.0057 & 51,206 & 7,020 \\
+B01 & 65.95$\pm$1.64 & 0.5854$\pm$0.0058 & 53,767 & 7,020 \\
+B10 & 81.00$\pm$3.10 & 1.3898$\pm$0.0935 & 1,112,071 & 7,020 \\
+B11 & 82.44$\pm$1.64 & 1.4443$\pm$0.1849 & 1,114,633 & 7,020 \\
+MLP & 79.57$\pm$2.15 & 0.9379$\pm$0.0899 & 1,112,584 & 7,020 \\
+P0 & 81.00$\pm$0.62 & 1.4164$\pm$0.2419 & 1,114,633 & 7,020 \\
+R0 & 82.08$\pm$2.24 & 1.9112$\pm$0.2429 & 1,114,633 & 7,020 \\
+REG\_CENTER & 80.65$\pm$1.86 & 1.3429$\pm$0.1908 & 1,114,633 & 7,020 \\
+GIOU0 & 83.51$\pm$3.78 & 1.7505$\pm$0.4591 & 1,114,633 & 7,020 \\
+OBJLOSS0 & 82.08$\pm$1.24 & 1.5323$\pm$0.2095 & 1,114,633 & 7,020 \\
+\bottomrule\end{tabular}\end{table}
+
+Table~\ref{tab:historical} preserves the original validation setting. B11 classification accuracy is 82.44\% versus 65.95\% for B00, yet BCE is higher (1.4443 versus 0.5856). Improved decision accuracy does not imply improved probability quality. The original frozen suite ran on a reported NVIDIA GeForce RTX 4080 SUPER with PyTorch 2.5.1+cu124; training receipts, rather than a proposed rental specification, define the hardware record. These training costs exclude initial feature encoding and subsequent reporting/inference.
+On the reviewed cohort, B00 achieves localization F1 43.78\%$\pm$1.96\% and emits boxes on 100\% of negatives; B11 reaches 66.90\%$\pm$3.42\% with negative box rate 19.77\%$\pm$1.98\%. Positive recall is similar (73.56\% versus 72.22\%), so the improvement mainly reflects rejection/precision behavior rather than a uniformly higher positive hit rate. B00 has 51206 trainable task parameters versus 1114633 for B11; this comparison alone cannot isolate attention from capacity.
+
+The capacity-matched MLP has 1112584 trainable parameters. Its synthetic validation positive IoU is 0.4843$\pm$0.0118, compared with B11's 0.4806$\pm$0.0174, and synthetic localization F1 is 42.01\%$\pm$6.26\% versus 42.71\%$\pm$5.80\%. These synthetic results do not establish a unique localization advantage of PSAM. On the reviewed real cohort, MLP localization F1 is lower at 61.88\%$\pm$2.59\%, with a 40.85\% negative box rate. The evidence is domain- and metric-dependent and should be presented together.
+
+Spatial-only and channel-only models reach reviewed localization F1 65.58\% and 63.63\%, respectively, against 66.90\% for B11. Removing the bypass gives 65.85\%; removing the local block gives 67.49\%. Thus the full combination is a coherent baseline, but the current data do not prove every component indispensable. B10 (no curve loss) reaches 68.05\%, slightly above B11 on reviewed localization, while B11 has a modest advantage in synthetic validation IoU. We do not claim consistent gains from auxiliary curve supervision across all evaluation settings.
+
+\subsection{Source training, real supervision, and replay}
+SOURCE\_ONLY yields reviewed localization F1 62.03\%, PRETRAIN0 58.21\%, SOURCE\_CONTINUE 62.20\%, and B11 66.90\%. These comparisons motivate staged transfer, but PRETRAIN0 still receives synthetic supervision through replay, and SOURCE\_CONTINUE spends the adaptation-equivalent update budget on source batches. The controls are not interchangeable descriptions of ``without synthetic data'' or ``without extra training.''
+
+P0 removes the image-level real presence term and attains reviewed localization F1 72.31\%$\pm$1.62\%, with precision 84.04\% and recall 63.56\%. B11 has lower precision but higher recall, illustrating a presence-driven rejection/recall trade-off at the fixed threshold. R0 removes replay: synthetic training IoU falls from B11's 0.9628 to 0.6749, while synthetic validation IoU rises to 0.5647 with large seed spread. Its reviewed localization F1 is 64.46\%, below B11's 66.90\%. Replay therefore supports source fitting retention, but these data do not justify claiming it always improves every localization metric. REPLAY025 changes replay \emph{loss weight}, not replay batch size.
+
+\subsection{Objectness and box supervision}
+OBJLOSS0 removes synthetic center supervision but retains real presence. It has zero localization F1 both in the synthetic diagnostic and on the reviewed real cohort, showing that image-level presence alone does not establish the required center-and-box behavior under this protocol. It does not mean the head received no gradient at all. OBJ\_BCE reduces reviewed localization F1 to 55.73\%, compared with 66.90\% for the modified focal objective, supporting focal center supervision in this setting.
+
+Removing GIoU produces synthetic validation IoU 0.4155 and reviewed localization F1 55.49\%, whereas B11 obtains 0.4806 and 66.90\%. BOXLOSS0 gives reviewed F1 54.60\%. Its zero-initialized, frozen box weights yield a constant raw size, but candidate centers still vary with objectness; it is a fixed-size movable-center diagnostic, not a fixed central box. REG\_CENTER improves reviewed F1 to 73.11\%$\pm$3.16\% and synthetic validation IoU to 0.5106$\pm$0.0179, identifying neighborhood regression as a promising revision target. OFFSET\_BOUND attains 70.76\% reviewed F1, but the ablation does not prove bounded offsets universally compatible with radius-one targets.
+
+\subsection{Optimization and sensitivity}
+Doubling source epochs to 40 gives reviewed localization F1 70.10\%; doubling real adaptation to 200 gives 68.00\%, while synthetic validation IoU changes only to 0.4933 and 0.4854. This does not support explaining low validation localization purely by insufficient training duration. CONSTANT\_LR gives reviewed localization F1 71.88\%, although the default remains the prespecified cosine schedule. Rank64 and rank256 produce 67.46\% and 70.08\% reviewed localization F1; mask weights 0.05 and 0.8 produce 67.98\% and 69.54\%. These are exploratory observed sensitivities, not a post-hoc optimized replacement protocol.
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{figures/ablation_delta_en.pdf}
+\caption{Seed-paired differences from B11 on the 354-image candidate-assisted cohort. Intervals do not represent confidence intervals; differences do not imply statistical significance or unbiased causal effects.}\label{fig:ablation}\end{figure}
+
+
+\subsection{Can the network fit source boxes?}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{B11 source fitting versus validation. IoU is averaged over positives; other columns are percentages.}\label{tab:fit}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Checkpoint/split & IoU & Loc. F1 & Recall & Neg. boxes \\ 
+\midrule
+Source final/train & 0.9393$\pm$0.0009 & 100.00$\pm$0.00 & 100.00$\pm$0.00 & 0.00$\pm$0.00 \\
+Source final/validation & 0.4514$\pm$0.0086 & 33.76$\pm$3.57 & 33.33$\pm$3.65 & 0.00$\pm$0.00 \\
+Adapted final/train & 0.9628$\pm$0.0002 & 100.00$\pm$0.00 & 100.00$\pm$0.00 & 0.00$\pm$0.00 \\
+Adapted final/validation & 0.4806$\pm$0.0174 & 42.71$\pm$5.80 & 42.71$\pm$5.80 & 0.00$\pm$0.00 \\
+\bottomrule\end{tabular}\end{table}
+
+The source-trained B11 reaches 100\% synthetic training localization F1 and mean positive IoU 0.9393; after real adaptation with replay these become 100\% and 0.9628. Validation IoU remains 0.4514 after source and 0.4806 after adaptation. The model can fit seen source targets, and the coordinate audit finds maximum encode/decode closure error $9.77\times10^{-14}$ source pixels. The continuous-manifest versus normalized-target discrepancy is at most approximately $2.65\times10^{-5}$ pixels. These checks make a gross coordinate-scaling bug or universal inability to learn source boxes unlikely explanations of the validation gap.
+
+Three fixed-box baselines, fitted only to source-training boxes, obtain synthetic validation positive IoU 0.2549--0.2596 and recall 9.38\%. Their fixed box is emitted even on negatives, giving 100\% negative box rate. B11 is not equivalent to these simple fixed templates; the comparison does not establish full morphological understanding or provide a capacity-fair detector baseline.
+
+\subsection{Paired perturbations and threshold diagnostics}
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\caption{Prespecified paired perturbations for B11, all three seeds.}\label{tab:pairs}
+\begin{tabular}{@{}lrr@{}}\toprule
+Transform & Mean positive IoU & Recall@0.5 (\%) \\ 
+\midrule
+identity & 0.4698$\pm$0.0206 & 39.58$\pm$3.61 \\
+shift\_x\_minus18 & 0.4634$\pm$0.0091 & 43.75$\pm$6.25 \\
+shift\_x\_plus18 & 0.4488$\pm$0.0102 & 39.58$\pm$3.61 \\
+shift\_y\_minus18 & 0.4661$\pm$0.0174 & 39.58$\pm$9.55 \\
+shift\_y\_plus18 & 0.4580$\pm$0.0153 & 35.42$\pm$13.01 \\
+scale\_090 & 0.5391$\pm$0.0086 & 64.58$\pm$9.55 \\
+scale\_110 & 0.4369$\pm$0.0206 & 22.92$\pm$7.22 \\
+brightness\_060 & 0.4166$\pm$0.0057 & 22.92$\pm$3.61 \\
+brightness\_140 & 0.4741$\pm$0.0154 & 43.75$\pm$0.00 \\
+background\_bright\_disk & 0.4680$\pm$0.0066 & 35.42$\pm$3.61 \\
+\bottomrule\end{tabular}\end{table}
+
+Sixteen validation geometries and their paired negatives were fixed before new inference. Positive images receive identity, four $18$-pixel translations, scales 0.9 and 1.1, brightness factors 0.6 and 1.4, and a bright target-external disk; negatives receive identity and disk versions. The 192 encoded images preserve the designated target. Scaling transforms the whole scene, so it is not a target-size-only intervention. Darkening changes mean positive IoU from 0.4698 to 0.4166, while the external bright disk changes it to 0.4680; these findings delimit local sensitivity without proving general brightness invariance.
+
+Across the prespecified thresholds 0.05--0.95, B11 synthetic validation positive IoU is essentially unchanged between 0.05 and 0.3, with F1 close to 42.6--42.7\%. At 0.95, recall falls to 34.72\% and F1 to 38.40\%. Lowering threshold alone therefore does not repair the main geometric validation limitation. The deployment threshold remains 0.3; all thresholds and failed/empty cases are retained rather than selecting the best one for reporting.
+
+\section{Discussion}
+\subsection{Evidence-supported interpretation}
+The strongest mechanism evidence concerns explicit center supervision, overlap-aware geometry, source fitting, and encoder adaptation within this implementation. The weakest current claim would be that the particular PSAM is uniquely necessary: matched-capacity MLP results and several removal controls do not support such a blanket statement. The residual design is motivated by information preservation and controlled correction, while its measured advantage must remain tied to the reported data and controls.
+
+The large source training/validation gap is consistent with limited independent morphology and changing target geometry across design parents. It is not evidence that synthetic supervision is useless, nor that simply adding epochs will fix transfer. A reasonable next protocol would first align the local-fold target definition, expand genuinely independent design parents, and evaluate central-only regression without retuning on the reviewed cohort. Those are future experiments, not completed results in this manuscript.
+
+\subsection{Limitations of the real evaluation and causal attribution}
+The reviewed cohort was selected and annotated with model outputs visible. Retaining 140 model boxes creates dependence between predictions and reference coordinates. Known overlap removal does not remove this dependence, and one-box annotation is not an exhaustive detection benchmark. No statistical test can undo these design limitations. The 354/234 numbers are useful for personal comparison and workflow analysis, but cannot by themselves support unbiased real-world detection accuracy, definitive publication ranking, or an independent state-of-the-art claim.
+
+The 32-run family tests components of one frozen-Qwen system. It does not isolate the causal effect of Qwen versus the original PPCAM encoder under matched data, capacity, and compute. The full framework changes backbone, supervision, heads, and optimization together. In addition, objectness and classifier confidence are not calibrated; historical validation accuracy and BCE move differently. Calibration and event-disjoint evaluation remain uncompleted research tasks.
+
+\subsection{Scope of weak supervision and intended use}
+The approach reduces the need for \emph{real} spatial training annotations by transferring synthetic geometry. It should be described as real-domain weakly supervised localization with supervised synthetic pretraining and replay. It does not generate physical explanations, infer a plasma vortex from morphology alone, use a teacher--student network in the completed protocol, or implement an adaptive small-to-large curriculum. The completed default source and real stages sample their full training pools with fixed epoch budgets.
+
+\section{Conclusion}
+We presented the implemented Qwen--PSAM auroral localization pipeline and a detailed 105-result experimental study. Native feature bypass, residual structural correction, center selection, box geometry, auxiliary pattern supervision, and real image-level adaptation have distinct gradient and inference roles. Explicit objectness supervision and GIoU are supported by current diagnostics; encoder adaptation improves agreement on the reviewed real cohort. In contrast, PSAM uniqueness, exhaustive real detection accuracy, and general robustness remain unproven. The resulting contribution is a reproducible synthetic-to-real localization framework and an evidence-based analysis of where its apparent gains and remaining failures originate.
+
+\appendix
+\section{Complete Prespecified Configuration Definitions}
+\label{app:configs}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{79mm}rr@{}}
+\caption{Definitions of 35 configurations, frozen-family trainable task parameters, and updates per seed.}\label{tab:configs}\\
+\toprule
+ID & Intervention & Parameters & Updates \\ 
+\midrule
+\endfirsthead
+\toprule
+ID & Intervention & Parameters & Updates \\ 
+\midrule
+\endhead
+B11 & Full residual PSAM, curve mask, real presence, replay & 1,114,633 & 7,020 \\
+B00 & Direct heads; no PSAM; no mask loss & 51,206 & 7,020 \\
+B10 & PSAM with mask-loss weight zero & 1,112,071 & 7,020 \\
+B01 & Direct heads with curve-mask loss & 53,767 & 7,020 \\
+P0 & Real presence weight zero & 1,114,633 & 7,020 \\
+R0 & Adaptation replay weight zero & 1,114,633 & 7,020 \\
+MLP & Capacity-matched residual MLP replaces PPBlocks & 1,112,584 & 7,020 \\
+SPATIAL & Spatial updates only; channel update disabled & 982,025 & 7,020 \\
+CHANNEL & Channel updates only; spatial update disabled & 982,024 & 7,020 \\
+PRIOR0 & Remove attention prior from auxiliary P logits & 1,114,632 & 7,020 \\
+BYPASS0 & Remove native-feature bypass; retain zero-initialized correction & 1,114,633 & 7,020 \\
+CLASS0 & Source and real independent classification weights zero & 1,106,952 & 7,020 \\
+BOXMASK & Generated box mask replaces local curve mask & 1,114,633 & 7,020 \\
+LOCAL0 & Remove depthwise local refinement & 1,083,913 & 7,020 \\
+SOURCE\_ONLY & Synthetic 20 only; no real adaptation & 1,114,633 & 1,920 \\
+PRETRAIN0 & No separate source stage; replay retained in adaptation & 1,114,633 & 5,100 \\
+SOURCE\_CONTINUE & After source 20, spend 5100 further steps on synthetic data & 1,114,633 & 7,020 \\
+REG\_CENTER & Regress boxes at center cell only; radius 0 & 1,114,633 & 7,020 \\
+OFFSET\_BOUND & Use half-cell tanh center offsets & 1,114,633 & 7,020 \\
+GIOU0 & Remove GIoU; retain 5 times SmoothL1 & 1,114,633 & 7,020 \\
+OBJ\_BCE & Replace modified focal center loss by BCE & 1,114,633 & 7,020 \\
+RANK64 & Correction rank 64 instead of 128 & 489,737 & 7,020 \\
+RANK256 & Correction rank 256 instead of 128 & 2,954,249 & 7,020 \\
+MASK005 & Pattern-loss weight 0.05 instead of 0.2 & 1,114,633 & 7,020 \\
+MASK080 & Pattern-loss weight 0.8 instead of 0.2 & 1,114,633 & 7,020 \\
+REPLAY025 & Replay-loss weight 0.25; unchanged replay batch & 1,114,633 & 7,020 \\
+LR1E4 & Initial real task learning rate1e-4 & 1,114,633 & 7,020 \\
+CONSTANT\_LR & Constant learning rate in both phases & 1,114,633 & 7,020 \\
+SOURCE40 & Synthetic 40 epochs; default adaptation 100 & 1,114,633 & 8,940 \\
+REAL200 & Adaptation 200 epochs; default source 20 & 1,114,633 & 12,120 \\
+BOXLOSS0 & Freeze zero-initialized box head; no box loss & 1,104,389 & 7,020 \\
+OBJLOSS0 & No synthetic center loss; real presence retained & 1,114,633 & 7,020 \\
+U0 & Online BF16 frozen visual encoder & 1,114,633 & 7,020 \\
+U3 & Last 4 visual blocks and main merger trainable & Task + vision & 7,020 \\
+U6 & Full visual-output path trainable; unused DeepStack mergers excluded & Task + vision & 7,020 \\
+\bottomrule\end{longtable}\endgroup
+
+All changes below are relative to B11 unless explicitly stated. The three initialization seeds are preserved for every configuration. The U family is a subsequent core encoder study, not part of the original 32-configuration contract.
+
+\section{All Configuration Results on Reviewed Real Images}
+\label{app:allresults}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{All 35 configurations on 354 reviewed images (\%, mean$\pm$sample SD, n=3).}\label{tab:allresults}\\
+\toprule
+ID & Cls. macro F1 & Loc. P & Loc. R & Loc. F1 & Neg. boxes \\ 
+\midrule
+\endfirsthead
+\toprule
+ID & Cls. macro F1 & Loc. P & Loc. R & Loc. F1 & Neg. boxes \\ 
+\midrule
+\endhead
+B11 & 86.39$\pm$2.37 & 62.33$\pm$3.94 & 72.22$\pm$2.78 & 66.90$\pm$3.42 & 19.77$\pm$1.98 \\
+B00 & 64.37$\pm$0.80 & 31.17$\pm$1.39 & 73.56$\pm$3.29 & 43.78$\pm$1.96 & 100.00$\pm$0.00 \\
+B10 & 86.86$\pm$0.87 & 63.04$\pm$2.79 & 74.00$\pm$0.67 & 68.05$\pm$1.37 & 20.42$\pm$3.26 \\
+B01 & 64.45$\pm$1.11 & 31.29$\pm$1.28 & 73.78$\pm$3.08 & 43.94$\pm$1.81 & 99.84$\pm$0.28 \\
+P0 & 86.99$\pm$1.47 & 84.04$\pm$3.78 & 63.56$\pm$2.69 & 72.31$\pm$1.62 & 5.56$\pm$1.98 \\
+R0 & 88.17$\pm$0.97 & 62.83$\pm$1.71 & 66.22$\pm$4.54 & 64.46$\pm$2.99 & 12.91$\pm$2.42 \\
+MLP & 84.43$\pm$0.56 & 51.30$\pm$2.81 & 78.00$\pm$1.76 & 61.88$\pm$2.59 & 40.85$\pm$3.55 \\
+SPATIAL & 87.45$\pm$1.18 & 57.55$\pm$0.48 & 76.22$\pm$1.39 & 65.58$\pm$0.73 & 29.41$\pm$1.77 \\
+CHANNEL & 85.05$\pm$1.78 & 56.22$\pm$4.37 & 73.33$\pm$3.46 & 63.63$\pm$4.05 & 27.29$\pm$3.19 \\
+PRIOR0 & 87.07$\pm$0.25 & 64.40$\pm$4.78 & 76.22$\pm$5.55 & 69.79$\pm$4.85 & 20.59$\pm$3.21 \\
+BYPASS0 & 87.31$\pm$1.16 & 59.48$\pm$3.75 & 73.78$\pm$1.92 & 65.85$\pm$3.04 & 23.53$\pm$3.53 \\
+CLASS0 & -- & 60.45$\pm$0.75 & 81.56$\pm$3.36 & 69.42$\pm$1.57 & 31.37$\pm$2.94 \\
+BOXMASK & 87.76$\pm$1.56 & 64.57$\pm$4.76 & 75.78$\pm$3.36 & 69.71$\pm$4.14 & 18.46$\pm$4.55 \\
+LOCAL0 & 87.40$\pm$1.02 & 60.74$\pm$3.59 & 76.00$\pm$1.76 & 67.49$\pm$2.70 & 23.53$\pm$3.89 \\
+SOURCE\_ONLY & 74.24$\pm$0.79 & 82.46$\pm$2.88 & 49.78$\pm$2.52 & 62.03$\pm$1.75 & 5.56$\pm$0.57 \\
+PRETRAIN0 & 87.65$\pm$1.18 & 54.53$\pm$3.96 & 62.44$\pm$5.67 & 58.21$\pm$4.63 & 17.48$\pm$2.47 \\
+SOURCE\_CONTINUE & 74.95$\pm$1.39 & 83.07$\pm$2.30 & 49.78$\pm$2.34 & 62.20$\pm$1.33 & 5.39$\pm$0.85 \\
+REG\_CENTER & 86.56$\pm$0.60 & 68.63$\pm$3.14 & 78.22$\pm$3.36 & 73.11$\pm$3.16 & 17.48$\pm$1.02 \\
+OFFSET\_BOUND & 86.88$\pm$2.03 & 65.59$\pm$1.87 & 76.89$\pm$1.68 & 70.76$\pm$0.61 & 19.44$\pm$3.74 \\
+GIOU0 & 87.20$\pm$0.84 & 51.78$\pm$6.27 & 59.78$\pm$7.95 & 55.49$\pm$6.99 & 18.46$\pm$1.23 \\
+OBJ\_BCE & 87.18$\pm$1.27 & 50.66$\pm$3.78 & 62.00$\pm$2.40 & 55.73$\pm$3.07 & 22.39$\pm$4.81 \\
+RANK64 & 87.43$\pm$0.92 & 62.47$\pm$3.06 & 73.33$\pm$4.67 & 67.46$\pm$3.76 & 19.93$\pm$1.50 \\
+RANK256 & 86.81$\pm$2.43 & 65.57$\pm$3.73 & 75.33$\pm$0.67 & 70.08$\pm$2.34 & 18.30$\pm$3.71 \\
+MASK005 & 86.78$\pm$1.49 & 62.90$\pm$2.51 & 74.00$\pm$0.67 & 67.98$\pm$1.51 & 19.28$\pm$2.87 \\
+MASK080 & 86.41$\pm$0.20 & 64.76$\pm$0.84 & 75.11$\pm$1.68 & 69.54$\pm$0.69 & 18.79$\pm$1.02 \\
+REPLAY025 & 87.05$\pm$1.84 & 63.59$\pm$4.24 & 72.67$\pm$2.67 & 67.81$\pm$3.44 & 18.30$\pm$2.87 \\
+LR1E4 & 88.15$\pm$1.42 & 65.19$\pm$8.69 & 69.56$\pm$6.34 & 67.22$\pm$7.19 & 14.54$\pm$4.96 \\
+CONSTANT\_LR & 86.97$\pm$0.84 & 67.51$\pm$2.79 & 76.89$\pm$0.77 & 71.88$\pm$1.76 & 17.65$\pm$1.70 \\
+SOURCE40 & 87.16$\pm$1.17 & 64.59$\pm$4.46 & 76.67$\pm$2.67 & 70.10$\pm$3.74 & 20.92$\pm$2.70 \\
+REAL200 & 87.61$\pm$1.04 & 64.65$\pm$5.43 & 71.78$\pm$2.52 & 68.00$\pm$4.11 & 15.85$\pm$3.34 \\
+BOXLOSS0 & 86.62$\pm$0.45 & 50.57$\pm$0.85 & 59.33$\pm$1.33 & 54.60$\pm$0.92 & 19.77$\pm$1.13 \\
+OBJLOSS0 & 85.89$\pm$1.79 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 17.81$\pm$2.26 \\
+U0 & 88.25$\pm$0.90 & 64.87$\pm$4.60 & 74.22$\pm$2.69 & 69.20$\pm$3.52 & 18.14$\pm$3.53 \\
+U3 & 89.69$\pm$0.58 & 71.41$\pm$3.32 & 78.00$\pm$1.33 & 74.55$\pm$2.40 & 13.56$\pm$2.79 \\
+U6 & 95.37$\pm$0.29 & 84.26$\pm$2.73 & 91.33$\pm$1.15 & 87.65$\pm$1.94 & 9.15$\pm$1.02 \\
+\bottomrule\end{longtable}\endgroup
+
+Classification entries for CLASS0 are omitted from performance comparison because its independent classifier was not trained. This exclusion does not remove its localization result. Table values describe the full reviewed cohort; source-level JSON/CSV also retain the 234-image subset and all individual seeds.
+
+\section{Synthetic Diagnostics for All Frozen Configurations}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Synthetic training/validation diagnostics for 32 frozen final configurations, three seeds. All columns except IoU are percentages.}\label{tab:synthetic}\\
+\toprule
+ID & Train IoU & Val. IoU & Val. F1 & Val. recall & Neg. boxes \\ 
+\midrule
+\endfirsthead
+\toprule
+ID & Train IoU & Val. IoU & Val. F1 & Val. recall & Neg. boxes \\ 
+\midrule
+\endhead
+B11 & 0.9628$\pm$0.0002 & 0.4806$\pm$0.0174 & 42.71$\pm$5.80 & 42.71$\pm$5.80 & 0.00$\pm$0.00 \\
+B00 & 0.9051$\pm$0.0018 & 0.4674$\pm$0.0276 & 32.41$\pm$7.20 & 38.72$\pm$8.09 & 39.41$\pm$3.70 \\
+B10 & 0.9620$\pm$0.0004 & 0.4740$\pm$0.0124 & 39.76$\pm$3.39 & 39.76$\pm$3.39 & 0.00$\pm$0.00 \\
+B01 & 0.9052$\pm$0.0016 & 0.4676$\pm$0.0277 & 32.45$\pm$6.89 & 38.72$\pm$7.73 & 39.06$\pm$3.42 \\
+P0 & 0.9633$\pm$0.0008 & 0.4746$\pm$0.0146 & 42.03$\pm$6.31 & 41.67$\pm$6.31 & 0.00$\pm$0.00 \\
+R0 & 0.6749$\pm$0.0490 & 0.5647$\pm$0.0840 & 65.44$\pm$24.27 & 65.62$\pm$24.14 & 0.69$\pm$1.20 \\
+MLP & 0.9400$\pm$0.0016 & 0.4843$\pm$0.0118 & 42.01$\pm$6.26 & 42.01$\pm$6.26 & 0.00$\pm$0.00 \\
+SPATIAL & 0.9571$\pm$0.0018 & 0.4805$\pm$0.0211 & 41.73$\pm$6.30 & 42.01$\pm$6.59 & 1.22$\pm$1.31 \\
+CHANNEL & 0.9573$\pm$0.0006 & 0.4815$\pm$0.0400 & 42.67$\pm$13.57 & 42.53$\pm$13.43 & 0.17$\pm$0.30 \\
+PRIOR0 & 0.9616$\pm$0.0003 & 0.4812$\pm$0.0053 & 40.28$\pm$1.50 & 40.28$\pm$1.50 & 0.00$\pm$0.00 \\
+BYPASS0 & 0.9581$\pm$0.0020 & 0.4743$\pm$0.0301 & 39.24$\pm$12.77 & 39.24$\pm$12.86 & 0.17$\pm$0.30 \\
+CLASS0 & 0.9639$\pm$0.0004 & 0.4769$\pm$0.0126 & 41.12$\pm$6.14 & 40.97$\pm$5.71 & 0.35$\pm$0.60 \\
+BOXMASK & 0.9610$\pm$0.0003 & 0.4696$\pm$0.0108 & 37.15$\pm$4.34 & 37.15$\pm$4.34 & 0.00$\pm$0.00 \\
+LOCAL0 & 0.9275$\pm$0.0036 & 0.4657$\pm$0.0076 & 39.09$\pm$2.70 & 39.06$\pm$2.76 & 0.00$\pm$0.00 \\
+SOURCE\_ONLY & 0.9393$\pm$0.0009 & 0.4514$\pm$0.0086 & 33.76$\pm$3.57 & 33.33$\pm$3.65 & 0.00$\pm$0.00 \\
+PRETRAIN0 & 0.9170$\pm$0.0017 & 0.4508$\pm$0.0078 & 34.68$\pm$3.44 & 34.38$\pm$3.42 & 0.17$\pm$0.30 \\
+SOURCE\_CONTINUE & 0.9671$\pm$0.0005 & 0.4561$\pm$0.0064 & 39.50$\pm$2.00 & 38.72$\pm$2.10 & 0.00$\pm$0.00 \\
+REG\_CENTER & 0.9860$\pm$0.0006 & 0.5106$\pm$0.0179 & 49.41$\pm$7.79 & 49.48$\pm$7.67 & 0.35$\pm$0.60 \\
+OFFSET\_BOUND & 0.9677$\pm$0.0008 & 0.4778$\pm$0.0094 & 37.67$\pm$2.87 & 37.67$\pm$2.87 & 0.00$\pm$0.00 \\
+GIOU0 & 0.8960$\pm$0.0012 & 0.4155$\pm$0.0221 & 22.56$\pm$8.29 & 22.57$\pm$8.27 & 0.35$\pm$0.30 \\
+OBJ\_BCE & 0.9313$\pm$0.0005 & 0.4491$\pm$0.0265 & 30.00$\pm$7.26 & 30.03$\pm$7.30 & 0.17$\pm$0.30 \\
+RANK64 & 0.9466$\pm$0.0023 & 0.4547$\pm$0.0136 & 32.64$\pm$1.50 & 32.64$\pm$1.50 & 0.00$\pm$0.00 \\
+RANK256 & 0.9725$\pm$0.0014 & 0.5014$\pm$0.0263 & 47.74$\pm$9.45 & 47.74$\pm$9.45 & 0.00$\pm$0.00 \\
+MASK005 & 0.9632$\pm$0.0003 & 0.4733$\pm$0.0192 & 37.79$\pm$5.04 & 37.85$\pm$4.95 & 0.35$\pm$0.60 \\
+MASK080 & 0.9612$\pm$0.0010 & 0.4797$\pm$0.0141 & 40.21$\pm$4.69 & 40.10$\pm$4.69 & 0.00$\pm$0.00 \\
+REPLAY025 & 0.9608$\pm$0.0002 & 0.4817$\pm$0.0123 & 42.40$\pm$3.54 & 42.36$\pm$3.47 & 0.00$\pm$0.00 \\
+LR1E4 & 0.9673$\pm$0.0008 & 0.4907$\pm$0.0276 & 44.92$\pm$10.42 & 44.97$\pm$10.49 & 0.17$\pm$0.30 \\
+CONSTANT\_LR & 0.9598$\pm$0.0033 & 0.4968$\pm$0.0373 & 47.46$\pm$12.16 & 47.57$\pm$12.34 & 0.52$\pm$0.90 \\
+SOURCE40 & 0.9769$\pm$0.0006 & 0.4933$\pm$0.0164 & 43.96$\pm$5.69 & 43.92$\pm$5.74 & 0.00$\pm$0.00 \\
+REAL200 & 0.9741$\pm$0.0008 & 0.4854$\pm$0.0214 & 43.26$\pm$6.60 & 43.23$\pm$6.65 & 0.00$\pm$0.00 \\
+BOXLOSS0 & 0.5243$\pm$0.0000 & 0.4716$\pm$0.0024 & 31.98$\pm$0.95 & 32.12$\pm$0.80 & 1.04$\pm$0.90 \\
+OBJLOSS0 & 0.0056$\pm$0.0030 & 0.0005$\pm$0.0001 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 \\
+\bottomrule\end{longtable}\endgroup
+
+Synthetic metrics in this appendix use post-training saved first-valid decoding. They should not be confused with historical worker recall columns, nor with the later real localization F1. The fixed validation set contains 192 designated positive and 192 designated negative images.
+
+\section{Reproducibility and Source Binding}
+The accompanying package contains the bilingual LaTeX sources, vector figures, generated tables, source/result SHA-256 bindings, and a compilation script. The manuscript generator only reads saved metadata and metrics; its optimizer, encoder-forward, and task-forward counts are all zero. Checkpoint, label, and prediction files are not modified. Raw internal file locations and their hashes are recorded outside the article in the evidence manifest to keep the manuscript portable. Author affiliations, journal-specific formatting, acquisition metadata, ethics/permissions, and data-release licensing must be supplied by the research team before submission; they are not fabricated here.
+\begin{thebibliography}{99}\raggedright
+\bibitem{ppcam}Q. Wang, Z. Yang, Z. Liu, and H. Fang. Patch-Pattern Coupled Attention Map for Weakly-Supervised Localization of Aurora Vortex Structures. Supplied research preprint, dated4 August2026; publication status not independently established.
+\bibitem{cam}B. Zhou, A. Khosla, A. Lapedriza, A. Oliva, and A. Torralba. Learning Deep Features for Discriminative Localization. CVPR, 2016. \url{https://arxiv.org/abs/1512.04150}.
+\bibitem{qwen}S. Bai et al. Qwen3-VL Technical Report. arXiv:2511.21631,2025. \url{https://arxiv.org/abs/2511.21631}.
+\bibitem{vit}A. Dosovitskiy et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR, 2021. \url{https://arxiv.org/abs/2010.11929}.
+\bibitem{resnet}K. He, X. Zhang, S. Ren, and J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016. \url{https://arxiv.org/abs/1512.03385}.
+\bibitem{centernet}X. Zhou, D. Wang, and P. Kr\"ahenb\"uhl. Objects as Points. arXiv:1904.07850,2019. \url{https://arxiv.org/abs/1904.07850}.
+\bibitem{giou}H. Rezatofighi et al. Generalized Intersection Over Union: A Metric and a Loss for Bounding Box Regression. CVPR, 2019, pp.658--666. \url{https://openaccess.thecvf.com/content_CVPR_2019/html/Rezatofighi_Generalized_Intersection_Over_Union_A_Metric_and_a_Loss_for_CVPR_2019_paper.html}.
+\bibitem{domainrandom}J. Tobin et al. Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World. IROS, 2017. \url{https://arxiv.org/abs/1703.06907}.
+\bibitem{d2df2wod}Y. Wang, R. Guerrero, and V. Pavlovic. D2DF2WOD: Learning Object Proposals for Weakly-Supervised Object Detection via Progressive Domain Adaptation. WACV, 2023. \url{https://arxiv.org/abs/2212.01376}.
+\bibitem{adamw}I. Loshchilov and F. Hutter. Decoupled Weight Decay Regularization. ICLR, 2019. \url{https://arxiv.org/abs/1711.05101}.
+\bibitem{auross}Q. Wang et al. Automatically Sketching Auroral Skeleton Structure in All-Sky Image for Measuring Aurora Arcs. Journal of Geophysical Research: Space Physics,129,e2023JA031778,2024. \url{https://doi.org/10.1029/2023JA031778}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,44 @@
+{
+  "utc_started": "2026-11-23T13:41:42.729861+00:00",
+  "queries": {
+    "旋绕与主弧": "auroral spiral vortex optical observations auroral arc all sky",
+    "卷曲与折叠": "auroral curls folds optical arc distortion auroral forms observations",
+    "波形反例": "auroral omega bands wave like auroral arc undulations all sky",
+    "亮弧连续性": "all sky auroral arc skeleton ridge optical morphology image",
+    "视场与投影": "auroral all sky imager fisheye projection lens distortion calibration",
+    "云月与背景": "all sky auroral image classification clouds moon clear THEMIS optical"
+  },
+  "rows_per_query": 30,
+  "check_limit": 32,
+  "metadata_only": false,
+  "seed_dois": {
+    "10.1029/2000ja900172": "旋绕与主弧",
+    "10.1029/2025gl114714": "旋绕与主弧",
+    "10.1029/2024ja032413": "旋绕与主弧",
+    "10.1029/2023ja031400": "旋绕与主弧",
+    "10.5194/angeo-27-4317-2009": "旋绕与主弧",
+    "10.1029/2005gl022650": "卷曲与折叠",
+    "10.1029/2023gl107889": "卷曲与折叠",
+    "10.1029/2010ja016334": "卷曲与折叠",
+    "10.1029/98ja00619": "卷曲与折叠",
+    "10.3390/universe9020079": "卷曲与折叠",
+    "10.5194/angeo-35-1069-2017": "波形反例",
+    "10.1029/2011ja017291": "波形反例",
+    "10.1029/2021ja029908": "波形反例",
+    "10.1029/2023ja031778": "亮弧连续性",
+    "10.1016/j.jastp.2009.02.010": "视场与投影",
+    "10.1109/tcyb.2019.2959261": "视场与投影",
+    "10.5194/gi-3-241-2014": "视场与投影",
+    "10.5194/gi-7-113-2018": "云月与背景",
+    "10.1029/2018ja025274": "云月与背景",
+    "10.1029/2024jh000292": "云月与背景"
+  },
+  "accepted_licenses": [
+    "cc-by",
+    "cc-by-sa",
+    "cc0",
+    "public-domain"
+  ],
+  "openalex_keyword_api_enabled": false,
+  "notes": "Raw extracts are not reviewed evidence cards. Failed requests are not retried automatically."
+}

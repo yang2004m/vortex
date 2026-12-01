@@ -1,0 +1,43 @@
+# AuroraAlign-SP — semantic-preserving local alignment
+project:
+  name: AuroraAlign-SP
+  root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-SP
+  upstream: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign          # v1 of this line of work (reused, never modified)
+  upstream_v1: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study
+  upstream_v2_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL
+  seed: 20261113
+
+paths:
+  upstream_src: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/src
+  upstream_results: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/results
+  upstream_checkpoints: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/checkpoints
+  upstream_texts: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/cached_embeddings/texts
+  upstream_candidates: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign/data/cached_embeddings
+  base_emb: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings
+  base_annotations: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/annotations
+  out_results: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-SP/results
+  out_reports: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-SP/reports
+  out_figures: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-SP/figures
+  out_checkpoints: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/AuroraAlign-SP/checkpoints
+
+protocol:
+  outer_folds: 5
+  seeds: [0, 1, 2]
+  unit: date_group
+  threshold_source: inner_validation_only
+  candidates: fixed_multi_scale
+  ap50: not_computable
+
+audit:
+  banks: [T0, T1, T2, T3, T3b]
+  checkpoints:
+    - phase2/P2_dual
+    - phase2/P2_text
+    - phase3/P3_hard
+  quantiles: [0.05, 0.25, 0.5, 0.75, 0.95]
+
+tsrp:
+  lambdas: [0.0, 0.01, 0.05, 0.1, 0.5, 1.0]
+  variants: [full, intra, topk, ranking]
+  topk: 4
+  margin: 0.1

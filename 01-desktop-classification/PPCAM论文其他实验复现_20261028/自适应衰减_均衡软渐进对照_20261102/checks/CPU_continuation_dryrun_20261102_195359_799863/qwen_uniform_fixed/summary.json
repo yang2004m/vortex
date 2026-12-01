@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "updates": 900,
+  "attempts_started": 900,
+  "arm": "qwen",
+  "policy": "uniform",
+  "lr_mode": "fixed",
+  "variant": "v1",
+  "best_validation_f1": 0.9242819843342036,
+  "threshold": 0.35,
+  "best_update": 50,
+  "counters": {
+    "train_head_forward_images": 14400,
+    "validation_head_forward_images": 6912,
+    "test_head_forward_images": 768,
+    "new_encoder_forward_images": 0
+  },
+  "sample_order_sha256": "337358bc5fc85fe128f03d54771401a3e181f82e35147fca8076a691937a335c",
+  "initial_head_sha256": "ad40ad93ee82bcebba9254a749fc72d038b03289da118a7cb7529b2d8c2ffe61",
+  "final_head_sha256": "57d80ca4d3056466167ac774c7d48fe1584e55ddbff1b0033d0fd15b3aa1717a",
+  "peak_cuda_allocated_bytes": 103180800,
+  "amp": false,
+  "replay": false,
+  "encoder_frozen": true,
+  "real_inference": 0,
+  "lr_control": {
+    "mode": "fixed",
+    "ema": 0.9673452887912213,
+    "validation_checks": 18,
+    "scheduler": null
+  }
+}

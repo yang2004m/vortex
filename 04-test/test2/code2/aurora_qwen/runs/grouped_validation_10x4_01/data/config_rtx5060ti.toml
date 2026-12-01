@@ -1,0 +1,39 @@
+[paths]
+instruct = "../../../../Qwen_Model_Kit/models/Qwen3-VL-4B"
+embedding = "../../../../Qwen_Model_Kit/models/Qwen3-VL-Embedding-2B"
+dino = "../../../../aurora_pilot/models/grounding-dino-tiny-a2bb814d"
+image_cards = "image_cards.jsonl"
+text_cards = ["../../../../auroral_knowledge_base/cards.jsonl", "../../../../auroral_knowledge_base/cards_context.jsonl", "../../../../auroral_knowledge_base/expansion_03/text_cards.jsonl"]
+index = "../gallery.npz"
+
+[models]
+instruct_4bit = true
+instruct_bf16 = true
+embedding_8bit = false
+embedding_bf16 = true
+dino_device = "cuda"
+image_side = 224
+reference_side = 140
+max_new_tokens = 144
+embedding_batch_size = 2
+dino_side = 320
+
+[inference]
+scales = [1.0, 0.7]
+tiles_per_scale = [1, 1]
+overlap = 0.35
+context_padding = 0.65
+dino_top_per_tile = 5
+qwen_top_per_tile = 3
+verify_top = 2
+nms_iou = 0.55
+large_box_weight = 0.25
+fixed_ids = ["T02", "R248", "T09"]
+fallback_phrase = "locally curling auroral arc"
+location_protocol = "nested"
+candidate_ranking = "consensus"
+
+[retrieval]
+positive = 1
+lookalike = 1
+rule = 1

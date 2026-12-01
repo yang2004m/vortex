@@ -1,0 +1,34 @@
+{
+  "files": 5475,
+  "independently_analysed": 5475,
+  "observations": 1218,
+  "classification_version": 2,
+  "localization_version": 3,
+  "relocalized_files": 5416,
+  "inspection_regions": 43859,
+  "additional_bends_for_review": 5403,
+  "classes": {
+    "非涡旋": 5416,
+    "涡旋极光": 59
+  },
+  "needs_review": 5407,
+  "auto_classified": 5128,
+  "candidate_visual_reviews": 126,
+  "reused_review": 221,
+  "main_pngs": 5450,
+  "automatic_pngs": 5464,
+  "distinct_pngs": 44109,
+  "catalog_pngs": 43927,
+  "exact_pixel_reuse": 25,
+  "types": {
+    "N00": 5416,
+    "V02": 26,
+    "V03": 20,
+    "V01": 13
+  },
+  "levels": {
+    "uncertain": 5407,
+    "winding": 59,
+    "non_vortex": 9
+  }
+}

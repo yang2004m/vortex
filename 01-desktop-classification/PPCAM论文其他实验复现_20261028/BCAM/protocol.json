@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "frozen_at": "2026-10-28T04:03:15.771115+08:00",
+  "method": "BCAM_author_ResNet50_stagger",
+  "objective": "Reproduce canonical CAM on the same user-approved image manifests; overfitting comparison",
+  "train_images": 5475,
+  "validation_images": 603,
+  "validation_display_name": "验证集",
+  "validation_origin": "Seed26 random603 from training5475; contrast1.05 then brightness0.90, original parents retained",
+  "independent_validation": false,
+  "new_independent_observations": 0,
+  "original_paper_split_recovered": false,
+  "seed": 26,
+  "epochs": 100,
+  "batch_size": 8,
+  "drop_last": true,
+  "batches_per_epoch": 684,
+  "maximum_training_batch_attempts": 68400,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.05,
+  "scheduler": "CosineAnnealingLR_Tmax100_eta_min0_step_after_validation",
+  "class_weight": "5475/(2*train_class_count)",
+  "train_counts": {
+    "0": 2382,
+    "1": 3093
+  },
+  "train_transforms": "RGB,Resize224_bilinear,HFlip.5,ColorJitter(.2,.2,.2,.05),ToTensor,ImageNetNormalize",
+  "validation_transforms": "RGB,Resize224_bilinear,ToTensor,ImageNetNormalize",
+  "fresh_initialization": true,
+  "pretrained": false,
+  "historical_checkpoint_usage": "CPU compatibility only; never used to initialize formal training",
+  "amp": "float16 autocast, dynamic GradScaler default initial scale65536 and growth interval2000",
+  "maximum_AMP_skips": 256,
+  "skip_policy": "Record and consume batch once, like original script; no replay",
+  "best_selection": "Maximum603-image validation classification accuracy, earlier tie wins",
+  "checkpoints": [
+    "initial",
+    "last_each_epoch",
+    "best",
+    "final"
+  ],
+  "full_checkpoint": "Model,optimizer,scheduler,scaler,Python/NumPy/Torch/CUDA RNG,counters,protocolSHA",
+  "eval": {
+    "classification_every_epoch": 603,
+    "unaugmented_training_final": 5475,
+    "historical_localization_final_and_best_each": 39,
+    "maps": [
+      "BCAM_object_score",
+      "BCAM_background_score",
+      "BCAM_binary_mask"
+    ],
+    "object_score": "raw classifier_A(feature) for fixedclass1, no GT channel selection",
+    "background_score": "raw classifier_B(feature) for fixedclass1",
+    "binary_mask": "argmax([background_score,object_score]), ties background, no minmax normalization of binary mask",
+    "heatmap_threshold": 0.2,
+    "components": "8-connectivity,min_area1",
+    "automatic_localization_F1": false,
+    "localization_correctness": "manual_only"
+  },
+  "wall_hours": 8,
+  "minimum_free_GiB": 20,
+  "new_results_budget_GiB": 4,
+  "automatic_resume": false,
+  "preflight_accounting": {
+    "actual_updates_discarded": 3,
+    "AMP_skips_total": 8,
+    "explicit_synthetic_replay_updates": 1,
+    "real_preflight_optimizer_updates": 0,
+    "real_preflight_forward_images": 8,
+    "formal_updates_before_launch": 0
+  },
+  "software": {
+    "torch": "2.5.1+cu124"
+  },
+  "scientific_scope": "Same-image-manifest fitting and manual localization comparison; input/architecture differences documented; no original-paper numerical identity or independent generalization claim",
+  "input_resolution": [
+    224,
+    224
+  ],
+  "input_channels": 3,
+  "model_source": "Pinned author zh460045050/BCAM afed76652f0cbab3d49b66197c98ab9edb1e662c SingleObjectLocalization/wsol/resnet.py::ResNetBCAM",
+  "missing_original_source": null,
+  "reconstruction_reference": null,
+  "native_input_difference_from_PPCAM": "BCAM224RGB vs PPCAM440gray, different backbone and map resolution; not a fully matched causal architecture comparison",
+  "changed_from_historical_training": "Common seed26/100epochs/batch8/AdamW1e-4/WD.05/cosine; fresh initialization; class-weighted primary CE; no published ImageNet initialization or original20epochSGD schedule.",
+  "sample_order": "Exact68400 completed PPCAM batch identities, read from data/paired_batches.npy; augmentation RNG is method-specific, not claimed identical",
+  "paired_batch_order_sha256": "3047361d74f62004f8a8c151303e1ea1bac56f0a179a1f78d971c6e2e91ab6c7",
+  "budget": {
+    "wall_hours": 8,
+    "new_results_GiB": 4,
+    "min_free_GiB": 20,
+    "max_batch_attempts": 68400,
+    "max_AMP_skips": 256,
+    "automatic_resume": false
+  },
+  "framework_source": null,
+  "native_model": {
+    "backbone": "ResNet50",
+    "large_feature_map": true,
+    "native_map_shape": [
+      28,
+      28
+    ],
+    "MEA_heads": 60,
+    "classes": 2
+  },
+  "training_objective": {
+    "classification": "class-weighted CE on logits",
+    "stagger_rates": {
+      "ff": 1.0,
+      "fb": 0.3,
+      "bf": 0.3,
+      "bb": 0.2
+    },
+    "other_terms": "official multilabel soft-margin targets and detached feature paths unchanged",
+    "source_difference": "Author released Train.sh gives all-one rates/defaultM100/pretrained; paper M60 and 1/.3/.3/.2 selected in advance. No search."
+  },
+  "evaluation_source_difference": "Use direct forward per-pixel object/background classifiers as described by paper and return_cam interface. Author inference.py uses gradient-derived generator for CUB; not claimed identical to that wrapper.",
+  "wall_time_anchor": "review/gpu_preflight_start.json monotonic, includes GPU preflight and all later attempts"
+}

@@ -1,0 +1,503 @@
+{
+  "status": "INFERENCE_ABLATION_COMPLETE_INCOMPLETE_GT",
+  "results": [
+    {
+      "tag": "final",
+      "epoch": 100,
+      "variant": "C0",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 104,
+      "matches": 4,
+      "empty_images": 14,
+      "allzero_maps": 14,
+      "known_reference_recall": 0.08888888888888889,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.038461538461538464,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.053691275167785234,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "final",
+      "epoch": 100,
+      "variant": "C1",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 119,
+      "matches": 12,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.26666666666666666,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.10084033613445378,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.14634146341463414,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "final",
+      "epoch": 100,
+      "variant": "C2",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 136,
+      "matches": 10,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.2222222222222222,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.07352941176470588,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.11049723756906077,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "final",
+      "epoch": 100,
+      "variant": "C3",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 180,
+      "matches": 8,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.17777777777777778,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.044444444444444446,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.07111111111111111,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "final",
+      "epoch": 100,
+      "variant": "C4",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 142,
+      "matches": 12,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.26666666666666666,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.08450704225352113,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.12834224598930483,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "best",
+      "epoch": 96,
+      "variant": "C0",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 108,
+      "matches": 4,
+      "empty_images": 14,
+      "allzero_maps": 14,
+      "known_reference_recall": 0.08888888888888889,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.037037037037037035,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.05228758169934641,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "best",
+      "epoch": 96,
+      "variant": "C1",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 121,
+      "matches": 13,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.28888888888888886,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.10743801652892562,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.1566265060240964,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "best",
+      "epoch": 96,
+      "variant": "C2",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 143,
+      "matches": 12,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.26666666666666666,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.08391608391608392,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.1276595744680851,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "best",
+      "epoch": 96,
+      "variant": "C3",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 181,
+      "matches": 8,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.17777777777777778,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.04419889502762431,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.07079646017699115,
+      "true_full_GT_F1": null
+    },
+    {
+      "tag": "best",
+      "epoch": 96,
+      "variant": "C4",
+      "images": 39,
+      "reference_boxes": 45,
+      "predictions": 145,
+      "matches": 12,
+      "empty_images": 0,
+      "allzero_maps": 0,
+      "known_reference_recall": 0.26666666666666666,
+      "matched_prediction_fraction_NOT_full_GT_precision": 0.08275862068965517,
+      "conditional_F1_AS_IF_complete_NOT_official": 0.12631578947368421,
+      "true_full_GT_F1": null
+    }
+  ],
+  "reference_match_changes": [
+    {
+      "tag": "final",
+      "variant": "C2",
+      "reference": "C0",
+      "gained_reference_boxes": [
+        [
+          "L005",
+          0
+        ],
+        [
+          "L020",
+          0
+        ],
+        [
+          "L023",
+          0
+        ],
+        [
+          "L028",
+          0
+        ],
+        [
+          "L029",
+          0
+        ],
+        [
+          "L032",
+          0
+        ]
+      ],
+      "lost_reference_boxes": []
+    },
+    {
+      "tag": "final",
+      "variant": "C2",
+      "reference": "C1",
+      "gained_reference_boxes": [],
+      "lost_reference_boxes": [
+        [
+          "L001",
+          0
+        ],
+        [
+          "L003",
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "final",
+      "variant": "C3",
+      "reference": "C0",
+      "gained_reference_boxes": [
+        [
+          "L019",
+          1
+        ],
+        [
+          "L023",
+          0
+        ],
+        [
+          "L028",
+          0
+        ],
+        [
+          "L035",
+          0
+        ]
+      ],
+      "lost_reference_boxes": []
+    },
+    {
+      "tag": "final",
+      "variant": "C3",
+      "reference": "C1",
+      "gained_reference_boxes": [
+        [
+          "L019",
+          1
+        ],
+        [
+          "L035",
+          0
+        ]
+      ],
+      "lost_reference_boxes": [
+        [
+          "L001",
+          0
+        ],
+        [
+          "L003",
+          0
+        ],
+        [
+          "L005",
+          0
+        ],
+        [
+          "L020",
+          0
+        ],
+        [
+          "L029",
+          0
+        ],
+        [
+          "L032",
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "final",
+      "variant": "C4",
+      "reference": "C0",
+      "gained_reference_boxes": [
+        [
+          "L003",
+          0
+        ],
+        [
+          "L005",
+          0
+        ],
+        [
+          "L019",
+          1
+        ],
+        [
+          "L020",
+          0
+        ],
+        [
+          "L023",
+          0
+        ],
+        [
+          "L028",
+          0
+        ],
+        [
+          "L029",
+          0
+        ],
+        [
+          "L032",
+          0
+        ]
+      ],
+      "lost_reference_boxes": []
+    },
+    {
+      "tag": "final",
+      "variant": "C4",
+      "reference": "C1",
+      "gained_reference_boxes": [
+        [
+          "L019",
+          1
+        ]
+      ],
+      "lost_reference_boxes": [
+        [
+          "L001",
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "best",
+      "variant": "C2",
+      "reference": "C0",
+      "gained_reference_boxes": [
+        [
+          "L001",
+          0
+        ],
+        [
+          "L005",
+          0
+        ],
+        [
+          "L007",
+          0
+        ],
+        [
+          "L020",
+          0
+        ],
+        [
+          "L023",
+          0
+        ],
+        [
+          "L028",
+          0
+        ],
+        [
+          "L029",
+          0
+        ],
+        [
+          "L032",
+          0
+        ]
+      ],
+      "lost_reference_boxes": []
+    },
+    {
+      "tag": "best",
+      "variant": "C2",
+      "reference": "C1",
+      "gained_reference_boxes": [],
+      "lost_reference_boxes": [
+        [
+          "L003",
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "best",
+      "variant": "C3",
+      "reference": "C0",
+      "gained_reference_boxes": [
+        [
+          "L019",
+          1
+        ],
+        [
+          "L023",
+          0
+        ],
+        [
+          "L028",
+          0
+        ],
+        [
+          "L035",
+          0
+        ]
+      ],
+      "lost_reference_boxes": []
+    },
+    {
+      "tag": "best",
+      "variant": "C3",
+      "reference": "C1",
+      "gained_reference_boxes": [
+        [
+          "L019",
+          1
+        ],
+        [
+          "L035",
+          0
+        ]
+      ],
+      "lost_reference_boxes": [
+        [
+          "L001",
+          0
+        ],
+        [
+          "L003",
+          0
+        ],
+        [
+          "L005",
+          0
+        ],
+        [
+          "L007",
+          0
+        ],
+        [
+          "L020",
+          0
+        ],
+        [
+          "L029",
+          0
+        ],
+        [
+          "L032",
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "best",
+      "variant": "C4",
+      "reference": "C0",
+      "gained_reference_boxes": [
+        [
+          "L003",
+          0
+        ],
+        [
+          "L005",
+          0
+        ],
+        [
+          "L007",
+          0
+        ],
+        [
+          "L020",
+          0
+        ],
+        [
+          "L023",
+          0
+        ],
+        [
+          "L028",
+          0
+        ],
+        [
+          "L029",
+          0
+        ],
+        [
+          "L032",
+          0
+        ]
+      ],
+      "lost_reference_boxes": []
+    },
+    {
+      "tag": "best",
+      "variant": "C4",
+      "reference": "C1",
+      "gained_reference_boxes": [],
+      "lost_reference_boxes": [
+        [
+          "L001",
+          0
+        ]
+      ]
+    }
+  ],
+  "new_forwards": 78,
+  "new_optimizer_updates": 0,
+  "no_threshold_search": true
+}

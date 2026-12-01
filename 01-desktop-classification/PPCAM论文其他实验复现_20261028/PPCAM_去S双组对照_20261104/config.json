@@ -1,0 +1,14 @@
+{
+ "python":"D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+ "seed":26,"sampling_seed":126,
+ "arms":["A_noS_real","C_noS_synthetic_real"],
+ "box_regression":false,"source_epochs":20,"real_epochs":100,
+ "batch_size":8,"micro_batch":2,"lr_source":0.0001,"lr_real":0.0001,"weight_decay":0.05,
+ "presence_weight":0.5,"amp":true,"max_amp_skips":256,"heatmap_threshold":0.2,
+ "gradient_clip":1.0,"min_free_gpu_mib":2300,"max_cuda_gib":3.5,
+ "arm_hours":8,"total_hours":16,"project_gib":6,"min_free_gib":20,
+ "automatic_resume":false,"automatic_retry":false,"historical_weights_loaded":false,
+ "source_supervision":"synthetic image class only; no boxes, masks or features loaded",
+ "real_supervision":"real image class only; no boxes or masks loaded",
+ "checkpoint_policy":"fixed source final20, fixed real final100; no F1 or visual selection"
+}

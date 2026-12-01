@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "stage": "1_data_augmentation_only",
+  "name": "448 target-preserving real appearance/position/scale augmentation",
+  "authorization": "User explicitly approved continuing the diagnosis-derived improvement plan; earlier GPU and historical39 groupedCV permission persists.",
+  "hypothesis": "Improve heldout-date target confidence and reduce true misses by learning appearance/position/scale invariance rather than memorizing25-27training images.",
+  "parent_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019",
+  "parent_binding_sha256": "ac0a8c51314bda4cad62fa3c6678ab54fba3ad603e370cc8b8fdfdbc7cd4ae7e",
+  "source": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G1A0\\seed_2026\\final.pt",
+    "sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a"
+  },
+  "scope": "Exploratory historical date-group OOF:39 positive images/45 provided boxes, 28 date groups and 3 shared-source fine-tuning seeds. Historical cases have been repeatedly viewed. Not new expert labels, independent physical events, external blind validation, or real-negative deployment validation.",
+  "arms": [
+    "geometry_replay448_reused",
+    "appearance_geometry_aug448"
+  ],
+  "reuse_control_models": 9,
+  "formal_new_models": 9,
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "folds": 3,
+  "steps": 600,
+  "real_input_size": 448,
+  "real_batch": 4,
+  "real_microbatch": 2,
+  "aux_batch": 2,
+  "aux_microbatch": 2,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "encoder_frozen": true,
+  "geometry_weight": 1.0,
+  "precision": "float32; no AMP",
+  "architecture": "Identical pinned ResolutionDetector, single whole-image forward at inference; no ROI verifier or extra head.",
+  "objective": "full-real-batch normalized center focal +10*wh L1/224reference +offset smoothL1 +same balanced synthetic curve BCE/valid axial loss; no synthetic detection loss",
+  "paired_controls": "Same initial state/source,600optimizersteps,realimageorder,aux224cacheandloss; only realtrainingimage/boxaugmentation changes.",
+  "augmentation": {
+    "probability": 0.8,
+    "scale": [
+      0.9,
+      1.1
+    ],
+    "translation_fraction": [
+      -0.04,
+      0.04
+    ],
+    "gamma": [
+      0.8,
+      1.25
+    ],
+    "gain": [
+      0.8,
+      1.2
+    ],
+    "bias": [
+      -0.02,
+      0.02
+    ],
+    "blur_probability": 0.25,
+    "blur_sigma": [
+      0.35,
+      0.9
+    ],
+    "blur_kernel": 5,
+    "noise_sigma": [
+      0,
+      0.015
+    ],
+    "noise": "shared monochrome Gaussian",
+    "interpolation": "CPU bilinear grid_sample, align_corners=False, zero padding, continuous pixel-edge xyxy",
+    "affine_attempts": 16,
+    "fallback": "identity affine; all targets preserved; no clipping/dropping/collision",
+    "random_key": "SHA256(aug448_v1/seed/step/id), stateless local numpy RNG; no global RNG interference",
+    "flips_or_rotation": false,
+    "holdout_augmentation": false,
+    "real_pseudo_masks": false
+  },
+  "selection": {
+    "checkpoint": "fixed final600",
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "topk": 10,
+    "strict_iou": 0.5,
+    "supplementary_strict_ious": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.75,
+      0.8,
+      0.9
+    ],
+    "center_inside_gt": "supplementary approximate-localization criterion; not box-IoU F1",
+    "threshold_search": false,
+    "checkpoint_selection": false,
+    "all9_new_finals_locked_before_new_real_inference": true
+  },
+  "budget": {
+    "formal_new_updates": 5400,
+    "formal_actual_real_presentations": 21600,
+    "checkpoint_steps": [
+      200,
+      400,
+      600
+    ],
+    "final": "fixed final600 bytecopy",
+    "preflight_synthetic_optimizer_calls_max": 12,
+    "free_storage_floor_GiB": 1.5,
+    "new_disk_budget_GiB": 4.5,
+    "no_unlimited_search": true,
+    "no_automatic_retrain_controls": true
+  },
+  "inference": {
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "strict_iou_greater_than": 0.5,
+    "topk": 10,
+    "peak_window": 5,
+    "all9finals_locked_before_holdout": true,
+    "source_weight_selection": false,
+    "threshold_search": false
+  },
+  "interpretation": "Repeated historical39/45/28date exploratory development. Not new independent events or expert ground truth; FP on positive images is not deployment-negative performance. Same-source three fine-tuning seeds.",
+  "subsequent_stage": "Prepare separately signed shape-paired synthetic-learning contrast after stage1 results; no architecture/center-loss/threshold changes mixed into this stage.",
+  "independent_P1": false,
+  "independent_P2": false,
+  "references": [
+    "https://arxiv.org/abs/1703.06907",
+    "https://docs.pytorch.org/docs/2.5/generated/torch.nn.functional.grid_sample.html"
+  ]
+}

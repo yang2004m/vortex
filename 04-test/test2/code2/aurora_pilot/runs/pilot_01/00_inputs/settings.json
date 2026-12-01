@@ -1,0 +1,62 @@
+{
+  "purpose": "development smoke test; cases have already contributed to knowledge-base development",
+  "truth_usage": "Boxes and human review status are read by report stage only; no case crop goes to inference.",
+  "references": [
+    "017",
+    "066",
+    "112"
+  ],
+  "cases": [
+    "093",
+    "111",
+    "011",
+    "040",
+    "083",
+    "107"
+  ],
+  "arms": {
+    "static": "a localized auroral arc curling around a compact center",
+    "fixed_cards": [
+      "AV01",
+      "AV04",
+      "AV13"
+    ],
+    "retrieved_cards": "top 3 mean cosine over refs"
+  },
+  "retrieval": {
+    "model": "Qwen3-VL-Embedding-2B",
+    "planned_dtype": "int8",
+    "top_k": 3,
+    "query": "three reference crops only",
+    "same_retrieval_context_for_all_cases": true
+  },
+  "generator": {
+    "model": "Qwen3-VL-4B",
+    "planned_dtype": "NF4",
+    "do_sample": false,
+    "max_new_tokens": 110,
+    "single_phrase": true
+  },
+  "detector": {
+    "model": "IDEA-Research/grounding-dino-tiny",
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "resize_short_and_long_edges": 640,
+    "candidate_budget": 10,
+    "box_threshold_for_output": 0.15,
+    "text_threshold": 0.2,
+    "nms_iou": 0.6,
+    "inference_passes_per_case_arm": 1
+  },
+  "rerank": {
+    "budget": 5,
+    "context_fraction_each_side": 0.15,
+    "diagnostic_only": true,
+    "score": "raw Qwen image-text cosine, no probability or score fusion"
+  },
+  "seed": 0,
+  "python_prepare": "3.12.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "local_time": "2026-11-23T20:26:31.417250+08:00",
+  "script_sha256": "bff6825f559b81cbc673a8ba011eaac99b938d115fad286653e7bb202c7dbaad",
+  "kb_source_sha256": "1f3ba94bfef758f0edb5f9b39bca60bf1a406258618dde60d5147d585fc1149f"
+}

@@ -1,0 +1,48 @@
+{
+  "images": 2,
+  "threshold": 0.5,
+  "classification": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "micro_f1": 1.0,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      {
+        "class": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      }
+    ]
+  },
+  "spatial": {
+    "balanced_bce": 1.4497326612472534,
+    "grid_classification": {
+      "tp": 10,
+      "fp": 132,
+      "fn": 0,
+      "valid_cells": 290,
+      "f1": 0.13157894736842105
+    },
+    "scope": "14x14 confirmed cells only; not box localization F1"
+  },
+  "localization": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "iou_threshold": 0.5,
+    "known_mean_best_iou": 0.6987739987550229
+  }
+}

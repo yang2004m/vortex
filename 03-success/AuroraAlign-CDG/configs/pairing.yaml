@@ -1,0 +1,32 @@
+# AuroraAlign-CDG — supervision pairing used ONLY by the trained baselines
+# (E1 image adapter / E2 dual adapter / E3 class prototype).
+compatibility:
+  values: {match: M, partial: P, mismatch: X, unknown: U}
+  positive_status: [match]
+  soft_status: [match, partial]
+
+pairing:
+  P0:
+    pool_polarity: positive
+    statuses: [all]
+  P1:
+    pool_polarity: positive
+    statuses: [match]
+  P2:
+    pool_polarity: positive
+    statuses: [random]
+    seeds: [0, 1, 2]
+    exclude_true_matches: true
+  P3:
+    pool_polarity: positive
+    statuses: [match, partial]
+    weight_match: 1.0
+    weight_partial: 0.25
+  negatives:
+    use_category_negative_texts: true
+    use_finegrained_mismatch: false
+
+reliability:
+  high: {min_confidence: 0.80, exclude_uncertain: true}
+  medium: {min_confidence: 0.60, exclude_uncertain: true}
+  tiers: [Silver-High, Silver-Medium, Silver-Low, Unknown]

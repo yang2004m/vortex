@@ -1,0 +1,67 @@
+# GeoAurora-VL geometry configuration
+# Every parameter below is selected on train/val data only (never on test).
+preprocessing:
+  # P0 raw | P1 CLAHE | P2 background suppression | P3 denoise | P4 FOV mask
+  variants: [P0_raw, P1_clahe, P2_bgsuppress, P3_denoise]
+  primary: P2_bgsuppress
+  clahe_clip: 2.0
+  clahe_tile: 8
+  bg_sigma: 12.0          # large-sigma low-frequency estimate to subtract
+  denoise_ksize: 3
+  robust_percentiles: [1, 99]
+
+skeleton:
+  method: frangi          # frangi | sato | tophat
+  sigmas: [1.5, 3.0]
+  threshold_mode: percentile   # percentile | otsu | fixed
+  threshold_percentile: 92
+  min_component_area: 25
+  prune_length: 12
+  working_size: 96        # crops are resampled to this square for feature extraction
+
+curvature:
+  resample_step: 1.0
+  smooth_sigma: 2.0
+  high_curvature_quantile: 0.8
+
+winding:
+  center_grid: 5           # NxN grid of candidate centres inside the box
+  min_path_length: 12
+  max_paths_scored: 5      # only the longest paths are scored (cost control)
+  min_abs_winding: 0.05
+
+reliability:
+  min_structure_coverage: 0.01
+  max_structure_coverage: 0.35
+  min_snr: 1.5
+  min_continuity: 0.25
+  edge_margin_px: 3
+
+proposals:
+  winding_response_grid: 12      # candidate centres on the full image
+  min_arm_length_px: 25
+  box_expansions: [1.0, 1.35]
+  max_proposals_per_image: 120
+  dedup_iou: 0.6
+
+refinement:
+  search_factors: [0.8, 0.9, 1.0, 1.1, 1.25]
+  max_shift_px: 6
+  min_reliability: 0.35
+
+fusion:
+  alpha_grid: [0.0, 0.25, 0.5, 0.75, 1.0]
+  lambda_grid: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+training:
+  hidden: 32
+  dropout: 0.2
+  lr: 0.01
+  epochs: 200
+  weight_decay: 0.0005
+  pos_iou: 0.5
+  ignore_iou: 0.1
+  seeds: [0, 1, 2]
+
+
+

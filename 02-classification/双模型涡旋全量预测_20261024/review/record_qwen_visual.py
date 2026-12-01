@@ -1,0 +1,6 @@
+﻿from pathlib import Path
+import json,hashlib,sys
+r=Path(sys.argv[1]);p=r/'review/visual_spotcheck.json';v=json.loads(p.read_text(encoding='utf-8-sig'));ids=['I8f06abce71f04314161d','I574aa3de91d665e2cc77','I9bd5c2105865040ae5fc','Ic3d327b2ed9533a3b820'];notes=['橙色单框覆盖与青框相近的中部局部结构，Qwen不显示伪造分数；原始图像和独立标题区清楚。','Qwen实际仅1个橙框，专用模型是2个青框；显示并保留这种真实分歧，没有为了多目标数量补框。','Qwen橙框位于中部偏左暗/弧段，专用模型为0框；模型输出可能有误，但渲染与坐标记录一致，不作人工修框。','fold2橙框位于中央亮弯卷，与专用青框接近；保留全图边缘强亮区域，无生成伪影或原图裁切。']
+for ident,n in zip(ids,notes):
+ f=r/'renders/qwen'/(ident+'.jpg');v['records'].append(dict(model='qwen',id=ident,path=str(f),sha256=hashlib.sha256(f.read_bytes()).hexdigest(),actual_opened=True,provenance='verified_previous_inference; fresh CPU processor input SHA and exact assigned checkpoint verified',observation=n))
+v.update(state='PASS',scope='4 fixed cases x2 models =8 output images actually opened, including zero/one/multiple boxes; visual spotcheck only, not all3138 manual review',browser_actual_checked=True,browser_observation='7947图库已实际打开，橙/青框并排可见；多目标case详情实际显示两行原图坐标和分数；下载入口和全部来源路径可见。窄侧栏弹窗按单列排列，需向下滚动。',no_semantic_GT_relabeling=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2),encoding='utf-8');print('Actual8-image visual spotcheck saved')

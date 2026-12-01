@@ -1,0 +1,31 @@
+{
+  "name": "Observable curve ownership: a bounded ideal-primitive mechanism probe",
+  "version": 1,
+  "scope": "Synthetic, anchor-conditioned ideal curve grouping. Exact sampled primitives, a visible anchor and a marked terminal are privileged inputs. Not image parsing, aurora classification, independent real validation or a new algorithm claim.",
+  "feature_order": ["eight xy samples:16", "start/end unit tangents:4", "arclength", "width nuisance", "brightness nuisance", "visible anchor", "visible marked terminal"],
+  "data": {
+    "seed": 20261022,
+    "lanes": 3,
+    "sections": 6,
+    "max_nodes": 128,
+    "samples": 8,
+    "dense_samples": 129,
+    "train_families": 1024,
+    "val_families": 128,
+    "test_families": 256,
+    "long_families": 128,
+    "long_sections": 9,
+    "views_per_family": 2,
+    "topology_split": "No complete base or edited permutation sequence may occur in different train/val/test splits. Test splits share their own base family for paired perturbations only.",
+    "variants": ["test", "test_split", "test_appearance", "test_long"],
+    "ambiguous_crossings": "Primitive identity is provided by the polyline token, not inferred from pixels. Each directed endpoint has a matching continuation, resolved by nearest endpoint then observed tangent for exact crossing ties. Crossing interiors are not graph vertices. This is an oracle primitive probe, not a solution to raster crossing ambiguity."
+  },
+  "model": {"input_dim": 25, "dim": 64, "heads": 4, "layers": 3, "dropout": 0.0},
+  "train": {"steps": 1000, "batch_families": 16, "lr": 0.001, "weight_decay": 0.01, "seeds": [26, 42, 2026], "arms": ["A", "B", "C"], "max_executed_updates": 9000, "dtype": "float32", "optimizer": "AdamW", "checkpoint": "final1000 only", "selection": "No test-based selection, no best checkpoint, no additional round"},
+  "loss": {"class": "BCE at the single observed marked-terminal token, using the membership head; no separate global classifier", "member": "Each view: sum(arclength * BCE)/sum(arclength); equal mean over views and families", "pair_weight": 0.25, "pair_margin": 2.0, "pair": "For main fragments aligned by private main_id: changed mean softplus(2-sign(targetB-targetA)*(logitB-logitA)); stable mean smoothL1(logitB-logitA,0); 0.5*(changed+stable) per family, equal family mean. A=class; B=class+member; C=B+.25*pair. Pair identity is additional relational supervision derived from complete synthetic annotations, not new identifiable information."},
+  "evaluation": {"threshold": 0.5, "main": "For each changed physical main primitive, both views must be correct; mean across changed primitives per family, then equal family mean. C-B paired difference.", "other": ["arclength weighted membership precision/recall/F1/IoU", "graph terminal class accuracy", "stable-main disagreement", "split and appearance member probability drift", "test_long composition-length extrapolation"], "seeds": "three optimization repetitions on the same synthetic data, not three independent datasets", "candidate_gate": {"comparator": "C minus B, same seed", "splits_each_must_pass": ["test", "test_long"], "minimum_mean_changed_joint_accuracy_gain": 0.05, "minimum_mean_membership_f1_gain": 0.0, "minimum_seeds_with_positive_changed_joint_gain": 2, "descriptive_only": ["test_split", "test_appearance"], "interpretation": "All conditions apply independently to both listed splits; supports further investigation only, not originality or real transfer."}, "evaluation_timing": "After each final1000 is saved, all six splits are evaluated; code/config remains frozen throughout all nine runs. No result may change later arms, steps, thresholds or seeds."},
+  "fairness": "All arms use identical architecture, initialization per seed, full views, data order, images/tokens and optimizer steps. B and C have identical complete per-view membership supervision. C alone uses correct cross-view ownership identities. Extra C compute reported. A is a diagnostic, B is the primary comparator.",
+  "immutability": "Freeze code/protocol/data manifest/data NPZ/preflight/independent acceptance before training; only results and review records may be added later. No resume or replay unless separately audited within the 9000 actual-update ceiling.",
+  "resources": {"new_root_bytes_budget": 536870912, "minimum_free_bytes": 1610612736, "gpu": "Use one available GPU; no parallel training jobs"},
+  "claims_excluded": ["natural vortex definition", "real illumination invariance", "few-shot transfer benefit", "segmentation invariance theorem", "novel kernel operator", "top-conference readiness"]
+}

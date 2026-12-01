@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-23T13:11:13.231770+08:00",
+  "scope": "two-image hardware/interface test only",
+  "storage_root": "D:\\classification\\教师接口试测_20261023",
+  "user_storage_direction": "Use D:/classification for new artifacts",
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "environment": "isolated .venv sharing original torch read-only; all new installs in D root",
+  "nf4_cuda_primitive": {
+    "status": "PASS",
+    "shape": [
+      1,
+      4,
+      32
+    ],
+    "finite": true,
+    "not_a_full_model_test": true
+  },
+  "optimizer_updates": 0,
+  "student_training_started": false,
+  "images_uploaded": false,
+  "protocol_sha256": "6c6f90946bf822d38814755e0493ff89d40fb95e065a1c45925fba3a8053ab63",
+  "smoke_script_sha256": "7a9e2fc50153cd708f2cfecfa46e9557b7b8b3549abcb3de8ae25174dc87009a",
+  "acquisition_script_sha256": "6997e347f1e8742f0e6ef5209e844098d766afda1b1755acefad36acab83e033",
+  "failed_setup_attempts_preserved": [
+    "ensurepip denied temporary/write access; private environment prepared without changing original environment",
+    "first acquisition SSL EOF; error and script preserved under logs"
+  ]
+}

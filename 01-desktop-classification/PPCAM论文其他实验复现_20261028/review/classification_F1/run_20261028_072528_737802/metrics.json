@@ -1,0 +1,127 @@
+{
+  "created_at": "2026-10-28T07:25:31.431452+08:00",
+  "metric_scope": "classification only",
+  "primary_display": "macro F1; also class0/class1, weighted and micro F1",
+  "definition": "pooled samples; argmax of saved raw two-class logits, no new threshold; zero_division=0",
+  "validation_lineage": "603 fixed contrast1.05/brightness0.90 edits of training parents; not independent observations",
+  "posthoc_metrics_do_not_change_frozen_training_protocol_or_selection": true,
+  "localization_metrics_computed": false,
+  "source_code_sha256": "ee19a612b92b3eda4f87a89a326a3ec8983262e8d091ddb91fba8985f7a1c85a",
+  "methods": [
+    {
+      "method": "BCAM",
+      "state": "CURRENT_COMPLETE_EPOCH_NOT_FINAL",
+      "latest_complete_epoch": 99,
+      "latest_validation": {
+        "method": "BCAM",
+        "epoch": 99,
+        "actual_optimizer_updates": 67683,
+        "AMP_skips": 33,
+        "train_CE": 0.017862989646614844,
+        "validation_CE": 0.022138288429894626,
+        "n": 603,
+        "correct": 595,
+        "accuracy": 0.9867330016583747,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            264,
+            4
+          ],
+          [
+            4,
+            331
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.9850746268656716,
+            "recall": 0.9850746268656716,
+            "F1": 0.9850746268656716
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.9880597014925373,
+            "recall": 0.9880597014925373,
+            "F1": 0.9880597014925373
+          }
+        ],
+        "macro_F1": 0.9865671641791045,
+        "weighted_F1": 0.9867330016583747,
+        "micro_F1": 0.9867330016583747,
+        "class1_binary_F1": 0.9880597014925373
+      },
+      "accuracy_selected_epoch": 79,
+      "accuracy_selected_validation": {
+        "method": "BCAM",
+        "epoch": 79,
+        "actual_optimizer_updates": 54009,
+        "AMP_skips": 27,
+        "train_CE": 0.036053714528420294,
+        "validation_CE": 0.029783983245742187,
+        "n": 603,
+        "correct": 597,
+        "accuracy": 0.9900497512437811,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            266,
+            2
+          ],
+          [
+            4,
+            331
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.9851851851851852,
+            "recall": 0.9925373134328358,
+            "F1": 0.9888475836431226
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.993993993993994,
+            "recall": 0.9880597014925373,
+            "F1": 0.9910179640718563
+          }
+        ],
+        "macro_F1": 0.9899327738574895,
+        "weighted_F1": 0.9900533505479745,
+        "micro_F1": 0.9900497512437811,
+        "class1_binary_F1": 0.9910179640718563
+      },
+      "selection_unchanged": "maximum validation accuracy, earlier tie; no F1 reselection",
+      "new_model_forwards": 0,
+      "new_optimizer_updates": 0,
+      "sources": {
+        "events": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\results\\events.jsonl",
+          "prefix_bytes": 45957032,
+          "prefix_sha256": "1d1b9d5a0e66ef394ec5612aa0d1f5df2204ec0c1bdea98a7025140b65e3a3c1",
+          "complete_json_records": 137000,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_predictions": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\results\\validation_predictions.jsonl",
+          "prefix_bytes": 14309347,
+          "prefix_sha256": "c116ce95bbae66478831dedb5454baf91276d879c728644b2c8bbc069f48bb12",
+          "complete_json_records": 59697,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_manifest": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\data\\validation_edited603.csv",
+          "prefix_bytes": 338834,
+          "prefix_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0"
+        },
+        "protocol_sha256": "ffdd2d094992021de2afaef9fa58f9b0d75686add564f8e992ee07117961ef18",
+        "reported_raw_subset_sha256": "2c89f8ed3c44226a7af3abfd84f69711ca581e13a34b7ee6c1d72d6aeeb182a7",
+        "per_epoch_csv_sha256": "cc2e083e87e35f95cbf8d282faf59caf27e2220e7ab6db197e9658ed00af5cb4"
+      }
+    }
+  ]
+}

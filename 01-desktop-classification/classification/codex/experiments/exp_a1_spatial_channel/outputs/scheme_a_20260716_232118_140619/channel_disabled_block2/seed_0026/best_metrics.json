@@ -1,0 +1,51 @@
+{
+  "accuracy": 0.7872146118721461,
+  "arm": "channel_disabled_block2",
+  "checkpoint_epoch": 96,
+  "checkpoint_kind": "best",
+  "checkpoint_sha256": "F227114E8ADB86D84EA057CB3B8B4B1467B866C576C7B375563AD1E64CE0B1F0",
+  "checkpoint_size_bytes": 102770161,
+  "class_0": {
+    "class_id": 0,
+    "f1": 0.7648839556004038,
+    "fn": 81,
+    "fp": 152,
+    "precision": 0.7137476459510358,
+    "recall": 0.8239130434782609,
+    "support": 460,
+    "tp": 379
+  },
+  "class_1": {
+    "class_id": 1,
+    "f1": 0.8056713928273561,
+    "fn": 152,
+    "fp": 81,
+    "precision": 0.8563829787234043,
+    "recall": 0.7606299212598425,
+    "support": 635,
+    "tp": 483
+  },
+  "confusion_matrix_true_rows_pred_columns": [
+    [
+      379,
+      81
+    ],
+    [
+      152,
+      483
+    ]
+  ],
+  "correct": 862,
+  "display_name": "Channel-disabled Block2 (Spatial-only under the Block2 topology)",
+  "f1": 0.8056713928273561,
+  "macro_f1": 0.78527767421388,
+  "macro_precision": 0.78506531233722,
+  "macro_recall": 0.7922714823690518,
+  "positive_class_id": 1,
+  "precision": 0.8563829787234043,
+  "recall": 0.7606299212598425,
+  "seed": 26,
+  "strict_reload": true,
+  "total": 1095,
+  "weighted_cross_entropy": 0.5646088681277797
+}

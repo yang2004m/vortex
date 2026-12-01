@@ -1,0 +1,108 @@
+{
+  "status": "completed",
+  "arm": "mobilenet",
+  "variant": "baseline",
+  "updates": 900,
+  "attempts_started": 900,
+  "best_validation_f1": 0.7537091988130564,
+  "threshold": 0.2,
+  "best_update": 150,
+  "counters": {
+    "train_head_forward_images": 14400,
+    "validation_head_forward_images": 6912,
+    "test_head_forward_images": 384,
+    "new_encoder_forward_images": 0
+  },
+  "test": {
+    "tp": 92,
+    "fp": 6,
+    "fn": 100,
+    "precision": 0.9387755102040817,
+    "recall": 0.4791666666666667,
+    "f1": 0.6344827586206897,
+    "score_threshold": 0.2,
+    "iou_threshold": 0.5,
+    "images": 384,
+    "by_group": {
+      "family:local_open_fold": {
+        "tp": 92,
+        "fp": 6,
+        "fn": 100,
+        "precision": 0.9387755102040817,
+        "recall": 0.4791666666666667,
+        "f1": 0.6344827586206897
+      },
+      "difficulty:0": {
+        "tp": 42,
+        "fp": 1,
+        "fn": 22,
+        "precision": 0.9767441860465116,
+        "recall": 0.65625,
+        "f1": 0.7850467289719626
+      },
+      "brightness:dim": {
+        "tp": 32,
+        "fp": 3,
+        "fn": 32,
+        "precision": 0.9142857142857143,
+        "recall": 0.5,
+        "f1": 0.6464646464646465
+      },
+      "target_present:False": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "target_present:True": {
+        "tp": 92,
+        "fp": 6,
+        "fn": 100,
+        "precision": 0.9387755102040817,
+        "recall": 0.4791666666666667,
+        "f1": 0.6344827586206897
+      },
+      "difficulty:1": {
+        "tp": 29,
+        "fp": 3,
+        "fn": 35,
+        "precision": 0.90625,
+        "recall": 0.453125,
+        "f1": 0.6041666666666666
+      },
+      "brightness:medium": {
+        "tp": 34,
+        "fp": 2,
+        "fn": 30,
+        "precision": 0.9444444444444444,
+        "recall": 0.53125,
+        "f1": 0.68
+      },
+      "difficulty:2": {
+        "tp": 21,
+        "fp": 2,
+        "fn": 43,
+        "precision": 0.9130434782608695,
+        "recall": 0.328125,
+        "f1": 0.4827586206896552
+      },
+      "brightness:bright": {
+        "tp": 26,
+        "fp": 1,
+        "fn": 38,
+        "precision": 0.9629629629629629,
+        "recall": 0.40625,
+        "f1": 0.5714285714285714
+      }
+    },
+    "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+  },
+  "sample_order_sha256": "1436ce3ca61f9839e9994dcf63f18530c3e7ff9c13c8cc2b00481ff3a3c5f1ee",
+  "best_checkpoint_sha256": "5dcbdb9962e5ec8d4cb8fb738b786d37d36f1e850c59ae2983101f3c1773ee68",
+  "peak_cuda_allocated_bytes": 26793472,
+  "amp": false,
+  "automatic_replay": false,
+  "selection": "synthetic validation only; earliest update wins F1 ties, higher threshold wins within-update ties"
+}

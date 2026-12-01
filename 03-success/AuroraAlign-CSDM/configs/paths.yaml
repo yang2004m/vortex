@@ -1,0 +1,50 @@
+# AuroraAlign-CSDM — all paths live here (no absolute paths in scripts)
+project:
+  name: AuroraAlign-CSDM
+  root: D:/success/AuroraAlign-CSDM
+  seed: 20261114
+
+paths:
+  # ---- read-only sources -------------------------------------------------
+  old_project: D:/success/AuroraAlign
+  msp_project: D:/success/AuroraAlign-MSP
+  codex_dir: D:/success/AuroraAlign/results/codex_native_vision_20261113
+  images_positive: D:/success/data/真实图片人工框_150张_20261111/images
+  annotations: D:/success/aurora_qwen_embedding_study/data/annotations
+  embeddings: D:/success/aurora_qwen_embedding_study/embeddings
+  old_cache: D:/success/AuroraAlign/data/cached_embeddings
+  old_splits: D:/success/AuroraAlign/data/manifests/outer_folds.csv
+  inner_splits: D:/success/AuroraAlign/data/manifests/inner_validation_splits.csv
+  text_bank_v01: D:/success/AuroraAlign/results/codex_native_vision_20261113/source_texts/v0.1_english.csv
+  text_bank_v02: D:/success/AuroraAlign/results/codex_native_vision_20261113/source_texts/v0.2_english.csv
+  qwen_src: D:/success/aurora_qwen_embedding_study/src
+  qwen_model: D:/success/Qwen3-VL-Embedding-2B
+  msp_runs: D:/success/AuroraAlign-MSP/results/phase4/runs_all.csv
+  msp_pairing: D:/success/AuroraAlign-MSP/data/pair_matrices
+  # ---- this project's outputs -------------------------------------------
+  out_manifests: D:/success/AuroraAlign-CSDM/data/manifests
+  out_splits: D:/success/AuroraAlign-CSDM/data/splits
+  out_emb: D:/success/AuroraAlign-CSDM/data/embeddings
+  out_metadata: D:/success/AuroraAlign-CSDM/data/metadata
+  out_pairs: D:/success/AuroraAlign-CSDM/data/pair_matrices
+  out_results: D:/success/AuroraAlign-CSDM/results
+  out_reports: D:/success/AuroraAlign-CSDM/reports
+  out_figures: D:/success/AuroraAlign-CSDM/figures
+  out_ckpt: D:/success/AuroraAlign-CSDM/checkpoints
+  out_pred: D:/success/AuroraAlign-CSDM/predictions
+  out_logs: D:/success/AuroraAlign-CSDM/logs
+
+codex:
+  annotations_csv: codex_native_vision_annotations.csv
+  compatibility_csv: codex_image_text_compatibility.csv
+  expected_regions: 354
+  expected_texts: 112
+
+encoder:
+  name: Qwen3-VL-Embedding-2B
+  dtype: float16
+  instruction: "Represent the user's input."
+  embed_dim: 2048
+  min_pixels: 4096
+  max_pixels: 1843200
+  max_length: 8192

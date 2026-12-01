@@ -1,0 +1,49 @@
+{
+  "checkpoint": "VIT/result/p2_440_22/model_best.pth",
+  "checkpoint_load": "strict=True; no key rewrite and no fallback",
+  "experiment": "PILOT-39-SMOKE",
+  "image_count": 3,
+  "images": [
+    {
+      "filename": "N20031228G060010.jpg",
+      "gt_count": 1
+    },
+    {
+      "filename": "N20080111G052920.jpg",
+      "gt_count": 2
+    },
+    {
+      "filename": "N20060303G040750.jpg",
+      "gt_count": 3
+    }
+  ],
+  "maps": [
+    "M0_SAF_only",
+    "M1_SA_x_SAF",
+    "M2_PSA_only",
+    "M3_PSA_x_SAF"
+  ],
+  "output_dir": "D:\\Study\\classification\\codex\\experiments\\pilot_39\\outputs\\smoke\\20260716_171151_637784",
+  "pilot_root": "D:\\Study\\classification\\codex\\experiments\\pilot_39",
+  "project_root": "D:\\Study\\classification",
+  "protocol": {
+    "connected_components": "8-connectivity, all area>=1",
+    "iou": "continuous coordinates, no +1, match iff >0.5",
+    "matching_objective": "max match count; max total IoU; deterministic prediction-coordinate/GT-order tie-break",
+    "minmax_stage": "separately after each final 440x440 map is formed",
+    "threshold": 0.2,
+    "threshold_comparison": ">=",
+    "threshold_type": "absolute"
+  },
+  "timestamp": "20260716_171151_637784",
+  "training_count": 0,
+  "worker_command": [
+    "D:\\anaconda\\envs\\torch\\python.exe",
+    "-B",
+    "D:\\Study\\classification\\codex\\experiments\\pilot_39\\code\\smoke_worker.py",
+    "--output-dir",
+    "D:\\Study\\classification\\codex\\experiments\\pilot_39\\outputs\\smoke\\20260716_171151_637784",
+    "--device",
+    "auto"
+  ]
+}

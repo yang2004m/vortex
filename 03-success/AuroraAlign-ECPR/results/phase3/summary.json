@@ -1,0 +1,119 @@
+{
+  "mode_accuracy": [
+    {
+      "mode": "direct",
+      "n": 360,
+      "n_decisive": 245,
+      "accuracy": 0.7306,
+      "tie_rate": 0.1194,
+      "uncertain_rate": 0.0056,
+      "hard_accuracy": 0.5111,
+      "d8_accuracy": 0.7567
+    },
+    {
+      "mode": "evidence",
+      "n": 450,
+      "n_decisive": 0,
+      "accuracy": NaN,
+      "tie_rate": 1.0,
+      "uncertain_rate": 0.0,
+      "hard_accuracy": 0.3422,
+      "d8_accuracy": 0.7651
+    },
+    {
+      "mode": "knowledge",
+      "n": 450,
+      "n_decisive": 314,
+      "accuracy": 0.6943,
+      "tie_rate": 0.0844,
+      "uncertain_rate": 0.0,
+      "hard_accuracy": 0.4933,
+      "d8_accuracy": 0.7651
+    },
+    {
+      "mode": "neutral",
+      "n": 450,
+      "n_decisive": 332,
+      "accuracy": 0.6114,
+      "tie_rate": 0.0022,
+      "uncertain_rate": 0.0,
+      "hard_accuracy": 0.3956,
+      "d8_accuracy": 0.7651
+    },
+    {
+      "mode": "wrong_knowledge",
+      "n": 360,
+      "n_decisive": 32,
+      "accuracy": 0.9062,
+      "tie_rate": 0.8778,
+      "uncertain_rate": 0.0,
+      "hard_accuracy": 0.3611,
+      "d8_accuracy": 0.7567
+    }
+  ],
+  "order_consistency": [
+    {
+      "mode": "evidence",
+      "consistent": 0.9944,
+      "flip": 0.0
+    },
+    {
+      "mode": "knowledge",
+      "consistent": 0.4889,
+      "flip": 0.4278
+    },
+    {
+      "mode": "neutral",
+      "consistent": 0.8111,
+      "flip": 0.1889
+    }
+  ],
+  "hard": [
+    {
+      "mode": "neutral",
+      "n": 332,
+      "teacher_acc": 0.6114,
+      "d8_acc": 0.7651,
+      "n_hard": 166,
+      "hard_teacher_acc": 0.5904,
+      "hard_d8_acc": 0.6747
+    },
+    {
+      "mode": "evidence",
+      "n": 0,
+      "teacher_acc": NaN,
+      "d8_acc": NaN,
+      "n_hard": 0,
+      "hard_teacher_acc": NaN,
+      "hard_d8_acc": NaN
+    },
+    {
+      "mode": "knowledge",
+      "n": 314,
+      "teacher_acc": 0.6943,
+      "d8_acc": 0.7675,
+      "n_hard": 157,
+      "hard_teacher_acc": 0.6879,
+      "hard_d8_acc": 0.6752
+    },
+    {
+      "mode": "wrong_knowledge",
+      "n": 32,
+      "teacher_acc": 0.9062,
+      "d8_acc": 0.875,
+      "n_hard": 16,
+      "hard_teacher_acc": 0.8125,
+      "hard_d8_acc": 0.75
+    },
+    {
+      "mode": "direct",
+      "n": 245,
+      "teacher_acc": 0.7306,
+      "d8_acc": 0.7714,
+      "n_hard": 122,
+      "hard_teacher_acc": 0.7131,
+      "hard_d8_acc": 0.6721
+    }
+  ],
+  "gate1": false
+}

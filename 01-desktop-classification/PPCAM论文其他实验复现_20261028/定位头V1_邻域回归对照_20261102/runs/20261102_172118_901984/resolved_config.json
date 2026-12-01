@@ -1,0 +1,46 @@
+{
+  "python_executable": "D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+  "seed": 26,
+  "head_initialization_seed": 27,
+  "steps_per_stage": 300,
+  "validation_interval": 50,
+  "curriculum_group_limits": [
+    32,
+    128,
+    256
+  ],
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "score_threshold_candidates": [
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "localization_iou": 0.5,
+  "neighbor_radius": 1,
+  "neighbor_sigma": 1.0,
+  "max_hours": 2.0,
+  "max_run_gib": 2.0,
+  "min_disk_free_gib": 20.0,
+  "max_cuda_allocated_gib": 3.0,
+  "image_size": 448,
+  "original_size": 440,
+  "grid_size": 14,
+  "training_variants": [
+    "baseline",
+    "v1"
+  ],
+  "encoders": [
+    "qwen",
+    "mobilenet"
+  ],
+  "open_report_when_complete": true,
+  "synthetic_only_training": true,
+  "real_labels_for_training_or_selection": false,
+  "automatic_resume": false,
+  "curriculum": "fixed equal-budget schedule; no mastery gate claim",
+  "scope": "paired frozen-feature localization-head ablation; real30 development evaluation only"
+}

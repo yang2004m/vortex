@@ -1,0 +1,62 @@
+# GeoAurora-VL baseline configuration
+# Paths point at the *existing* Qwen3-VL-Embedding study (read-only) so that no
+# embedding is recomputed and the original data is never modified.
+project:
+  name: GeoAurora-VL
+  root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL
+  baseline_project: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study
+  seed: 20261113
+
+paths:
+  # ---- original data (read only) ----
+  data_root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data
+  annotated_dir: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data/真实图片与人工框_150张_20261111
+  annotations_json: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/data/真实图片与人工框_150张_20261111/annotations.json
+  kb_v01_root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_morphology_kb
+  kb_v02_root: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_vortex_grounding_kb_v0.2
+  # ---- previous study artefacts (read only) ----
+  base_emb_text: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings/text
+  base_emb_full: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings/full_images
+  base_emb_crop: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings/target_crops
+  base_emb_patch: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/embeddings/patches
+  base_results: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/results
+  base_texts: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/texts
+  base_annotations: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/aurora_qwen_embedding_study/data/annotations
+  # ---- this project ----
+  out_data: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/data
+  out_splits: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/data/splits
+  out_reports: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/reports
+  out_results: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/results
+  out_figures: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/figures
+  cache: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/GeoAurora-VL/data/cache
+
+model:
+  name_or_path: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/Qwen3-VL-Embedding-2B
+  short_name: Qwen3-VL-Embedding-2B
+  dtype: float16
+  embed_dim: 2048
+
+# semantic text banks carried over from the previous study
+semantic:
+  default_bank: T1_balanced      # best whole-image AUC, best pointing
+  secondary_bank: T0             # best Recall@5
+  comparison_banks: [T0, T1_balanced, T2, T3_balanced]
+
+# candidate geometry carried over from the previous study
+proposals:
+  reference_size: 440
+  scales:
+    small:  {patch: 64,  stride: 32}
+    medium: {patch: 110, stride: 55}
+    large:  {patch: 176, stride: 88}
+
+evaluation:
+  iou_thresholds: [0.3, 0.5, 0.75]
+  recall_k: [1, 3, 5]
+  proposal_budgets: [20, 50, 100]
+  bootstrap_iters: 2000
+  ci: 0.95
+
+split:
+  fractions: {train: 0.6, val: 0.2, test: 0.2}
+  group_by: date_group          # event proxy; 4 undated positives become singleton groups

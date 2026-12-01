@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "execution_settings": {
+    "U0": {
+      "micro": 8,
+      "checkpoint": false,
+      "source_speedup": 5.639633312567943,
+      "projected_full_cache_vram_bytes": 4997170176,
+      "benchmark_receipt": "/root/autodl-tmp/qwen_unfreeze_fast_v2_20261105/run/benchmark/U0_micro8_gc0/receipt.json"
+    },
+    "U3": {
+      "micro": 16,
+      "checkpoint": false,
+      "source_speedup": 5.638686739434348,
+      "projected_full_cache_vram_bytes": 15893133824,
+      "benchmark_receipt": "/root/autodl-tmp/qwen_unfreeze_fast_v2_20261105/run/benchmark/U3_micro16_gc0/receipt.json"
+    },
+    "U6": {
+      "micro": 16,
+      "checkpoint": false,
+      "source_speedup": 2.9350525444737094,
+      "projected_full_cache_vram_bytes": 22977452032,
+      "benchmark_receipt": "/root/autodl-tmp/qwen_unfreeze_fast_v2_20261105/run/benchmark/U6_micro16_gc0/receipt.json"
+    }
+  },
+  "candidates": [
+    {
+      "case": "U0_micro8_gc0",
+      "pid": 50482,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:24:36.498267+00:00"
+    },
+    {
+      "case": "U0_micro16_gc0",
+      "pid": 50579,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:25:00.619298+00:00"
+    },
+    {
+      "case": "U0_micro8_gc1",
+      "pid": 50678,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:25:19.483099+00:00"
+    },
+    {
+      "case": "U3_micro8_gc0",
+      "pid": 50773,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:25:44.867849+00:00"
+    },
+    {
+      "case": "U3_micro16_gc0",
+      "pid": 50872,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:26:09.091744+00:00"
+    },
+    {
+      "case": "U3_micro8_gc1",
+      "pid": 50971,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:26:35.012107+00:00"
+    },
+    {
+      "case": "U6_micro8_gc0",
+      "pid": 51072,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:27:10.631717+00:00"
+    },
+    {
+      "case": "U6_micro16_gc0",
+      "pid": 51179,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:27:45.848677+00:00"
+    },
+    {
+      "case": "U6_micro8_gc1",
+      "pid": 51282,
+      "exit_code": 0,
+      "utc": "2026-11-05T14:28:25.374214+00:00"
+    }
+  ],
+  "all_fixture_updates_discarded": true,
+  "formal_updates": 0,
+  "tolerances_predefined": true,
+  "selection_by_speed_and_memory_only": true,
+  "models_not_selected_by_accuracy": true
+}

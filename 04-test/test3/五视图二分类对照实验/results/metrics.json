@@ -1,0 +1,103 @@
+{
+  "negative_budget": 0.05,
+  "feature_identity": "d54ab7923b082806a5b804b39c4954de2bc078ae386dd8c311517e744cfe97f0",
+  "detector_identity": "148ae6eed9a420ad8172c6de533457c861837f480128159f0487b3cce0d3b552",
+  "results": {
+    "within_capture_s42": {
+      "threshold_logit": 6.84975814819336,
+      "val": {
+        "positive": 497,
+        "gate_tp": 0,
+        "gate_fp": 0,
+        "true_box": 0,
+        "negative_with_box": 0,
+        "positive_rejected": 497,
+        "positive_without_candidate": 0,
+        "positive_with_wrong_box": 0,
+        "negative": 721,
+        "gate_recall": 0.0,
+        "gate_fpr": 0.0,
+        "hit_rate_iou50": 0.0,
+        "negative_box_rate": 0.0
+      },
+      "test": {
+        "positive": 496,
+        "gate_tp": 0,
+        "gate_fp": 0,
+        "true_box": 0,
+        "negative_with_box": 0,
+        "positive_rejected": 496,
+        "positive_without_candidate": 0,
+        "positive_with_wrong_box": 0,
+        "negative": 722,
+        "gate_recall": 0.0,
+        "gate_fpr": 0.0,
+        "hit_rate_iou50": 0.0,
+        "negative_box_rate": 0.0
+      },
+      "common_test": {
+        "negative": 151,
+        "gate_tp": 0,
+        "gate_fp": 0,
+        "true_box": 0,
+        "negative_with_box": 0,
+        "positive_rejected": 114,
+        "positive_without_candidate": 0,
+        "positive_with_wrong_box": 0,
+        "positive": 114,
+        "gate_recall": 0.0,
+        "gate_fpr": 0.0,
+        "hit_rate_iou50": 0.0,
+        "negative_box_rate": 0.0
+      }
+    },
+    "global_image_s43": {
+      "threshold_logit": 8.921361923217775,
+      "val": {
+        "positive": 548,
+        "gate_tp": 0,
+        "gate_fp": 0,
+        "true_box": 0,
+        "negative_with_box": 0,
+        "positive_rejected": 548,
+        "positive_without_candidate": 0,
+        "positive_with_wrong_box": 0,
+        "negative": 669,
+        "gate_recall": 0.0,
+        "gate_fpr": 0.0,
+        "hit_rate_iou50": 0.0,
+        "negative_box_rate": 0.0
+      },
+      "test": {
+        "positive": 555,
+        "gate_tp": 0,
+        "gate_fp": 0,
+        "true_box": 0,
+        "negative_with_box": 0,
+        "positive_rejected": 555,
+        "positive_without_candidate": 0,
+        "positive_with_wrong_box": 0,
+        "negative": 663,
+        "gate_recall": 0.0,
+        "gate_fpr": 0.0,
+        "hit_rate_iou50": 0.0,
+        "negative_box_rate": 0.0
+      },
+      "common_test": {
+        "negative": 151,
+        "gate_tp": 0,
+        "gate_fp": 0,
+        "true_box": 0,
+        "negative_with_box": 0,
+        "positive_rejected": 114,
+        "positive_without_candidate": 0,
+        "positive_with_wrong_box": 0,
+        "positive": 114,
+        "gate_recall": 0.0,
+        "gate_fpr": 0.0,
+        "hit_rate_iou50": 0.0,
+        "negative_box_rate": 0.0
+      }
+    }
+  }
+}

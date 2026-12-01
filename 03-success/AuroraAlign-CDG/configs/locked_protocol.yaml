@@ -1,0 +1,96 @@
+version: 1
+locked_at: '2026-11-14T17:42:21.978707'
+project: AuroraAlign-CDG
+data:
+  n_regions: 354
+  n_texts: 112
+  n_compatibility: 39648
+  n_images: 354
+  image_size:
+  - 440
+  - 440
+  n_candidates: 81352
+splits:
+  outer_folds: 5
+  group_by: date_group
+  file: D:\success\AuroraAlign-CDG\data\splits\fixed_cv.csv
+  same_folds_as:
+  - AuroraAlign
+  - AuroraAlign-MSP
+  - AuroraAlign-CSDM
+encoder:
+  model: Qwen3-VL-Embedding-2B
+  dim: 2048
+  frozen: true
+  instruction: Represent the user's input.
+candidates:
+  scales:
+  - small
+  - medium
+  - large
+  nms_iou: 0.3
+  top_k: 5
+  fixed_for_all_methods: true
+reference:
+  methods:
+  - R0
+  - R1
+  - R1g
+  - R2
+  - R3
+  - R4
+  fixed:
+    per_image: true
+    global_from_training: true
+  local:
+    k: 6
+    radius_min: 1.15
+    radius_max: 2.6
+    max_iou: 0.05
+    min_centre_dist_frac: 0.25
+  robust:
+    k: 16
+    radius_min: 1.5
+    radius_max: 4.0
+    max_iou: 0.02
+    trim_frac: 0.2
+  random:
+    k: 1
+    seed: 0
+  variants:
+  - raw
+  - norm
+  gate:
+    rule:
+      min_centre_dist_frac: 0.5
+      max_ref_iou_gt: 0.01
+      max_dispersion: 0.35
+    learned:
+      features:
+      - dist_frac
+      - dispersion
+      - contrast
+      - box_area_frac
+      - ref_similarity
+      hidden: 32
+      epochs: 200
+      lr: 0.01
+text_pairs:
+  T1: 2
+  T2: 11
+  T3_seed0: 11
+  T3_seed1: 11
+  T3_seed2: 11
+evaluation:
+  primary_metric: recall@5_iou0.5
+  threshold: inner-val F1 optimum
+  ap50: refused (incomplete instance labels)
+selection_rules:
+- hyper-parameters only on inner-validation events of the same outer fold
+- no outer-test image, box or weak label in reference selection, text pair selection,
+  metric learning, fusion or threshold calibration
+- identical candidate set, NMS, Top-K and metric code for all methods
+- same-image candidates always inherit the image's fold
+hashes:
+  codex_native_vision_annotations.csv: 75c70fa0860f05a00feafe2ca217f311d01827317e62d901aa6fb0cc786ec1a8
+  codex_image_text_compatibility.csv: cf285e402ff268ccf307ceb93aa3e51a382ee59261da07b712ee423dd37df8e4

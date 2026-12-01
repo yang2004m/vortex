@@ -1,0 +1,51 @@
+{
+  "accuracy": 0.6356164383561644,
+  "arm": "spatial_channel",
+  "checkpoint_epoch": 80,
+  "checkpoint_kind": "best",
+  "checkpoint_sha256": "1A8F5EB8C392146620FCF4C82BA3FBB31326DE3C64C39113EADE7533BA59DEEE",
+  "checkpoint_size_bytes": 136437393,
+  "class_0": {
+    "class_id": 0,
+    "f1": 0.5705059203444565,
+    "fn": 195,
+    "fp": 204,
+    "precision": 0.5650319829424307,
+    "recall": 0.5760869565217391,
+    "support": 460,
+    "tp": 265
+  },
+  "class_1": {
+    "class_id": 1,
+    "f1": 0.6835844567803331,
+    "fn": 204,
+    "fp": 195,
+    "precision": 0.6884984025559105,
+    "recall": 0.6787401574803149,
+    "support": 635,
+    "tp": 431
+  },
+  "confusion_matrix_true_rows_pred_columns": [
+    [
+      265,
+      195
+    ],
+    [
+      204,
+      431
+    ]
+  ],
+  "correct": 696,
+  "display_name": "Spatial+Channel Block2",
+  "f1": 0.6835844567803331,
+  "macro_f1": 0.6270451885623948,
+  "macro_precision": 0.6267651927491706,
+  "macro_recall": 0.6274135570010271,
+  "positive_class_id": 1,
+  "precision": 0.6884984025559105,
+  "recall": 0.6787401574803149,
+  "seed": 26,
+  "strict_reload": true,
+  "total": 1095,
+  "weighted_cross_entropy": 0.6175692446901457
+}

@@ -1,0 +1,2736 @@
+{
+  "scoring": "Next-token logits restricted to equal-length A/B/C; not sampled generations",
+  "counterfactual_status": "Automatically inverted direction words; not expert-verified false statements",
+  "metrics": {
+    "raw": {
+      "n_trials": 192,
+      "reference_preference_fraction": 0.390625,
+      "uncertain_fraction": 0.296875,
+      "mean_reference_margin": 0.08854166666666667,
+      "both_orders_reference_fraction": 0.07291666666666667,
+      "order_disagreement_fraction": 0.65625
+    },
+    "traditional": {
+      "n_trials": 192,
+      "reference_preference_fraction": 0.5,
+      "uncertain_fraction": 0.0,
+      "mean_reference_margin": 0.0,
+      "both_orders_reference_fraction": 0.10416666666666667,
+      "order_disagreement_fraction": 0.7916666666666666
+    },
+    "learned": {
+      "n_trials": 192,
+      "reference_preference_fraction": 0.484375,
+      "uncertain_fraction": 0.0,
+      "mean_reference_margin": -0.053385416666666664,
+      "both_orders_reference_fraction": 0.15625,
+      "order_disagreement_fraction": 0.65625
+    },
+    "overlay": {
+      "n_trials": 192,
+      "reference_preference_fraction": 0.4895833333333333,
+      "uncertain_fraction": 0.020833333333333332,
+      "mean_reference_margin": 0.006510416666666667,
+      "both_orders_reference_fraction": 0.125,
+      "order_disagreement_fraction": 0.7291666666666666
+    },
+    "mismatched": {
+      "n_trials": 192,
+      "reference_preference_fraction": 0.4583333333333333,
+      "uncertain_fraction": 0.0,
+      "mean_reference_margin": -0.17578125,
+      "both_orders_reference_fraction": 0.0625,
+      "order_disagreement_fraction": 0.7916666666666666
+    }
+  },
+  "cases": [
+    {
+      "id": "train_001_c_N20031221G050611__patch_01",
+      "image_key": "train_001_c_N20031221G050611",
+      "day": "20031221",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031221G050611__01_R1.png",
+      "description": "中央上拱弧右端向下弯，下方短弧向左伸出，二者之间有暗隙。 上下两弧在右端靠近，但模糊交会处的连接无法确定。",
+      "explanation": "外侧上拱弧包围暗隙，下方短弧向暗隙内部返回，出现局部内外两级弯曲。 外弧宽而平滑，内弧较短且与外弧间有可见暗隙，这种分离也支持两条弯弧叠置的解释。 相较两条无关弧的投影靠近，内段返回外拱包围侧并共同围住该暗隙的位置配合，更支持局部卷曲组织，故二分类暂选true。 右端模糊使内短弧是否接入外弧无法确定；若人工确认两者独立，涡旋预判可能需改变。",
+      "caption": "画面中央偏上区域有一条明亮弧形带，向右下方缓弯延伸，其右端在画面右侧边缘处明显回返并略显发散。该亮带左侧与另一较暗淡的弧形结构相接，二者在画面中段呈近似平行走向，但未完全连贯，中间存在模糊过渡。整体结构在画面中呈横向延展，亮带边缘有轻微弥散，未见明显断裂或涡旋状结构。",
+      "bbox": [
+        133,
+        189,
+        281,
+        253
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031221G050611__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/000_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/000_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/000_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/000_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央上拱弧左端向下弯，下方短弧向右伸出，二者之间有暗隙。 上下两弧在左端靠近，但模糊交会处的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20031221G125001__patch_01",
+      "image_key": "train_001_c_N20031221G125001",
+      "day": "20031221",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031221G125001__01_R1.png",
+      "description": "中央斜弧上有向左下突出的窄折返，其内侧有短暗缝。 折返上端与主弧连接处较模糊，连接关系无法确定。",
+      "explanation": "返回段与主斜弧近似平行，暗缝细长并沿斜带方向展开，呈尖楔形褶皱。 沿主带方向展开的窄褶比向中心逐级卷入更贴合所见，因此更支持非涡旋折叠。 尖折上端模糊，不能核实短段是否与主带连续。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下倾斜，占据图像中上部区域。亮带边缘柔和，局部有轻微弯折与回返，尤其在中段区域呈现微弱的弧形起伏。亮带下方无明显连接结构，与画面底部边界分离，未见其他亮带与其相接或交织。整体形态呈单体、连续的带状结构，无明显分叉或断裂。",
+      "bbox": [
+        207,
+        206,
+        267,
+        247
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031221G125001__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/001_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/001_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/001_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/001_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央斜弧上有向左下突出的窄折返，其外侧有短暗缝。 折返上端与主弧连接处较模糊，连接关系无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_c_N20031221G125001__patch_02",
+      "image_key": "train_001_c_N20031221G125001",
+      "day": "20031221",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031221G125001__02_R2.png",
+      "description": "左下短弧先向下弯，再向右上延伸，形成小U形转折。 转折右端与较弱平行细纹的连接无法确定。",
+      "explanation": "可追踪段只有一次宽的U形转向，转后恢复向右上的延伸，与邻近斜纹方向相近。 单次转向后继续沿斜向展开支持普通弯弧，优于局部卷绕解释。 右端弱平行纹是否接入U形段无法确定，可能改变局部拓扑。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下呈缓弯趋势，中部略显弧度回返。亮带边缘模糊，与背景灰暗区域过渡柔和，未见明显分叉或断裂。亮带整体占据画面中上部，下方无其他亮带结构与其连接或交互，空间上孤立存在。局部像素因模糊导致形态细节不清，但主干走向明确。",
+      "bbox": [
+        41,
+        302,
+        115,
+        342
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031221G125001__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/002_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/002_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/002_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/002_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右下短弧先向下弯，再向左上延伸，形成小U形转折。 转折左端与较弱平行细纹的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20031224G021811__patch_01",
+      "image_key": "train_001_c_N20031224G021811",
+      "day": "20031224",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031224G021811__01_R1.png",
+      "description": "左下较弱弧带下弯后向右上回升，内侧有宽暗缺口。 弯折右上端与弱斜纹的连续关系无法确定。",
+      "explanation": "弧底为宽而平滑的U形，两侧向外延伸，上方弱斜纹与其右侧近似平行。 宽弯弧伴近平行纹比紧凑卷绕更能解释该处，因此暂判非涡旋。 弧较弱，U形右上端与弱纹之间的细连接仍无法确定。",
+      "caption": "画面左下角可见一条明亮的弧形亮带，向右上方平缓延展，边缘柔和。亮带中部略显弯折，形成轻微的S形起伏。亮带右侧与上方区域亮度渐弱，未见明显分叉或连接其他亮带结构。整体呈单条连续亮带形态，无明显断裂或多支结构。",
+      "bbox": [
+        29,
+        301,
+        128,
+        352
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031224G021811__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/003_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/003_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/003_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/003_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左下较弱弧带下弯后向右上回升，外侧有宽暗缺口。 弯折右上端与弱斜纹的连续关系无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_c_N20031224G135941__patch_01",
+      "image_key": "train_001_c_N20031224G135941",
+      "day": "20031224",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031224G135941__01_R1.png",
+      "description": "左下斜弧呈小幅锯齿起伏，整体连续向右上延伸。 可见主弧为开放走向，小起伏未形成可追踪的折回路径。",
+      "explanation": "主弧可连续沿右上方向追踪，小锯齿仅附着在同一开放带缘。 开放主弧及附着其上的小起伏明确支持普通褶皱弧，较局部涡旋解释更简洁。 极细边缘受分辨率限制，但不影响主弧开放走向的判读。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左下方向右上方倾斜延伸，占据图像主要区域。亮带在中上部出现轻微弯折，局部轮廓略显不规则。亮带边缘模糊，与背景暗区过渡平缓，未见明显分叉或与其他亮带连接。整体结构呈单一连续亮带形态，无明显断续或多段结构。",
+      "bbox": [
+        75,
+        278,
+        185,
+        319
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031224G135941__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/004_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/004_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/004_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/004_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右下斜弧呈小幅锯齿起伏，整体连续向左上延伸。 可见主弧为开放走向，小起伏未形成可追踪的折回路径。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20031228G022017__patch_01",
+      "image_key": "train_001_c_N20031228G022017",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G022017__01_R1.png",
+      "description": "中央弱亮纹向右后向下弯，弯曲内侧有暗缺口。 弯头下端与邻近弱斜纹的连接无法确定。",
+      "explanation": "主体仍是沿横向展开的单条弱纹，钩弯只局限于末端，没有清楚的内外弧层组织。 单条弱纹的末端弯曲是当前更直接的解释，因此有限证据下偏向非涡旋。 下端与邻近弱斜纹的连接不可追踪，可能改变对单弧的解释。",
+      "caption": "画面中可见一条横向延伸的微弱亮带，位于中上部，呈轻微弧形向右下方弯折。亮带边缘模糊，未见明显分叉或与其他亮带连接。整体结构在画面内孤立存在，无其他亮带与其相邻或相交，形态连续但无显著回返或转折。亮带宽度不均，亮度分布不集中，呈现弥散状。",
+      "bbox": [
+        174,
+        198,
+        235,
+        248
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G022017__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/005_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/005_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/005_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/005_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱亮纹向右后向下弯，弯曲外侧有暗缺口。 弯头下端与邻近弱斜纹的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_c_N20031228G022947__patch_01",
+      "image_key": "train_001_c_N20031228G022947",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G022947__01_R1.png",
+      "description": "中央偏右横向宽带上缘有小尖起，数条弱斜纹从上方靠近。 弱斜纹进入白亮带的位置无法分辨连续或交叉关系。",
+      "explanation": "主带近横向连续，小尖起只在上缘出现，邻近斜纹从上方切近主带。 单侧起伏及斜纹靠近更符合亮带边缘结构或叠加，较局部卷绕更有可见依据。 斜纹进入白亮区后无法追踪，交叉与连续两种关系不能区分。",
+      "caption": "画面底部可见一条横向亮带，向左上方轻微弯折，其亮度在边缘处渐弱。亮带主体呈带状延展，未见明显断裂或分叉。亮带上方为较暗的云层或背景，无其他亮带与其连接或交互。整体结构简洁，无复杂回返或多重分支形态。",
+      "bbox": [
+        218,
+        190,
+        324,
+        235
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G022947__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/006_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/006_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/006_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/006_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左横向宽带上缘有小尖起，数条弱斜纹从上方靠近。 弱斜纹进入白亮带的位置无法分辨连续或交叉关系。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20031228G034146__patch_01",
+      "image_key": "train_001_c_N20031228G034146",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G034146__01_R1.png",
+      "description": "右侧亮弧上拱后向右下急弯，内侧可见近横向弱亮纹。 弯头白亮且接近视场边缘，与内纹的连接无法确定。",
+      "explanation": "宽弧先上拱再向右下展开，末端短齿沿外边缘排列，主要是一次宽回转。 一次宽回转与边缘短齿更符合折叠弧头，较向内收紧的卷曲解释更合适。 白亮右端靠近视场边界，不能恢复被截断部分或内部短纹连接。",
+      "caption": "画面中可见一条明亮的光带，自左上向右下斜贯，边缘柔和弥散。光带中部略显弯折，呈轻微S形起伏，局部亮度不均。其右侧延伸出一较暗的次级亮区，与主带在右下角有模糊衔接，但未形成清晰连接。整体结构在画面中呈单向延展，无明显回返或分叉。",
+      "bbox": [
+        302,
+        188,
+        411,
+        268
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G034146__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/007_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/007_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/007_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/007_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧亮弧上拱后向右下急弯，外侧可见近横向弱亮纹。 弯头白亮且接近视场边缘，与外纹的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_c_N20031228G055951__patch_01",
+      "image_key": "train_001_c_N20031228G055951",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G055951__01_R1.png",
+      "description": "中央偏右短弧向左下折回，内部形成窄暗缺口。 折回右端与下方横向细弧的连接无法确定。",
+      "explanation": "可见两条亮臂由一次转角相接，右侧短纹近横向平行展开，整体仍像打开的弧束。 单转角和向外展开的短臂比围绕局部内区继续弯入更明确，因此暂判非涡旋钩弯。 左下转角与右侧细弧的连接模糊，若存在另一内回弧，判断可能改变。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上角斜向延伸至右下角，形态略显弯曲，局部有轻微回返。亮带边缘模糊，亮度由中心向两侧渐弱，未见明显分叉或与其他亮带连接。整体呈单一连续结构，无清晰的断点或分支，背景为均匀暗场，无其他亮区干扰。",
+      "bbox": [
+        270,
+        168,
+        346,
+        228
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G055951__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/008_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/008_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/008_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/008_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右短弧向左下折回，外部形成窄暗缺口。 折回右端与下方横向细弧的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_c_N20031228G055951__patch_02",
+      "image_key": "train_001_c_N20031228G055951",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G055951__02_R2.png",
+      "description": "中央偏下两段短斜弧靠近，右侧有向下短枝。 向下短枝与斜弧是否连续无法确定。",
+      "explanation": "短斜弧近乎并排向右上延伸，向下短枝只在右侧交会点出现。 并排斜纹与局部交会或分支比卷绕更符合其方向关系，因此偏向非涡旋。 交会点细节弱，分支、交叉与投影重叠无法区分。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下倾斜，占据图像中上部区域。亮带边缘柔和，局部有轻微弯折，未见明显回返结构。亮带下方无其他亮带或结构与其连接，整体呈孤立形态。图像右下角区域较暗，未见与亮带相连的延伸或分支。",
+      "bbox": [
+        187,
+        240,
+        270,
+        281
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20031228G055951__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/009_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/009_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/009_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/009_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏下两段短斜弧靠近，左侧有向下短枝。 向下短枝与斜弧是否连续无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20040112G024224__patch_01",
+      "image_key": "train_001_c_N20040112G024224",
+      "day": "20040112",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040112G024224__01_R1.png",
+      "description": "中央弱弧下弯后转向右上，内侧有宽暗缺口。",
+      "explanation": "弯底宽而平滑，两侧继续向外延伸。 宽U形弧较紧凑卷绕更直接，故暂判非涡旋。 弱弧右端与邻近细纹的连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，位于图像中上部，呈模糊的带状，向右下方轻微弯折。亮带边缘不锐利，与下方较暗区域形成渐变过渡。未见明显分叉或与其他亮带连接，整体结构孤立。亮带内部亮度分布不均，中央略亮，两侧渐暗，无清晰的局部回返或断裂结构。",
+      "bbox": [
+        165,
+        214,
+        247,
+        255
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040112G024224__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/010_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/010_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/010_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/010_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱弧下弯后转向右上，外侧有宽暗缺口。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_c_N20040112G044005__patch_01",
+      "image_key": "train_001_c_N20040112G044005",
+      "day": "20040112",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040112G044005__01_R1.png",
+      "description": "中央弱亮带中有上下两段弯纹，暗隙沿横向展开。",
+      "explanation": "两段横向拉长，呈平缓波状带。 平缓波状带较紧凑卷曲更贴合，有限证据下判非涡旋。 暗弱交会处的连续关系无法确定。",
+      "caption": "画面中可见一条横向延伸的弥散亮带，位于中上部，向右下方轻微弯折。亮带边缘模糊，未见明显分叉或连接其他结构。亮带内部亮度不均，右侧略显更亮，但无清晰的局部回返或断续形态。整体呈单一带状，未观察到与其他亮区的连接或交互。",
+      "bbox": [
+        211,
+        217,
+        290,
+        261
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040112G044005__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/011_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/011_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/011_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/011_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱亮带中有下上两段弯纹，暗隙沿横向展开。",
+      "foil_rule": "上/下"
+    },
+    {
+      "id": "train_001_c_N20040112G045245__patch_01",
+      "image_key": "train_001_c_N20040112G045245",
+      "day": "20040112",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040112G045245__01_R1.png",
+      "description": "中央偏右细弧下弯成窄钩，右臂向右上伸出。",
+      "explanation": "两臂大体顺同一斜轴，底部圆钝。 同轴发夹折叠比多级内卷更有依据，故判非涡旋。 钩底对比度低，与左侧弱纹的连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，位于图像中上部，呈轻微弧形向右下方弯折。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或断裂。亮带左侧与画面边缘相接处亮度稍弱，右侧则更明亮且延伸更远。整体结构在画面内未见其他亮带连接或交互，形态独立。",
+      "bbox": [
+        210,
+        177,
+        277,
+        235
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040112G045245__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/012_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/012_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/012_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/012_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左细弧下弯成窄钩，左臂向左上伸出。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20040115G021832__patch_01",
+      "image_key": "train_001_c_N20040115G021832",
+      "day": "20040115",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G021832__01_R1.png",
+      "description": "中央偏左细弧向上弯后左返，邻近斜纹从下方靠近。",
+      "explanation": "返回段与邻纹沿右上长轴排布。 同轴折叠较向中心卷入更贴合，故暂判非涡旋。 右端弱亮交会关系无法确定。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上向右下倾斜延伸，占据图像中上部区域。亮带中部略显弯曲，局部有轻微回返，但整体走向连贯。亮带边缘模糊，未见明显分叉或与其他亮带连接，其下方区域亮度渐弱，无其他结构可辨。",
+      "bbox": [
+        123,
+        257,
+        233,
+        316
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G021832__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/013_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/013_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/013_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/013_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右细弧向上弯后右返，邻近斜纹从下方靠近。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20040115G021832__patch_02",
+      "image_key": "train_001_c_N20040115G021832",
+      "day": "20040115",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G021832__02_R2.png",
+      "description": "右下宽弧形成向下弯的U形，左上有集中亮斑。",
+      "explanation": "弧底宽且近水平，主体沿横向展开。 宽U弯叠加增亮更支持折叠带，较紧凑卷绕更直接。 亮斑与弧底间白亮区细节不足。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和弧形向右下方弯折。亮带边缘模糊，与下方较暗区域形成渐变过渡，未见明显断裂或分叉。亮带左侧与画面左边缘相接处亮度稍高，但无清晰连接结构。整体形态在画面内呈单一连续亮区，未见多段亮带相互连接或交织。",
+      "bbox": [
+        237,
+        259,
+        358,
+        322
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G021832__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/014_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/014_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/014_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/014_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左下宽弧形成向下弯的U形，右上有集中亮斑。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20040115G034902__patch_01",
+      "image_key": "train_001_c_N20040115G034902",
+      "day": "20040115",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G034902__01_R1.png",
+      "description": "中央弱亮纹上部较宽，下端逐渐收窄并向右弯。",
+      "explanation": "可见形状为纵向拉长的尖楔。 尖楔亮纹比局部围心卷曲更贴合，故有限证据下选非涡旋。 弱亮下端细连接无法追踪。",
+      "caption": "画面中可见一条暗淡的亮带，从左上角斜向延伸至右下角，呈细长带状，局部略显弯折。亮带边缘模糊，未见明显分叉或与其他亮带连接。整体结构在画面内独立存在，未与周边区域形成连续或交汇形态。亮带在右下角区域稍显收敛，但未形成明确的回返或闭合结构。",
+      "bbox": [
+        219,
+        165,
+        271,
+        244
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G034902__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/015_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/015_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/015_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/015_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱亮纹上部较宽，下端逐渐收窄并向左弯。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20040115G045523__patch_01",
+      "image_key": "train_001_c_N20040115G045523",
+      "day": "20040115",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G045523__01_R1.png",
+      "description": "中央偏左短弧上拱后在右端向左下弯回。",
+      "explanation": "暗缺口较扁，短弧沿主带横向排列。 横向短褶与增亮更适合，故选非涡旋。 右端弯头内部白亮，连接无法确定。",
+      "caption": "画面中央偏下区域可见一条横向延展的亮带，其形态略呈弧形向右上方弯折。亮带边缘模糊，与周围灰暗背景过渡柔和，未见明显分叉或断裂。亮带两侧无其他亮带结构，未观察到任何连接或交互的亮带片段。整体结构孤立，无明显空间延伸或汇聚趋势。",
+      "bbox": [
+        152,
+        159,
+        219,
+        200
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G045523__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/016_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/016_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/016_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/016_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右短弧上拱后在左端向右下弯回。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20040115G045523__patch_02",
+      "image_key": "train_001_c_N20040115G045523",
+      "day": "20040115",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G045523__02_R2.png",
+      "description": "右侧亮带边缘有多个细小尖折，间有短暗缝。",
+      "explanation": "小尖折同向沿亮带排列。 串列边缘褶皱比围心卷绕更明确，因此判非涡旋。 细折根部白亮，实际数量及连接无法确定。",
+      "caption": "画面中可见一条明亮的光带，从左上斜向右下延伸，形态略显弯曲，中部有轻微回返。该亮带在右下端逐渐变窄并趋于模糊，与画面边缘相接。亮带左侧区域较暗，未见明显其他亮带与其连接或交汇。整体结构呈单支延展，无多支结构或明显分叉。",
+      "bbox": [
+        325,
+        137,
+        391,
+        169
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20040115G045523__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/017_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/017_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/017_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/017_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左侧亮带边缘有多个细小尖折，间有短暗缝。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20050113G073550__patch_01",
+      "image_key": "train_001_c_N20050113G073550",
+      "day": "20050113",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20050113G073550__01_R1.png",
+      "description": "中央数段短亮纹向右上靠近，局部有尖折。 弱亮交会位置的连续或交叉关系无法确定。",
+      "explanation": "尖折顺主斜带方向排列。 顺带串列褶皱更符合当前结构，故选非涡旋。 弱亮交会位置的连续或交叉关系无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下倾斜，占据图像中上部区域。亮带中部略显弯折，形成轻微的S形起伏。其右端与另一较暗的亮区相邻，二者未明显连接，呈分离状态。整体结构在画面中呈单向延展，无明显回返或分叉迹象。",
+      "bbox": [
+        192,
+        218,
+        268,
+        253
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20050113G073550__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/018_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/018_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/018_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/018_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央数段短亮纹向左上靠近，局部有尖折。 弱亮交会位置的连续或交叉关系无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_c_N20070219G010720__patch_01",
+      "image_key": "train_001_c_N20070219G010720",
+      "day": "20070219",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20070219G010720__01_R1.png",
+      "description": "中央弱宽斜带向右下延伸，局部收窄后再变宽。 宽带边缘弥散，细弧及连接无法确定。",
+      "explanation": "主轴持续斜向开放，亮度沿带缓变。 开放带的宽度变化较局部卷曲更符合可辨形态。 宽带边缘弥散，细弧及连接无法确定。",
+      "caption": "画面中可见一条横向延展的灰白色亮带，从左上角斜向右下角，呈柔和的弧形弯折。亮带边缘模糊，与深黑背景形成渐变过渡，未见明显断裂或分叉。亮带整体占据画面中上部区域，未与其他亮带连接，下方及两侧无其他可见结构。形态呈单体连续分布，无明显多段或回返结构。",
+      "bbox": [
+        193,
+        224,
+        309,
+        298
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_c_N20070219G010720__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/019_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/019_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/019_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/019_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱宽斜带向左下延伸，局部收窄后再变宽。 宽带边缘弥散，细弧及连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_h_N20050308G015400__patch_01",
+      "image_key": "train_001_h_N20050308G015400",
+      "day": "20050308",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20050308G015400__01_R1.png",
+      "description": "左侧纵亮弧上端膨宽，内有短斜纹。 亮头内短纹的相接关系无法确定。",
+      "explanation": "纹理沿纵带展开，亮头轮廓钝而弥散。 端部增宽及分纹比返回卷绕更有可见依据。 亮头内短纹的相接关系无法确定。",
+      "caption": "画面中可见一条斜向亮带，从左上角向右下角延伸，形态略显弯曲，局部有轻微回返。亮带边缘模糊，与背景灰暗区域过渡柔和，未见明显分叉或连接其他亮带结构。亮带整体呈带状延展，无清晰的横向或垂直分割，局部亮度不均，但未呈现涡旋或复杂交织形态。",
+      "bbox": [
+        84,
+        139,
+        157,
+        211
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20050308G015400__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/020_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/020_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/020_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/020_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左侧纵亮弧上端膨宽，外有短斜纹。 亮头外短纹的相接关系无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_h_N20050308G015400__patch_02",
+      "image_key": "train_001_h_N20050308G015400",
+      "day": "20050308",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20050308G015400__02_R2.png",
+      "description": "右下斜带末端形成多个相邻短尖头。 白亮尖头根部连接无法确定。",
+      "explanation": "尖头沿下右方向扇形散开。 分散尖头较围绕共同内区的卷入更符合末端形态。 白亮尖头根部连接无法确定。",
+      "caption": "画面中央偏上区域可见一条横向延展的亮带，其形态略呈弧形向右上方弯折。亮带边缘模糊，与周围灰暗背景过渡柔和，未见明显分叉或断裂。亮带下方无其他亮区连接，整体结构孤立，未与画面其他区域形成连续结构。亮带宽度不均，中部较宽，两端渐窄。",
+      "bbox": [
+        305,
+        278,
+        377,
+        337
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20050308G015400__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/021_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/021_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/021_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/021_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左下斜带末端形成多个相邻短尖头。 白亮尖头根部连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_h_N20060130G045730__patch_01",
+      "image_key": "train_001_h_N20060130G045730",
+      "day": "20060130",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20060130G045730__01_R1.png",
+      "description": "中央偏右横弧局部向上拱起，左下有短弱段。 右端弥散，是否与下段相接无法确定。",
+      "explanation": "外拱横向拉长，短段与下缘近乎平行。 扁平层叠弧比围心收卷更适合局部轮廓。 右端弥散，是否与下段相接无法确定。",
+      "caption": "画面中可见一条横向延展的灰白色亮带，位于中上部，呈轻微波浪状起伏，局部有向右下方的微弱弯折。亮带边缘模糊，与背景暗区过渡柔和，未见明显断裂或与其他亮带连接。整体结构在画面内独立存在，无其他亮带或结构与其相交或相连。",
+      "bbox": [
+        220,
+        175,
+        285,
+        218
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20060130G045730__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/022_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/022_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/022_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/022_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左横弧局部向上拱起，右下有短弱段。 左端弥散，是否与下段相接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_h_N20061228G032230__patch_01",
+      "image_key": "train_001_h_N20061228G032230",
+      "day": "20061228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20061228G032230__01_R1.png",
+      "description": "中央偏右斜亮带下弯，末端向右下变窄。 白亮主带与窄末端的细连接无法确定。",
+      "explanation": "弯头为单次开放下垂，左侧主带延伸较长。 单次下垂折角比嵌套卷曲更符合两端开放的结构。 白亮主带与窄末端的细连接无法确定。",
+      "caption": "画面中可见一条明亮的光带，从左上角斜向右下延伸，呈不规则弯曲形态。光带中部略显发散，边缘模糊，局部有轻微回返折转。亮带右侧与画面右下角区域存在较暗的过渡区，未见明显连接结构。整体形态在画面内呈单支延展，无多支结构或明显分叉。",
+      "bbox": [
+        186,
+        211,
+        280,
+        300
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20061228G032230__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/023_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/023_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/023_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/023_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左斜亮带下弯，末端向左下变窄。 白亮主带与窄末端的细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_h_N20091126G064320__patch_01",
+      "image_key": "train_001_h_N20091126G064320",
+      "day": "20091126",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20091126G064320__01_R1.png",
+      "description": "中央偏左短弧上突后向右下弯，下方有平行细段。 上突左端模糊，内外段连接无法确定。",
+      "explanation": "上下段沿横向延伸成开放双层带。 开放平行折叠比围心内卷更适合这处尖起。 上突左端模糊，内外段连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下呈柔和弧形弯曲，其亮度在中部略显集中。亮带边缘模糊，与深色背景过渡自然，未见明显分叉或断裂。局部区域亮度不均，但整体结构连贯，未观察到与其他亮带的连接或交汇。亮带在画面中占据中上部空间，形态舒展而无剧烈转折。",
+      "bbox": [
+        151,
+        181,
+        236,
+        236
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_h_N20091126G064320__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/024_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/024_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/024_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/024_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左短弧上突后向右下弯，下方有平行细段。 上突左端模糊，外内段连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_N20031228G055951__patch_01",
+      "image_key": "train_001_N20031228G055951",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20031228G055951__01_R1.png",
+      "description": "中央偏右短弧向左下返回，下侧细纹向右展开。 弯头与右侧细纹的连接无法确定。",
+      "explanation": "两亮臂经一次弯头向外展开。 单次钩弯较内外多级卷绕更直接，故选非涡旋。 弯头与右侧细纹的连接无法确定。",
+      "caption": "画面中可见一条明亮的弧形光带，从左上角斜向延伸至右下角，整体呈柔和的曲线形态。光带中部略显弯曲，局部有轻微回返，但未形成清晰的环状或涡旋结构。光带边缘模糊，与背景暗区过渡自然，未见明显分叉或与其他亮带连接。整体结构在画面内独立存在，无其他亮带与其相交或相连。",
+      "bbox": [
+        274,
+        172,
+        352,
+        232
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20031228G055951__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/025_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/025_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/025_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/025_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左短弧向右下返回，下侧细纹向左展开。 弯头与左侧细纹的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_N20031228G055951__patch_02",
+      "image_key": "train_001_N20031228G055951",
+      "day": "20031228",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20031228G055951__02_R2.png",
+      "description": "中央偏下斜纹并排靠近右侧向下短枝。 交会点模糊，分支与交叉无法区分。",
+      "explanation": "主体斜纹近乎平行。 平行纹理配合局部交会更符合弧束，故判非涡旋。 交会点模糊，分支与交叉无法区分。",
+      "caption": "画面中可见一条斜向亮带，从左上角延伸至右下角，呈柔和的弧形弯折。亮带边缘模糊，亮度由中心向两侧渐弱，未见明显分叉或断裂。亮带在中下部区域略显弯曲，但未与画面内其他亮区形成连接。整体结构孤立，无相邻亮带或结构相互关联。",
+      "bbox": [
+        185,
+        244,
+        272,
+        283
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20031228G055951__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/026_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/026_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/026_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/026_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏下斜纹并排靠近左侧向下短枝。 交会点模糊，分支与交叉无法区分。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_N20050113G064730__patch_01",
+      "image_key": "train_001_N20050113G064730",
+      "day": "20050113",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20050113G064730__01_R1.png",
+      "description": "中央偏右亮弧有两条近平行短臂，右端下弯。 白亮交会处短臂连接无法确定。",
+      "explanation": "中间暗缝沿右上长轴拉长。 轴向发夹褶较内外集中卷绕更贴合细长暗缝。 白亮交会处短臂连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下倾斜，占据图像中上部区域。亮带中部略显弯曲，呈轻微回返状，边缘模糊。亮带下方有数条较暗的、不连续的细弱亮丝，与主亮带无明显连接或交汇。整体结构呈单层分布，无多层叠加或复杂交织形态。",
+      "bbox": [
+        230,
+        204,
+        326,
+        250
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20050113G064730__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/027_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/027_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/027_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/027_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左亮弧有两条近平行短臂，左端下弯。 白亮交会处短臂连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_N20051223G001140__patch_01",
+      "image_key": "train_001_N20051223G001140",
+      "day": "20051223",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20051223G001140__01_R1.png",
+      "description": "右中弱斜带上突后向右下延伸，下端有短横突起。 全图偏暗，上端短段与下带的连接无法确定。",
+      "explanation": "折点沿斜带依次错开，呈开放阶梯。 错位阶梯折叠比围同一内区收卷更有可见依据。 全图偏暗，上端短段与下带的连接无法确定。",
+      "caption": "画面右下角可见一束微弱亮带，呈斜向延伸，其亮度较周围区域略高，但边缘模糊不清。该亮带在行进中未见明显弯折或回返，整体形态较为平直。亮带未与其他可见结构形成连接，周围区域为深黑背景，无其他亮带或结构可辨识。整体结构孤立，无明显空间延展或相互关联的形态。",
+      "bbox": [
+        250,
+        153,
+        345,
+        258
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_N20051223G001140__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/028_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/028_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/028_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/028_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中弱斜带上突后向左下延伸，下端有短横突起。 全图偏暗，上端短段与下带的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_r_N20050308G015400__patch_01",
+      "image_key": "train_001_r_N20050308G015400",
+      "day": "20050308",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20050308G015400__01_R1.png",
+      "description": "右侧纵向细弧上端变宽，内部有数条短斜纹。 上端弥散，短纹之间及其与外弧的连接无法确定。",
+      "explanation": "细纹顺纵向亮臂展开，主要表现为弧端增宽。 纵向弧端增宽及内部斜纹比围绕同一内区返回更有直接依据，因此暂判非涡旋。 上端弥散，短纹之间及其与外弧的连接无法确定。",
+      "caption": "画面中可见一条明亮的光带，从左上角斜向延伸至右下角，呈带状延展。光带在中段出现轻微弯折，局部有柔和的弧度转折。光带边缘模糊，未见明显分叉或与其他亮带连接。整体结构孤立，无其他亮带与其相接或交织，形态呈单一连续亮区。",
+      "bbox": [
+        306,
+        138,
+        376,
+        209
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20050308G015400__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/029_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/029_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/029_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/029_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧纵向细弧上端变宽，外部有数条短斜纹。 上端弥散，短纹之间及其与内弧的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_r_N20051225G041130__patch_01",
+      "image_key": "train_001_r_N20051225G041130",
+      "day": "20051225",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20051225G041130__01_R1.png",
+      "description": "右上弱横弧边缘有一串短尖折。 右端强亮且靠边，细纹连接无法确定。",
+      "explanation": "尖折沿向右下的弧轴依次排列。 带缘串列尖褶较局部集中卷曲更符合折点分布。 右端强亮且靠边，细纹连接无法确定。",
+      "caption": "画面右上方可见一条明亮的弧形亮带，向左下方延伸并轻微弯折，其形态在中部略显不连续。亮带左侧边缘与画面左上角较暗区域形成对比，未见明显连接或分支结构。整体亮带在画面中呈斜向分布，未观察到其他亮带或明显结构与其相连。图像边缘模糊，部分结构细节不可辨识。",
+      "bbox": [
+        305,
+        105,
+        401,
+        177
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20051225G041130__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/030_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/030_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/030_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/030_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左上弱横弧边缘有一串短尖折。 左端强亮且靠边，细纹连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_r_N20051225G050200__patch_01",
+      "image_key": "train_001_r_N20051225G050200",
+      "day": "20051225",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20051225G050200__01_R1.png",
+      "description": "中央横带下缘有向下尖折，内部留有短暗缝。 白亮根部连接无法确定。",
+      "explanation": "尖折局限于带缘，主亮带仍向右伸出。 局部带缘尖褶比围心卷入更贴合，故选非涡旋。 白亮根部连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，亮带边缘模糊，亮度由中心向两侧渐弱。亮带中部略显宽厚，两端则逐渐收窄并融入背景。未见其他亮带与其连接或交汇，整体结构独立存在，无明显分叉或回返结构。背景为均匀暗灰，无其他显著结构干扰。",
+      "bbox": [
+        194,
+        240,
+        257,
+        270
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20051225G050200__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/031_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/031_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/031_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/031_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央横带下缘有向下尖折，外部留有短暗缝。 白亮根部连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_001_r_N20060130G045730__patch_01",
+      "image_key": "train_001_r_N20060130G045730",
+      "day": "20060130",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20060130G045730__01_R1.png",
+      "description": "中央偏左横弧上拱后向左下短返，下方横纹向右延伸。 左弯底弥散，短返与下段连接无法确定。",
+      "explanation": "外拱和下段横向拉长，间隙扁平。 扁长层叠弧比紧凑围心卷入更贴合间隙布局。 左弯底弥散，短返与下段连接无法确定。",
+      "caption": "画面中央偏上区域可见一条横向延展的亮带，其形态略呈弧形向右上方弯折。亮带边缘模糊，与周围暗区过渡平缓，未见明显分叉或断裂。亮带下方无其他亮带结构与其连接，整体呈现孤立、弥散的视觉形态。画面其余部分为均匀灰暗背景，无其他可辨识的亮带或结构。",
+      "bbox": [
+        164,
+        150,
+        238,
+        198
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20060130G045730__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/032_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/032_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/032_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/032_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右横弧上拱后向右下短返，下方横纹向左延伸。 右弯底弥散，短返与下段连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_001_r_N20080120G021210__patch_01",
+      "image_key": "train_001_r_N20080120G021210",
+      "day": "20080120",
+      "group": "001",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20080120G021210__01_R1.png",
+      "description": "右侧宽弱带有上下错位的短折返，末端向右下散开。 末端白亮且靠近边缘，各短段连接无法确定。",
+      "explanation": "折点沿横斜轴串列，间隙扁长。 串列折叠纹束比围同一内区层叠卷入更有依据。 末端白亮且靠近边缘，各短段连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下倾斜，占据图像中上部区域。亮带边缘模糊，中部亮度较高，向两侧逐渐变暗。在亮带右端，可见一处轻微的弯折，形成局部回返状。亮带下方无明显连接结构，与画面底部区域呈分离状态，未见其他亮带与其相连。",
+      "bbox": [
+        322,
+        179,
+        411,
+        247
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_001_r_N20080120G021210__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/033_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/033_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/033_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/033_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左侧宽弱带有上下错位的短折返，末端向左下散开。 末端白亮且靠近边缘，各短段连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031221G043441__patch_01",
+      "image_key": "train_002_c_N20031221G043441",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G043441__01_R1.png",
+      "description": "中央横向细弧在右端出现相邻的短小折返，随后接近右上亮带。 折返与白亮斜带交会处的连接无法确定。",
+      "explanation": "相邻小折返沿横向串列，右侧恢复为单一右上亮带，呈波齿状边缘。 串列波齿与开放亮带的组合更符合褶皱，优于围绕同一局部内区的卷绕解释。 白亮交会点使每个折返是否独立无法确定。",
+      "caption": "画面中央偏上区域有一条明亮的弧形亮带，向右下方延展并轻微弯折，其右端在画面边缘处中断。亮带左侧与画面左上角的微弱亮区无明显连接，二者间存在明显空隙。亮带整体呈不规则曲线，未见与其他亮区直接相连的结构，局部边缘模糊，形态不完整。",
+      "bbox": [
+        204,
+        223,
+        276,
+        249
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G043441__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/034_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/034_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/034_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/034_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央横向细弧在左端出现相邻的短小折返，随后接近左上亮带。 折返与白亮斜带交会处的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031221G050521__patch_01",
+      "image_key": "train_002_c_N20031221G050521",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G050521__01_R1.png",
+      "description": "中央上拱弧右端向下弯，下方短弧的左端较亮，二者之间有暗隙。 上下短弧在右端的连续关系无法确定。",
+      "explanation": "外侧上拱向右下回弯，暗隙内下侧短段又向左返回，构成局部内外弧层。 下侧短段向右连接斜纹，外弧则独立形成宽拱，两者之间存在暗隙，支持分离弧段叠置的可能。 相较彼此无关的两条弧，内短段在外拱包围侧反向返回且共同围住同一暗隙，位置配合更接近局部卷曲，故最佳二分类暂偏向涡旋。 右侧模糊处的连接关系无法确定；若下侧段只是独立斜弧，当前正类判断将缺少关键依据。",
+      "caption": "画面中可见一条明亮的弧形光带，自左上向右下倾斜延伸，其形态在中部略显弯折，局部区域亮度增强形成微小突起。光带右侧边缘与另一较暗淡的亮区相邻，二者在画面右下角区域有模糊的衔接痕迹，但未形成清晰的连接。整体结构在画面中呈单向延展，无明显回返或分叉，边缘过渡柔和，未见明确的涡旋或断裂结构。",
+      "bbox": [
+        145,
+        198,
+        275,
+        269
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G050521__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/035_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/035_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/035_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/035_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央上拱弧左端向下弯，下方短弧的右端较亮，二者之间有暗隙。 上下短弧在左端的连续关系无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031221G060701__patch_01",
+      "image_key": "train_002_c_N20031221G060701",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G060701__01_R1.png",
+      "description": "中央短斜弧向右上延伸后向左下回弯，内侧有细长暗隙。 回弯右上端与近平行弧的连接无法确定。",
+      "explanation": "上下细弧均沿右上方向拉长，暗缝呈窄叶状，主要是同向弧层。 同向拉长的弧层更支持折叠细弧束，较绕小范围中心弯入更明确，因此判非涡旋。 右上末端弱亮纹较多，返回段接入哪一条无法确定。",
+      "caption": "画面中可见一条明亮的光带从左下角斜向延伸至右上角，整体呈带状延展，边缘略显模糊。光带中部偏右处出现轻微弯折，形成一个微小的回返结构。在光带右侧，可见另一条较暗淡的亮带与其平行但未直接连接，二者间距约一倍画面高度，呈分离状态。整体结构在画面中无明显交汇或融合迹象。",
+      "bbox": [
+        177,
+        196,
+        265,
+        263
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G060701__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/036_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/036_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/036_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/036_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央短斜弧向右上延伸后向左下回弯，外侧有细长暗隙。 回弯右上端与近平行弧的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031221G060721__patch_01",
+      "image_key": "train_002_c_N20031221G060721",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G060721__01_R1.png",
+      "description": "中央亮弧上缘向右上拱起，下侧亮段向左下返回，内部有暗缝。 右上弧端与下侧短段的连接无法确定。",
+      "explanation": "暗缝沿主斜带长轴展开，亮边主要构成两条近平行的尖叶边界。 双边尖叶状折叠比内外多级卷曲更贴合边界，因此二分类偏向非涡旋。 右上尖端连接模糊，不能确定有无额外内回弧。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下倾斜，形态略呈弧形弯折。亮带中部较宽，边缘渐淡，未见明显分叉或断裂。亮带两侧无其他亮带连接，背景为均匀暗区，无其他结构可辨。整体结构孤立，无明显汇聚或回返特征。",
+      "bbox": [
+        175,
+        209,
+        259,
+        265
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G060721__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/037_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/037_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/037_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/037_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央亮弧上缘向右上拱起，下侧亮段向左下返回，外部有暗缝。 右上弧端与下侧短段的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031221G125021__patch_01",
+      "image_key": "train_002_c_N20031221G125021",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G125021__01_R1.png",
+      "description": "中央斜弧有向左下返回的窄尖折，内侧有短暗缝。 窄折上端在主亮带中的连接无法确定。",
+      "explanation": "折回段与主带同属右上延伸的狭长纹理，折角呈局部尖楔。 尖楔附着主斜带的关系更支持局部褶皱，而非独立卷绕中心，故选false。 上端细连接受弱对比度限制，主带与短段是否相接不能确认。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下倾斜，呈柔和的弧形弯折。亮带边缘模糊，与背景灰暗区域过渡自然，未见明显断裂或分叉。亮带内部亮度不均，局部有弥散的亮斑，但无清晰的连接结构或分支。整体形态呈单条连续带状，未见与其他亮带相交或相连。",
+      "bbox": [
+        209,
+        204,
+        262,
+        247
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G125021__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/038_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/038_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/038_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/038_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央斜弧有向左下返回的窄尖折，外侧有短暗缝。 窄折上端在主亮带中的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031221G125021__patch_02",
+      "image_key": "train_002_c_N20031221G125021",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G125021__02_R2.png",
+      "description": "左下短亮弧下弯后向右上延伸，旁边有弱平行纹。 弯折右端与弱纹的连接无法确定。",
+      "explanation": "短弧形成单一U形弯底，右侧继续沿斜向向外伸出，邻近细纹亦同向。 单弯底配合同向延伸支持普通弯弧，较局部卷绕更直接。 左端亮斑和右侧弱纹的内部细节不足，不能排除短分支。",
+      "caption": "画面中可见一条明亮的光带，从左下角斜向右上延伸，呈柔和的弧形弯折。光带主体较宽，亮度在中部略高，边缘渐暗，未见明显分叉或断裂。其左端较模糊，与画面边缘相接，右端则延伸至画面外。光带整体呈单一连续结构，未见与其他亮带连接或交汇。",
+      "bbox": [
+        40,
+        307,
+        118,
+        342
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G125021__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/039_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/039_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/039_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/039_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右下短亮弧下弯后向左上延伸，旁边有弱平行纹。 弯折左端与弱纹的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031221G142201__patch_01",
+      "image_key": "train_002_c_N20031221G142201",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142201__01_R1.png",
+      "description": "中央斜亮带局部变宽，内侧有弯曲暗缝，下缘短弧向左下返回。 暗缝右上端两侧亮纹的连接无法确定。",
+      "explanation": "亮段整体呈斜向拉长的梭形增宽，暗缝与主带长轴相近。 轴向梭形折叠比围绕紧凑内区的卷入更贴合外形，因此偏向非涡旋。 右上白亮弧头不能分辨两侧亮纹是否闭合或错开。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上角斜向延伸至右下角，整体呈柔和的曲线形态。亮带在中段略显弯折，局部有轻微回返趋势，但未形成明显分叉或连接其他独立亮区。亮带边缘模糊，与背景暗区过渡平缓，未见明显断裂或与其他亮带相接。整体结构在画面内独立存在，无其他亮带与其关联。",
+      "bbox": [
+        201,
+        214,
+        282,
+        259
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142201__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/040_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/040_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/040_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/040_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央斜亮带局部变宽，外侧有弯曲暗缝，下缘短弧向左下返回。 暗缝右上端两侧亮纹的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031221G142201__patch_02",
+      "image_key": "train_002_c_N20031221G142201",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142201__02_R2.png",
+      "description": "左侧短段下弯后进入多条近平行细弧，细弧向右上靠近。 细弧右端汇合位置较模糊，连接无法确定。",
+      "explanation": "多条细弧以相近间距下弯，再一起向右上展开，呈平行弧束。 共享弯底且保持平行的弧束支持褶皱带，优于中心化卷曲解释。 右侧细弧汇合点模糊，不能确定它们与中央宽带的具体连接。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和的弧形弯折，向右下方轻微回返。亮带边缘模糊，与背景灰暗区域过渡自然，未见明显分叉或断裂。亮带左侧与画面左边缘相接处亮度稍弱，右侧则逐渐融入更暗的背景，无其他亮带与其连接或交汇。整体结构呈单一连续形态，无多段拼接或复杂分支。",
+      "bbox": [
+        93,
+        260,
+        183,
+        294
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142201__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/041_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/041_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/041_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/041_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧短段下弯后进入多条近平行细弧，细弧向左上靠近。 细弧左端汇合位置较模糊，连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031221G142211__patch_01",
+      "image_key": "train_002_c_N20031221G142211",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142211__01_R1.png",
+      "description": "中央亮弧向右上后折回左下，内侧留有窄暗缝。 右上白亮弧头内的连接无法确定。",
+      "explanation": "整体呈长梭形，两侧亮边沿相近斜向延伸，窄暗缝随主带方向拉长。 长轴一致的双边返回更符合折叠带，较内外绕转组织更有直接证据，因此选非涡旋。 右上头部白亮，可能掩盖局部更细的卷曲；当前结论不是排除其存在。",
+      "caption": "画面中可见一条明亮的弧形光带，从左上角斜向右下延伸，整体呈柔和的曲线形态。光带在中段出现轻微的弯折，局部有向内回返的弧度，但未形成闭合或明显分叉。光带边缘模糊，亮度由中心向两侧渐弱，未见与其他亮带连接或分隔的明显结构。整体形态在画面中占据对角线主导位置，无其他显著亮区与之关联。",
+      "bbox": [
+        200,
+        201,
+        275,
+        258
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142211__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/042_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/042_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/042_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/042_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央亮弧向右上后折回左下，外侧留有窄暗缝。 右上白亮弧头外的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031221G142211__patch_02",
+      "image_key": "train_002_c_N20031221G142211",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142211__02_R2.png",
+      "description": "左侧亮带向右下下弯，下缘有数条更细的回弯纹。 白亮弯头与下缘细纹的连接无法确定。",
+      "explanation": "粗亮段与下缘细纹形成上下层叠的宽U形，纹理向右上共同伸出。 共同伸出的层叠U形支持折叠弧束，而非向内聚拢的卷绕，因此偏向false。 左侧白亮弯头合并多条细纹，彼此连续关系无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上角斜向右下角，边缘模糊且亮度渐变。亮带中部略显弯折，形成轻微的S形起伏。其右侧与另一较暗的亮带相接，但连接处模糊不清，未形成明确的连续结构。整体形态呈不规则带状，无明显分叉或闭合环路。",
+      "bbox": [
+        94,
+        263,
+        185,
+        301
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G142211__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/043_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/043_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/043_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/043_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧亮带向左下下弯，下缘有数条更细的回弯纹。 白亮弯头与下缘细纹的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031221G214821__patch_01",
+      "image_key": "train_002_c_N20031221G214821",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G214821__01_R1.png",
+      "description": "右侧宽亮带向上拱起后向下返回，内部有斜向暗隙。 右侧返回段白亮且被视场边缘截断，完整连接无法确定。",
+      "explanation": "暗缝两侧是宽而相近方向的亮臂，下侧亮臂直接伸向视场右缘，呈大尺度发夹带。 大尺度发夹带比向中心收卷更能解释可见亮臂排列，故有限证据下偏向非涡旋。 右侧截断和大片白亮使局部内部拓扑不可判明，必须人工核对。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左下方向右上方延展，形态略呈弯曲。亮带中部区域有轻微的回返折转，形成局部的波浪状起伏。在亮带右侧，可见另一条较暗淡的亮带，与主亮带在右上角区域发生部分重叠，二者未形成清晰的连接或分界。整体结构在画面中呈对角线分布，边缘模糊，亮度分布不均。",
+      "bbox": [
+        268,
+        154,
+        413,
+        294
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G214821__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/044_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/044_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/044_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/044_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧宽亮带向上拱起后向下返回，外部有斜向暗隙。 右侧返回段白亮且被视场边缘截断，完整连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031221G214851__patch_01",
+      "image_key": "train_002_c_N20031221G214851",
+      "day": "20031221",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G214851__01_R1.png",
+      "description": "右侧宽亮区上拱，下缘向右折回，暗缺口仅部分可见。 白亮区内部结构与右缘连接无法确定。",
+      "explanation": "主体是宽大的上拱亮块，下侧亮臂近横向向右伸出，形态以宽带折角为主。 宽带折角能解释上拱和右伸亮臂，较局部卷绕解释更贴近可见外轮廓，因此选非涡旋。 内部大面积白亮且右缘截断，无法据此确认暗缺口是否继续深入。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上角斜向延伸至右下角，整体呈柔和弯曲的带状结构。亮带在中下部出现轻微的回返弯折，形成一个局部的凹陷形态。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或与其他亮带连接。整体结构在画面中占据主导，无其他亮带可见。",
+      "bbox": [
+        273,
+        174,
+        413,
+        301
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031221G214851__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/045_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/045_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/045_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/045_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧宽亮区上拱，下缘向右折回，暗缺口仅部分可见。 白亮区外部结构与右缘连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031224G021731__patch_01",
+      "image_key": "train_002_c_N20031224G021731",
+      "day": "20031224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G021731__01_R1.png",
+      "description": "左下较弱亮带向下弯成宽U形，上侧有两条近平行弱斜纹。 U形右端与弱斜纹的连接无法确定。",
+      "explanation": "下部宽弧构成一次平滑U形转向，上方两条斜纹大致平行于其右臂。 宽U形与近平行邻纹共同支持弧束弯曲，较局部卷绕更贴合当前外观。 图像较暗，U形右臂与上方斜纹之间的细连接无法追踪。",
+      "caption": "画面中可见一条横向亮带，自左下向右上缓斜延伸，其亮度在中部略显集中。亮带边缘呈柔和弥散状，未见明显折返或分叉结构。亮带两侧无其他独立亮区，未观察到与之连接的其他结构。整体形态在裁剪区域内呈现为单一、连续的弥散亮区，无清晰的边界或分段。",
+      "bbox": [
+        29,
+        312,
+        122,
+        354
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G021731__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/046_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/046_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/046_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/046_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右下较弱亮带向下弯成宽U形，上侧有两条近平行弱斜纹。 U形左端与弱斜纹的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031224G140001__patch_01",
+      "image_key": "train_002_c_N20031224G140001",
+      "day": "20031224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G140001__01_R1.png",
+      "description": "左下斜弧局部向左下回弯，内侧有短暗缺口。 回弯右上端与主弧的连接无法确定。",
+      "explanation": "返回沿主斜带长轴展开，弧底尖窄，周围亮纹仍向右上伸出。 顺带尖褶比围绕局部内区展开的卷曲更适合，因此暂判非涡旋。 上端与主弧交会的细暗缝较弱，是否真正连续仍不确定。",
+      "caption": "画面中可见一条明亮的光带，从左上斜向右下延伸，占据主要视觉空间。该亮带在中段出现轻微弯折，局部向画面右侧回返，形成柔和的弧形过渡。亮带边缘模糊，与背景灰暗区域无明显分界，未见其他亮带与其连接或交汇。整体结构呈单条连续亮带形态，无多段分叉或断裂迹象。",
+      "bbox": [
+        117,
+        275,
+        166,
+        309
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G140001__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/047_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/047_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/047_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/047_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左下斜弧局部向左下回弯，外侧有短暗缺口。 回弯右上端与主弧的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031224G140001__patch_02",
+      "image_key": "train_002_c_N20031224G140001",
+      "day": "20031224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G140001__02_R2.png",
+      "description": "中央斜弧出现相邻窄尖折，尖折之间有细暗缝。 尖折右上端与上行弧段的连接无法确定。",
+      "explanation": "多个尖折沿主斜弧串列，彼此方向相近，暗缝细长并顺斜带。 串列同向尖折更符合弧带褶皱，较围绕同一内区的卷绕更有直接证据。 最右上尖端与上行弧的连续关系无法确定，可能改变局部折叠数量。",
+      "caption": "画面中可见一条明亮的光带，从左上斜向右下延伸，占据主要视觉空间。该亮带在中段出现轻微弯折，局部呈弧形回返，未与画面外结构连接。亮带边缘模糊，与背景灰暗区域过渡平缓，未见明显分叉或断裂。整体形态呈单条连续亮带，无其他亮带与其交汇或连接。",
+      "bbox": [
+        179,
+        237,
+        229,
+        280
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G140001__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/048_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/048_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/048_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/048_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央斜弧出现相邻窄尖折，尖折之间有细暗缝。 尖折左上端与上行弧段的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031224G142211__patch_01",
+      "image_key": "train_002_c_N20031224G142211",
+      "day": "20031224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G142211__01_R1.png",
+      "description": "中央偏右斜带有两处短小向左下折回，之间可见暗缺口。 折回右上端与弱斜纹的连接无法确定。",
+      "explanation": "两处折回沿右上方向依次排列，各自围成小暗缺口，呈锯齿状局部带缘。 不同位置的串列缺口更支持带缘起伏，而非围绕同一中心的卷曲，因此偏向false。 右上弱纹对比度低，两个小折回是否属于同一弧无法确认。",
+      "caption": "画面中可见一条横向延伸的亮带，从左上向右下呈轻微弧形弯折。亮带主体较宽，边缘模糊，局部区域亮度不均，似有分叉或断续。亮带未见明显与其他亮带连接，其上方及下方区域为深色背景，无其他结构可辨。整体形态在画面中占据中上部，走向大致水平但伴随微弱曲率。",
+      "bbox": [
+        209,
+        227,
+        268,
+        265
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G142211__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/049_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/049_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/049_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/049_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左斜带有两处短小向右下折回，之间可见暗缺口。 折回左上端与弱斜纹的连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031224G142211__patch_02",
+      "image_key": "train_002_c_N20031224G142211",
+      "day": "20031224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G142211__02_R2.png",
+      "description": "右上短弧向左下回弯，内侧有狭窄暗缝。 右上弧端与另一条上行细纹的连接无法确定。",
+      "explanation": "钩形沿主斜带方向拉长，内外可见段近似平行，并与上行细纹同向。 拉长且同向的双边结构较集中卷曲更像折叠弧，因此选非涡旋。 右上钩端与上行纹交会模糊，不能确认是否有额外回弧。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下倾斜，占据图像中上部区域。亮带中部略显弯曲，局部有轻微回返，形成不规则的弧形过渡。亮带边缘模糊，与背景暗区无明显分界，未见与其他亮带连接或交汇。整体结构呈单一连续形态，无多段分叉或断裂迹象。",
+      "bbox": [
+        318,
+        143,
+        372,
+        185
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031224G142211__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/050_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/050_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/050_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/050_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右上短弧向左下回弯，外侧有狭窄暗缝。 右上弧端与另一条上行细纹的连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031227G151120__patch_01",
+      "image_key": "train_002_c_N20031227G151120",
+      "day": "20031227",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031227G151120__01_R1.png",
+      "description": "左下细弧出现向左下返回的尖折，内侧有狭长暗缝。",
+      "explanation": "尖折沿主斜带长轴展开。 长轴褶皱比集中卷曲更符合所见，故选非涡旋。 尖折上端与近平行细弧的连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下呈轻微弧形弯折，占据图像上半部。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或断裂。亮带下方区域较暗，无其他亮带结构可见，未观察到亮带间连接或相互作用。整体形态呈单一带状，无涡旋或复杂结构。",
+      "bbox": [
+        114,
+        341,
+        176,
+        386
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031227G151120__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/051_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/051_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/051_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/051_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左下细弧出现向左下返回的尖折，外侧有狭长暗缝。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031227G151120__patch_02",
+      "image_key": "train_002_c_N20031227G151120",
+      "day": "20031227",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031227G151120__02_R2.png",
+      "description": "中央偏右短亮纹上拱，右端向左下折回。",
+      "explanation": "短段沿横向拉长，周围弱纹朝右上展开。 单次横向返回比多级卷曲更有可见依据，故暂判非涡旋。 右端白亮，下侧是否另有内回弧无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，位于图像中上部，呈柔和的弧形弯折，向右下方轻微下垂。亮带边缘模糊，与周围暗区过渡平缓，未见明显分叉或断裂。亮带右侧与画面边缘相接处亮度稍弱，左侧则与更暗的背景区域形成对比。整体结构在画面内未见其他亮带连接或交互，形态独立。",
+      "bbox": [
+        245,
+        241,
+        322,
+        281
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031227G151120__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/052_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/052_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/052_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/052_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左短亮纹上拱，左端向右下折回。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20031228G020650__patch_01",
+      "image_key": "train_002_c_N20031228G020650",
+      "day": "20031228",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031228G020650__01_R1.png",
+      "description": "中央宽弧向右下回弯，下方较细短段向暗隙内返回。",
+      "explanation": "外弯与内短返回共同围住同一暗隙。 内返回段位于外弯包围侧，比无关弧靠近更具内外层组织，因此有限证据下暂选涡旋。 右侧弯头连接模糊；若短段独立，正类判断会失去关键依据。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和的弧形弯折，向右下方轻微回返。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或连接其他亮带结构。整体形态在画面内独立存在，无其他亮带与其相接或交互，形态连续但无明确的涡旋或折返结构。",
+      "bbox": [
+        213,
+        213,
+        276,
+        280
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031228G020650__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/053_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/053_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/053_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/053_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央宽弧向右下回弯，下方较细短段向暗隙外返回。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20031228G034226__patch_01",
+      "image_key": "train_002_c_N20031228G034226",
+      "day": "20031228",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031228G034226__01_R1.png",
+      "description": "右侧宽亮弧上拱后向左下返回，下方另有短弧。",
+      "explanation": "上下短段沿横向拉长，呈张开的发夹折叠。 张开发夹带比向局部中心收紧的卷曲更贴合，因此暂判非涡旋。 白亮右端细连接无法确定，部分结构靠近视场边缘。",
+      "caption": "画面中可见一条明亮的弧形光带，自左上向右下倾斜延伸，占据图像上半部。光带边缘柔和，局部有轻微弯折与回返，尤其在中段区域形态起伏。光带下方与画面底部区域存在较暗的过渡带，未见明显连接或分叉结构。整体形态呈单一连续亮带，无多条光带交织或断裂迹象。",
+      "bbox": [
+        310,
+        201,
+        406,
+        279
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20031228G034226__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/054_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/054_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/054_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/054_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左侧宽亮弧上拱后向右下返回，下方另有短弧。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20040112G024554__patch_01",
+      "image_key": "train_002_c_N20040112G024554",
+      "day": "20040112",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040112G024554__01_R1.png",
+      "description": "左侧上拱弧右端回折，下侧短弧向左返回，二者围有暗隙。",
+      "explanation": "外拱和内短段共同围住同一暗隙。 内短段位于外拱包围侧并反向返回，较无关弧靠近更具局部层叠卷曲，因此暂选涡旋。 右端弥散连接无法确定；短弧独立时正类依据会减弱。",
+      "caption": "画面中可见一条横向延展的模糊亮带，位于中上部，向右下方轻微弯折。亮带边缘弥散，未见明显分叉或连接其他亮区。整体形态呈不规则弧形，无清晰的断裂或接续结构。亮带内部亮度不均，局部区域更亮，但无明确的亮暗分界或嵌套结构。",
+      "bbox": [
+        126,
+        192,
+        231,
+        241
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040112G024554__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/055_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/055_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/055_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/055_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧上拱弧左端回折，下侧短弧向右返回，二者围有暗隙。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20040112G024744__patch_01",
+      "image_key": "train_002_c_N20040112G024744",
+      "day": "20040112",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040112G024744__01_R1.png",
+      "description": "中央短亮弧在右端下弯后向左下返回，内部有窄暗缺口。",
+      "explanation": "亮弧横向拉长，主体与下方斜带近乎平行。 横向发夹折叠更直接，较紧凑卷绕更贴合外形，故选非涡旋。 右端弯头模糊，与上侧细纹连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下呈轻微弧形弯折，其亮度在中部略显集中。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或断裂。亮带两侧无其他亮带结构，未观察到连接或交互迹象。整体形态在画面内呈单体延展，无多段结构或回返特征。",
+      "bbox": [
+        198,
+        198,
+        265,
+        250
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040112G024744__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/056_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/056_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/056_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/056_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央短亮弧在右端下弯后向左下返回，外部有窄暗缺口。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20040112G043924__patch_01",
+      "image_key": "train_002_c_N20040112G043924",
+      "day": "20040112",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040112G043924__01_R1.png",
+      "description": "中央外侧短弧上拱，内侧短纹向左下返回，之间有暗隙。",
+      "explanation": "外拱内的短返回段形成局部两级弯曲。 内纹返回外拱包围侧且围住同一暗隙，比单条波状弧更有内外卷曲组织，故有限证据下暂选涡旋。 右端交会弱亮，若两段独立，正类预判可能改变。",
+      "caption": "画面中央偏右区域可见一条横向延展的亮带，其形态略呈弧形向左上方弯折。亮带边缘模糊，与周围暗区过渡平缓，未见明显分叉或连接其他亮带结构。亮带整体呈水平走向，未观察到清晰的回返或折返形态。画面左侧及下方区域为较暗背景，无其他亮带可见，结构孤立。",
+      "bbox": [
+        221,
+        215,
+        279,
+        249
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040112G043924__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/057_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/057_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/057_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/057_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央内侧短弧上拱，外侧短纹向左下返回，之间有暗隙。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20040115G021732__patch_01",
+      "image_key": "train_002_c_N20040115G021732",
+      "day": "20040115",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G021732__01_R1.png",
+      "description": "右中亮弧上拱后左下折回，再向右展开。 下弯底弥散，连接无法确定。",
+      "explanation": "折点横向错位成Z形。 错位Z折较共心层叠更适合。 下弯底弥散，连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下呈柔和弯曲走势，局部有轻微回返。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或断裂。亮带右侧区域亮度稍弱，与左侧形成明暗对比，但无其他亮带与其连接或交汇。整体结构呈单一连续形态，无多段拼接或复杂交织。",
+      "bbox": [
+        225,
+        212,
+        301,
+        288
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G021732__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/058_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/058_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/058_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/058_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中亮弧上拱后右下折回，再向左展开。 下弯底弥散，连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20040115G034832__patch_01",
+      "image_key": "train_002_c_N20040115G034832",
+      "day": "20040115",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G034832__01_R1.png",
+      "description": "下部弱弧上突后向左下折回。 全图暗，上端连接无法确定。",
+      "explanation": "双臂沿右上轴拉长。 轴向窄折较围心返回更贴合。 全图暗，上端连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下呈轻微弧形弯折，其亮度在中部略显集中。亮带边缘模糊，未见明显分叉或与其他亮带连接。整体结构在画面中占据中上区域，向两侧逐渐淡出，未与画面外结构形成可见衔接。局部区域因像素模糊，无法辨识更精细的弯折或分支细节。",
+      "bbox": [
+        154,
+        304,
+        224,
+        358
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G034832__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/059_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/059_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/059_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/059_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "下部弱弧上突后向右下折回。 全图暗，上端连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20040115G045543__patch_01",
+      "image_key": "train_002_c_N20040115G045543",
+      "day": "20040115",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G045543__01_R1.png",
+      "description": "左中亮带上缘有上突后下折的尖褶。 白亮根部细纹不可分辨。",
+      "explanation": "尖褶附于开放横带。 单侧带缘褶较独立卷曲更直接。 白亮根部细纹不可分辨。",
+      "caption": "画面中可见一条明亮的光带，从左上角斜向右下延伸，占据主要视觉空间。该亮带在中段出现轻微弯折，局部轮廓略显不规则。亮带右侧边缘与画面右下角区域存在模糊过渡，未见明显分叉或连接其他独立亮带结构。整体形态呈单向延展，无清晰的回返或多段连接特征。",
+      "bbox": [
+        117,
+        143,
+        188,
+        201
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G045543__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/060_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/060_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/060_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/060_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右中亮带上缘有上突后下折的尖褶。 白亮根部细纹不可分辨。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20040115G045543__patch_02",
+      "image_key": "train_002_c_N20040115G045543",
+      "day": "20040115",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G045543__02_R2.png",
+      "description": "中央短亮纹上突后向左下回折。 白亮交会连接无法确定。",
+      "explanation": "尖角沿主带轴排列。 轴向尖褶较共心卷绕更贴合。 白亮交会连接无法确定。",
+      "caption": "画面中可见一条横向亮带，自左上向右下斜贯，形态略呈弧形弯折。亮带边缘模糊，与背景灰白区域过渡柔和，未见明显分叉或连接其他亮带结构。亮带主体占据画面中上部，下方区域亮度较低且无显著结构。整体呈现单一亮带延展，无多段连接或复杂交织形态。",
+      "bbox": [
+        212,
+        132,
+        277,
+        184
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20040115G045543__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/061_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/061_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/061_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/061_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央短亮纹上突后向右下回折。 白亮交会连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050105G235530__patch_01",
+      "image_key": "train_002_c_N20050105G235530",
+      "day": "20050105",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050105G235530__01_R1.png",
+      "description": "中央亮弧下折后向右上回升。 白亮弯底细连接无法确定。",
+      "explanation": "两臂沿横斜轴错位。 N形折叠较围心多层返回更适合。 白亮弯底细连接无法确定。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上向右下倾斜延伸，形态略显弯曲，中部有轻微回返。亮带边缘模糊，与背景灰暗区域过渡柔和，未见明显分叉或断裂。亮带整体呈连续状，未观察到与其他亮带连接或交汇的结构。局部亮度不均，亮带内部存在明暗渐变，但无清晰的次级结构或涡旋形态。",
+      "bbox": [
+        160,
+        126,
+        237,
+        207
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050105G235530__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/062_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/062_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/062_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/062_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央亮弧下折后向左上回升。 白亮弯底细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050105G235530__patch_02",
+      "image_key": "train_002_c_N20050105G235530",
+      "day": "20050105",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050105G235530__02_R2.png",
+      "description": "右中亮纹下折后短返右上。 亮头弥散，连接无法确定。",
+      "explanation": "小折顺主斜轴。 轴向小褶较独立卷曲更直接。 亮头弥散，连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，其亮度在中部略高、边缘渐暗。亮带在画面中段出现局部回返，形成一个微小的波折状起伏。亮带两侧无明显其他亮带结构，未见连接或分支，整体形态孤立且边界模糊。画面边缘区域呈灰暗过渡，未显示与亮带的直接关联。",
+      "bbox": [
+        251,
+        133,
+        316,
+        191
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050105G235530__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/063_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/063_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/063_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/063_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中亮纹下折后短返左上。 亮头弥散，连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050105G235550__patch_01",
+      "image_key": "train_002_c_N20050105G235550",
+      "day": "20050105",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050105G235550__01_R1.png",
+      "description": "中央偏左亮弧上拱后向右下折。 白亮头内连接无法确定。",
+      "explanation": "弯头为一次钝钩，左臂较长。 单次轴向钩弯较分级内卷更适合。 白亮头内连接无法确定。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上角斜向延伸至右下角，整体呈柔和弯曲的带状结构。亮带在中段出现轻微的局部回返，形成一个微小的凹陷转折。亮带边缘模糊，未见明显分叉或与其他亮带连接，整体形态独立且连续。背景为均匀灰暗，亮带占据画面主要视觉区域，无其他显著结构干扰。",
+      "bbox": [
+        126,
+        160,
+        183,
+        226
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050105G235550__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/064_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/064_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/064_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/064_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左亮弧上拱后向右下折。 白亮头外连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20050113G064030__patch_01",
+      "image_key": "train_002_c_N20050113G064030",
+      "day": "20050113",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G064030__01_R1.png",
+      "description": "中央细弧下垂成短尖段，右侧接斜亮臂。 弱枝根部交会连接无法确定。",
+      "explanation": "下垂枝向下外展。 单侧下垂枝较嵌套返回更适合。 弱枝根部交会连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，从左上角斜向右下角，呈柔和的弧形弯折。亮带中部略显宽厚，边缘向两侧渐淡，未见明显分叉或断裂。亮带右侧与画面边缘相接处亮度减弱，未与其他亮带形成连接。整体结构在画面中呈单一连续形态，无多段并列或交织结构。",
+      "bbox": [
+        231,
+        231,
+        267,
+        286
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G064030__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/065_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/065_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/065_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/065_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央细弧下垂成短尖段，左侧接斜亮臂。 弱枝根部交会连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050113G064720__patch_01",
+      "image_key": "train_002_c_N20050113G064720",
+      "day": "20050113",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G064720__01_R1.png",
+      "description": "右中斜细弧围出狭长叶形暗隙。 白亮右头细连接无法确定。",
+      "explanation": "双臂顺主斜轴并列。 轴向发夹褶较围心卷绕更贴合。 白亮右头细连接无法确定。",
+      "caption": "画面中可见一条横向延伸的亮带，自左上向右下倾斜，占据图像中上部区域。亮带边缘呈柔和过渡，局部有轻微弯折，未见明显回返结构。亮带下方无其他亮带或结构与其连接，整体形态孤立。图像右下角区域较暗，未见与亮带相连的延伸或分支。",
+      "bbox": [
+        243,
+        192,
+        315,
+        243
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G064720__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/066_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/066_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/066_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/066_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中斜细弧围出狭长叶形暗隙。 白亮左头细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050113G065610__patch_01",
+      "image_key": "train_002_c_N20050113G065610",
+      "day": "20050113",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G065610__01_R1.png",
+      "description": "中央偏左细斜带有窄尖返回。 白亮尖端连接无法确定。",
+      "explanation": "短折顺右上长轴。 轴向N褶较独立卷曲更直接。 白亮尖端连接无法确定。",
+      "caption": "画面中可见一条明亮的光带，从左下角斜向右上延伸，呈带状延展，边缘略显模糊。光带中部存在轻微弯折，局部向画面右侧回返，形成不规则的弧形过渡。光带右侧与另一较暗的亮区相邻，二者未明显连接，间距约一至两倍像素宽度，整体结构呈分离状态。",
+      "bbox": [
+        171,
+        239,
+        221,
+        282
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G065610__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/067_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/067_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/067_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/067_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右细斜带有窄尖返回。 白亮尖端连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050113G065610__patch_02",
+      "image_key": "train_002_c_N20050113G065610",
+      "day": "20050113",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G065610__02_R2.png",
+      "description": "右中亮弧上拱后左下回折，底部向右。 白亮弯底细纹不可追踪。",
+      "explanation": "上下折点横向错位。 开放Z折较共心内卷更适合。 白亮弯底细纹不可追踪。",
+      "caption": "画面中可见一条明亮的光带，从左上角斜向右下延伸，呈柔和的弧形弯折。光带边缘模糊，亮度由中心向两侧渐弱，未见明显分叉或断裂。局部区域亮度不均，但无清晰的次级亮带或连接结构。整体形态在画面内呈单一连续亮区，未见与其他亮带相交或连接。",
+      "bbox": [
+        272,
+        200,
+        343,
+        257
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050113G065610__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/068_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/068_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/068_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/068_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中亮弧上拱后右下回折，底部向左。 白亮弯底细纹不可追踪。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050130G002530__patch_01",
+      "image_key": "train_002_c_N20050130G002530",
+      "day": "20050130",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050130G002530__01_R1.png",
+      "description": "右中弱弧上拱后向左下返回。 弱上头及下根部连接无法确定。",
+      "explanation": "转折沿斜轴错位成N形。 轴向N折较共心层叠更适合。 弱上头及下根部连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下呈柔和弯曲走势，局部有轻微回返。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或连接其他亮带结构。整体形态呈单条连续光带，无明显断裂或多段拼接迹象，亮带内部亮度分布不均，中央略亮，两侧渐暗。",
+      "bbox": [
+        221,
+        157,
+        287,
+        237
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050130G002530__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/069_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/069_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/069_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/069_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中弱弧上拱后向右下返回。 弱上头及下根部连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050130G003220__patch_01",
+      "image_key": "train_002_c_N20050130G003220",
+      "day": "20050130",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050130G003220__01_R1.png",
+      "description": "中央弱横弧向右下折后短返左侧。 下弯底弥散，连接无法确定。",
+      "explanation": "上下转折横向错位。 宽S折较围心内卷更贴合。 下弯底弥散，连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和的弧形弯折，向右下方轻微下垂。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或断裂。亮带下方无其他亮区连接，整体结构孤立，未与画面内其他区域形成视觉上的连续或交互。亮带内部亮度分布不均，中央略亮，两侧渐暗。",
+      "bbox": [
+        157,
+        236,
+        241,
+        302
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050130G003220__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/070_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/070_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/070_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/070_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱横弧向左下折后短返右侧。 下弯底弥散，连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050308G003540__patch_01",
+      "image_key": "train_002_c_N20050308G003540",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G003540__01_R1.png",
+      "description": "中央偏右亮带下折后向右上返回，内侧有细长暗隙。 左下白亮弯底细连接不可分辨。",
+      "explanation": "双臂沿右上轴拉长。 轴向叶形发夹较围心卷绕更直接。 左下白亮弯底细连接不可分辨。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下倾斜，呈柔和的弧形弯折。亮带边缘模糊，与背景灰白区域过渡自然，未见明显断裂或分叉。亮带下方区域亮度稍暗，无其他亮带与其连接或交汇，整体结构孤立。画面右下角有轻微暗影，但未形成结构关联。",
+      "bbox": [
+        186,
+        202,
+        279,
+        263
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G003540__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/071_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/071_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/071_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/071_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右亮带下折后向右上返回，外侧有细长暗隙。 左下白亮弯底细连接不可分辨。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20050308G011520__patch_01",
+      "image_key": "train_002_c_N20050308G011520",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G011520__01_R1.png",
+      "description": "中央偏左亮带上突后下折，又向右上接入长弧。 白亮折点内部细纹不可分辨。",
+      "explanation": "折点沿斜轴错位成N形。 轴向波褶较绕同一暗隙层叠更适合。 白亮折点内部细纹不可分辨。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上角斜向右下延伸，形态略呈弯折状。亮带在中部区域出现轻微回返，形成一个微小的凹陷转折。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或与其他亮带连接。整体结构在画面内独立存在，无其他亮带与其相交或相连。",
+      "bbox": [
+        149,
+        200,
+        226,
+        283
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G011520__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/072_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/072_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/072_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/072_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左亮带上突后下折，又向右上接入长弧。 白亮折点外部细纹不可分辨。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20050308G011520__patch_02",
+      "image_key": "train_002_c_N20050308G011520",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G011520__02_R2.png",
+      "description": "右上短亮带向左下折回，再向右上延伸。 上方宽亮头内连接不可分辨。",
+      "explanation": "两臂近平行夹斜长暗缝。 斜向发夹较多级卷入更贴合。 上方宽亮头内连接不可分辨。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上角斜向延伸至右下角，形态略显弯曲，局部有轻微回返。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或断裂。亮带整体呈连续状，未观察到与其他亮带连接或交汇的结构。图像边缘被裁剪，无法判断完整形态或延伸方向。",
+      "bbox": [
+        274,
+        153,
+        354,
+        225
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G011520__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/073_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/073_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/073_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/073_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右上短亮带向左下折回，再向右上延伸。 上方宽亮头外连接不可分辨。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20050308G014850__patch_01",
+      "image_key": "train_002_c_N20050308G014850",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G014850__01_R1.png",
+      "description": "中央偏左亮弧有上突短头，下段向右上返回。 上突短头白亮处连接无法确定。",
+      "explanation": "返回臂沿主弧轴近平行。 轴向短叶褶较集中内卷更贴合。 上突短头白亮处连接无法确定。",
+      "caption": "画面中可见一条明亮的弧形光带，自左上向右下倾斜延伸，占据图像上半部。光带边缘柔和，局部有轻微弯折与回返，尤其在中段区域呈现微弱的波浪状起伏。光带下方与画面底部之间存在明显暗区，未见其他亮带或结构与之连接。整体形态呈单一连续亮带，无多段分叉或交织结构。",
+      "bbox": [
+        160,
+        231,
+        222,
+        295
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G014850__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/074_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/074_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/074_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/074_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏右亮弧有上突短头，下段向左上返回。 上突短头白亮处连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050308G014850__patch_02",
+      "image_key": "train_002_c_N20050308G014850",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G014850__02_R2.png",
+      "description": "中央斜带上有向左下的尖返回段和右上短尖头。 中部交会细连接无法确定。",
+      "explanation": "尖角沿主斜带顺序排列。 沿轴N褶较共心层叠更直接。 中部交会细连接无法确定。",
+      "caption": "画面中可见一条明亮的光带，从左下角斜向延伸至右上角，呈带状延展。光带中部略显弯折，局部有轻微回返趋势，但整体走向连贯。光带边缘亮度不均，右侧较亮，左侧渐暗。未见明显分叉或与其他亮带连接，结构独立。",
+      "bbox": [
+        215,
+        159,
+        284,
+        221
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G014850__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/075_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/075_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/075_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/075_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央斜带上有向右下的尖返回段和左上短尖头。 中部交会细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050308G015300__patch_01",
+      "image_key": "train_002_c_N20050308G015300",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G015300__01_R1.png",
+      "description": "左中亮弧上突成短头后向右上延伸，左下有返回边。 白亮头下细暗缝不可分辨。",
+      "explanation": "返回沿斜轴拉长。 轴向尖褶较多级内卷更适合。 白亮头下细暗缝不可分辨。",
+      "caption": "画面中可见一条明亮的光带，从左上角斜向右下延伸，呈柔和的弧形弯折。光带中部略显发散，边缘模糊，与背景暗区形成对比。其右侧可见另一较弱亮区，与主光带无明显连接或交汇，独立存在。整体结构在画面内呈单向延展，未见明显回返或分叉。",
+      "bbox": [
+        118,
+        188,
+        178,
+        260
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G015300__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/076_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/076_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/076_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/076_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右中亮弧上突成短头后向左上延伸，右下有返回边。 白亮头下细暗缝不可分辨。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050308G015300__patch_02",
+      "image_key": "train_002_c_N20050308G015300",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G015300__02_R2.png",
+      "description": "右侧细亮带左折后右返，向上接近竖直弧。 右折点白亮连接无法确定。",
+      "explanation": "折点上下错位构成开放波形。 沿竖轴波褶较共心卷绕更贴合。 右折点白亮连接无法确定。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左上向右下倾斜延伸，形态呈柔和的波浪状弯折。亮带中部略显宽厚，边缘向两侧渐淡，未见明显分叉或断裂。亮带整体在画面中占据中上区域，未与其他亮带连接，背景为均匀暗灰。局部像素模糊，无法辨识更精细的结构细节。",
+      "bbox": [
+        334,
+        181,
+        387,
+        246
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G015300__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/077_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/077_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/077_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/077_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左侧细亮带右折后左返，向上接近竖直弧。 左折点白亮连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20050308G015350__patch_01",
+      "image_key": "train_002_c_N20050308G015350",
+      "day": "20050308",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G015350__01_R1.png",
+      "description": "中央偏左亮带有向左上突起及向右下折回的白亮弯头。 白亮弯头内部连接不可分辨。",
+      "explanation": "折点沿右上长弧轴错位。 斜轴N褶较围心层叠更适合。 白亮弯头内部连接不可分辨。",
+      "caption": "画面中可见一条明亮的弧形亮带，从左下方向右上方倾斜延伸，形态略显弯曲。亮带在中上部区域出现轻微回返，形成一个柔和的凹陷转折。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或与其他亮带连接。整体结构呈单一连续亮区，无多段并列或交织结构。",
+      "bbox": [
+        127,
+        158,
+        205,
+        239
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20050308G015350__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/078_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/078_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/078_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/078_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左亮带有向左上突起及向右下折回的白亮弯头。 白亮弯头外部连接不可分辨。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20051116G125400__patch_01",
+      "image_key": "train_002_c_N20051116G125400",
+      "day": "20051116",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051116G125400__01_R1.png",
+      "description": "中央弱斜弧下折后向右上返回。 上方弱亮返回与长弧连接无法确定。",
+      "explanation": "两臂沿右上轴拉长，左下有短尖底。 轴向窄发夹较集中内卷更符合长暗缝。 上方弱亮返回与长弧连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，亮度分布不均，边缘模糊。亮带中部略显宽厚，两端渐细，未见明显分叉或断裂。亮带与背景暗区形成对比，但未见其他亮带与其连接或交互。整体结构呈单一连续形态，无明显回返或多重分支。",
+      "bbox": [
+        201,
+        190,
+        247,
+        235
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051116G125400__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/079_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/079_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/079_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/079_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弱斜弧下折后向左上返回。 上方弱亮返回与长弧连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051223G000350__patch_01",
+      "image_key": "train_002_c_N20051223G000350",
+      "day": "20051223",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G000350__01_R1.png",
+      "description": "左中弱弧右端下弯并短返左侧，再向右下接入宽弧。 上方弱亮弯头连接无法确定。",
+      "explanation": "上下弯头沿右下轴错位。 斜向S折较绕同一中心层叠更符合错位弯头。 上方弱亮弯头连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和的弧形弯折，向右下方轻微下垂。亮带边缘模糊，亮度由中心向两侧渐弱，未见明显分叉或断裂。亮带下方无其他亮带结构，未观察到任何连接或交互。整体形态在画面内独立存在，无延伸至边缘的结构。",
+      "bbox": [
+        112,
+        180,
+        204,
+        274
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G000350__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/080_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/080_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/080_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/080_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右中弱弧左端下弯并短返右侧，再向左下接入宽弧。 上方弱亮弯头连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051223G001300__patch_01",
+      "image_key": "train_002_c_N20051223G001300",
+      "day": "20051223",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001300__01_R1.png",
+      "description": "右上弱带先向右下弯，再向左返回后向右伸出。 弱亮折角的细连接无法确定。",
+      "explanation": "转向交替发生，呈开放S形。 开放S形折叠比围绕同一内区卷入更合适，故判非涡旋。 弱亮折角的细连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和的弧形弯折，向右下方轻微回返。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或连接其他亮带结构。整体形态舒展，无锐利转折或密集纹理，亮带内部亮度分布均匀，无明显明暗分界。",
+      "bbox": [
+        231,
+        113,
+        321,
+        192
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001300__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/081_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/081_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/081_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/081_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左上弱带先向左下弯，再向右返回后向左伸出。 弱亮折角的细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051223G001300__patch_02",
+      "image_key": "train_002_c_N20051223G001300",
+      "day": "20051223",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001300__02_R2.png",
+      "description": "右侧另一短弧下弯后上翘，内侧有宽暗缺口。 右端靠近视场边缘，细连接无法确定。",
+      "explanation": "弯底近横向，之后向外展开。 一次宽弯的短弧较紧凑卷曲更直接，故选非涡旋。 右端靠近视场边缘，细连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，亮度分布不均，中部较亮。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或断裂。亮带整体占据画面中上部区域，未与其他亮带连接，周围无其他显著结构。图像局部模糊，细节难以分辨。",
+      "bbox": [
+        313,
+        224,
+        390,
+        266
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001300__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/082_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/082_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/082_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/082_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右侧另一短弧下弯后上翘，外侧有宽暗缺口。 右端靠近视场边缘，细连接无法确定。",
+      "foil_rule": "内/外"
+    },
+    {
+      "id": "train_002_c_N20051223G001400__patch_01",
+      "image_key": "train_002_c_N20051223G001400",
+      "day": "20051223",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001400__01_R1.png",
+      "description": "右中弧右端向左下折回，下方短带再向右延伸。 下方宽弯底弥散细连接无法确定。",
+      "explanation": "上下转折错位呈Z形，暗口向右开放。 开放Z折较集中内卷更贴合。 下方宽弯底弥散细连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，亮带中部略显宽厚，边缘渐淡。亮带右侧与另一较弱亮区相邻，二者未明显连接，间距约半幅画面宽度。整体结构在画面中呈单向延展，无明显回返或分叉，亮带内部亮度分布不均，局部有模糊过渡。",
+      "bbox": [
+        307,
+        180,
+        397,
+        273
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001400__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/083_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/083_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/083_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/083_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中弧左端向右下折回，下方短带再向左延伸。 下方宽弯底弥散细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051223G001400__patch_02",
+      "image_key": "train_002_c_N20051223G001400",
+      "day": "20051223",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001400__02_R2.png",
+      "description": "中央偏右上段右端下弯，短返左下后接近下方宽带。 右头及左下接点弥散，连接无法确定。",
+      "explanation": "上短段和下宽带沿右下轴错开。 沿轴S形钝折较共心返回更直接。 右头及左下接点弥散，连接无法确定。",
+      "caption": "画面中可见一条横向延伸的暗色亮带，其形态在中部略显弯折，向右下方轻微回返。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或连接其他亮带结构。整体呈水平走向，局部因像素模糊导致形态细节不清，但未呈现涡旋或复杂交织结构。",
+      "bbox": [
+        235,
+        112,
+        297,
+        193
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051223G001400__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/084_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/084_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/084_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/084_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左上段左端下弯，短返右下后接近下方宽带。 左头及右下接点弥散，连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051224G015030__patch_01",
+      "image_key": "train_002_c_N20051224G015030",
+      "day": "20051224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G015030__01_R1.png",
+      "description": "右中细带向左下尖折，再沿下方向右延伸。 左端弥散弯底细连接无法确定。",
+      "explanation": "上下臂围出横长暗缝。 横向叶褶较围心内卷更符合长轴排布。 左端弥散弯底细连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，位于中下部，呈柔和的弧形弯折，向右上方轻微抬升。亮带边缘模糊，亮度由中心向两侧渐弱，未见明显分叉或断裂。其上方无其他亮带结构，未观察到与之连接或交互的区域。整体形态在画面内独立存在，无明显回返或缠绕结构。",
+      "bbox": [
+        217,
+        206,
+        341,
+        256
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G015030__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/085_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/085_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/085_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/085_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中细带向右下尖折，再沿下方向左延伸。 右端弥散弯底细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051224G015310__patch_01",
+      "image_key": "train_002_c_N20051224G015310",
+      "day": "20051224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G015310__01_R1.png",
+      "description": "中央偏右上段向右下弯，再短返左侧接近下方段。 上方宽亮头弥散连接无法确定。",
+      "explanation": "转折沿右下方向错位。 轴向S折较紧凑围心层叠更直接。 上方宽亮头弥散连接无法确定。",
+      "caption": "画面中央偏上区域可见一条横向延展的弥散亮带，其形态略呈弧形向右下方弯折。亮带边缘模糊，未见明显分叉或断裂，整体呈连续弥散状。亮带下方无其他亮带结构，未观察到任何连接或交互。画面其余区域为深色背景，无其他可见结构。",
+      "bbox": [
+        216,
+        130,
+        306,
+        205
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G015310__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/086_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/086_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/086_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/086_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左上段向左下弯，再短返右侧接近下方段。 上方宽亮头弥散连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051224G015310__patch_02",
+      "image_key": "train_002_c_N20051224G015310",
+      "day": "20051224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G015310__02_R2.png",
+      "description": "右中短弧右端向左下折回，下面细带再向右伸出。 最右端弱亮细枝连接无法确定。",
+      "explanation": "上下臂围成扁长暗口。 扁平Z褶较集中内卷更贴合。 最右端弱亮细枝连接无法确定。",
+      "caption": "画面中可见一条横向延伸的灰白色亮带，位于中上部，呈轻微波浪状起伏，未见明显弯折或回返。亮带边缘模糊，与深色背景过渡自然，未见与其他亮带连接或交汇。整体结构孤立，无分支或分叉，形态连续但无明确方向性延伸。",
+      "bbox": [
+        283,
+        198,
+        376,
+        249
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G015310__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/087_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/087_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/087_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/087_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中短弧左端向右下折回，下面细带再向左伸出。 最左端弱亮细枝连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051224G153730__patch_01",
+      "image_key": "train_002_c_N20051224G153730",
+      "day": "20051224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G153730__01_R1.png",
+      "description": "左下细带向左下折后右上返回。 左端弥散尖底连接无法确定。",
+      "explanation": "两臂沿主斜带轴近平行。 斜向叶褶较多级卷入更适合。 左端弥散尖底连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，其亮度在中部略高、边缘渐暗。亮带在画面中段出现局部回返，形成一个微小的波折状起伏。亮带两侧无明显其他亮带或结构与其连接，整体呈现孤立、平滑的带状形态，未见明显分叉或断裂。",
+      "bbox": [
+        94,
+        241,
+        166,
+        285
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G153730__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/088_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/088_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/088_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/088_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右下细带向右下折后左上返回。 右端弥散尖底连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051224G153730__patch_02",
+      "image_key": "train_002_c_N20051224G153730",
+      "day": "20051224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G153730__02_R2.png",
+      "description": "中央偏右细弧上突后向左下短返，再向右上接近长弧。 上尖头弥散细连接无法确定。",
+      "explanation": "短折点沿右上轴拉长。 轴向N折较共心层叠更直接。 上尖头弥散细连接无法确定。",
+      "caption": "画面中可见一条横向延展的微弱亮带，位于中上部，呈模糊的带状形态，边缘不清晰。亮带在中部区域出现轻微弯折，向右下方略作回返，但未形成明显转折或分叉。亮带整体未见与其他亮带连接，其左右两侧均为深色背景，无其他结构可辨。局部像素因模糊而难以精确勾勒形态细节。",
+      "bbox": [
+        230,
+        182,
+        280,
+        231
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G153730__02_R2.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/089_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/089_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/089_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/089_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央偏左细弧上突后向右下短返，再向左上接近长弧。 上尖头弥散细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051224G154811__patch_01",
+      "image_key": "train_002_c_N20051224G154811",
+      "day": "20051224",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G154811__01_R1.png",
+      "description": "左下弱细弧向左下返回，再沿斜轴向右上延伸。 左下弯底弱亮连接无法确定。",
+      "explanation": "上下臂围出狭长斜暗缝。 斜长叶褶较围心卷绕更贴合。 左下弯底弱亮连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下倾斜，呈柔和的弧形弯折。亮带边缘模糊，与深色背景形成渐变过渡，未见明显断裂或分叉。亮带主体占据画面中上部，下方无其他亮带结构与其连接或交互，整体形态独立且连续。",
+      "bbox": [
+        76,
+        301,
+        165,
+        355
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051224G154811__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/090_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/090_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/090_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/090_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右下弱细弧向右下返回，再沿斜轴向左上延伸。 右下弯底弱亮连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051225G041020__patch_01",
+      "image_key": "train_002_c_N20051225G041020",
+      "day": "20051225",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G041020__01_R1.png",
+      "description": "左中弱带右端下弯并向左下返回，再向右伸出。 右上弯头弥散，细连接无法确定。",
+      "explanation": "上下短段沿横向错位。 横向Z折较集中内卷更适合。 右上弯头弥散，细连接无法确定。",
+      "caption": "画面中可见一条横向延展的暗色亮带，位于中上部，呈轻微波浪状起伏，局部有向右下方的弯折。亮带边缘模糊，与背景暗区过渡柔和，未见明显分叉或连接其他亮带结构。整体形态在画面内独立存在，无清晰的连续性或与其他区域的衔接。",
+      "bbox": [
+        77,
+        213,
+        180,
+        285
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G041020__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/091_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/091_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/091_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/091_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "右中弱带左端下弯并向右下返回，再向左伸出。 左上弯头弥散，细连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051225G044410__patch_01",
+      "image_key": "train_002_c_N20051225G044410",
+      "day": "20051225",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G044410__01_R1.png",
+      "description": "中央弧右头向左下返回，下面一段再右展。 下方弱亮尖枝根部连接无法确定。",
+      "explanation": "内外臂围出扁长暗隙。 横轴发夹伴短枝较共心层叠更贴合。 下方弱亮尖枝根部连接无法确定。",
+      "caption": "画面中可见一条横向延展的亮带，位于中上部，呈柔和的弧形弯折，向右下方轻微回返。亮带边缘模糊，与背景暗区过渡自然，未见明显分叉或断裂。亮带下方无其他亮带结构，未观察到任何连接或交互。整体形态呈单体、连续的带状，无涡旋或复杂分支结构。",
+      "bbox": [
+        149,
+        211,
+        251,
+        268
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G044410__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/092_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/092_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/092_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/092_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央弧左头向右下返回，下面一段再左展。 下方弱亮尖枝根部连接无法确定。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051225G050230__patch_01",
+      "image_key": "train_002_c_N20051225G050230",
+      "day": "20051225",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G050230__01_R1.png",
+      "description": "中央细弧向右下弯后左返，再向右延伸。 右端白亮弯头细连接不可分辨。",
+      "explanation": "上下返回段近平行围出横长暗口。 扁长发夹较集中内卷更符合平行暗口边。 右端白亮弯头细连接不可分辨。",
+      "caption": "画面中可见一条横向延展的亮带，自左上向右下倾斜，呈柔和的弧形弯折。亮带中部略显宽厚，边缘向两侧渐淡，与背景暗区形成明暗过渡。亮带未见明显分叉或断裂，整体连贯，但局部因模糊而细节不清。亮带下方隐约可见另一条更暗淡的弱亮区，二者无明确连接或交叠，间距约半幅画面高度。",
+      "bbox": [
+        174,
+        208,
+        266,
+        258
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G050230__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/093_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/093_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/093_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/093_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "中央细弧向左下弯后右返，再向左延伸。 左端白亮弯头细连接不可分辨。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051225G060650__patch_01",
+      "image_key": "train_002_c_N20051225G060650",
+      "day": "20051225",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G060650__01_R1.png",
+      "description": "右中细亮带在左端尖折后向右上延伸。 左端尖底白亮连接不可分辨。",
+      "explanation": "两臂沿近水平斜轴近平行。 轴向细叶褶较多级围心返回更适合。 左端尖底白亮连接不可分辨。",
+      "caption": "画面中可见一条横向延展的亮带，从左上向右下呈轻微弧形弯曲，其亮度在中部略显集中。亮带边缘模糊，与背景灰暗区域过渡柔和，未见明显分叉或断裂。亮带整体呈单一连续形态，未观察到与其他亮带连接或交汇的结构。局部区域因像素模糊，无法辨识更精细的弯折或回返细节。",
+      "bbox": [
+        240,
+        205,
+        349,
+        245
+      ],
+      "relation_proxy": 0,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G060650__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/094_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/094_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/094_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/094_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中细亮带在右端尖折后向左上延伸。 右端尖底白亮连接不可分辨。",
+      "foil_rule": "左/右"
+    },
+    {
+      "id": "train_002_c_N20051225G062330__patch_01",
+      "image_key": "train_002_c_N20051225G062330",
+      "day": "20051225",
+      "group": "002",
+      "asset": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G062330__01_R1.png",
+      "description": "右中宽弧上拱后向左下返回，下方亮带向右伸出。 上方弥散头与左下弱枝连接无法确定。",
+      "explanation": "上下返回的转折横向错位。 轴向Z折较围心层叠更符合错位转折。 上方弥散头与左下弱枝连接无法确定。",
+      "caption": "画面右下角可见一条明亮的横向亮带，向左上方轻微弯曲延伸，其亮度在中部略显不均。亮带左侧边缘与画面中上部的暗区形成对比，未见明显连接或分支结构。整体形态呈单向延展，无清晰的回返或分叉，局部边缘因模糊而轮廓不锐利。亮带与背景暗区之间无明显过渡结构，仅呈现明暗对比。",
+      "bbox": [
+        236,
+        143,
+        331,
+        219
+      ],
+      "relation_proxy": 1,
+      "split": "test",
+      "views": {
+        "raw": "/root/autodl-tmp/qwen/aurora_audit_20261118/inputs/train_002_c_N20051225G062330__01_R1.png",
+        "traditional": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/095_traditional.png",
+        "learned": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/095_learned.png",
+        "overlay": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/095_overlay.png",
+        "mismatched": "/root/autodl-tmp/qwen/scheme_comparison_20261118/new_probes/contour_inputs/095_mismatched.png"
+      },
+      "selection_note": "first at most 96 date-held-out regions with direction words; not expert-verified relation pairs",
+      "foil": "左中宽弧上拱后向右下返回，下方亮带向左伸出。 上方弥散头与右下弱枝连接无法确定。",
+      "foil_rule": "左/右"
+    }
+  ]
+}

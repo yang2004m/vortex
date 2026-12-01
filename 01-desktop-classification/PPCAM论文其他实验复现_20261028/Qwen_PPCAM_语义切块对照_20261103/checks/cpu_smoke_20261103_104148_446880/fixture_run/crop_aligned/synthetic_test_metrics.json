@@ -1,0 +1,40 @@
+{
+  "images": 2,
+  "classification": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "micro_f1": 1.0,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      {
+        "class": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      }
+    ]
+  },
+  "threshold": 0.7,
+  "localization": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "threshold": 0.7,
+    "iou_threshold": 0.5,
+    "known_mean_best_iou": 0.6851827946568955
+  },
+  "P_mean": 0.03301280736923218,
+  "S_mean": 0.5017054080963135,
+  "R_mean": 0.03288565203547478
+}

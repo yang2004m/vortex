@@ -1,0 +1,374 @@
+{
+  "n_dev_pos": 30,
+  "results": [
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "win_count",
+      "mu": NaN,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.1,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4667,
+      "mean_best_iou@5": 0.5156,
+      "lam": 0.5
+    },
+    {
+      "method": "D8",
+      "mu": NaN,
+      "weights": "none",
+      "n": 30,
+      "recall@5_iou0.5": 0.4667,
+      "mean_best_iou@5": 0.5355,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.1,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4667,
+      "mean_best_iou@5": 0.5156,
+      "lam": 0.5
+    },
+    {
+      "method": "BT+D8",
+      "mu": 10.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": 0.5
+    },
+    {
+      "method": "BT+D8",
+      "mu": 10.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 10.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 10.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": 0.5
+    },
+    {
+      "method": "BT",
+      "mu": 10.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 1.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5171,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 10.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": 0.25
+    },
+    {
+      "method": "BT",
+      "mu": 10.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": NaN
+    },
+    {
+      "method": "BT",
+      "mu": 1.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5166,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 10.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5208,
+      "lam": 0.25
+    },
+    {
+      "method": "BT",
+      "mu": 1.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5166,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 1.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5171,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.1,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5111,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.1,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4333,
+      "mean_best_iou@5": 0.5111,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 1.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.5094,
+      "lam": 0.25
+    },
+    {
+      "method": "BT+D8",
+      "mu": 1.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.5094,
+      "lam": 0.5
+    },
+    {
+      "method": "BT",
+      "mu": 0.1,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.4928,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.1,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.4928,
+      "lam": 0.25
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.1,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.4928,
+      "lam": 0.25
+    },
+    {
+      "method": "BT",
+      "mu": 0.1,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.4928,
+      "lam": NaN
+    },
+    {
+      "method": "BT",
+      "mu": 0.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.4928,
+      "lam": NaN
+    },
+    {
+      "method": "BT",
+      "mu": 0.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.4928,
+      "lam": NaN
+    },
+    {
+      "method": "BT+D8",
+      "mu": 1.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.5094,
+      "lam": 0.25
+    },
+    {
+      "method": "BT+D8",
+      "mu": 1.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.4,
+      "mean_best_iou@5": 0.5094,
+      "lam": 0.5
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.3667,
+      "mean_best_iou@5": 0.4855,
+      "lam": 1.0
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.3667,
+      "mean_best_iou@5": 0.4855,
+      "lam": 0.5
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.3667,
+      "mean_best_iou@5": 0.4855,
+      "lam": 0.25
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.3667,
+      "mean_best_iou@5": 0.4855,
+      "lam": 0.5
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.0,
+      "weights": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.3667,
+      "mean_best_iou@5": 0.4855,
+      "lam": 0.25
+    },
+    {
+      "method": "BT+D8",
+      "mu": 0.0,
+      "weights": "standard",
+      "n": 30,
+      "recall@5_iou0.5": 0.3667,
+      "mean_best_iou@5": 0.4855,
+      "lam": 1.0
+    }
+  ]
+}

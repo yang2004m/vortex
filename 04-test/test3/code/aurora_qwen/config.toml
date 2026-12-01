@@ -1,0 +1,44 @@
+# 配置数据流：本文件 → 模型适配器、候选预算、训练与推理记录。
+# 相对路径从本文件所在目录解析。模型权重使用工作区已有的本地副本。
+[paths]
+instruct = "../Qwen_Model_Kit/models/Qwen3-VL-4B"
+embedding = "../Qwen_Model_Kit/models/Qwen3-VL-Embedding-2B"
+dino = "../aurora_pilot/models/grounding-dino-tiny-a2bb814d"
+image_cards = "../auroral_knowledge_base/expansion_03/image_cards.jsonl"
+text_cards = ["../auroral_knowledge_base/cards.jsonl", "../auroral_knowledge_base/cards_context.jsonl", "../auroral_knowledge_base/expansion_03/text_cards.jsonl"]
+index = "cache/gallery.npz"
+
+[models]
+# 使用已有量化方案。显存紧张时可把 DINO 放在 CPU 上。
+quantization = true          # false 同时关闭以下两个量化选项。
+instruct_4bit = true
+embedding_8bit = true
+dino_device = "cuda"
+image_side = 336
+reference_side = 196
+max_new_tokens = 256
+embedding_batch_size = 2
+dino_side = 480
+
+[inference]
+repair_flat_box = true
+# 比例和预算逐项对应，1.0 保证一个全图入口。
+scales = [1.0, 0.70, 0.45]
+tiles_per_scale = [1, 2, 3]
+overlap = 0.35
+context_padding = 0.65
+dino_top_per_tile = 5
+qwen_top_per_tile = 3
+verify_top = 8
+nms_iou = 0.55
+large_box_weight = 0.25
+fixed_ids = ["T02", "R248", "T09"]
+fallback_phrase = "locally curling auroral arc"
+
+[retrieval]
+# 独立选正例、外观反例、形态文献及宽视场背景知识。
+positive = 1
+lookalike = 1
+rule = 1
+context = 1
+background = 0

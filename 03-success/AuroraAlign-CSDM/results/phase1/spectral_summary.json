@@ -1,0 +1,103 @@
+{
+  "full_data": {
+    "cos_mu_vt": 0.5196,
+    "mean_direction_energy_image": 0.7695,
+    "mean_direction_energy_text": 0.6706,
+    "image_mean_cosine": 0.7663,
+    "image_mean_cosine_centered": -0.0015,
+    "text_mean_cosine_centered": -0.0064,
+    "text_gram_offdiag": {
+      "mean": 0.6607,
+      "mean_abs": 0.6607,
+      "rms": 0.6707,
+      "std": 0.1152
+    },
+    "image_spectrum": {
+      "n": 354,
+      "d": 2048,
+      "effective_rank": 208.187,
+      "condition_number": 8654.67,
+      "top1_energy": 0.1623,
+      "top5_energy": 0.4541,
+      "top10_energy": 0.628,
+      "top32_energy": 0.8215,
+      "numerical_rank": 353,
+      "trace": 0.2337
+    },
+    "text_spectrum": {
+      "n": 112,
+      "d": 2048,
+      "effective_rank": 85.764,
+      "condition_number": 513.01,
+      "top1_energy": 0.1223,
+      "top5_energy": 0.4007,
+      "top10_energy": 0.5564,
+      "top32_energy": 0.8254,
+      "numerical_rank": 111,
+      "trace": 0.3393
+    },
+    "subspace_overlap": {
+      "min_angle_deg": 38.182,
+      "max_angle_deg": 89.663,
+      "mean_cos": 0.3737,
+      "energy_mean": 0.1932,
+      "k": 32
+    },
+    "principal_angles_deg": [
+      38.18,
+      39.73,
+      43.7,
+      47.49,
+      49.71,
+      49.94,
+      51.65,
+      53.84,
+      54.79,
+      58.1
+    ]
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "n_train": 286,
+      "image_er": 175.262,
+      "text_er": 85.764,
+      "cos_mu_vt": 0.5181,
+      "base_region_auc": 0.7084
+    },
+    {
+      "fold": 1,
+      "n_train": 281,
+      "image_er": 172.912,
+      "text_er": 85.764,
+      "cos_mu_vt": 0.5205,
+      "base_region_auc": 0.7288
+    },
+    {
+      "fold": 2,
+      "n_train": 281,
+      "image_er": 172.759,
+      "text_er": 85.764,
+      "cos_mu_vt": 0.5213,
+      "base_region_auc": 0.7466
+    },
+    {
+      "fold": 3,
+      "n_train": 281,
+      "image_er": 173.221,
+      "text_er": 85.764,
+      "cos_mu_vt": 0.5159,
+      "base_region_auc": 0.7257
+    },
+    {
+      "fold": 4,
+      "n_train": 287,
+      "image_er": 176.416,
+      "text_er": 85.764,
+      "cos_mu_vt": 0.5216,
+      "base_region_auc": 0.7098
+    }
+  ],
+  "n_direction_rows": 425,
+  "label_dependent_scope": "training folds only (fold != f)"
+}

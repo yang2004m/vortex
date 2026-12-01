@@ -1,0 +1,33 @@
+{
+  "regions": 5539,
+  "status": {
+    "supports_vortex": 2549,
+    "other_shape": 2990
+  },
+  "caption_sources": {
+    "shape_analysis": 5255,
+    "shape_visual_review": 70,
+    "original_visual_review": 163,
+    "project_visual_card": 9,
+    "current_visual_review": 42
+  },
+  "shape_observations": {
+    "stretched": 2408,
+    "visual_review": 284,
+    "separated": 419,
+    "compact": 112,
+    "bend": 1048,
+    "opposite": 287,
+    "parallel": 362,
+    "thin": 77,
+    "straight": 215,
+    "ambiguous": 223,
+    "return": 96,
+    "enclosing": 8
+  },
+  "embedding_rows": {
+    "train": 3406,
+    "val": 658,
+    "test": 672
+  }
+}

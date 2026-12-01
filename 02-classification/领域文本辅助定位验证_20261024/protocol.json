@@ -1,0 +1,142 @@
+{
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false,
+    "runtime_bias_normalization": "Two no-grad fixture forwards before frozen digest; only exact float16-to-float32 bias promotions allowed and proven equal values; subsequent full state stable."
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; one-to-one global highest IoU greedy; counts pooled over all39 before F1",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "date": "2026-10-24",
+  "experiment": "bounded literature-informed text augmentation SFT pilot",
+  "authorization": "User approved one validation of current text-knowledge-plus-box proposal; GPU and D storage previously authorized; no automatic additional round.",
+  "arms": [
+    "A_basic",
+    "B_knowledge",
+    "C_unrelated_length_control"
+  ],
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "training": {
+    "seed": 26,
+    "updates_each": 120,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "final_step": 120,
+    "checkpoints": [
+      40,
+      80,
+      120
+    ],
+    "schedule": "constant",
+    "source": "same original pretrained Qwen, fresh identical language q/v LoRA; no historical finetuned adapter initialization",
+    "paired_order": "data/order.json"
+  },
+  "supervision": {
+    "kind": "uniform answer-only causal token CE, image means then batch mean",
+    "target": "all user-confirmed boxes -> normalized0..1000 nearest integer sorted; [] only confirmed negatives",
+    "augmentation": "none",
+    "vision_encoder": "frozen",
+    "other_changes": "none"
+  },
+  "evaluation": {
+    "inputs": "data/eval_inputs.json",
+    "labels_after_all_finals_lock": "data/eval_labels.json",
+    "same_arm_text_train_and_inference": true,
+    "whole_image_once": true,
+    "max_calls": 138,
+    "all_three_final120_locked_before_any_heldout_generation": true,
+    "no_prompt_or_threshold_selection": true,
+    "primary": "paired pooled F1 at strict IoU>.5",
+    "secondary": [
+      "IoU>.3",
+      "IoU>.7",
+      "TP/FP/FN",
+      "negative_FP_per_image",
+      "invalid_format",
+      "multi_target_recall",
+      "paired date-group bootstrap CI for B-A and B-C"
+    ],
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261024
+  },
+  "budget": {
+    "formal_optimizer_updates_max": 360,
+    "artificial_preflight_updates_max": 3,
+    "real_preflight_updates": 0,
+    "training_wall_seconds_max": 7200,
+    "evaluation_wall_seconds_max": 10800,
+    "generation_calls_max": 138,
+    "new_disk_GiB": 3,
+    "disk_free_floor_GiB": 20,
+    "no_automatic_additional_trial": true,
+    "no_hidden_replay": true
+  },
+  "decision": {
+    "promising_screen": "B pooledF1 minusA >=.02, B better thanC, B FN<=A FN and FP<=A FP+1; all checks pass",
+    "stronger_evidence": "date-group paired bootstrap lower95% bound above0 for both differences",
+    "meaning": "single split and single finetuning seed; feasibility only, not a novel mechanism or publication acceptance claim"
+  },
+  "limitations": [
+    "321 human-reviewed samples selected from model-assisted gallery, not independently expert verified; possible anchoring and selection bias",
+    "39 legacy plus all known48 historical dates forced training; heldout dates not used in prior local finetuning, not external blind events",
+    "pretrained internet exposure unknown; original sources may include unsupervised historical image-level exposure",
+    "14 confirmed negatives in full export; no deployment/background false-positive guarantee",
+    "Fixed curated literature-informed guidance tests one operationalization; a null result does not refute all knowledge-guided methods",
+    "B/C equal text token length and paired image/label/update budgets; A shorter prompt, FLOPs not equal",
+    "No per-image attribute labels, no explanatory text target or physical-vorticity supervision",
+    "No text-only localization arm because it lacks the test image; no further threshold, checkpoint or seed search"
+  ]
+}

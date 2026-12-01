@@ -1,0 +1,26 @@
+{
+  "phase": "HUMAN_WORDING_AND_LOCAL_EVIDENCE_PILOT",
+  "prepared_time": "2026-10-25T16:12:18.862311+00:00",
+  "human_authorization": "Prepare the selected research direction and required evidence; user will annotate after resting. Do not train before annotations and followup protocol.",
+  "unique_regions": 40,
+  "repeat_tasks": 4,
+  "wording_pilot_first": 12,
+  "source_images": "Only the previously used275 training images; all46 development dates/SHA excluded",
+  "claims": "Provisional visible descriptions, not necessary/sufficient vortex laws or physical truth",
+  "all_answers_explicit": true,
+  "evidence_modes": [
+    "local_box",
+    "explicit_entire_focus",
+    "none_for_uncertainty_or_wording_issue"
+  ],
+  "no_model_generated_morphology_labels": true,
+  "expert_consensus_not_yet_available": true,
+  "new_independent_test_not_created": true,
+  "new_optimizer_updates": 0,
+  "model_forwards": 0,
+  "language_generations": 0,
+  "training_implementation_present": false,
+  "automatic_training": false,
+  "automatic_followup": "Old heartbeat remains PAUSED",
+  "old_data_annotations_experiments_and_services_read_only": true
+}

@@ -1,0 +1,63 @@
+{
+  "state": "preflight_PASS_ready_to_freeze",
+  "time": "2026-10-25T03:50:05.928691+00:00",
+  "human_request": "我不是有300多张标记好的图片嘛？用那个数据集，跑2400步",
+  "arms": [
+    "A_basic",
+    "B_knowledge",
+    "C_unrelated_length_control"
+  ],
+  "train_images": 275,
+  "development_images": 46,
+  "annotation_images": 321,
+  "annotation_boxes": 338,
+  "date_and_sha_disjoint": true,
+  "fixed_start": 1200,
+  "fixed_final": 2400,
+  "new_unique_optimizer_updates": 3600,
+  "new_generations": 276,
+  "old_raw_outputs_bound_for_reuse": 690,
+  "development_loss_forward_calls": 414,
+  "same_numerical_common_sha256": "c382b724148ebcd4a40ac4ccba62eb7cea001853504afcd9fdc3e4e4e9d63055",
+  "cancelled4800_partial_state_used": false,
+  "old_data_and_experiments_modified": false,
+  "preflight_protocol_sha256": "fbe44cdea2f46a60cc9c12a5724e7f9d8f99c7096aa50585277d6f7f820fa9d4",
+  "source1200_states": [
+    {
+      "arm": "A_basic",
+      "file_sha256": "d439b62ca95d17a5406d74c80a6dc25dae5dbea1f389882d31b5c4f7802b0282",
+      "strict_144_keys": true,
+      "optimizer_steps_all1200": true,
+      "roundtrip_exact": {
+        "adapter": true,
+        "optimizer": true,
+        "scaler": true,
+        "rng": true
+      }
+    },
+    {
+      "arm": "B_knowledge",
+      "file_sha256": "a7fc908090b22cb4ff391812b10f4a64c636c518aa374e023edfd2b5d3638ffa",
+      "strict_144_keys": true,
+      "optimizer_steps_all1200": true,
+      "roundtrip_exact": {
+        "adapter": true,
+        "optimizer": true,
+        "scaler": true,
+        "rng": true
+      }
+    },
+    {
+      "arm": "C_unrelated_length_control",
+      "file_sha256": "9d500e517371c24a268c6ae3d1daa7ab2fcc765d342c497b47ffd7dace7894b0",
+      "strict_144_keys": true,
+      "optimizer_steps_all1200": true,
+      "roundtrip_exact": {
+        "adapter": true,
+        "optimizer": true,
+        "scaler": true,
+        "rng": true
+      }
+    }
+  ]
+}

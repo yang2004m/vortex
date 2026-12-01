@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "purpose": "Predeclared fixed-weight geometry-input functional diagnostic after complete legacy39 CV",
+  "variants": [
+    "normal",
+    "zero",
+    "permute"
+  ],
+  "intervention_site": "GeometryDetector.geometry_adapter forward_pre_hook; no model source or weight edits",
+  "input_channels": [
+    "curve_probability",
+    "tangent_cos2theta_times_curve_probability",
+    "tangent_sin2theta_times_curve_probability"
+  ],
+  "permutation_seed": 2026,
+  "permutation_strategy": "One fixed CPU torch.randperm(3136) shared by all 3 channels, images, seeds, arms and folds; channel marginals and colocated channel tuples survive, spatial arrangement and decoded-feature alignment are disrupted",
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "folds": 3,
+  "images_per_seed_arm": 39,
+  "expected_image_variant_records": 702,
+  "final_optimizer_step": 600,
+  "inference": {
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "iou_threshold": 0.5,
+    "matching": "maximum one-to-one cardinality then IoU; strict IoU>0.5"
+  },
+  "normal_reproduction_tolerance": {
+    "coordinates_atol": 0.0001,
+    "score_atol": 1e-06,
+    "iou_atol": 1e-06
+  },
+  "normal_reproduction_policy": "Counts and prediction shapes must be exact; all finite ordered coordinates, scores and IoUs must fit fixed absolute tolerance; any discrepancy blocks diagnostic completion",
+  "training": false,
+  "variant_selection": false,
+  "new_expert_annotation": false,
+  "run_gate": "Original legacy39_cv status complete at 10800 updates; original binding unchanged; 9 fold/seed subruns and all 18 final600 locks, checkpoint indexes and original evaluations verified; acquire original global ProcessLock before any CUDA use; refuse foreign GPU compute PIDs",
+  "check_mode": "Only protocol/code SHA and CPU fixture checks; no CUDA query/context, real images, checkpoint inference or optimizer updates",
+  "limitations": [
+    "Zero and permutation may be out-of-distribution inputs",
+    "Decoded-feature bypass remains active",
+    "No-effect does not establish geometry is useless",
+    "Effect is not sufficient semantic, causal or physical-vorticity evidence",
+    "Internal historically seen 39-image positive set; no new independent external events",
+    "Three fine-tuning seeds reuse fixed source weights; they are not independent pretraining seeds"
+  ],
+  "pinned_cv_binding_sha256": "d594a9a511a9025db6abd6669ec25ea0fabe4502183229cee914fd2d40f5a44a",
+  "diagnostic_script_sha256": "e000e2e1fc1c9b52314fecde0cb7ccdc7209d427f3396db7ca8c7a44fe175d2f",
+  "dependency_files": [
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\bridge_common.py",
+      "sha256": "8c17339061fad8f244d87d38d8936f95f6825a46a01245af29bd8fc9a5d19460",
+      "bytes": 9167
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\continue_project.py",
+      "sha256": "8a67bf80b7ad42946d647d635baad03ba8909234e3478e283f4476643a9653ed",
+      "bytes": 2598
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\legacy39_cv.py",
+      "sha256": "2e84c70db0db31ecfed7123ac4fb3032372647d4a66c856a77cca08ec2ed7e8a",
+      "bytes": 29268
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\prepare_data.py",
+      "sha256": "6a4b822980e3022ba779a0544a541e0cd22b3793e451b84236a643078573093d",
+      "bytes": 9311
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\review_server.py",
+      "sha256": "b52db8124826acd9f486ccb3a8fa804a048dddc3bdfcec28be6894669a9913f5",
+      "bytes": 20262
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\test_cv.py",
+      "sha256": "cea0d6f28f980fcd77085811dc62d0e3631967cd4a1eae96ce952fe9907a43ff",
+      "bytes": 13242
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\test_engine.py",
+      "sha256": "35384fee294282e90d8e2b7d3882a6e366badccbda0f2beeb9728da680d7cfca",
+      "bytes": 9900
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\code\\transfer_engine.py",
+      "sha256": "d146f7b992911c9cdc5db77022490cd40e111ce95fe9a1513b781aa5706101d9",
+      "bytes": 34258
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\protocol.json",
+      "sha256": "ef514b649f154460018a3d43819beaf5e9de0a101c125dceb18ff4f5c2d85ff4",
+      "bytes": 3078
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\protocol_cv.json",
+      "sha256": "acd4ea72f81b7f5be00d05fb12d602d1465cb4ad6a34a0aad360bc94e2aa1f06",
+      "bytes": 3776
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\snapshots\\losses.py",
+      "sha256": "1cb96bfc2b3ac9463d77eb94be7654ef0dc1258cedc22d039a749670e3b07604",
+      "bytes": 14227
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\snapshots\\model.py",
+      "sha256": "e711623d1b75d43847905ebaf3d374799b34c7b01a806548c16ebe777f79c974",
+      "bytes": 11788
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\snapshots\\runtime.py",
+      "sha256": "a71f2e28b6de92f375a20bcb3f7afc8a15df741a1dba38953f176db8b5767b90",
+      "bytes": 11072
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\snapshots\\synthetic.py",
+      "sha256": "c2c8b3443f2d3b70af69505ebb3bc4d63b2ea779506206d4cccef1608d3f742c",
+      "bytes": 18315
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\source_binding.json",
+      "sha256": "e8fa8834e67a95314f8491ebec44258374c879f754d786a5ef78efc8ae642c85",
+      "bytes": 10404
+    }
+  ]
+}

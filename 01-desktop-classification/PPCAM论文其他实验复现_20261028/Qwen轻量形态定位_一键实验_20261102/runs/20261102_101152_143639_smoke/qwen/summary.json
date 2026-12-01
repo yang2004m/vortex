@@ -1,0 +1,211 @@
+{
+  "arm": "qwen",
+  "status": "completed_bounded_trial",
+  "updates": 8,
+  "curriculum_state": {
+    "updates": 8,
+    "stage": 1,
+    "stage_step": 4,
+    "best_validation_f1": 0.0,
+    "threshold": 0.8,
+    "reached_group_limit": 4,
+    "stopped_on_gate": true
+  },
+  "best_validation": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "score_threshold": 0.8,
+    "iou_threshold": 0.5,
+    "images": 12,
+    "by_group": {
+      "family:s_curve": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "difficulty:0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brightness:dim": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "target_present:False": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "target_present:True": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "difficulty:1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brightness:medium": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "difficulty:2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brightness:bright": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "family:spiral_curve": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+  },
+  "test": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "score_threshold": 0.8,
+    "iou_threshold": 0.5,
+    "images": 12,
+    "by_group": {
+      "family:s_curve": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "difficulty:0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brightness:dim": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "target_present:False": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "target_present:True": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "difficulty:1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brightness:medium": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "difficulty:2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brightness:bright": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "family:spiral_curve": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "metric_type": "instance localization F1, continuous original-coordinate boxes; not classification F1"
+  },
+  "trainable_parameters": 238469,
+  "peak_head_training_cuda_bytes": 64388608,
+  "scope": "synthetic single-instance localization, no real aurora F1 claim",
+  "checkpoint_sha256": "0d09695beca56f784a3341f17c1aaa02df7f4d88a21d6c30f3d2c8c7ac372f5c",
+  "threshold_source": "validation only",
+  "pretrained_encoder_frozen": true,
+  "common_head_same_architecture": true,
+  "input_projection_channels_differ": true,
+  "synthetic_source_sha256": "99839dd209fed6c17f57aa9a088a69c8d905edb1a6d0cd14b5d56d65094b40fc"
+}

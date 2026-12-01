@@ -1,0 +1,421 @@
+{
+  "status": "complete",
+  "binding_sha256": "d594a9a511a9025db6abd6669ec25ea0fabe4502183229cee914fd2d40f5a44a",
+  "scope": "Internal exploratory date-grouped cross-validation of 39 historical positive images and 45 existing provided boxes. These images were already seen in historical diagnostics. Each OOF prediction excludes its image and entire date group from real-image fine-tuning. This does not establish new independent events, new expert review, or independence from prior workflow decisions. The three seeds reuse the same fixed source checkpoint per arm; they are fine-tuning/sampling seeds, not three independently pretrained sources.",
+  "oof_images_per_seed_arm": 39,
+  "boxes_per_seed_arm": 45,
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "seed_metrics": [
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "images": 39,
+      "tp": 23,
+      "fp": 10,
+      "fn": 22,
+      "gt_count": 45,
+      "precision": 0.696969696969697,
+      "recall": 0.5111111111111111,
+      "f1": 0.5897435897435898,
+      "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "images": 39,
+      "tp": 19,
+      "fp": 6,
+      "fn": 26,
+      "gt_count": 45,
+      "precision": 0.76,
+      "recall": 0.4222222222222222,
+      "f1": 0.5428571428571428,
+      "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "images": 39,
+      "tp": 24,
+      "fp": 15,
+      "fn": 21,
+      "gt_count": 45,
+      "precision": 0.6153846153846154,
+      "recall": 0.5333333333333333,
+      "f1": 0.5714285714285714,
+      "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "images": 39,
+      "tp": 19,
+      "fp": 9,
+      "fn": 26,
+      "gt_count": 45,
+      "precision": 0.6785714285714286,
+      "recall": 0.4222222222222222,
+      "f1": 0.5205479452054794,
+      "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "images": 39,
+      "tp": 23,
+      "fp": 11,
+      "fn": 22,
+      "gt_count": 45,
+      "precision": 0.6764705882352942,
+      "recall": 0.5111111111111111,
+      "f1": 0.5822784810126582,
+      "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "images": 39,
+      "tp": 18,
+      "fp": 4,
+      "fn": 27,
+      "gt_count": 45,
+      "precision": 0.8181818181818182,
+      "recall": 0.4,
+      "f1": 0.5373134328358209,
+      "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+    }
+  ],
+  "per_fold": [
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "fold": 0,
+      "images": 13,
+      "tp": 6,
+      "fp": 4,
+      "fn": 9,
+      "gt_count": 15,
+      "precision": 0.6,
+      "recall": 0.4,
+      "f1": 0.48
+    },
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "fold": 1,
+      "images": 12,
+      "tp": 9,
+      "fp": 1,
+      "fn": 6,
+      "gt_count": 15,
+      "precision": 0.9,
+      "recall": 0.6,
+      "f1": 0.72
+    },
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "fold": 2,
+      "images": 14,
+      "tp": 8,
+      "fp": 5,
+      "fn": 7,
+      "gt_count": 15,
+      "precision": 0.6153846153846154,
+      "recall": 0.5333333333333333,
+      "f1": 0.5714285714285714
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "fold": 0,
+      "images": 13,
+      "tp": 2,
+      "fp": 4,
+      "fn": 13,
+      "gt_count": 15,
+      "precision": 0.3333333333333333,
+      "recall": 0.13333333333333333,
+      "f1": 0.19047619047619047
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "fold": 1,
+      "images": 12,
+      "tp": 10,
+      "fp": 1,
+      "fn": 5,
+      "gt_count": 15,
+      "precision": 0.9090909090909091,
+      "recall": 0.6666666666666666,
+      "f1": 0.7692307692307693
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "fold": 2,
+      "images": 14,
+      "tp": 7,
+      "fp": 1,
+      "fn": 8,
+      "gt_count": 15,
+      "precision": 0.875,
+      "recall": 0.4666666666666667,
+      "f1": 0.6086956521739131
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "fold": 0,
+      "images": 13,
+      "tp": 4,
+      "fp": 5,
+      "fn": 11,
+      "gt_count": 15,
+      "precision": 0.4444444444444444,
+      "recall": 0.26666666666666666,
+      "f1": 0.3333333333333333
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "fold": 1,
+      "images": 12,
+      "tp": 10,
+      "fp": 1,
+      "fn": 5,
+      "gt_count": 15,
+      "precision": 0.9090909090909091,
+      "recall": 0.6666666666666666,
+      "f1": 0.7692307692307693
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "fold": 2,
+      "images": 14,
+      "tp": 10,
+      "fp": 9,
+      "fn": 5,
+      "gt_count": 15,
+      "precision": 0.5263157894736842,
+      "recall": 0.6666666666666666,
+      "f1": 0.5882352941176471
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "fold": 0,
+      "images": 13,
+      "tp": 2,
+      "fp": 3,
+      "fn": 13,
+      "gt_count": 15,
+      "precision": 0.4,
+      "recall": 0.13333333333333333,
+      "f1": 0.2
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "fold": 1,
+      "images": 12,
+      "tp": 10,
+      "fp": 2,
+      "fn": 5,
+      "gt_count": 15,
+      "precision": 0.8333333333333334,
+      "recall": 0.6666666666666666,
+      "f1": 0.7407407407407407
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "fold": 2,
+      "images": 14,
+      "tp": 7,
+      "fp": 4,
+      "fn": 8,
+      "gt_count": 15,
+      "precision": 0.6363636363636364,
+      "recall": 0.4666666666666667,
+      "f1": 0.5384615384615384
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "fold": 0,
+      "images": 13,
+      "tp": 4,
+      "fp": 6,
+      "fn": 11,
+      "gt_count": 15,
+      "precision": 0.4,
+      "recall": 0.26666666666666666,
+      "f1": 0.32
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "fold": 1,
+      "images": 12,
+      "tp": 10,
+      "fp": 1,
+      "fn": 5,
+      "gt_count": 15,
+      "precision": 0.9090909090909091,
+      "recall": 0.6666666666666666,
+      "f1": 0.7692307692307693
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "fold": 2,
+      "images": 14,
+      "tp": 9,
+      "fp": 4,
+      "fn": 6,
+      "gt_count": 15,
+      "precision": 0.6923076923076923,
+      "recall": 0.6,
+      "f1": 0.6428571428571429
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "fold": 0,
+      "images": 13,
+      "tp": 2,
+      "fp": 2,
+      "fn": 13,
+      "gt_count": 15,
+      "precision": 0.5,
+      "recall": 0.13333333333333333,
+      "f1": 0.21052631578947367
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "fold": 1,
+      "images": 12,
+      "tp": 9,
+      "fp": 1,
+      "fn": 6,
+      "gt_count": 15,
+      "precision": 0.9,
+      "recall": 0.6,
+      "f1": 0.72
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "fold": 2,
+      "images": 14,
+      "tp": 7,
+      "fp": 1,
+      "fn": 8,
+      "gt_count": 15,
+      "precision": 0.875,
+      "recall": 0.4666666666666667,
+      "f1": 0.6086956521739131
+    }
+  ],
+  "three_seed_mean_and_sample_sd": {
+    "box_pretrained": {
+      "precision": {
+        "mean": 0.6629416335298689,
+        "sample_sd": 0.0424417936222916
+      },
+      "recall": {
+        "mean": 0.5185185185185185,
+        "sample_sd": 0.012830005981991702
+      },
+      "f1": {
+        "mean": 0.5811502140616064,
+        "sample_sd": 0.009209490415027926
+      }
+    },
+    "geometry_pretrained": {
+      "precision": {
+        "mean": 0.7522510822510823,
+        "sample_sd": 0.0701270241526105
+      },
+      "recall": {
+        "mean": 0.4148148148148148,
+        "sample_sd": 0.01283000598199167
+      },
+      "f1": {
+        "mean": 0.533572840299481,
+        "sample_sd": 0.011615468107546802
+      }
+    }
+  },
+  "paired_seed_differences_exploratory": [
+    {
+      "seed": 26,
+      "geometry_minus_box_pooled_f1": -0.04688644688644694
+    },
+    {
+      "seed": 42,
+      "geometry_minus_box_pooled_f1": -0.050880626223091974
+    },
+    {
+      "seed": 2026,
+      "geometry_minus_box_pooled_f1": -0.04496504817683733
+    }
+  ],
+  "aggregation": "Per seed/arm pool TP/FP/FN across all 39 OOF images, then compute F1. Fold F1 values are never averaged to replace pooled F1.",
+  "uncertainty": "Seed SD describes fine-tuning variation of the same source initialization. It is not independent-event uncertainty or a confidence interval.",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_seed_26_box_pretrained.json",
+      "sha256": "d9b95860b08830839bc0e6ddf6db356b009e1f1baeccec41a71ba154e989bc9f",
+      "bytes": 272268
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_seed_26_geometry_pretrained.json",
+      "sha256": "1d9e3eaa6957794b41d04f886705feaeaba39a9ceebf5fe76c3f2353129c17c8",
+      "bytes": 270613
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_seed_42_box_pretrained.json",
+      "sha256": "dc04609a54852b9d175cd390df5ff87ca36921847a2a2f502ef9cf46ad8da671",
+      "bytes": 276166
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_seed_42_geometry_pretrained.json",
+      "sha256": "02d19725f0dac73f70b2f92ff0952dd5d4980692a2e4b4ef73d74dfd7283b4b3",
+      "bytes": 272282
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_seed_2026_box_pretrained.json",
+      "sha256": "a4ebfdbcb03ee3665f8a1994eb25f504ea005efabe0f9dd53f7552a5b1a8805b",
+      "bytes": 273228
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_seed_2026_geometry_pretrained.json",
+      "sha256": "62efa2f52200cf12e5ef712cb7895390ad89e07c63a7346e711a74f9fffe4122",
+      "bytes": 268286
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\oof_source.csv",
+      "sha256": "a3b115b526bf11a408fd1b13e66245e9849fa99426b899b7c361867ad36a88fc",
+      "bytes": 168572
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\seed_metrics.csv",
+      "sha256": "68494302360292bd54d5e4aeb792caf5c4e07c3ae919d4862934ea6d2427559a",
+      "bytes": 590
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_metrics.csv",
+      "sha256": "0d95c862b027bafedebfff7ba2fe5244f271b5ba69276aa077c04f16f79f5e3d",
+      "bytes": 1510
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-06T07:37:28.794848+00:00",
+  "scope": {
+    "images": 354,
+    "positive_images": 150,
+    "negative_images": 204,
+    "configurations": 35,
+    "models": 105,
+    "predictions": 37170,
+    "filtered_images": 234,
+    "filtered_positive": 105,
+    "filtered_negative": 129,
+    "overlap_by_group": {
+      "positive100": 24,
+      "positive50": 21,
+      "negative204": 75
+    },
+    "annotation_selected_source_counts": {
+      "U6_seed26": 59,
+      "B11_seed26": 78,
+      "B00_seed26": 1,
+      "B01_seed26": 1,
+      "manual": 10,
+      "U0_seed26": 1
+    },
+    "manually_adjusted_positive_boxes": 10,
+    "exact_image_sha_duplicates": {},
+    "threshold": 0.3,
+    "iou_threshold": 0.5,
+    "class_threshold_logit": 0,
+    "classification_gate_for_boxes": false,
+    "classification_primary": "macro F1 with fixed labels [0,1]",
+    "localization_primary": "single reviewed primary target; wrong positive box adds FP+FN; every negative box adds FP",
+    "statistics": "three seed values, mean and sample SD (ddof=1); no CI or significance claim",
+    "annotation_bias": "Candidate-assisted human annotations; not an independent blind localization benchmark",
+    "overlap_note": "Known frame-name train/validation overlaps only; filtered does not establish event/date independence",
+    "real_supervision": "Only existing human labels/primary boxes used for evaluation; no training or threshold tuning",
+    "source_predictions": "Original100 + new50 + negative204 prior saved inference; current Event/YellowRiver BF16 outputs not used",
+    "new_encoder_forwards": 0,
+    "new_head_forwards": 0,
+    "new_optimizer_updates": 0
+  },
+  "input_files_hashed": 1186,
+  "old304_classification_regression": "PASS",
+  "old304_metric_changes": {},
+  "code_sha256": "040f2db1aaa82fbe5346fa29c6666f5e1eb9329d056f82b0dae6f8e99a526a4e",
+  "new_optimizer_updates": 0,
+  "new_model_forwards": 0
+}

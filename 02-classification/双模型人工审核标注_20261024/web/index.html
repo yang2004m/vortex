@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>涡旋极光 · 人工审核与画框</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div><span class="brand">极光标注台</span><span class="sub">模型对比 · 自由画框 · 训练数据导出</span></div><div class="head-actions"><span id="stats">载入中…</span><button id="exportBtn">导出训练数据</button></div></header>
+<div id="testBanner" hidden>测试模式：此页面的标注与正式训练数据分开保存。</div>
+<div class="layout">
+<aside>
+<div class="side-heading">图片队列 <button id="refreshBtn" class="quiet" title="刷新列表">↻</button></div>
+<input id="search" placeholder="搜索图片文件名" aria-label="搜索图片文件名">
+<select id="filter" aria-label="筛选图片"><option value="all">全部图片</option><option value="unreviewed">未审核</option><option value="accepted">已保存框</option><option value="negative_confirmed">已确认无目标</option><option value="skipped">暂时跳过</option><option value="different">两模型框数不同</option><option value="conflict">原图级标签有冲突</option></select>
+<div id="listSummary" class="muted"></div><div id="imageList"></div>
+<div class="pager"><button id="pagePrev">上一页</button><span id="pageText"></span><button id="pageNext">下一页</button></div>
+</aside>
+<main>
+<div class="case-heading"><div><h1 id="filename">载入图片…</h1><div id="caseMeta" class="muted"></div></div><div class="nav"><button id="prevBtn" disabled>← 上一张</button><button id="nextBtn" disabled>下一张 →</button></div></div>
+<div id="warning" class="notice" hidden></div>
+<section class="comparison" aria-label="模型输出对比">
+<div class="model-card" id="qwenCard"><div class="card-head"><strong>Qwen</strong><span id="qwenCount"></span></div><svg id="qwenSvg" class="model-svg" viewBox="0 0 440 440" aria-label="Qwen预测预览"></svg><button id="useQwen">采用 Qwen 框</button><div id="qwenStatus" class="muted"></div></div>
+<div class="model-card" id="detectorCard"><div class="card-head"><strong>专用模型</strong><span id="detectorCount"></span></div><svg id="detectorSvg" class="model-svg" viewBox="0 0 440 440" aria-label="专用模型预测预览"></svg><button id="useDetector">采用专用模型框</button><div id="detectorStatus" class="muted"></div></div>
+<div class="intro-card"><span class="eyebrow">你的判断，成为训练依据</span><h2>选一组框<br>或自己画。</h2><p>选中的框会进入下方编辑区。可以继续补画、移动、调整大小或删除。</p><p>保存前请看完整张图，确认目标没有遗漏，框的位置也正确。</p><button id="manualBtn">从空白开始画框</button><div class="muted">模型预测仅作参考，未审核图片不会导出。</div></div>
+</section>
+<section class="editor-section">
+<div class="editor-heading"><div><h2>最终标注 <span id="boxCount" class="badge">0 个框</span></h2><span id="originText" class="muted">尚未选择</span></div><div id="saveState">尚未保存</div></div>
+<div class="toolbar"><div class="segmented"><button id="drawBtn" class="active">画框 D</button><button id="selectBtn">选择 / 移动 V</button></div><button id="undoBtn" title="Ctrl+Z">撤销</button><button id="redoBtn" title="Ctrl+Y">重做</button><button id="deleteBtn">删除选中框</button><button id="clearBtn">清空</button><div class="spacer"></div><button id="zoomOut" aria-label="缩小">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="放大">＋</button><button id="zoomFit">适应</button></div>
+<div class="edit-grid"><div id="canvasViewport"><div id="canvasStage"><svg id="editSvg" viewBox="0 0 440 440" aria-label="最终标注画布"></svg></div></div>
+<div class="detail-panel"><div class="panel-title">框坐标 <span class="muted">原图像素</span></div><div id="boxList"></div><div id="coordFields" hidden><div class="coords"><label>左 x1<input id="x1" type="number" min="0" max="440" step="0.01"></label><label>上 y1<input id="y1" type="number" min="0" max="440" step="0.01"></label><label>右 x2<input id="x2" type="number" min="0" max="440" step="0.01"></label><label>下 y2<input id="y2" type="number" min="0" max="440" step="0.01"></label></div><button id="applyCoords">应用坐标</button></div><label class="note-label">备注（可选）<textarea id="note" rows="3" maxlength="4000" placeholder="例如：补画了左侧较暗的目标"></textarea></label><div class="muted tips">画框：在图上按住拖动。<br>调整：选择后拖动边角。<br>移动：切换到“选择 / 移动”。<br>放大后可用滚动条移动视野。</div><div id="history"></div></div></div>
+<div class="savebar"><div><label><input id="autoNext" type="checkbox" checked> 保存后下一张</label><div id="draftState" class="muted">草稿自动留在本机浏览器</div></div><div class="save-actions"><button id="skipBtn">暂时跳过</button><button id="negativeBtn">确认整图无目标</button><button id="saveBtn" class="primary">保存标注</button></div></div>
+<div id="savedLinks"></div>
+</section>
+<footer id="storagePath"></footer>
+</main>
+</div><div id="toast" role="status" hidden></div>
+<dialog id="negativeDialog"><h2>确认整图没有涡旋目标？</h2><p>这张图将作为人工确认的负样本导出。模型没有画框，并不能代表图中没有目标。</p><div class="dialog-actions"><button id="cancelNegative">返回检查</button><button id="confirmNegative" class="primary">确认无目标并保存</button></div></dialog>
+<dialog id="exportDialog"><h2>导出训练数据</h2><div id="exportState"></div><progress id="exportProgress" max="1" value="0"></progress><div id="exportLinks"></div><p class="muted">包含干净原图、YOLO / COCO 标签、完整坐标、带框预览和来源记录。未审核、跳过的图片不进入数据集。</p><div class="dialog-actions"><button id="closeExport">关闭</button></div></dialog>
+</body></html>

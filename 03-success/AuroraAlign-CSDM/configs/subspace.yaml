@@ -1,0 +1,29 @@
+# AuroraAlign-CSDM — subspace definitions and training-free projection grid
+statistics:
+  center: true                 # covariance / PCA on centred features
+  l2_normalize: true           # cosine geometry after projection
+  # C1 mixed PCA: balance the two modalities so images do not dominate
+  mixed_pca:
+    image_weight: 1.0
+    text_weight: 1.0           # per-modality total weight, not per-sample
+  # C2 modal principal-subspace intersection
+  intersection:
+    r_image: 32                # top-r image subspace (capped by numerical rank)
+    r_text: 32
+    min_cosine: 0.30           # a direction is "shared" if its principal cosine >= this
+  # C3 common mean direction
+  mean_direction:
+    n_directions: 3            # mean + up to 2 residual mean directions
+
+projection:
+  k_grid: [1, 4, 8, 16, 32, 64]
+  alpha_grid: [0.0, 0.25, 0.5, 0.75, 0.9, 1.0]
+  methods: [M0, M1, M2, M3, M4, M5, M6]
+  controls: [random, image_pca, text_pca, common]
+  numerical_rank_tol: 1.0e-8
+
+selection:
+  # every choice below is made on inner-validation events of the same outer fold
+  criterion: mean_best_iou_plus_recall
+  recall_weight: 1.0
+  iou_weight: 0.01

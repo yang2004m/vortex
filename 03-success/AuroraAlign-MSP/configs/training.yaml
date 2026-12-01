@@ -1,0 +1,31 @@
+# AuroraAlign-MSP — training protocol (identical budget for every compared method)
+train:
+  epochs: 80
+  batch_events: 8
+  optimizer: adamw
+  weight_decay: 0.01
+  grad_clip: 1.0
+  lr_grid: [0.0003, 0.001, 0.003]
+  lambda_p_grid: [0.25, 1.0]      # selective-alignment weight, chosen on inner val
+  lambda_r_grid: [0.1, 1.0]       # preservation weight, chosen on inner val
+  early_stop_patience: 20
+  eval_every: 10                  # inner-val localisation check every N epochs
+  seeds: [0, 1, 2]
+  device: auto
+
+inner_validation:
+  # one event group held out inside each outer-training set (same rule as AuroraAlign)
+  source: data/splits/inner_folds.csv
+
+monitoring:
+  record_every_epoch:
+    - loss_total
+    - loss_region
+    - loss_selective
+    - loss_preservation
+    - image_effective_rank
+    - text_effective_rank
+    - pos_neg_centroid_cosine
+    - mean_intra_class_cosine
+    - sim_match_mean
+    - sim_mismatch_mean

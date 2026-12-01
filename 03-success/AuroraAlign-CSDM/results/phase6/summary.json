@@ -1,0 +1,186 @@
+{
+  "overlap": [
+    {
+      "method": "D0",
+      "top1_distance_mean": 117.392,
+      "top1_distance_median": 99.609,
+      "top5_jaccard_mean": 0.246,
+      "top5_jaccard_median": 0.111
+    },
+    {
+      "method": "D2",
+      "top1_distance_mean": 218.604,
+      "top1_distance_median": 246.447,
+      "top5_jaccard_mean": 0.179,
+      "top5_jaccard_median": 0.111
+    },
+    {
+      "method": "D3",
+      "top1_distance_mean": 226.468,
+      "top1_distance_median": 243.002,
+      "top5_jaccard_mean": 0.11,
+      "top5_jaccard_median": 0.0
+    },
+    {
+      "method": "D4",
+      "top1_distance_mean": 222.792,
+      "top1_distance_median": 246.447,
+      "top5_jaccard_mean": 0.163,
+      "top5_jaccard_median": 0.111
+    },
+    {
+      "method": "D5",
+      "top1_distance_mean": 92.97,
+      "top1_distance_median": 63.906,
+      "top5_jaccard_mean": 0.337,
+      "top5_jaccard_median": 0.25
+    },
+    {
+      "method": "D6",
+      "top1_distance_mean": 78.974,
+      "top1_distance_median": 45.255,
+      "top5_jaccard_mean": 0.413,
+      "top5_jaccard_median": 0.429
+    },
+    {
+      "method": "D7",
+      "top1_distance_mean": 114.906,
+      "top1_distance_median": 93.338,
+      "top5_jaccard_mean": 0.241,
+      "top5_jaccard_median": 0.111
+    },
+    {
+      "method": "D8",
+      "top1_distance_mean": 110.748,
+      "top1_distance_median": 77.782,
+      "top5_jaccard_mean": 0.256,
+      "top5_jaccard_median": 0.111
+    }
+  ],
+  "rephrase": [
+    {
+      "method": "D0",
+      "mean": 0.6978,
+      "median": 0.7539,
+      "count": 12744
+    },
+    {
+      "method": "D2",
+      "mean": 0.6569,
+      "median": 0.6636,
+      "count": 12744
+    },
+    {
+      "method": "D3",
+      "mean": 0.6504,
+      "median": 0.6688,
+      "count": 12744
+    },
+    {
+      "method": "D4",
+      "mean": 0.6027,
+      "median": 0.6054,
+      "count": 12744
+    },
+    {
+      "method": "D5",
+      "mean": 0.7291,
+      "median": 0.79,
+      "count": 12744
+    },
+    {
+      "method": "D6",
+      "mean": 0.7894,
+      "median": 0.8727,
+      "count": 12744
+    },
+    {
+      "method": "D7",
+      "mean": 0.6798,
+      "median": 0.7437,
+      "count": 12744
+    },
+    {
+      "method": "D8",
+      "mean": 0.6775,
+      "median": 0.6934,
+      "count": 12744
+    }
+  ],
+  "weak_consistency": [
+    {
+      "method": "D0",
+      "n": 432,
+      "mean_rank": 2.8935,
+      "frac_rank1": 0.125
+    },
+    {
+      "method": "D2",
+      "n": 432,
+      "mean_rank": 3.4954,
+      "frac_rank1": 0.0972
+    },
+    {
+      "method": "D3",
+      "n": 432,
+      "mean_rank": 3.1991,
+      "frac_rank1": 0.1111
+    },
+    {
+      "method": "D4",
+      "n": 432,
+      "mean_rank": 3.5764,
+      "frac_rank1": 0.0903
+    },
+    {
+      "method": "D5",
+      "n": 432,
+      "mean_rank": 3.0093,
+      "frac_rank1": 0.1204
+    },
+    {
+      "method": "D6",
+      "n": 432,
+      "mean_rank": 3.2269,
+      "frac_rank1": 0.1111
+    },
+    {
+      "method": "D7",
+      "n": 432,
+      "mean_rank": 3.0116,
+      "frac_rank1": 0.1412
+    },
+    {
+      "method": "D8",
+      "n": 432,
+      "mean_rank": 2.9236,
+      "frac_rank1": 0.1366
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "Q01",
+      "text": "Localized spiral winding"
+    },
+    {
+      "probe_id": "Q02",
+      "text": "Compact curl"
+    },
+    {
+      "probe_id": "Q03",
+      "text": "Hook-shaped returning bend"
+    },
+    {
+      "probe_id": "Q04",
+      "text": "Fold-shaped returning loop"
+    },
+    {
+      "probe_id": "Q05",
+      "text": "Smoothly curved arc"
+    },
+    {
+      "probe_id": "Q06",
+      "text": "Bright diffuse auroral emission"
+    }
+  ]
+}

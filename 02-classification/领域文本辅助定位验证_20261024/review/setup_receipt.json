@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-10-24T10:37:41.403561+00:00",
+  "source_export": "D:\\classification\\双模型人工审核标注_20261024\\state\\exports\\20261024_182733_bca4052b",
+  "source_manifest_sha256": "9d04500d03b3f9eb5d3ad95bb2f09504b3bc41d935c3ae8dcb4d1815334cdb13",
+  "source_annotations_sha256": "0bd9b6e8fa9f0f33ffd78774fba2d12f7b975e0593f952ed57cec9ecf7fcded0",
+  "train": {
+    "images": 275,
+    "targets": 290,
+    "negative_images": 10,
+    "multi_target_images": 22,
+    "date_groups": 110
+  },
+  "evaluation": {
+    "images": 46,
+    "targets": 48,
+    "negative_images": 4,
+    "multi_target_images": 6,
+    "date_groups": 21
+  },
+  "old39_images": 39,
+  "prior48_dates_forced_train": 48,
+  "all_originals_copied_and_verified": true,
+  "real_optimizer_updates": 0,
+  "artificial_optimizer_updates": 0,
+  "source_common_sha256": "b1645e2b1dac7512ddba1f21933fbdb99c23c027315a96687f525e816d3c46ca",
+  "signed_original_assets_manifest": "D:\\classification\\教师接口试测_20261023\\asset_manifest.json"
+}

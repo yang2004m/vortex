@@ -1,0 +1,25 @@
+# AuroraAlign — evaluation protocol
+evaluation:
+  iou_thresholds: [0.3, 0.5, 0.75]
+  recall_k: [1, 5]
+  primary_metric: recall@5_iou0.5
+  threshold_objective: f1_image_level
+  threshold_source: inner_validation_only
+  bootstrap_iters: 2000
+  ci: 0.95
+  unit: event            # resample observation dates, never patches
+  report_per_fold: true
+  report_per_seed: true
+
+metrics:
+  region: [auc, pr_auc, balanced_accuracy, margin]
+  localization: [recall@1_iou0.3, recall@5_iou0.3, recall@5_iou0.5, recall@5_iou0.75,
+                 mean_best_iou@5, pointing@1]
+  detection: [fpr, tpr, precision, f1, roc_auc, pr_auc, fpr_at_tpr90]
+  refinement: [mean_iou_before, mean_iou_after, frac_improved, frac_degraded,
+               center_error_before, center_error_after, wh_error_after]
+  ap50: not_computable      # annotation_complete unknown
+
+robustness:
+  radial_bins: [0.35, 0.65]   # thresholds fixed on TRAIN targets (normalised FOV radius)
+  brightness_quantiles: [0.33, 0.66]

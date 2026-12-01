@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-25",
+  "authorization": "User approved the saved next-stage plan: 可以，按照你说的方案进行实验",
+  "stage": "Six engineering screens; no independent-test or publication claim",
+  "seed": 26,
+  "train_regimes": [
+    "few",
+    "full"
+  ],
+  "train_images": {
+    "few": 50,
+    "full": 275
+  },
+  "development_images": 46,
+  "development_date_groups": 21,
+  "detector": {
+    "architecture": "torchvision FasterRCNN MobileNetV3 Large FPN COCO_V1",
+    "min_size": 448,
+    "max_size": 448,
+    "trainable_backbone_layers": 3,
+    "epochs": 24,
+    "eval_every_epochs": 4,
+    "batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr_head": 0.0002,
+    "lr_backbone": 2e-05,
+    "weight_decay": 0.0001,
+    "schedule": "cosine to0.05 initial",
+    "augmentation": "horizontal flip p0.5, boxes transformed jointly; no photometric augmentation",
+    "selection": "Highest all-target development F1 at fixed confidence0.5, ties earlier epoch; bounded six development looks; no fresh test"
+  },
+  "proposals": {
+    "top_k": 40,
+    "min_score": 0.001,
+    "nms": 0.5,
+    "knowledge_stage_min_recall": 0.75,
+    "recall_iou": "strict>0.5",
+    "train_only_ground_truth_and_jitter_added": true,
+    "train_negative_iou_max": 0.3,
+    "train_positive_iou_min": 0.5,
+    "negative_limit": 40,
+    "eval_labels_not_proposal_input": true
+  },
+  "features": {
+    "detector_roi": 1024,
+    "clip_local": 512,
+    "clip_global": 512,
+    "geometry": 8,
+    "detector_logit": 1,
+    "clip": "OpenAI ViT-B/32 frozen; all methods receive identical cached visual features",
+    "text": "Frozen CLIP text encoder; split into clauses, no truncation, normalized clause average"
+  },
+  "heads": {
+    "methods": [
+      "M0_visual",
+      "M1_fusion",
+      "M2_selective"
+    ],
+    "updates": 400,
+    "batch_images": 4,
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 0.001,
+    "schedule": "cosine to0.05 initial",
+    "conditions": [
+      "none",
+      "related",
+      "unrelated",
+      "wrong_brightness"
+    ],
+    "loss": "Per-image class-balanced BCE, averaged over identical four conditions for all heads",
+    "M2_extra": "0.5 probability consistency of bad/unrelated against detached no-text plus0.25 correct-text loss margin0.02 only when detached no-text BCE>0.1",
+    "shared_initialization": true,
+    "checkpoint": "Fixed final400; no per-condition selection",
+    "no_hidden_extra_training": true
+  },
+  "scoring": {
+    "primary": "All-target pooled F1, strict IoU>0.5, one-to-one highest-IoU matching",
+    "confidence": 0.5,
+    "final_nms": 0.3,
+    "max_boxes": 10,
+    "single_and_multi_any_separate": true,
+    "negative_FP_per_image": true,
+    "empty_predictions_retained": true
+  },
+  "budget": {
+    "wall_seconds": 28800,
+    "disk_bytes": 4294967296,
+    "disk_free_floor": 21474836480,
+    "unique_detector_updates_max": 1968,
+    "unique_head_updates_max": 2400,
+    "synthetic_preflight_updates_max": 3,
+    "real_preflight_updates": 0,
+    "automatic_resume": false
+  },
+  "decision": {
+    "scope": "Development resource decision only",
+    "M2_all_F1_gain_vs_M0_and_M1": 0.03,
+    "M2_related_minus_none_positive": true,
+    "wrong_brightness_harm_absolute_floor": 0.01,
+    "wrong_brightness_harm_fraction_max": 0.5,
+    "negative_FP_must_not_increase": true,
+    "multi_target_TP_must_not_decrease": true,
+    "formal_multiseed_runs": "Require signed followup protocol after this six-screen decision, only if qualifying signals; no recursive unrestricted search"
+  },
+  "limitations": [
+    "Only one fixed seed for engineering screen",
+    "Known consumed46 development images, not fresh blind test",
+    "Human box provenance retained, may include model-assisted anchoring",
+    "No per-image morphology or knowledge truth labels",
+    "Synthetic brightness misinformation seen in training; count misinformation held out",
+    "Detection confidence threshold and model selection predeclared; old generated boxes have no confidence",
+    "M0 adds an image-only rescoring head to the shared pretrained detector; raw detector is additionally reported",
+    "Extra CLIP frozen image features supplied to M0/M1/M2 equally; no claim equal FLOPs",
+    "Train GT/jitter candidates added only for supervised training; no evaluation GT proposal injection",
+    "No physical-vorticity or temporal-understanding claim"
+  ]
+}

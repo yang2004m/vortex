@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>文本编码器的实际输入</title>
+<style>body{max-width:1000px;margin:40px auto;padding:0 20px;color:#203047;font:17px/1.7 system-ui}h1{font-size:30px}h2{font-size:23px;margin-top:35px}article{border:1px solid #d4deea;border-left:4px solid #447aa5;padding:16px;margin:12px 0;background:#f8fafc}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace}.note{padding:18px;background:#fff4dc}li{margin:8px 0}</style>
+<h1>Qwen文本编码器：逐条实际输入</h1>
+<p>模型：Qwen/Qwen3-Embedding-0.6B。以下展示最终拼接字符串，包含固定Instruct和Query。每条得到1024维向量，同一原型3条取归一化平均。</p>
+<div class="note">当前代码与CPU自检已完成；未运行真实Qwen文字编码或正式训练。已有数据只能可靠支持指定局部回折／平滑桥接，尚未提供可靠的S形、螺旋细分类标签。</div>
+<ul><li>局部回折：极光带弯回来，出现局部开放折返。</li><li>平滑桥接：该指定局部由平滑极光带经过，不形成折返；不表示整图没有其他目标。</li><li>不包含图像标签、框坐标、预测结果或逐图答案。同一文本库用于每张图。</li><li>形态方案使用前6条；类别控制组使用后6条。两组缓存总共编码12条文字，不会每个batch重新运行冻结文本模型。</li><li>这不是让Qwen写解释，而是把文字变成可与局部视觉特征比较的向量。</li></ul>
+<h2>形态文本：实际候选方案</h2><article><b>local_fold</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A local auroral ribbon that bends back into a returning fold.</pre></article><article><b>local_fold</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A continuous luminous auroral band with a localized returning bend.</pre></article><article><b>local_fold</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A local open fold in the shape of a continuous auroral ribbon.</pre></article><article><b>smooth_bridge</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A smooth auroral ribbon bridging a local region without a returning fold.</pre></article><article><b>smooth_bridge</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A continuous luminous auroral band following a smooth bridge through the region.</pre></article><article><b>smooth_bridge</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A local smooth bridge in an elongated auroral ribbon.</pre></article><h2>类别文本：控制实验M2</h2><article><b>local_fold</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A region containing an auroral target.</pre></article><article><b>local_fold</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: The target region of an auroral image.</pre></article><article><b>local_fold</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A local auroral target.</pre></article><article><b>smooth_bridge</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A region containing an auroral non-target.</pre></article><article><b>smooth_bridge</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: The non-target region of an auroral image.</pre></article><article><b>smooth_bridge</b><pre>Instruct: Represent the visible local geometry of an auroral ribbon for region matching, without inferring physical motion.
+Query: A local auroral non-target.</pre></article><p>原始配置：<a href="prompts.json">prompts.json</a>；运行说明：<a href="README.md">README.md</a>。</p></html>

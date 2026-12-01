@@ -1,0 +1,20 @@
+{
+  "time": "2026-10-24T11:36:41.518814+00:00",
+  "state": "prepared_pending_preflight",
+  "root": "D:\\classification\\领域文本长程预算对照_20261024",
+  "source_pilot_root": "D:\\classification\\领域文本辅助定位验证_20261024",
+  "source_binding_sha256": "f67e209695dd4277598e4adb23cc2e6aa712df9bbc70f1132a46472b873d5a33",
+  "source_pilot_complete": true,
+  "first120_order_exact": true,
+  "train_images": 275,
+  "development_images": 46,
+  "new_updates_nominal": 3240,
+  "fixed_end": 1200,
+  "stage_generation_calls_new": 552,
+  "prior_actual_updates": 360,
+  "prior_synthetic_updates": 3,
+  "prior_synthetic_generations": 1,
+  "same_train_data_and_prompts": true,
+  "old_originals_modified": false,
+  "free_disk_GiB": 239.0537109375
+}

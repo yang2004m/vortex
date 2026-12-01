@@ -1,0 +1,435 @@
+{
+  "source": "<DataFrame>",
+  "n_rows": 4,
+  "n_cols": 23,
+  "columns": {
+    "map": {
+      "type": "text",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0
+    },
+    "variant": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "spatial_channel",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "cohort": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "new_training",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "class_strategy": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "fixed",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "target_class": {
+      "type": "boolean",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "1",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "condition": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "clean",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "n_seeds": {
+      "type": "ordinal",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "3",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "seeds": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "26;42;2026",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "image_count_per_seed": {
+      "type": "ordinal",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "39",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "gt_count_per_seed": {
+      "type": "ordinal",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "45",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "heatmap_threshold": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.2,
+      "median": 0.2,
+      "sd": 0.0,
+      "min": 0.2,
+      "max": 0.2,
+      "skewness": 0.0,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": 0.2,
+      "outlier_hi": 0.2,
+      "needs_log_axis": false
+    },
+    "iou_threshold": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.5,
+      "median": 0.5,
+      "sd": 0.0,
+      "min": 0.5,
+      "max": 0.5,
+      "skewness": 0.0,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": 0.5,
+      "outlier_hi": 0.5,
+      "needs_log_axis": false
+    },
+    "iou_comparison": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          ">",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "classifier_gate": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "ungated primary map metrics",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "image_manifest_sha256": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "452fa5ae13df91f1b925d4b9d8b8b162dc373bbbb496eab9577637fbd351b683",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "source_files": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "[\"D:\\\\CodexExperiments\\\\classification\\\\20261014_tasks1245\\\\new_models\\\\trained_spatial_channel_seed_26\\\\localization_fixed_vortex\\\\summary_metrics.csv\", \"D:\\\\CodexExperiments\\\\classification\\\\20261014_tasks1245\\\\new_models\\\\trained_spatial_channel_seed_42\\\\localization_fixed_vortex\\\\summary_metrics.csv\", \"D:\\\\CodexExperiments\\\\classification\\\\20261014_tasks1245\\\\new_models\\\\trained_spatial_channel_seed_2026\\\\localization_fixed_vortex\\\\summary_metrics.csv\"]",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "checkpoint_ids": {
+      "type": "categorical",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "n_unique": 1,
+      "categories": [
+        [
+          "[\"a5c5e6ccc8b24e7d090e7f42eb31dd653cbc5190f63075bb886cb0540a99352d\", \"aea747c0c8b9de76f1ae54d8c3ef45b6b09a98f79f5e6e8f2b51fb24e0503b78\", \"4f3aa4fd88777d36f6d7da0ff596a12e5858ad90c39907725229b531d2caa85e\"]",
+          4
+        ]
+      ],
+      "min_group_n": 4,
+      "max_group_n": 4,
+      "small_groups_flag": true
+    },
+    "precision_mean": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.02695954610237815,
+      "median": 0.022742666291488283,
+      "sd": 0.02595444325027439,
+      "min": 0.0,
+      "max": 0.062352851826536035,
+      "skewness": 0.3505864267138558,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 1,
+      "outlier_lo": -0.011448212374579672,
+      "outlier_hi": 0.06115042476844611,
+      "needs_log_axis": false
+    },
+    "precision_std": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.011657812820714167,
+      "median": 0.013003190343922132,
+      "sd": 0.008586141550706722,
+      "min": 0.0,
+      "max": 0.020624870595012407,
+      "skewness": -0.33708502911735566,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -0.0003371476570632661,
+      "outlier_hi": 0.024998150821699566,
+      "needs_log_axis": false
+    },
+    "recall_mean": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.08703703703703702,
+      "median": 0.06296296296296297,
+      "sd": 0.09493337494797258,
+      "min": 0.0,
+      "max": 0.2222222222222222,
+      "skewness": 0.5204946298634617,
+      "skew_label": "moderately skewed",
+      "n_outliers_iqr": 1,
+      "outlier_lo": -0.047222222222222214,
+      "outlier_hi": 0.19722222222222222,
+      "needs_log_axis": false
+    },
+    "recall_std": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.03735376474643655,
+      "median": 0.03621751154689805,
+      "sd": 0.0315090242045275,
+      "min": 0.0,
+      "max": 0.0769800358919501,
+      "skewness": 0.08043428306836786,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -0.008521898996538768,
+      "outlier_hi": 0.08209317528987337,
+      "needs_log_axis": false
+    },
+    "f1_mean": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.04103769651230988,
+      "median": 0.03340612073725702,
+      "sd": 0.04074953524893499,
+      "min": 0.0,
+      "max": 0.09733854457472549,
+      "skewness": 0.3997771459797675,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 1,
+      "outlier_lo": -0.01855107727848542,
+      "outlier_hi": 0.09299489452805232,
+      "needs_log_axis": false
+    },
+    "f1_std": {
+      "type": "continuous",
+      "n_total": 4,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 4,
+      "mean": 0.017669147676769255,
+      "median": 0.019126180712175013,
+      "sd": 0.013378105706777643,
+      "min": 0.0,
+      "max": 0.032424229282727,
+      "skewness": -0.23865278381948896,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -0.001341226733815615,
+      "outlier_hi": 0.03813655512275989,
+      "needs_log_axis": false
+    }
+  },
+  "correlation": null,
+  "group_summary": {
+    "by": [
+      "variant",
+      "cohort",
+      "class_strategy"
+    ],
+    "n_groups": 1,
+    "min_n_per_group": 4,
+    "max_n_per_group": 4,
+    "median_n_per_group": 4,
+    "small_groups_flag": true,
+    "tiny_groups_flag": false,
+    "per_group_counts": [
+      [
+        "('spatial_channel', 'new_training', 'fixed')",
+        4
+      ]
+    ]
+  },
+  "warnings": [
+    "列 'variant' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'cohort' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'class_strategy' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'target_class' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'condition' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'n_seeds' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'seeds' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'image_count_per_seed' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'gt_count_per_seed' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'iou_comparison' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'classifier_gate' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'image_manifest_sha256' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'source_files' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'checkpoint_ids' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。"
+  ],
+  "suggestions": [
+    "分类 vs 连续，小样本（每组 n<10）→ **箱线图/小提琴图 + stripplot 叠加原始点**；**避免**只画均值柱状图，会掩盖分布。",
+    "≥3 个连续变量 → 相关性热力图（['heatmap_threshold', 'iou_threshold', 'precision_mean', 'precision_std', 'recall_mean']）或 pairplot 散点矩阵"
+  ]
+}

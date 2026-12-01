@@ -1,0 +1,10 @@
+{
+  "n": 9538,
+  "images": 354,
+  "parse_rate": 1.0,
+  "seconds": 1273.7,
+  "modes": {
+    "knowledge": 7955,
+    "wrong_knowledge": 1583
+  }
+}

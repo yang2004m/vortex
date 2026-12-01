@@ -1,0 +1,12 @@
+{
+  "state": "PASS",
+  "time": "2026-10-24T04:19:30.916426+00:00",
+  "bound_files": 493,
+  "binding_sha256": "d15c806743b1aee9a3bf4cf25bd95cbab660eb57249866f9aa6dc59195e005fc",
+  "cached_qwen_candidates": 51,
+  "qwen_pilot_id": "I1a7ba9ad759373a17315",
+  "unique_images": 3138,
+  "source_assets_verified": true,
+  "all_new_code_syntax_valid": true,
+  "optimizer_updates": 0
+}

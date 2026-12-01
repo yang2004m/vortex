@@ -1,0 +1,40 @@
+{
+  "split_mode": "paired_all_versions",
+  "source_manifest": "D:\\test\\test3\\data_last\\split.jsonl",
+  "capture_count": 1218,
+  "source_frames": 5475,
+  "input_versions": {
+    "c": 1218,
+    "h": 1218,
+    "m": 603,
+    "plain": 1218,
+    "r": 1218
+  },
+  "unassigned_versions": {},
+  "train_test_label_conflicts": 13,
+  "train_test_label_consistent": 1205,
+  "training_image_cards": 93,
+  "partitions": {
+    "train": {
+      "versions": [
+        "c",
+        "h",
+        "plain",
+        "m"
+      ],
+      "frames": 4257,
+      "vortex_frames": 1988,
+      "non_vortex_frames": 2269,
+      "incomplete_frames": 1
+    },
+    "test": {
+      "versions": [
+        "r"
+      ],
+      "frames": 1218,
+      "vortex_frames": 497,
+      "non_vortex_frames": 721,
+      "incomplete_frames": 0
+    }
+  }
+}

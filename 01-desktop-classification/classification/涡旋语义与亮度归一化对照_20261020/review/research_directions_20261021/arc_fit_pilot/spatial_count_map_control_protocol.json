@@ -1,0 +1,23 @@
+{
+  "utc": "2026-10-21T03:09:06.885598+00:00",
+  "source_sha256": "49038dc6255afab1e6f0020a21fb8f2c10a2e211e4f17ed97af38906d65935ca",
+  "geometry": "Four radius16 quarter-circle path components about(64,64)",
+  "operation": "Rotate each component by exactly pi around its own bbox center; do not move it out of its original patch",
+  "samples_per_component": 65,
+  "patch_sizes": [
+    32,
+    64,
+    128
+  ],
+  "epsilon": [
+    1.0,
+    2.0
+  ],
+  "comparisons": "Per-patch piece counts, local length/absolute-curvature bag, distance+tangent endpoint connections",
+  "connection_rule": "Endpoint distance <=2*epsilon and tangent dot >=cos(pi/6)",
+  "classifier_training": false,
+  "semantic_labels": false,
+  "main_protocol_modified": false,
+  "not_a_real_image_test": true,
+  "preregistered_before_main_classification_output": true
+}

@@ -1,0 +1,30 @@
+{
+  "frames": 5475,
+  "regions": 5539,
+  "by_source_pool": {
+    "manual_vortex_roi": 2549,
+    "nonvortex_frame_crop": 2990
+  },
+  "by_caption_source": {
+    "pixel_measurement": 5317,
+    "original_visual_review": 163,
+    "current_visual_review": 42,
+    "project_visual_card": 17
+  },
+  "by_region_status": {
+    "pending": 5539
+  },
+  "by_measurement_kind": {
+    "pixel_distribution": 3398,
+    "parallel": 55,
+    "elongated": 1939,
+    "bent": 145,
+    "sparse_line": 1,
+    "low_contrast": 1
+  },
+  "prior_positive_evidence_audit": {
+    "with_existing_text": 2549,
+    "historical_visual_references": 163,
+    "prior_winding_marked_confirmed": 15
+  }
+}

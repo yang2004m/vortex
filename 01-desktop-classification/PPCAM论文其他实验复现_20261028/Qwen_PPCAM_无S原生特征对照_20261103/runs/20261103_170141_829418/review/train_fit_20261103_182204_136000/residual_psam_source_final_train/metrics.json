@@ -1,0 +1,156 @@
+{
+  "images": 1536,
+  "counts": {
+    "positive_images": 768,
+    "negative_images": 768,
+    "positive_no_box": 0,
+    "negative_with_box": 0,
+    "positive_iou_below_05": 0,
+    "positive_match_05": 768,
+    "positive_match_075": 768,
+    "wrong_top1_but_gt_cell_matches_05": 0,
+    "oracle_gt_cell_matches_05": 768,
+    "gt_centers_outside_valid_grid": 0
+  },
+  "localization_iou05": {
+    "tp": 768,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "mean_best_iou": 0.9388932129456729
+  },
+  "classification": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "micro_f1": 1.0,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 768
+      },
+      {
+        "class": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 768
+      }
+    ]
+  },
+  "distributions": {
+    "iou_all_positive_empty_as_zero": {
+      "count": 768,
+      "mean": 0.9388932129456729,
+      "p10": 0.8966856105456548,
+      "median": 0.9454267752497261,
+      "p90": 0.9713412387255603,
+      "min": 0.7994464696840863,
+      "max": 0.9925355759895309
+    },
+    "center_error_pixels": {
+      "count": 768,
+      "mean": 2.0277810868122916,
+      "p10": 0.660154337540133,
+      "median": 1.7138950020470858,
+      "p90": 3.8922820923082737,
+      "min": 0.10920096344543731,
+      "max": 7.695117366952456
+    },
+    "center_error_over_gt_diagonal": {
+      "count": 768,
+      "mean": 0.012705982824451663,
+      "p10": 0.0043920100881650395,
+      "median": 0.01104679256319777,
+      "p90": 0.022412914982041492,
+      "min": 0.0005731761086036291,
+      "max": 0.06002849219890063
+    },
+    "width_ratio": {
+      "count": 768,
+      "mean": 0.9994788202145791,
+      "p10": 0.9647896019046353,
+      "median": 0.999342179691032,
+      "p90": 1.0375490048299307,
+      "min": 0.9049610407828572,
+      "max": 1.1420293476848506
+    },
+    "height_ratio": {
+      "count": 768,
+      "mean": 0.9915929249873386,
+      "p10": 0.9554435832594161,
+      "median": 0.9918865203738448,
+      "p90": 1.028787371387944,
+      "min": 0.8640500749297487,
+      "max": 1.1171522663369415
+    },
+    "absolute_log_width_ratio": {
+      "count": 768,
+      "mean": 0.023001457730971675,
+      "p10": 0.003334866437444586,
+      "median": 0.01783199976894688,
+      "p90": 0.05050919863158541,
+      "min": 2.0756081284206216e-05,
+      "max": 0.13280680940173564
+    },
+    "absolute_log_height_ratio": {
+      "count": 768,
+      "mean": 0.024993990359327995,
+      "p10": 0.003273823858984376,
+      "median": 0.019110115227197057,
+      "p90": 0.05469512725469907,
+      "min": 2.061675115547722e-05,
+      "max": 0.14612455476291236
+    },
+    "positive_max_objectness": {
+      "count": 768,
+      "mean": 0.9180347407236695,
+      "p10": 0.8386553406715394,
+      "median": 0.9278565049171448,
+      "p90": 0.9824813604354858,
+      "min": 0.7455270886421204,
+      "max": 0.997210681438446
+    },
+    "negative_max_objectness": {
+      "count": 768,
+      "mean": 0.00534033369391788,
+      "p10": 0.003163724672049284,
+      "median": 0.00448762602172792,
+      "p90": 0.00817412892356515,
+      "min": 0.0024716060142964125,
+      "max": 0.054201334714889526
+    },
+    "oracle_gt_cell_iou": {
+      "count": 768,
+      "mean": 0.9389455611687954,
+      "p10": 0.8966856105456548,
+      "median": 0.9454945515056048,
+      "p90": 0.9713412387255603,
+      "min": 0.7994464696840863,
+      "max": 0.9925355759895309
+    }
+  },
+  "geometry_distribution_scope": "Positive images with an emitted prediction only; IoU distribution separately includes empty positives as zero.",
+  "oracle_scope": "GT cell is selected using ground truth for diagnosis only, not valid detection performance.",
+  "localization_iou075": {
+    "tp": 768,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "arm": "residual_psam",
+  "checkpoint": "source_final",
+  "checkpoint_epoch": 20,
+  "split": "train",
+  "threshold": 0.3,
+  "max_detections": 1,
+  "evaluation_device": "cpu",
+  "original_multibox_selection_preserved": true
+}

@@ -1,0 +1,42 @@
+{
+  "taxonomy_version": "morphology-2",
+  "source_images": 5475,
+  "user_positive_images": 2485,
+  "user_negative_images": 2990,
+  "manual_regions": 2549,
+  "type_counts": {
+    "F01": 15,
+    "F02": 393,
+    "F03": 461,
+    "F04": 794,
+    "F05": 418,
+    "F06": 40,
+    "F07": 12,
+    "F08": 63,
+    "F09": 182,
+    "F00": 171
+  },
+  "type_names": {
+    "F01": "螺旋内卷",
+    "F02": "钩状卷头",
+    "F03": "C/U形回折",
+    "F04": "S形双弯",
+    "F05": "Z形折返",
+    "F06": "多重波褶",
+    "F07": "复合交叠",
+    "F08": "团块弥散",
+    "F09": "近平直/平行弧",
+    "F00": "形态不清"
+  },
+  "needs_review": 1212,
+  "annotated_cards": 2549,
+  "card_folder": "cards_v2",
+  "winding_connection_needs_review": 2534,
+  "sampled_visual_reviews": 163,
+  "attribute_groups": 8,
+  "unique_retrieval_labels": 51,
+  "source": "user_manual_rectangles",
+  "model": "local_Qwen3-VL-Embedding-2B_int8",
+  "similarity_score": "0.85*cosine+0.15*weighted_tag_jaccard",
+  "snapshot_sha256": "55a36c006e03b3c270ea7a76565e4b1cbd8dbdb283354c7129cfa782acf1ce84"
+}

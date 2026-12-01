@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "frozen_at": "2026-10-28T02:04:33.047520+08:00",
+  "method": "CAM_ResNet18_GAP_reconstructed",
+  "objective": "Reproduce canonical CAM on the same user-approved image manifests; overfitting comparison",
+  "train_images": 5475,
+  "validation_images": 603,
+  "validation_display_name": "验证集",
+  "validation_origin": "Seed26 random603 from training5475; contrast1.05 then brightness0.90, original parents retained",
+  "independent_validation": false,
+  "new_independent_observations": 0,
+  "original_paper_split_recovered": false,
+  "seed": 26,
+  "epochs": 100,
+  "batch_size": 8,
+  "drop_last": true,
+  "batches_per_epoch": 684,
+  "maximum_training_batch_attempts": 68400,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.05,
+  "scheduler": "CosineAnnealingLR_Tmax100_eta_min0_step_after_validation",
+  "class_weight": "5475/(2*train_class_count)",
+  "train_counts": {
+    "0": 2382,
+    "1": 3093
+  },
+  "train_transforms": "RGB,Resize224_bilinear,HFlip.5,ColorJitter(.2,.2,.2,.05),ToTensor,ImageNetNormalize",
+  "validation_transforms": "RGB,Resize224_bilinear,ToTensor,ImageNetNormalize",
+  "fresh_initialization": true,
+  "pretrained": false,
+  "historical_checkpoint_usage": "CPU compatibility only; never used to initialize formal training",
+  "amp": "float16 autocast, dynamic GradScaler default initial scale65536 and growth interval2000",
+  "maximum_AMP_skips": 256,
+  "skip_policy": "Record and consume batch once, like original script; no replay",
+  "best_selection": "Maximum603-image validation classification accuracy, earlier tie wins",
+  "checkpoints": [
+    "initial",
+    "last_each_epoch",
+    "best",
+    "final"
+  ],
+  "full_checkpoint": "Model,optimizer,scheduler,scaler,Python/NumPy/Torch/CUDA RNG,counters,protocolSHA",
+  "eval": {
+    "classification_every_epoch": 603,
+    "unaugmented_training_final": 5475,
+    "historical_localization_final_and_best_each": 39,
+    "CAM": "linear class1 convolution with no gradient-based localization",
+    "heatmap_threshold": 0.2,
+    "components": "8-connectivity,min_area1",
+    "maps": [
+      "CAM"
+    ],
+    "automatic_localization_F1": false,
+    "localization_correctness": "manual_only"
+  },
+  "wall_hours": 8,
+  "minimum_free_GiB": 20,
+  "new_results_budget_GiB": 4,
+  "automatic_resume": false,
+  "preflight_accounting": {
+    "actual_updates_discarded": 3,
+    "AMP_skips_total": 0,
+    "explicit_synthetic_replay_updates": 1,
+    "real_preflight_optimizer_updates": 0,
+    "formal_updates_before_launch": 0
+  },
+  "software": {
+    "torch": "2.5.1+cu124"
+  },
+  "scientific_scope": "Same-image-manifest fitting and manual localization comparison; input/architecture differences documented; no original-paper numerical identity or independent generalization claim",
+  "input_resolution": [
+    224,
+    224
+  ],
+  "input_channels": 3,
+  "model_source": "torchvision 0.20.1 ResNet18 feature trunk, bias-free 1x1 class convolution, GAP; official CAM linear-weighted sum",
+  "missing_original_source": "models/ResNetCAM.py absent; architecture inferred from historical tensor keys, not claimed identical to the lost forward source",
+  "reconstruction_reference": "official zhoubolei/CAM pytorch_CAM.py at c63f2850a7a3dadc21fa1b021875e2d4d053ece5",
+  "native_input_difference_from_PPCAM": "CAM224RGB vs PPCAM440gray; report explicitly, not a fully matched backbone-only causal comparison",
+  "changed_from_historical_training": "20epochs/batch128/Adam/unweighted CE/random crop -> declared100epochs/batch8/AdamW/classweightedCE/cosine/HFlip+ColorJitter; no tuning on results",
+  "sample_order": "Exact68400 completed PPCAM batch identities, read from data/paired_batches.npy; augmentation RNG is method-specific, not claimed identical",
+  "paired_batch_order_sha256": "3047361d74f62004f8a8c151303e1ea1bac56f0a179a1f78d971c6e2e91ab6c7",
+  "budget": {
+    "wall_hours": 8,
+    "new_results_GiB": 4,
+    "min_free_GiB": 20,
+    "max_batch_attempts": 68400,
+    "max_AMP_skips": 256,
+    "automatic_resume": false
+  },
+  "framework_source": {
+    "torchvision_resnet_file": "D:\\CodexEnvs\\classification\\lib\\site-packages\\torchvision\\models\\resnet.py",
+    "sha256": "01759697b5e5912429502b2ff2509a59e0ee61aabe2b238b5e605ed11f2bbf9f"
+  }
+}

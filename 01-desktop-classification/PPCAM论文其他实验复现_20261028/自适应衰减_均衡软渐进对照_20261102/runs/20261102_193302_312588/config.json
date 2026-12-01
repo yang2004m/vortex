@@ -1,0 +1,63 @@
+{
+  "python_executable": "D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+  "seed": 26,
+  "head_initialization_seed": 27,
+  "sampling_seed": 126,
+  "batch_size": 16,
+  "updates": 900,
+  "validation_interval": 50,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "neighbor_radius": 1,
+  "neighbor_sigma": 1.0,
+  "max_cuda_allocated_gib": 3.0,
+  "max_hours": 2.0,
+  "max_run_gib": 2.0,
+  "min_disk_free_gib": 20.0,
+  "fixed_score_threshold": 0.5,
+  "score_threshold_candidates": [
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "localization_iou": 0.5,
+  "encoders": [
+    "qwen",
+    "mobilenet"
+  ],
+  "policies": [
+    "uniform",
+    "soft_curriculum"
+  ],
+  "lr_modes": [
+    "fixed",
+    "plateau"
+  ],
+  "variant": "v1",
+  "curriculum_initial_strength": 0.5,
+  "curriculum_uniform_after_updates": 600,
+  "plateau": {
+    "factor": 0.5,
+    "patience": 2,
+    "threshold": 0.005,
+    "threshold_mode": "rel",
+    "cooldown": 1,
+    "min_lr": 1e-05,
+    "ema_alpha": 0.3
+  },
+  "primary_stability_window": [
+    650,
+    700,
+    750,
+    800,
+    850,
+    900
+  ],
+  "primary_stability_metric": "mean absolute successive validation F1 change at fixed score0.5",
+  "automatic_resume": false,
+  "open_report_when_complete": true,
+  "real_inference": false,
+  "scope": "2encoders x2balanced_sampling_policies x2LR_modes; synthetic cached features; one seed"
+}

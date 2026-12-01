@@ -1,0 +1,11 @@
+import pandas as pd, numpy as np
+a = pd.read_csv(r"D:\success\predict_boxes_all_schemes\preds\AuroraAlign-ECPR_A.csv")
+b = pd.read_csv(r"D:\success\predict_boxes_all_schemes\preds\AuroraAlign-CDG_A.csv")
+print("shapes", a.shape, b.shape, "images", a.image_id.nunique(), b.image_id.nunique())
+m = a.merge(b, on=["image_id","rank"], suffixes=("_ecpr","_cdg"))
+print("merged rows", len(m))
+m["boxsame"] = (np.isclose(m.x0_ecpr,m.x0_cdg) & np.isclose(m.y0_ecpr,m.y0_cdg) & np.isclose(m.x1_ecpr,m.x1_cdg) & np.isclose(m.y1_ecpr,m.y1_cdg))
+print("boxes identical rows:", int(m.boxsame.sum()), "/", len(m))
+d = (m.score_ecpr-m.score_cdg).abs()
+print("max |dscore|:", float(d.max()), " n>1e-3:", int((d>1e-3).sum()))
+print("fold columns equal:", bool((m.fold_ecpr==m.fold_cdg).all()))

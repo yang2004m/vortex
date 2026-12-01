@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "real_known",
+    "model": "original_ppcam",
+    "images": 142,
+    "images_with_prediction": 130,
+    "known_targets": 129,
+    "known_mean_iou_empty_as_zero": 0.06027397123861083,
+    "localization_f1": null,
+    "old_training_exact_overlap": 124
+  },
+  {
+    "dataset": "real_known",
+    "model": "latest_qwen_psam",
+    "images": 142,
+    "images_with_prediction": 141,
+    "known_targets": 129,
+    "known_mean_iou_empty_as_zero": 0.40371496776143984,
+    "localization_f1": null,
+    "old_training_exact_overlap": 124
+  },
+  {
+    "dataset": "real_unboxed",
+    "model": "original_ppcam",
+    "images": 77,
+    "images_with_prediction": 47,
+    "known_targets": 0,
+    "known_mean_iou_empty_as_zero": null,
+    "localization_f1": null,
+    "old_training_exact_overlap": 77
+  },
+  {
+    "dataset": "real_unboxed",
+    "model": "latest_qwen_psam",
+    "images": 77,
+    "images_with_prediction": 67,
+    "known_targets": 0,
+    "known_mean_iou_empty_as_zero": null,
+    "localization_f1": null,
+    "old_training_exact_overlap": 77
+  }
+]

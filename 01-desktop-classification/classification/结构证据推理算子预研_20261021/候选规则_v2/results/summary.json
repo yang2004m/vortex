@@ -1,0 +1,24 @@
+{
+  "status": "candidate_correctness_pass_nearest_neighbor_increment_not_established",
+  "binding_sha256": "80b27a30f95b7cfbd34a4728eaf315761d467a8adeececd840c12fbb45b637f6",
+  "counts": {
+    "random_graphs": 24,
+    "boolean_worlds": 5108,
+    "partial_world_extensions": 1696,
+    "refinement_world_cases": 480,
+    "refinement_history_pairs": 48,
+    "matched_history_pairs": 27,
+    "bound_scalars": 6459
+  },
+  "max_scalar_error": 4.440892098500626e-16,
+  "elapsed_seconds": 2.9267730000428855,
+  "matched_all_output_shannon_identical": true,
+  "representation_increment_over_old_explicit_path_enumerator": true,
+  "originality_established": false,
+  "new_method_training_go": false,
+  "gpu_updates": 0,
+  "training_updates": 0,
+  "new_images": 0,
+  "real_f1": null,
+  "completed_utc": "2026-10-21T11:34:06.219649+00:00"
+}

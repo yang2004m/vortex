@@ -1,0 +1,12 @@
+{
+ "python":"D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+ "qwen_official_model":"D:/classification/教师接口试测_20261023/assets/qwen3_vl_4b",
+ "seed":26,"sampling_seed":126,"epochs":100,"batch_size":8,"micro_batch":2,
+ "lr":0.0001,"weight_decay":0.05,"amp":true,"max_amp_skips":256,
+ "channels":2560,"ppcam_channels":512,"grid":14,"heatmap_threshold":0.2,
+ "min_free_gpu_mib":2300,"max_cuda_gib":3.5,"arm_hours":8,"total_hours":8,"project_gib":4,"min_free_gib":20,
+ "historical_experiment_weights_loaded":false,"automatic_retry":false,"automatic_resume":false,
+ "frozen_Qwen":true,"language_model_loaded":false,"feature_cache_used":false,
+ "supervision":"real image classes only; no synthetic pretraining, boxes or masks",
+ "selection":"fixed final100; no F1, IoU or visual-result selection"
+}

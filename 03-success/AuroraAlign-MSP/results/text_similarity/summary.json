@@ -1,0 +1,1291 @@
+{
+  "n_texts": 112,
+  "n_pairs": 6216,
+  "overall": {
+    "mean": 0.6607,
+    "min": 0.2407,
+    "max": 0.9671,
+    "p05": 0.4526,
+    "p95": 0.8215
+  },
+  "within_polarity": {
+    "mean": 0.6892,
+    "n": 2097
+  },
+  "between_polarity": {
+    "mean": 0.6463,
+    "n": 4119
+  },
+  "positive_positive": {
+    "mean": 0.7465,
+    "n": 630
+  },
+  "negative_negative": {
+    "mean": 0.6651,
+    "n": 1378
+  },
+  "positive_negative": {
+    "mean": 0.665,
+    "n": 1908
+  },
+  "separation": {
+    "pos_minus_neg": 0.0814,
+    "pos_minus_cross": 0.0815,
+    "neg_minus_cross": 0.0002
+  },
+  "distance_to_own_centroid": {
+    "positive": {
+      "n": 36,
+      "mean_cosine_to_centroid": 0.8681
+    },
+    "negative": {
+      "n": 53,
+      "mean_cosine_to_centroid": 0.8194
+    },
+    "guidance": {
+      "n": 4,
+      "mean_cosine_to_centroid": 0.8729
+    },
+    "context": {
+      "n": 8,
+      "mean_cosine_to_centroid": 0.8473
+    },
+    "ambiguous": {
+      "n": 11,
+      "mean_cosine_to_centroid": 0.8216
+    }
+  },
+  "centroid_cosines": {
+    "positive|positive": 1.0,
+    "positive|negative": 0.9348,
+    "positive|guidance": 0.9054,
+    "positive|context": 0.9467,
+    "positive|ambiguous": 0.8771,
+    "negative|positive": 0.9348,
+    "negative|negative": 1.0,
+    "negative|guidance": 0.8696,
+    "negative|context": 0.9587,
+    "negative|ambiguous": 0.8459,
+    "guidance|positive": 0.9054,
+    "guidance|negative": 0.8696,
+    "guidance|guidance": 1.0,
+    "guidance|context": 0.9059,
+    "guidance|ambiguous": 0.8283,
+    "context|positive": 0.9467,
+    "context|negative": 0.9587,
+    "context|guidance": 0.9059,
+    "context|context": 1.0,
+    "context|ambiguous": 0.857,
+    "ambiguous|positive": 0.8771,
+    "ambiguous|negative": 0.8459,
+    "ambiguous|guidance": 0.8283,
+    "ambiguous|context": 0.857,
+    "ambiguous|ambiguous": 1.0
+  },
+  "effective_rank": 85.764,
+  "pair_counts": {
+    "gt_0.9": 15,
+    "gt_0.8": 556,
+    "gt_0.7": 2650,
+    "lt_0.5": 662
+  },
+  "per_text_mean_similarity": [
+    {
+      "text_id": "T001",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7416,
+      "max_sim": 0.9189,
+      "argmax_id": "T071",
+      "n_words": 20
+    },
+    {
+      "text_id": "T002",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7012,
+      "max_sim": 0.8841,
+      "argmax_id": "T006",
+      "n_words": 19
+    },
+    {
+      "text_id": "T003",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7358,
+      "max_sim": 0.9101,
+      "argmax_id": "T001",
+      "n_words": 19
+    },
+    {
+      "text_id": "T004",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.6609,
+      "max_sim": 0.8905,
+      "argmax_id": "G_P04_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T005",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7114,
+      "max_sim": 0.8978,
+      "argmax_id": "T001",
+      "n_words": 21
+    },
+    {
+      "text_id": "T006",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7113,
+      "max_sim": 0.8624,
+      "argmax_id": "T071",
+      "n_words": 21
+    },
+    {
+      "text_id": "T007",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7028,
+      "max_sim": 0.8841,
+      "argmax_id": "T002",
+      "n_words": 19
+    },
+    {
+      "text_id": "T008",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7245,
+      "max_sim": 0.8983,
+      "argmax_id": "G_P02_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T009",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.5432,
+      "max_sim": 0.7105,
+      "argmax_id": "G_P01_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T010",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.6419,
+      "max_sim": 0.8204,
+      "argmax_id": "T071",
+      "n_words": 20
+    },
+    {
+      "text_id": "T011",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7242,
+      "max_sim": 0.9246,
+      "argmax_id": "G_P06_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T012",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.6364,
+      "max_sim": 0.7946,
+      "argmax_id": "T019",
+      "n_words": 20
+    },
+    {
+      "text_id": "T013",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.698,
+      "max_sim": 0.9168,
+      "argmax_id": "G_P08_visual",
+      "n_words": 19
+    },
+    {
+      "text_id": "T014",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.626,
+      "max_sim": 0.8727,
+      "argmax_id": "G_P07_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T015",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7071,
+      "max_sim": 0.8701,
+      "argmax_id": "G_P06_visual",
+      "n_words": 19
+    },
+    {
+      "text_id": "T016",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7215,
+      "max_sim": 0.8723,
+      "argmax_id": "T019",
+      "n_words": 20
+    },
+    {
+      "text_id": "T017",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.5898,
+      "max_sim": 0.7619,
+      "argmax_id": "T073",
+      "n_words": 19
+    },
+    {
+      "text_id": "T018",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.6963,
+      "max_sim": 0.8634,
+      "argmax_id": "T005",
+      "n_words": 20
+    },
+    {
+      "text_id": "T019",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7076,
+      "max_sim": 0.8523,
+      "argmax_id": "T011",
+      "n_words": 20
+    },
+    {
+      "text_id": "T020",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7295,
+      "max_sim": 0.9226,
+      "argmax_id": "G_P06_visual",
+      "n_words": 23
+    },
+    {
+      "text_id": "T021",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.6934,
+      "max_sim": 0.9104,
+      "argmax_id": "G_C04_visual",
+      "n_words": 22
+    },
+    {
+      "text_id": "T022",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.4889,
+      "max_sim": 0.6696,
+      "argmax_id": "T028",
+      "n_words": 21
+    },
+    {
+      "text_id": "T023",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.7142,
+      "max_sim": 0.8386,
+      "argmax_id": "T011",
+      "n_words": 21
+    },
+    {
+      "text_id": "T024",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.6743,
+      "max_sim": 0.8383,
+      "argmax_id": "G_P08_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T025",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.5008,
+      "max_sim": 0.7038,
+      "argmax_id": "T027",
+      "n_words": 22
+    },
+    {
+      "text_id": "T026",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.7193,
+      "max_sim": 0.8617,
+      "argmax_id": "G_P06_visual",
+      "n_words": 22
+    },
+    {
+      "text_id": "T027",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.4897,
+      "max_sim": 0.6522,
+      "argmax_id": "T025",
+      "n_words": 20
+    },
+    {
+      "text_id": "T028",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.585,
+      "max_sim": 0.7193,
+      "argmax_id": "G_U02_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T029",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.6759,
+      "max_sim": 0.8359,
+      "argmax_id": "T026",
+      "n_words": 21
+    },
+    {
+      "text_id": "T030",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.4261,
+      "max_sim": 0.6272,
+      "argmax_id": "T028",
+      "n_words": 23
+    },
+    {
+      "text_id": "T031",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.7042,
+      "max_sim": 0.8756,
+      "argmax_id": "T039",
+      "n_words": 21
+    },
+    {
+      "text_id": "T032",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.6721,
+      "max_sim": 0.8623,
+      "argmax_id": "T036",
+      "n_words": 21
+    },
+    {
+      "text_id": "T033",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.6013,
+      "max_sim": 0.7645,
+      "argmax_id": "G_U03_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T034",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.5385,
+      "max_sim": 0.7223,
+      "argmax_id": "T075",
+      "n_words": 21
+    },
+    {
+      "text_id": "T035",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.6945,
+      "max_sim": 0.8827,
+      "argmax_id": "T039",
+      "n_words": 20
+    },
+    {
+      "text_id": "T036",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.5334,
+      "max_sim": 0.7417,
+      "argmax_id": "G_P11_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T037",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.7277,
+      "max_sim": 0.868,
+      "argmax_id": "T039",
+      "n_words": 19
+    },
+    {
+      "text_id": "T038",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.4958,
+      "max_sim": 0.7858,
+      "argmax_id": "T068",
+      "n_words": 22
+    },
+    {
+      "text_id": "T039",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.7117,
+      "max_sim": 0.8523,
+      "argmax_id": "T031",
+      "n_words": 23
+    },
+    {
+      "text_id": "T040",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.7274,
+      "max_sim": 0.8827,
+      "argmax_id": "T035",
+      "n_words": 21
+    },
+    {
+      "text_id": "T041",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.6818,
+      "max_sim": 0.9136,
+      "argmax_id": "G_C01_visual",
+      "n_words": 19
+    },
+    {
+      "text_id": "T042",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.6786,
+      "max_sim": 0.8562,
+      "argmax_id": "T044",
+      "n_words": 20
+    },
+    {
+      "text_id": "T043",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.4942,
+      "max_sim": 0.6842,
+      "argmax_id": "T063",
+      "n_words": 21
+    },
+    {
+      "text_id": "T044",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.666,
+      "max_sim": 0.8198,
+      "argmax_id": "T041",
+      "n_words": 21
+    },
+    {
+      "text_id": "T045",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.7058,
+      "max_sim": 0.8701,
+      "argmax_id": "T041",
+      "n_words": 23
+    },
+    {
+      "text_id": "T046",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.561,
+      "max_sim": 0.7121,
+      "argmax_id": "T039",
+      "n_words": 21
+    },
+    {
+      "text_id": "T047",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.5756,
+      "max_sim": 0.7845,
+      "argmax_id": "T041",
+      "n_words": 20
+    },
+    {
+      "text_id": "T048",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.6844,
+      "max_sim": 0.8805,
+      "argmax_id": "G_H03_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T049",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.6752,
+      "max_sim": 0.7779,
+      "argmax_id": "G_H07_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T050",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.7026,
+      "max_sim": 0.8838,
+      "argmax_id": "T076",
+      "n_words": 21
+    },
+    {
+      "text_id": "T051",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6961,
+      "max_sim": 0.9154,
+      "argmax_id": "T077",
+      "n_words": 21
+    },
+    {
+      "text_id": "T052",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6648,
+      "max_sim": 0.8819,
+      "argmax_id": "T059",
+      "n_words": 21
+    },
+    {
+      "text_id": "T053",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6461,
+      "max_sim": 0.8749,
+      "argmax_id": "G_C02_visual",
+      "n_words": 19
+    },
+    {
+      "text_id": "T054",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6469,
+      "max_sim": 0.8609,
+      "argmax_id": "T032",
+      "n_words": 21
+    },
+    {
+      "text_id": "T055",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6572,
+      "max_sim": 0.848,
+      "argmax_id": "T079",
+      "n_words": 22
+    },
+    {
+      "text_id": "T056",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.5241,
+      "max_sim": 0.695,
+      "argmax_id": "T057",
+      "n_words": 21
+    },
+    {
+      "text_id": "T057",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6629,
+      "max_sim": 0.9163,
+      "argmax_id": "T059",
+      "n_words": 20
+    },
+    {
+      "text_id": "T058",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6755,
+      "max_sim": 0.8713,
+      "argmax_id": "T053",
+      "n_words": 21
+    },
+    {
+      "text_id": "T059",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.5754,
+      "max_sim": 0.7478,
+      "argmax_id": "T079",
+      "n_words": 23
+    },
+    {
+      "text_id": "T060",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6928,
+      "max_sim": 0.9163,
+      "argmax_id": "T057",
+      "n_words": 23
+    },
+    {
+      "text_id": "T061",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7163,
+      "max_sim": 0.9081,
+      "argmax_id": "G_P12_visual",
+      "n_words": 22
+    },
+    {
+      "text_id": "T062",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.6718,
+      "max_sim": 0.8614,
+      "argmax_id": "T035",
+      "n_words": 20
+    },
+    {
+      "text_id": "T063",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.6729,
+      "max_sim": 0.9054,
+      "argmax_id": "G_H02_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T064",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.5666,
+      "max_sim": 0.7757,
+      "argmax_id": "T069",
+      "n_words": 20
+    },
+    {
+      "text_id": "T065",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.6583,
+      "max_sim": 0.8438,
+      "argmax_id": "G_H04_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T066",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7176,
+      "max_sim": 0.8763,
+      "argmax_id": "G_H07_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T067",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7016,
+      "max_sim": 0.9671,
+      "argmax_id": "G_H05_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T068",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.644,
+      "max_sim": 0.8016,
+      "argmax_id": "T024",
+      "n_words": 21
+    },
+    {
+      "text_id": "T069",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.4891,
+      "max_sim": 0.7858,
+      "argmax_id": "T038",
+      "n_words": 21
+    },
+    {
+      "text_id": "T070",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.5805,
+      "max_sim": 0.7757,
+      "argmax_id": "T064",
+      "n_words": 21
+    },
+    {
+      "text_id": "T071",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.6695,
+      "max_sim": 0.8976,
+      "argmax_id": "G_P04_visual",
+      "n_words": 20
+    },
+    {
+      "text_id": "T072",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7388,
+      "max_sim": 0.9189,
+      "argmax_id": "T001",
+      "n_words": 21
+    },
+    {
+      "text_id": "T073",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7276,
+      "max_sim": 0.9018,
+      "argmax_id": "T011",
+      "n_words": 20
+    },
+    {
+      "text_id": "T074",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.6686,
+      "max_sim": 0.8741,
+      "argmax_id": "G_P09_visual",
+      "n_words": 21
+    },
+    {
+      "text_id": "T075",
+      "polarity": "ambiguous",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.6005,
+      "max_sim": 0.7593,
+      "argmax_id": "T073",
+      "n_words": 22
+    },
+    {
+      "text_id": "T076",
+      "polarity": "negative",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.7055,
+      "max_sim": 0.8788,
+      "argmax_id": "T040",
+      "n_words": 21
+    },
+    {
+      "text_id": "T077",
+      "polarity": "negative",
+      "family": "crossing",
+      "mean_sim_to_others": 0.6563,
+      "max_sim": 0.8838,
+      "argmax_id": "T050",
+      "n_words": 19
+    },
+    {
+      "text_id": "T078",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.655,
+      "max_sim": 0.9154,
+      "argmax_id": "T051",
+      "n_words": 22
+    },
+    {
+      "text_id": "T079",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.5978,
+      "max_sim": 0.8488,
+      "argmax_id": "G_C03_visual",
+      "n_words": 22
+    },
+    {
+      "text_id": "T080",
+      "polarity": "negative",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6875,
+      "max_sim": 0.8915,
+      "argmax_id": "T051",
+      "n_words": 20
+    },
+    {
+      "text_id": "G_P01_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7254,
+      "max_sim": 0.8927,
+      "argmax_id": "T001",
+      "n_words": 18
+    },
+    {
+      "text_id": "G_P02_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.6784,
+      "max_sim": 0.8438,
+      "argmax_id": "T005",
+      "n_words": 14
+    },
+    {
+      "text_id": "G_P03_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7065,
+      "max_sim": 0.8983,
+      "argmax_id": "T008",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_P04_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7098,
+      "max_sim": 0.8979,
+      "argmax_id": "T008",
+      "n_words": 14
+    },
+    {
+      "text_id": "G_P05_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.7012,
+      "max_sim": 0.8976,
+      "argmax_id": "T071",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_P06_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.6845,
+      "max_sim": 0.8502,
+      "argmax_id": "G_P01_visual",
+      "n_words": 15
+    },
+    {
+      "text_id": "G_P07_visual",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7253,
+      "max_sim": 0.9246,
+      "argmax_id": "T011",
+      "n_words": 18
+    },
+    {
+      "text_id": "G_P08_visual",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.687,
+      "max_sim": 0.8727,
+      "argmax_id": "T014",
+      "n_words": 15
+    },
+    {
+      "text_id": "G_P09_visual",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7038,
+      "max_sim": 0.9168,
+      "argmax_id": "T013",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_P10_visual",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.7017,
+      "max_sim": 0.8741,
+      "argmax_id": "T074",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_P11_visual",
+      "polarity": "positive",
+      "family": "curl",
+      "mean_sim_to_others": 0.6111,
+      "max_sim": 0.7904,
+      "argmax_id": "T012",
+      "n_words": 15
+    },
+    {
+      "text_id": "G_P12_visual",
+      "polarity": "positive",
+      "family": "spiral",
+      "mean_sim_to_others": 0.682,
+      "max_sim": 0.8,
+      "argmax_id": "T001",
+      "n_words": 14
+    },
+    {
+      "text_id": "G_H01_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7198,
+      "max_sim": 0.9081,
+      "argmax_id": "T061",
+      "n_words": 17
+    },
+    {
+      "text_id": "G_H02_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7151,
+      "max_sim": 0.8933,
+      "argmax_id": "G_H01_visual",
+      "n_words": 14
+    },
+    {
+      "text_id": "G_H03_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.6422,
+      "max_sim": 0.9054,
+      "argmax_id": "T063",
+      "n_words": 14
+    },
+    {
+      "text_id": "G_H04_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7181,
+      "max_sim": 0.8805,
+      "argmax_id": "T048",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_H05_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.725,
+      "max_sim": 0.8534,
+      "argmax_id": "G_H07_visual",
+      "n_words": 14
+    },
+    {
+      "text_id": "G_H06_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7214,
+      "max_sim": 0.9671,
+      "argmax_id": "T067",
+      "n_words": 16
+    },
+    {
+      "text_id": "G_H07_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7,
+      "max_sim": 0.8594,
+      "argmax_id": "G_P03_visual",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_H08_visual",
+      "polarity": "negative",
+      "family": "hard_negative",
+      "mean_sim_to_others": 0.7305,
+      "max_sim": 0.8763,
+      "argmax_id": "T066",
+      "n_words": 18
+    },
+    {
+      "text_id": "G_B01_visual",
+      "polarity": "guidance",
+      "family": "spiral_curl",
+      "mean_sim_to_others": 0.6402,
+      "max_sim": 0.797,
+      "argmax_id": "G_P03_visual",
+      "n_words": 12
+    },
+    {
+      "text_id": "G_B02_visual",
+      "polarity": "guidance",
+      "family": "spiral_curl",
+      "mean_sim_to_others": 0.5909,
+      "max_sim": 0.7378,
+      "argmax_id": "G_P01_visual",
+      "n_words": 16
+    },
+    {
+      "text_id": "G_B03_visual",
+      "polarity": "guidance",
+      "family": "spiral_curl",
+      "mean_sim_to_others": 0.6838,
+      "max_sim": 0.8442,
+      "argmax_id": "G_P06_visual",
+      "n_words": 16
+    },
+    {
+      "text_id": "G_B04_visual",
+      "polarity": "guidance",
+      "family": "spiral_curl",
+      "mean_sim_to_others": 0.6654,
+      "max_sim": 0.8222,
+      "argmax_id": "T008",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_C01_visual",
+      "polarity": "context",
+      "family": "smooth_arc",
+      "mean_sim_to_others": 0.7129,
+      "max_sim": 0.85,
+      "argmax_id": "T031",
+      "n_words": 12
+    },
+    {
+      "text_id": "G_C02_visual",
+      "polarity": "context",
+      "family": "crossing",
+      "mean_sim_to_others": 0.6699,
+      "max_sim": 0.9136,
+      "argmax_id": "T041",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_C03_visual",
+      "polarity": "context",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6779,
+      "max_sim": 0.8756,
+      "argmax_id": "T080",
+      "n_words": 13
+    },
+    {
+      "text_id": "G_C04_visual",
+      "polarity": "context",
+      "family": "diffuse",
+      "mean_sim_to_others": 0.6132,
+      "max_sim": 0.8488,
+      "argmax_id": "T079",
+      "n_words": 10
+    },
+    {
+      "text_id": "G_U01_visual",
+      "polarity": "context",
+      "family": "hook_fold",
+      "mean_sim_to_others": 0.7408,
+      "max_sim": 0.9104,
+      "argmax_id": "T021",
+      "n_words": 15
+    },
+    {
+      "text_id": "G_U02_visual",
+      "polarity": "context",
+      "family": "unknown",
+      "mean_sim_to_others": 0.6732,
+      "max_sim": 0.8182,
+      "argmax_id": "G_P03_visual",
+      "n_words": 16
+    },
+    {
+      "text_id": "G_U03_visual",
+      "polarity": "context",
+      "family": "unknown",
+      "mean_sim_to_others": 0.687,
+      "max_sim": 0.8371,
+      "argmax_id": "G_U01_visual",
+      "n_words": 16
+    },
+    {
+      "text_id": "G_U04_visual",
+      "polarity": "context",
+      "family": "unknown",
+      "mean_sim_to_others": 0.5823,
+      "max_sim": 0.7645,
+      "argmax_id": "T033",
+      "n_words": 17
+    }
+  ],
+  "top_pairs": [
+    {
+      "text_a": "T067",
+      "text_b": "G_H06_visual",
+      "polarity_a": "negative",
+      "polarity_b": "negative",
+      "similarity": 0.9671
+    },
+    {
+      "text_a": "T011",
+      "text_b": "G_P07_visual",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9246
+    },
+    {
+      "text_a": "T020",
+      "text_b": "G_P07_visual",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9226
+    },
+    {
+      "text_a": "T001",
+      "text_b": "T072",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9189
+    },
+    {
+      "text_a": "T013",
+      "text_b": "G_P09_visual",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9168
+    },
+    {
+      "text_a": "T057",
+      "text_b": "T060",
+      "polarity_a": "negative",
+      "polarity_b": "negative",
+      "similarity": 0.9163
+    },
+    {
+      "text_a": "T051",
+      "text_b": "T078",
+      "polarity_a": "negative",
+      "polarity_b": "negative",
+      "similarity": 0.9154
+    },
+    {
+      "text_a": "T041",
+      "text_b": "G_C02_visual",
+      "polarity_a": "negative",
+      "polarity_b": "context",
+      "similarity": 0.9136
+    },
+    {
+      "text_a": "T021",
+      "text_b": "G_U01_visual",
+      "polarity_a": "ambiguous",
+      "polarity_b": "context",
+      "similarity": 0.9104
+    },
+    {
+      "text_a": "T001",
+      "text_b": "T003",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9101
+    },
+    {
+      "text_a": "T061",
+      "text_b": "G_H01_visual",
+      "polarity_a": "negative",
+      "polarity_b": "negative",
+      "similarity": 0.9081
+    },
+    {
+      "text_a": "G_H01_visual",
+      "text_b": "G_H06_visual",
+      "polarity_a": "negative",
+      "polarity_b": "negative",
+      "similarity": 0.9064
+    },
+    {
+      "text_a": "T063",
+      "text_b": "G_H03_visual",
+      "polarity_a": "negative",
+      "polarity_b": "negative",
+      "similarity": 0.9054
+    },
+    {
+      "text_a": "T011",
+      "text_b": "T020",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9025
+    },
+    {
+      "text_a": "T011",
+      "text_b": "T073",
+      "polarity_a": "positive",
+      "polarity_b": "positive",
+      "similarity": 0.9018
+    }
+  ],
+  "bottom_pairs": [
+    {
+      "text_a": "T030",
+      "text_b": "T047",
+      "polarity_a": "ambiguous",
+      "polarity_b": "negative",
+      "similarity": 0.2407
+    },
+    {
+      "text_a": "T030",
+      "text_b": "G_C02_visual",
+      "polarity_a": "ambiguous",
+      "polarity_b": "context",
+      "similarity": 0.2548
+    },
+    {
+      "text_a": "T030",
+      "text_b": "T041",
+      "polarity_a": "ambiguous",
+      "polarity_b": "negative",
+      "similarity": 0.2563
+    },
+    {
+      "text_a": "T030",
+      "text_b": "G_H03_visual",
+      "polarity_a": "ambiguous",
+      "polarity_b": "negative",
+      "similarity": 0.2829
+    },
+    {
+      "text_a": "T030",
+      "text_b": "T046",
+      "polarity_a": "ambiguous",
+      "polarity_b": "negative",
+      "similarity": 0.2838
+    },
+    {
+      "text_a": "T025",
+      "text_b": "G_C04_visual",
+      "polarity_a": "ambiguous",
+      "polarity_b": "context",
+      "similarity": 0.2875
+    },
+    {
+      "text_a": "T030",
+      "text_b": "T077",
+      "polarity_a": "ambiguous",
+      "polarity_b": "negative",
+      "similarity": 0.2946
+    },
+    {
+      "text_a": "T027",
+      "text_b": "T054",
+      "polarity_a": "ambiguous",
+      "polarity_b": "negative",
+      "similarity": 0.2973
+    },
+    {
+      "text_a": "T030",
+      "text_b": "G_C04_visual",
+      "polarity_a": "ambiguous",
+      "polarity_b": "context",
+      "similarity": 0.3037
+    },
+    {
+      "text_a": "T038",
+      "text_b": "G_C04_visual",
+      "polarity_a": "negative",
+      "polarity_b": "context",
+      "similarity": 0.3051
+    }
+  ],
+  "knn1_same_polarity_rate": 0.7857,
+  "knn1_same_polarity_rate_by_polarity": {
+    "ambiguous": 0.4545,
+    "context": 0.125,
+    "guidance": 0.0,
+    "negative": 0.8679,
+    "positive": 1.0
+  },
+  "polarity_separability_auc_pos_vs_neg": 0.9958,
+  "polarity_centroid_cosine_pos_neg": 0.9348
+}

@@ -1,0 +1,13 @@
+{
+  "model": "/root/autodl-tmp/qwen/models/Qwen3-VL-8B-Instruct",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "prompt": "这是单帧全天空极光相机图像。请只根据可见像素，用中文写2至4句、约80至160字的形态描述：说明主要亮带的位置和空间延展、局部弯折或回返、亮带之间的相对位置及连接关系。可以描述图中实际可见的结构，不必覆盖所有项目；连接不清楚时明确说明，不补出被裁剪或模糊遮住的结构。方向仅指画面空间走向，不推断运动、地理方位或物理成因。不要预设存在涡旋，不输出类别标签、框坐标或JSON。",
+  "batch_size": 64,
+  "max_new_tokens": 256,
+  "retry_max_new_tokens": 512,
+  "max_pixels": 262144,
+  "min_pixels": 4096,
+  "seed": 42,
+  "reference_text_exposed_to_model": false
+}

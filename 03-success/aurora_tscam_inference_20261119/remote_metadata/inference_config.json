@@ -1,0 +1,60 @@
+{
+  "model": "/root/autodl-tmp/qwen/models/Qwen3-VL-Embedding-2B",
+  "encoder_dtype": "BF16",
+  "export_dtype": "float32",
+  "feature_dimension": 2048,
+  "vision_attention_backend": "pytorch_native_packed_vision_attention",
+  "older_shards_without_backend_field": "sdpa; validation on 52 mixed-size images found exactly identical output vectors",
+  "normalization": "Float32 L2 normalization after official pooling",
+  "scales_pixels": [
+    64,
+    110,
+    176
+  ],
+  "strides_pixels": [
+    32,
+    55,
+    88
+  ],
+  "fov": "Original circular_fov_mask: threshold0.02*p99, closing9x9, central/largest component, fill holes; retain >=5% valid area",
+  "nms_iou": 0.3,
+  "topk": 5,
+  "heads": [
+    "MSP A7",
+    "D8"
+  ],
+  "ensemble": "mean of 5 seed0 fold checkpoints",
+  "directory_labels_used": false,
+  "scores_are_probabilities": false,
+  "weights": [
+    {
+      "fold": 0,
+      "d8_sha256": "d09d4d175627d5a4274d322f010ed9a4258e933c01e31d7a486a62acee13212d",
+      "msp_sha256": "a7b232e481be6277fd7d8cbac989d35b6fdc14953a83b7c7c54e7ecfc77574e8"
+    },
+    {
+      "fold": 1,
+      "d8_sha256": "17aa31e610f5734c6b5a9ddfe0a41421f659b9669177619cdaecc08a1cec02dc",
+      "msp_sha256": "59d38ca028ecc55bdcb79ff1265528f5a6a6602a3fddfbf150e2dc1b37ae21fe"
+    },
+    {
+      "fold": 2,
+      "d8_sha256": "83c4f6f90919f4d59a929efd388a5301e045cb0d3856d0166417ace27e49c1eb",
+      "msp_sha256": "1fc70e2c1944de9fd4977c22ea674eea13783d6e0ec3e6cbe07fa38aa6694589"
+    },
+    {
+      "fold": 3,
+      "d8_sha256": "60b135ec3f02a9da4608c1ac8f57a02f49f0b2f8af8fd834cc545592c08ac80d",
+      "msp_sha256": "53ca061864ede6e7a84042ccd71a8d901c0282de4b84241d51ce45d23b44fb82"
+    },
+    {
+      "fold": 4,
+      "d8_sha256": "8f1f14e6be65e693498358fb8c031fec243b462f8ebb13f70baf518f9f60850d",
+      "msp_sha256": "16d3b3adc337e48f52989fe4c7f957d72bfe632d87bbbf2c0fa05f2bc0c1485a"
+    }
+  ],
+  "images": 5475,
+  "shard_images": 32,
+  "patch_batch_size": 1024,
+  "warning": "Candidate localization proposals; no calibrated rejection threshold. Dataset may overlap historical training images. No generalization metric is computed."
+}

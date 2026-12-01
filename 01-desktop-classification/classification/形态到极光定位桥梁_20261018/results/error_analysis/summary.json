@@ -1,0 +1,1074 @@
+{
+  "status": "complete",
+  "description": "Post-hoc description of fixed saved predictions; no new selection",
+  "limitations": [
+    "Only saved top-10 proposals, not every dense head output",
+    "Provided boxes are the reference; no new expert annotation claim",
+    "Failure category is not proof of shortcut or semantic mechanism",
+    "All39 images have provided positives; deployment negative false alarms untested"
+  ],
+  "score_threshold": 0.3,
+  "strict_iou_threshold": 0.5,
+  "ground_truth_rows": 270,
+  "counts": [
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "category": "FN_good_top10_box_below_fixed_score",
+      "count": 7
+    },
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "category": "FN_no_good_box_among_saved_top10",
+      "count": 15
+    },
+    {
+      "seed": 26,
+      "arm": "box_pretrained",
+      "category": "matched_TP",
+      "count": 23
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "category": "FN_good_top10_box_below_fixed_score",
+      "count": 10
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "category": "FN_no_good_box_among_saved_top10",
+      "count": 16
+    },
+    {
+      "seed": 26,
+      "arm": "geometry_pretrained",
+      "category": "matched_TP",
+      "count": 19
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "category": "FN_good_top10_box_below_fixed_score",
+      "count": 2
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "category": "FN_no_good_box_among_saved_top10",
+      "count": 19
+    },
+    {
+      "seed": 42,
+      "arm": "box_pretrained",
+      "category": "matched_TP",
+      "count": 24
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "category": "FN_good_top10_box_below_fixed_score",
+      "count": 10
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "category": "FN_no_good_box_among_saved_top10",
+      "count": 16
+    },
+    {
+      "seed": 42,
+      "arm": "geometry_pretrained",
+      "category": "matched_TP",
+      "count": 19
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "category": "FN_good_top10_box_below_fixed_score",
+      "count": 3
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "category": "FN_no_good_box_among_saved_top10",
+      "count": 19
+    },
+    {
+      "seed": 2026,
+      "arm": "box_pretrained",
+      "category": "matched_TP",
+      "count": 23
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "category": "FN_good_top10_box_below_fixed_score",
+      "count": 11
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "category": "FN_no_good_box_among_saved_top10",
+      "count": 16
+    },
+    {
+      "seed": 2026,
+      "arm": "geometry_pretrained",
+      "category": "matched_TP",
+      "count": 18
+    }
+  ],
+  "script_sha256": "7b3ebad6f202a07e55520a5f705ae982f0f919cafcdbc00c2432f7e9b965882a",
+  "cv_binding_sha256": "d594a9a511a9025db6abd6669ec25ea0fabe4502183229cee914fd2d40f5a44a",
+  "cv_summary_sha256": "e60ff49e06f2cc95a85ca9e0bdc06cf3c4fde0c5e698d80d78cce43ea19eecc4",
+  "prediction_inputs": [
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\2b7d3521f19613652d82.json",
+      "sha256": "a6c7d978d155c45aaae5d5938664ef803777bbe452bb87d3721fd9d663d8e762"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\2e25a30f8b2db05c0c64.json",
+      "sha256": "2a7aaf7171597bdeee34c3d81181017be3381441183a187c5dea448c1b34632c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\4a25d530140cdf20b98f.json",
+      "sha256": "990b331c3c085e57bf80143be2b47eb75d8f1f301fac10dc44143a8c642691ff"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\6545c7c00ecb0892f178.json",
+      "sha256": "ec029e6eef0fad520d21e9d353538f56cb973e7fd99f03833f67bf4f2c754a32"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\725cd012fabb6ee888d5.json",
+      "sha256": "7d52b5722d914b544f0a1a8b663210ae4b421c6b907106b42adc98c1d56d0e9f"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\78d0e2175451a6861fc7.json",
+      "sha256": "3ca67cce78a6f3f9531fde32e943c84a629d0eae4c4bebe861d8a66f9c348dc7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\79a5b03df596de0e00fa.json",
+      "sha256": "283c830d8474d5e391e876dd468d81b708f736077f5bf49a67b4a28f6041b7ba"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\8da308747ee5fa007f0d.json",
+      "sha256": "aba2f207f6a10c1168f3e36aa547e935795420c92dd2988644a0d41a108b77d7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\97538ea6078200b41c85.json",
+      "sha256": "1629c0c13b8a7afb8b81db0fb3156dd988e0a12a93c215ee60e4523ae7152068"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\a7b172f5839a1092443f.json",
+      "sha256": "5ab7fa3b720c01964d6222f9af718a10d7bbbf75a2186130a219bcbed6e92717"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\ea34bb46a0618445506d.json",
+      "sha256": "a72111a460e9c8beec9eaa615036ca464b30371f2a57c80f5cac74df21b7c5d5"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\ed5d4cbf03dd90f2f682.json",
+      "sha256": "eba60b7cab9189c0bcea065be566e26ac0a3df2c8fe3fa9270df268888a25026"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\box_pretrained\\efe462a8d1000f320d26.json",
+      "sha256": "1c653ef93e08ec820fec8d62cbb395c4a024416c32f6efd41297e411287a675d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\2b7d3521f19613652d82.json",
+      "sha256": "d768910faee1e3ace4bd2256ae28be9ed1674fbd6d73f17d4df5bf0acb66fc67"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\2e25a30f8b2db05c0c64.json",
+      "sha256": "2b392b0baab3ec82ad8279d3b11d3869911efbf954aad86051ea8f7c256d962e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\4a25d530140cdf20b98f.json",
+      "sha256": "d066d0112ef3cbbc32637bf0df688bc66f71394510209ce3df42a65e7e0cdc7a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\6545c7c00ecb0892f178.json",
+      "sha256": "76e4fd77105be178c4abdf839a28060f9b3e199dc1e8c6f5f0d7cf9de2b0ea15"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\725cd012fabb6ee888d5.json",
+      "sha256": "e28fcae8768bd0fc09376ad6a5725f6f32283bb7d7d2c5164c83ba08a71baa9c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\78d0e2175451a6861fc7.json",
+      "sha256": "a42570fe8e9add4e8b6345cafd0ead552597b7f20d6d01d2e4b59d62294c81d5"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\79a5b03df596de0e00fa.json",
+      "sha256": "d45c5d9e64b80c617788dcac839fdd2f764dec9fc6f9379095096393cccc767e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\8da308747ee5fa007f0d.json",
+      "sha256": "0dabb0d3a85cd97c439241cdc54e058ea2f76b592286008117d849235aa2aa2e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\97538ea6078200b41c85.json",
+      "sha256": "87871df9c34d20c4da7833127628451ecc6ed025a97980001503346507441d0a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\a7b172f5839a1092443f.json",
+      "sha256": "4e34f604c9b41caf96c64b2247f43b3e15bc8cb4ddd9ea32cefb4be807844715"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\ea34bb46a0618445506d.json",
+      "sha256": "173aaa7fa4ce035761441177a52d25a2bf325b303ad0a5cf6151d89aa0f9b6f0"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\ed5d4cbf03dd90f2f682.json",
+      "sha256": "89b06e6ab7676889766a1f7b38a37df79c5f0d9e7aa23d480086b2676ee0c710"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_26\\evaluation\\test\\geometry_pretrained\\efe462a8d1000f320d26.json",
+      "sha256": "f0c306479a9b8d9eab95edf2436fc9d8e1862f81128613b6299e458adec0a480"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\2b7d3521f19613652d82.json",
+      "sha256": "b70237a4ddb6d6cd1db2c5697525e1d3917e7833066a92a6fb7886e37fe463a0"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\2e25a30f8b2db05c0c64.json",
+      "sha256": "4a7d458e00d87f16884c57c3d0810f54aae0c3893509a6ca3d3ce8b38c38ac64"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\4a25d530140cdf20b98f.json",
+      "sha256": "5743d3ed40c716d3d4eafa22123f1a9a3de0d4a2c41bdb563450ba07b02b66a8"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\6545c7c00ecb0892f178.json",
+      "sha256": "c01a5858c3cb9d665c0f3d0427fe331f109900bf29d25409fc3395640f11001a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\725cd012fabb6ee888d5.json",
+      "sha256": "ae5554de77d6919dc67c436bb7d7b98bebcba9e2e3fc9de311338d477f2ab080"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\78d0e2175451a6861fc7.json",
+      "sha256": "aecc670363336bf75761842671e3c763453e63e4cbf8ac3f789eaa92a9a20551"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\79a5b03df596de0e00fa.json",
+      "sha256": "abb5f9c9b190969c5389783f1083d359817053375ba34c875d20e12f298eb7e9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\8da308747ee5fa007f0d.json",
+      "sha256": "8f1abb3f349b1d3a10246aad06a7a13fafc760af75f7294b672b6096a087f40e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\97538ea6078200b41c85.json",
+      "sha256": "149fdcd4e273f2442b45f898717ecf89f1963c23056ce2727c7378a6566a5a4e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\a7b172f5839a1092443f.json",
+      "sha256": "cc8bc980cbbc2f12ad5430072c751ca31873d42e8c9d84138036772bd9618077"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\ea34bb46a0618445506d.json",
+      "sha256": "d07742c8304acac8ae17ab24eb1e7381fe22e937a7f509d8c05900f34bfc8d95"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\ed5d4cbf03dd90f2f682.json",
+      "sha256": "0133df8f559b3969fec44909ab5ff141727d5652695473c820908be9f1256dcf"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\box_pretrained\\efe462a8d1000f320d26.json",
+      "sha256": "39823988c5b126084f104deacf7d7c8d332eac1792a930eaa9f4421ada011dd7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\2b7d3521f19613652d82.json",
+      "sha256": "df4c02e4859cbf1aaddf1195d55d7cf0da803fd93e01694272cef9fee052c13c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\2e25a30f8b2db05c0c64.json",
+      "sha256": "fb15fb8a37ec12efa44551cba323d75a2ace6a0769e6a0d985883907fdde333e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\4a25d530140cdf20b98f.json",
+      "sha256": "7e5053239e2750f8a0d26ff8cf86c111e9c31fb7d724680a6f815910511c6cbf"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\6545c7c00ecb0892f178.json",
+      "sha256": "0366a42037ef75eecfd3577ecf710e9f44c29f27028dc18ce9913b9e9e4498c4"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\725cd012fabb6ee888d5.json",
+      "sha256": "908f5c8dbb6f12eb9043a1100735173678bba069072154ab4f2d53ff4361b685"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\78d0e2175451a6861fc7.json",
+      "sha256": "47dd96fd0c3381b0d349e9dbb324be2a49a7bc1a928a639518e11719e9b82713"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\79a5b03df596de0e00fa.json",
+      "sha256": "887624a85fdc723939ce8aa37a0eb253e7967741c67e46715abc1532556c0046"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\8da308747ee5fa007f0d.json",
+      "sha256": "a310a529b4d664cbec4444eda3ce3eaa55b206acdaab150164597c3eb5b1d93f"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\97538ea6078200b41c85.json",
+      "sha256": "142d4aad8a20e6050e986fffcbacf4f4b0c6bedc9872015f163cb70bdc85d9cc"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\a7b172f5839a1092443f.json",
+      "sha256": "af87609562b66f6697370179e8fcd000a61cd72ea1986cc041c6d0d70c46379d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\ea34bb46a0618445506d.json",
+      "sha256": "b11f735ea2975e44e5ff3d87abc1c30dc7a1e40a918825860421a52a618ffcd3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\ed5d4cbf03dd90f2f682.json",
+      "sha256": "fc6b869189c9e78bb8f500098ff47a7cce7d428bb22c0605fd5ba6cd2935b843"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_42\\evaluation\\test\\geometry_pretrained\\efe462a8d1000f320d26.json",
+      "sha256": "e45482d972be2a8862c37b24d187ceeb95ca74a5aa08735c31cef242809fbbbd"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\2b7d3521f19613652d82.json",
+      "sha256": "85441867ba692eb041b8524833bee744a276e9de593f1ed546c7423784eef8eb"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\2e25a30f8b2db05c0c64.json",
+      "sha256": "75eead4d91ed60df28cd41b646aacdb2ad23bfdf745d5dcbbccb52a6f4b6898c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\4a25d530140cdf20b98f.json",
+      "sha256": "0622128fa8fc58eae965ee316b217901140ddfc008d12a9a45530c62354520f1"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\6545c7c00ecb0892f178.json",
+      "sha256": "ef54d004ec96ae2982839cd56681636427f6e096df524c22761e7ff125dfbe2e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\725cd012fabb6ee888d5.json",
+      "sha256": "62ba8c2412b6320fa917a7723e521af65e1d48fcbed70af29b93092a93c69baf"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\78d0e2175451a6861fc7.json",
+      "sha256": "1d18eb6bd29581bc0fe64a4e925c1973457acab3087bc0f1a51dba02d391cdbc"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\79a5b03df596de0e00fa.json",
+      "sha256": "761f2cac9bfba5a82bf7782741373a78bc4e056ced915faf32d885447ffbcab5"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\8da308747ee5fa007f0d.json",
+      "sha256": "2705fa7aba8f71c80f11e4cdb96079304fbe9f643d61cc7f9088297816dee214"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\97538ea6078200b41c85.json",
+      "sha256": "46d37e2c327f64238c7931467c05aedc14bbf0a2bbc4ac0450a2a78d560e90b3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\a7b172f5839a1092443f.json",
+      "sha256": "99ef87f3da0c52a9faa7ffb7bf4ecc8c426add2a2e971e60c87241ddec452fb1"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\ea34bb46a0618445506d.json",
+      "sha256": "a23c8d96d998e875b482a6a14a3bc7aed48ea32cd0e725423f819ba3e44c5c40"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\ed5d4cbf03dd90f2f682.json",
+      "sha256": "405083d5ae8cd9b0c13ec5f203849d8167fd8e289e4e74308d0265580ee2efe4"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\box_pretrained\\efe462a8d1000f320d26.json",
+      "sha256": "27081a0968d3d31cb2bf00fcc4f2b1f0ab68da117d49275467dbb618d9310712"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\2b7d3521f19613652d82.json",
+      "sha256": "9bec59d62b7ad656a25236d877383cf6e891694eb3efa32f348d23cc613f0128"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\2e25a30f8b2db05c0c64.json",
+      "sha256": "a8f921eb8bf6c920a5ce630e08e593dccf73f87b65c843a95bb4d9cc693494d4"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\4a25d530140cdf20b98f.json",
+      "sha256": "e46e9ab363a6a228d6ce0727a26bf5da842d003f00324b6678eafdd3118d46ef"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\6545c7c00ecb0892f178.json",
+      "sha256": "bc0d6ff5438cb15c1bdc31ac220f8bcc48e910dbefb977f4cc5fa46657134653"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\725cd012fabb6ee888d5.json",
+      "sha256": "58fe85a4e28d0aed7b2cf716688f2ce0d55fdc0330ef7ca086800ae3cbfdce82"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\78d0e2175451a6861fc7.json",
+      "sha256": "450c228ff94df024117c08ef5fbe7613fc972c850989fe69c2e1e22bd81ba3c8"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\79a5b03df596de0e00fa.json",
+      "sha256": "c2893e25df9819b5ec926f25506d33002c8dcf8b47929279af4e10df78e3992e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\8da308747ee5fa007f0d.json",
+      "sha256": "7ed3a1ac919cf5dc226d077662568f919439babf69ac17f8cc5d7ce888d61837"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\97538ea6078200b41c85.json",
+      "sha256": "8fc0ea65a9b6f33346636583e0b86e0f4a172ba13312184927908dc3d5fff834"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\a7b172f5839a1092443f.json",
+      "sha256": "8c0157e1f6b2b22e94a5770087877bd9bf91e051844c33ce2d976e5ed6281adf"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\ea34bb46a0618445506d.json",
+      "sha256": "54f27d973ff538191a183a2f5855ed874fe36c732b352b33609f730a77da7492"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\ed5d4cbf03dd90f2f682.json",
+      "sha256": "59ab185a0ba29d70fbb0a885b1beb958116a9b3ca9daff180bc6b921e23b2510"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_0\\seed_2026\\evaluation\\test\\geometry_pretrained\\efe462a8d1000f320d26.json",
+      "sha256": "0f130178abf17944b3455ddaa88e586354d9a833940af47c0f6a3718c3227cac"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\41158fd310b7858f5965.json",
+      "sha256": "9844b915587ddd2cad773235f25b6e0354391dfa14680b4b63c00f0a721db438"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\4744eb975a35d7c484c9.json",
+      "sha256": "87918e4ec31a3511187cdce301383aefec32d6b886ebdaff39e413877de6e2a2"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\4988be93698bd2f4578d.json",
+      "sha256": "4bdfec749dc31d7c65d0454ededd8d5cd3fe6f8aec140a197fdc03020f993e0f"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\4fab33e50c225be2681e.json",
+      "sha256": "5c6fc93addbee212f551f96dd8c05fc7251fb2caf14af58f7b7f5e3b552c64aa"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\67d823e1ed8987d80d55.json",
+      "sha256": "72c4b69af88a1982877e2a448300c813a1aa1d16d0cd2181fcd5cafda904cfb9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\6a6501e706bd1b5e3463.json",
+      "sha256": "7ea121da1d7f6561a8d01b0a8ec5e0a45b410d5534f20d4e0ffc2ebe406d9175"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\72ace2ac784ad133ad95.json",
+      "sha256": "3da2ee6e91c7e0b73c40e206014224b2515268fe95693732cec30ade3de36f21"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\884441eebf58e7646c3f.json",
+      "sha256": "05ece5942d2d5e60afa865c5f1c0c4c9843c92acca8ae0ad6b00c6becfc6d920"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\cd692e4968a53b19723d.json",
+      "sha256": "643cbc12d951b6504df61d9b3e707dc8bcede56ec808f9f6a70d75e03f613240"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\d6a78db0057651cb7724.json",
+      "sha256": "9683dd533fe5230b8eed2ee27ad760d9afeef1e356d095ab9eb5e86c3905f44c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\dd6cfaa04dc630a8ff39.json",
+      "sha256": "979cbbc5dc759150635dc7013f7e23359d0cee435c8445e879e1f0bb902ae051"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\box_pretrained\\fe3c71efe467c3529a3c.json",
+      "sha256": "635295c01805e6499a9a619a1f9c45b1ba7078e59a228294aad2e92c85848b37"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\41158fd310b7858f5965.json",
+      "sha256": "a2d4ea73ba07673f2db8051e2aff840479a75bbf5204c6301b9d92be78599e79"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\4744eb975a35d7c484c9.json",
+      "sha256": "3540498e50ccb0b43b7c8978e66bc3f32d7ef26305d9b9a23d46b7b54f81e0c6"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\4988be93698bd2f4578d.json",
+      "sha256": "99b56ef9d67fb6545ecaa4eb4a4f009bb54a5bbe870b66bc36393922bab08cf1"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\4fab33e50c225be2681e.json",
+      "sha256": "646671abb05f6ecea8f7ae14cfb58d07a57bb8698156db7bdae9226e1b738ca4"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\67d823e1ed8987d80d55.json",
+      "sha256": "7bffcbb2dff96c867f51d99d9966beff4a3cf19f138d821dfca98f949cb32693"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\6a6501e706bd1b5e3463.json",
+      "sha256": "b66d9e8657e684f08d17f276adc8ad3efc2885d3e4e1e4c8de2024e266b9be6d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\72ace2ac784ad133ad95.json",
+      "sha256": "9cc86f5da50eeebd7fca3afa351426e5ad592a12e3a10892a9e94b005c3f5088"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\884441eebf58e7646c3f.json",
+      "sha256": "d417882320ffff1893a1b5604ed61966480a228b632d4fa9754237e2028f94c9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\cd692e4968a53b19723d.json",
+      "sha256": "1ba964f39a9bc199140bafcedf69edf579a3825a9ab466038c3a107e2babc833"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\d6a78db0057651cb7724.json",
+      "sha256": "ae06dc2985721bf5b4b64e9ad3d8bdfaec6b3ef9d2e4fae4d3b7109d19b91680"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\dd6cfaa04dc630a8ff39.json",
+      "sha256": "a2cbc882e9ebd07b9cbf5a5833c7c4489dea51dbe69049da60cc660b5d827e3b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_26\\evaluation\\test\\geometry_pretrained\\fe3c71efe467c3529a3c.json",
+      "sha256": "8282da56f7a503d560e98e5ee8965e790607a461f815a2bed7fe4a961fdd7f20"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\41158fd310b7858f5965.json",
+      "sha256": "039652306164c624d0ab7b6562f480c234635676c22a5dcc812bae2162631380"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\4744eb975a35d7c484c9.json",
+      "sha256": "603684ddee3b2583e514b1c4a85cbd0b30e7fba7aee0b0d9272c0c353ce36990"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\4988be93698bd2f4578d.json",
+      "sha256": "6a2923b349be4ac4ade6df6bd5b03365e9982c3f45a451313ecdf87a6e2374b3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\4fab33e50c225be2681e.json",
+      "sha256": "a5a779bb8ffa16d333b65eb4a545e80066f03511c300e35159e9675dd050cc53"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\67d823e1ed8987d80d55.json",
+      "sha256": "f2db74559eaf67637c883cdc2c519475d1dcdcd5e897546b7c9bbca95a7661dd"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\6a6501e706bd1b5e3463.json",
+      "sha256": "b394f8649e9ac34d4c1f7597f6e6d8ed975d5ed4cc7b51c1dbc7fb2f2b29bc15"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\72ace2ac784ad133ad95.json",
+      "sha256": "cd883c16410f499beadd04d1690f97c72d1f98467642228dffc878f025b5dca0"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\884441eebf58e7646c3f.json",
+      "sha256": "c777c924897a51b8325defc7976d3405860e752c9af7d71b9be97067d3e63fbe"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\cd692e4968a53b19723d.json",
+      "sha256": "8e82244655a2c3b69dcf633c3cd494f454e964d4eb95153cf94832718fd52f7e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\d6a78db0057651cb7724.json",
+      "sha256": "2c594a595d66e777998a415306d6ec60c54429327cadb78d218bac4745420b27"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\dd6cfaa04dc630a8ff39.json",
+      "sha256": "63065ed23cc15354d9447cd6496cb2b6adbbe80eb040373639d4cdb9815c5ea7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\box_pretrained\\fe3c71efe467c3529a3c.json",
+      "sha256": "705e168f2d6839fc2a3fb9c9d83dbe51aeec2d808092fdee5b320ab1f3b1d3b9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\41158fd310b7858f5965.json",
+      "sha256": "3a2271f8528cb69d09dbe7c4acfdc375174ea6e1744d68efacade23cf3b8164d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\4744eb975a35d7c484c9.json",
+      "sha256": "900af21b8f759e72c9212ca5080a650a1b7023590b16dc9c6285b5d7e953ea5b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\4988be93698bd2f4578d.json",
+      "sha256": "3aa7b08fb88cd50e945fb4b237560dde1c2cade2175a7eda3f98370230c1b2cc"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\4fab33e50c225be2681e.json",
+      "sha256": "7fb01b4e1cc5bb7440c81419d09dd2d4d076121e0e3a6e4e038b1e1f39581ef3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\67d823e1ed8987d80d55.json",
+      "sha256": "2daf8d84406561e22842facf9330b77b0e73f6f4b548739894e795eb75c8f3e9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\6a6501e706bd1b5e3463.json",
+      "sha256": "1d4d89a63d7a15f7d88382961c9858c1651b618aaf8574aeb737c19267c2cd60"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\72ace2ac784ad133ad95.json",
+      "sha256": "352b6364d3369140b3e9d3e28585af2875bd2ceddbe25ba55392c1dad06b49b0"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\884441eebf58e7646c3f.json",
+      "sha256": "cc4dc66a1b601d3ec95b47ed5972f34b2f629cfdbf073006aa50c7fadfc1f14a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\cd692e4968a53b19723d.json",
+      "sha256": "bbe284260b715a571aea691928bc5305d157fc92390fed811cdbbd4a5439dbab"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\d6a78db0057651cb7724.json",
+      "sha256": "16263600dcdfe55b5d6810217cf7f873af1a995f0500d5106bfa1506e8a6e8d1"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\dd6cfaa04dc630a8ff39.json",
+      "sha256": "cc65ad4598fa9a6ca301474ec8f7a95a8f0b054390a4915133e61c40faef9d73"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_42\\evaluation\\test\\geometry_pretrained\\fe3c71efe467c3529a3c.json",
+      "sha256": "b2d3743b7911eb27b6ec27946e62a6a3aa87b563e2d60f61d0a1ec5d0044135e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\41158fd310b7858f5965.json",
+      "sha256": "dbf472f9cd84abf6f0a9b01538eaeaa4025d321b035e21702cd5902b9dfd942b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\4744eb975a35d7c484c9.json",
+      "sha256": "3bb8e17ae5715034ef012382d39d71fd79ed037fe450aa55e4fa764aa8418f45"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\4988be93698bd2f4578d.json",
+      "sha256": "c9f3c7ae04591523d6656fb95449e90601ca04ad5b241bc374ba7c49c56980c3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\4fab33e50c225be2681e.json",
+      "sha256": "220a8aa53f1c1ae227bb9542bff41241ccb1208bdf578befaff2b2593db4257d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\67d823e1ed8987d80d55.json",
+      "sha256": "0865fdbd32247faa8c6327f2deed961486034194cb5567e0e88221e6a071bbca"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\6a6501e706bd1b5e3463.json",
+      "sha256": "56ed524180890366f109d5fc48c01b605b962cddeb10acbcfd6bc68bfdf1a8f2"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\72ace2ac784ad133ad95.json",
+      "sha256": "64291d66e78f8f25f12f80d8396d88c5dccaabbeae91f2baba55eb1b5a82c1df"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\884441eebf58e7646c3f.json",
+      "sha256": "2ac17df822d6f7f0d5fc6963bf44ca694076d34c61758645e7217f33c47c2935"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\cd692e4968a53b19723d.json",
+      "sha256": "3a069b3bbdfdbeab3fb95cf2f4475088203cbc05ca1beabdcbc98c87d1809b60"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\d6a78db0057651cb7724.json",
+      "sha256": "87fadb66d8bcb091a955c0fee2d68f34337897c80fa0a18a0dca82c9f90d1461"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\dd6cfaa04dc630a8ff39.json",
+      "sha256": "50486ba2b32af931cbf008f5363f0760d9056f0fd0ad3f26713ad456ede54c15"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\box_pretrained\\fe3c71efe467c3529a3c.json",
+      "sha256": "1c4aad0adfe7f6a6e2e2ee47fac2de1aa9b5981121c1b4c70c6c770f812bc10b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\41158fd310b7858f5965.json",
+      "sha256": "2ffbf08a8bfcd781b0a160e3479eeeb2659370283b04e218688644c29d50f0cf"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\4744eb975a35d7c484c9.json",
+      "sha256": "39838bdb26d624004e2a65c10d08d75e2b6ff32a44f476c5ab247a640a60ab8a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\4988be93698bd2f4578d.json",
+      "sha256": "a2d27793779422c39182fbf03a0838ebd33e4417e58752d6beebecb56f5f3a9a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\4fab33e50c225be2681e.json",
+      "sha256": "d10b23f793d56e80ac97ec6a3f79ced4e7555141b4c2a464563603d250db6579"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\67d823e1ed8987d80d55.json",
+      "sha256": "a55f1258ecfb8704d4c03ada21b2f355bab2b74af601b7a5d7a832943d610406"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\6a6501e706bd1b5e3463.json",
+      "sha256": "608813fc5a53611048f2b42a795c78671677019d4c0511a3c54033f762128623"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\72ace2ac784ad133ad95.json",
+      "sha256": "3144aff2d0cabb33a07f08175261ac330ffa608a59f9aabeb07092643cf9fc3c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\884441eebf58e7646c3f.json",
+      "sha256": "782a4478960ac6a8c6fbe7e2c491923b95cbd416a7bf706f2b82c9302a12a293"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\cd692e4968a53b19723d.json",
+      "sha256": "c8e20309f56744162bde2a6760816ee6f73b33d330bf1d4b0598d3ba3e569161"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\d6a78db0057651cb7724.json",
+      "sha256": "cdafba6bef4be69a29baca739f7aefd34d264469ee1d0ed8fb027439d8635bea"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\dd6cfaa04dc630a8ff39.json",
+      "sha256": "a3cf27815e50645bee65b3d49c9c7acfef69fe8372396579870ef6f1f588a6c1"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_1\\seed_2026\\evaluation\\test\\geometry_pretrained\\fe3c71efe467c3529a3c.json",
+      "sha256": "7626a629db52087a0d6346609617f1f2a080d181c0af75fcc0e7602dbbc12ded"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\0401f357d1d5bfcd846b.json",
+      "sha256": "676d3ec32fa012654a8c1d0ebf82b36590919ecd749e338a3777bd08235c6c04"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\43c68f9c3538777691d4.json",
+      "sha256": "e4d5b3a71cea7375920ef4db193a0f32f1e7212163056a4cc6453a1bf8ff4a8b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\4f580e80db83fd38df17.json",
+      "sha256": "824bd0eda15b61473afbf09307d13f63bd4e6067244db4eec9d38a15cab81a44"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\716895eb73db6e3e8a6a.json",
+      "sha256": "8b67aa1004a449464941dc002bbf6969426ea19186f8763eabeee1ab3eb83f84"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\742b61a28f6a20fe1d37.json",
+      "sha256": "64d64ec51ea8902ba2c30357cbc7bb2551df4203e71022c6c4c618f7cfb7baab"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\8182d01f370e4b3cb84c.json",
+      "sha256": "181778b1765b133d73848e0c543b529318ec8527941945fa47008251037f3f6d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\8401db6ca4c9ee0728bc.json",
+      "sha256": "7c2db274db4807397ee024105905569bbc35a7c05dbc2b325b920f0053eb3d34"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\859690ad92f9f5011c64.json",
+      "sha256": "448721f9bd1781561afad85ed17121fad99f5497cf8fbbe20238df77d05a6292"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\8758df9652083dc50228.json",
+      "sha256": "bd721f84f691ad21684bfffc222796472f04f42d05f0eb2c3c881aef27894590"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\adf18174ea6ab4fbebca.json",
+      "sha256": "402ba449a48204e263c3ff1de4b1abef8f0d7ab9b5c7359ec10677eb2d11ee31"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\aeb830c539aeb5c9eea3.json",
+      "sha256": "7da6f067db79b4d7017a616f0d60bc9ca57dd1efd798b0cb0ea296de4ecf7d24"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\b4ab6917a734b14d5448.json",
+      "sha256": "36c9028db5f705d4e500a4231fe33b6561f65c6ad22c88ef2afe58ffa3bd7ba8"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\c0d0236b29eb209a6451.json",
+      "sha256": "87df243b85737290c9676cf76cccf6fdb77a5c6479cdf08effbc9bf65887c3fe"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\box_pretrained\\f5bbd28b5484c4aeff62.json",
+      "sha256": "709266a4e7be271d6887ac8f8fb5279fbf90924f6161cb3618e832c214fef137"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\0401f357d1d5bfcd846b.json",
+      "sha256": "e7dd62ac34fcb3653f7caccc9f54febea98926ea769519e98b26fd4f86bb1f5e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\43c68f9c3538777691d4.json",
+      "sha256": "ff900d75b7d5fb258ab0bad2527d2ed9f622980da4a2e810e88a5233474df804"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\4f580e80db83fd38df17.json",
+      "sha256": "3643876150265d879e72177dbdea35c496603654fa397c3f50cd89bc050af47b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\716895eb73db6e3e8a6a.json",
+      "sha256": "7b3a10d4a06d22fa12a2714c1e20d02d66aa8db27224e963f3b8a95e2c09b6ce"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\742b61a28f6a20fe1d37.json",
+      "sha256": "95b695fdf53d4e81af84b967adfc5c52a8d9fb9935d8aad435306acb5da56c34"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\8182d01f370e4b3cb84c.json",
+      "sha256": "a80e1e31f97d803fcc9f518004dfaf6f8a53db4c55e84610f16b4279fb63a8fe"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\8401db6ca4c9ee0728bc.json",
+      "sha256": "cfa2e1960084fe1570b86acc563a8591802a79f514e3d1dde7a5c4ffd123b0e3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\859690ad92f9f5011c64.json",
+      "sha256": "9e4509689c8218b2a670d7c696ed41c631f3d75c2afe5f1436d70d287a6545b3"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\8758df9652083dc50228.json",
+      "sha256": "353f50233b5ec5a06f75a7020144c30a75af412af2ff69bb244a17d8900505e2"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\adf18174ea6ab4fbebca.json",
+      "sha256": "7cd3f1c99230c57c84212985874f3640290bae7fe9c25410109c5f0d10a37180"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\aeb830c539aeb5c9eea3.json",
+      "sha256": "2a51e581211ad6e1943bf418c1cd5f47431c3254d54596b92319cdfeb074af38"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\b4ab6917a734b14d5448.json",
+      "sha256": "8657a88146a8f0f421c93ef465786a64a191931dd0fb2a3771794b2e51652a8a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\c0d0236b29eb209a6451.json",
+      "sha256": "0102ba11a8721d4603883903b3edc604f5ea4465ba8db7111941d1a5802acef6"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_26\\evaluation\\test\\geometry_pretrained\\f5bbd28b5484c4aeff62.json",
+      "sha256": "2cb47e9989b58942b9f5cb991af6711b42d5742d96160d0cac4af2009ff21a45"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\0401f357d1d5bfcd846b.json",
+      "sha256": "8cbd1198253c490a520095a149d9e7c33f0cabf0ad749b7638551c80134c2531"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\43c68f9c3538777691d4.json",
+      "sha256": "3108135ea50c03f40d6d7dcd7fbdcf90d5b52f5bbd0a6f58c0a1b28a1d24826d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\4f580e80db83fd38df17.json",
+      "sha256": "c1d74fe0837e93b2b1a04ab8ad628484b716f2fc865765e2912e067ce7027ff1"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\716895eb73db6e3e8a6a.json",
+      "sha256": "8df3c8620960bfeb72ed2fb67b4265e791cbc3f86406eaa7df1919345a4d8d02"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\742b61a28f6a20fe1d37.json",
+      "sha256": "b36cc8f29e880a0437e2b323a0e3cdb596c187622e20f77157841e8422db7ced"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\8182d01f370e4b3cb84c.json",
+      "sha256": "d15959f297dbbba072fe48a44245e5d511e4436604be7eb1342be4da27cc0f1e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\8401db6ca4c9ee0728bc.json",
+      "sha256": "bcd969bbb42c579de5a9f14b40f9bc46a0ecba9b14934a90d526da98cee2c489"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\859690ad92f9f5011c64.json",
+      "sha256": "02c63d0c42a9660273575edb4c12f93565a1e7203fccd0b8073e0ad89399036e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\8758df9652083dc50228.json",
+      "sha256": "cb08cf75d970db9bedd83860be8d2148e7e3b1ec741843a4a8bf91e3e736403b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\adf18174ea6ab4fbebca.json",
+      "sha256": "b346cd9eabe2ecdba8c01aaab9264c067f0e2a1c3caffbece0e8b1498680fc30"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\aeb830c539aeb5c9eea3.json",
+      "sha256": "cebb8b521fc76bddf9de72e59fd3b65c635a07577106545a3bf53066e81762b8"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\b4ab6917a734b14d5448.json",
+      "sha256": "1a5fd485c65ea5d45792fd97c01b333711f95e945f0e00adcd1baed77950d46b"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\c0d0236b29eb209a6451.json",
+      "sha256": "b1eba69f408f8399f26e8b8385bed2caada2898c7d67768e7c25436200b436ca"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\box_pretrained\\f5bbd28b5484c4aeff62.json",
+      "sha256": "1294ea910818da58434e0eabfcbd34981ab55ae5e7e029a306cbad94dd6f6c83"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\0401f357d1d5bfcd846b.json",
+      "sha256": "17ab4b9c3f60b2ddf7e9d3b133fa8595f6478162958e934eb66c07c8dbbb80dd"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\43c68f9c3538777691d4.json",
+      "sha256": "be6500d2d2102b0e2d4888d90dd552762ec03769bfb6ddcba75e55f5cbb9c056"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\4f580e80db83fd38df17.json",
+      "sha256": "0703ab8e74e2644685996eba86cc08ff08f966bb01c96ddd78ead7b0091752e6"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\716895eb73db6e3e8a6a.json",
+      "sha256": "bdf96e36c1d6563b2ec6a9eae90b5a2b3fc263108d52c5a4b39a402ee8c9e87a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\742b61a28f6a20fe1d37.json",
+      "sha256": "14f6bbe6bdf3983bb86e78e8979f155a5132998b72edf8d53f0115a22d926dee"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\8182d01f370e4b3cb84c.json",
+      "sha256": "5f91037873f2c2a566376928df3874bcaa3c681a89feaa4dcf9bcfbbf3677190"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\8401db6ca4c9ee0728bc.json",
+      "sha256": "022b0f9194d25aa16eec92630321094c25b1000741384454a6b96338f8756a3f"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\859690ad92f9f5011c64.json",
+      "sha256": "a37e7c08d0a66a691e62ea8baa3500d03111dd8e8f72369b81fa24b8bad15a46"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\8758df9652083dc50228.json",
+      "sha256": "fa1e878600013d26f8ea9d34e09140bda0a950ee90328a62d3724fcd10efce92"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\adf18174ea6ab4fbebca.json",
+      "sha256": "a266dad617e5c3390b7dbb1cbcc18de4f3f84d3e3bc2ef596a4feead7d2fac2d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\aeb830c539aeb5c9eea3.json",
+      "sha256": "6b5a23faba4d6a4af6cb0c477fea37043e21867bce53a4f8d2483e80572faa65"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\b4ab6917a734b14d5448.json",
+      "sha256": "4d9a9391762c47afc35bae8839de52990d0f21d67e131217879c441c5a91fe00"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\c0d0236b29eb209a6451.json",
+      "sha256": "58bb3e9352c365dc712cc3eae593b9b8a1abac1393c6fbf56a87b63ac0aec9c5"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_42\\evaluation\\test\\geometry_pretrained\\f5bbd28b5484c4aeff62.json",
+      "sha256": "d66b0f31f423d765dfb47c9172284772e2869d0d7a0f45c061782197a683b6df"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\0401f357d1d5bfcd846b.json",
+      "sha256": "ca28ecf39969db3daeb9cf1d6ed0a0c1b81c04e790be026ad6221689e1ac8c40"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\43c68f9c3538777691d4.json",
+      "sha256": "8af9a1187b0df848b77e02a972b0fc40e867c00e1cd4cb94f49105659fbd48c7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\4f580e80db83fd38df17.json",
+      "sha256": "2a658245495c34c1ad48f970a615df1a59c5a798c6e4199e0f76ac6d924b892d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\716895eb73db6e3e8a6a.json",
+      "sha256": "0c3a2e2acdaa6936b1e2cc3ff98589c76ef518b14885f8868eba3f234931425e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\742b61a28f6a20fe1d37.json",
+      "sha256": "0670fe30f1988f68c98a2f8fa62a022d782d0fe708dd8117b4f2c116f3bde3c8"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\8182d01f370e4b3cb84c.json",
+      "sha256": "a18f383a5b50f9d1cdf24013ebbbbad08eb550f626f1d863fa91b37a716b79e6"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\8401db6ca4c9ee0728bc.json",
+      "sha256": "dd74d9e82210991843ec5ca3ec53c9eb38396f2e70728fba57c87f36ab03e076"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\859690ad92f9f5011c64.json",
+      "sha256": "d6b0c81f018f0518b8022834f3b3cc4458ccf6e7f13ad1bb60d8b63746940d64"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\8758df9652083dc50228.json",
+      "sha256": "023383f7fd4a53a449c19e151341c314920e893eaeac9e8ad345e12c4bf4b5d4"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\adf18174ea6ab4fbebca.json",
+      "sha256": "28823329966ea52527d57891568b584ae723e36bb4c6d7ced52d18186fd56167"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\aeb830c539aeb5c9eea3.json",
+      "sha256": "65e18ba30560cc3627a719ffe32edd29a3d560808751590b5bd95d383221526d"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\b4ab6917a734b14d5448.json",
+      "sha256": "f55769b149706fde96f8bde04bef5b2ce13d1e88a056e23082eadb3f3b5f64f6"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\c0d0236b29eb209a6451.json",
+      "sha256": "a6e3864a842d76309a80d191eba5055c30a69e93b06e5fb8d9e165ca3ac66334"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\box_pretrained\\f5bbd28b5484c4aeff62.json",
+      "sha256": "05b11fdc7e2066d5d93a3404ca9bc81f4d20e8b2e1aba764d09899a0ebd31db7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\0401f357d1d5bfcd846b.json",
+      "sha256": "4c7fda6f44af3f8970964f2f7c3c41f61ef240f149b663d59a69cbdd59e3b17a"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\43c68f9c3538777691d4.json",
+      "sha256": "a427f516a975f0f713dc8f67564d323f883704473eed307f44d24dab47b909a9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\4f580e80db83fd38df17.json",
+      "sha256": "c0b9f75d93b2aff67a830c82758d111e5746b730e360c5c4c146ba5ced6e5adf"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\716895eb73db6e3e8a6a.json",
+      "sha256": "a438debff114ad7158765c115dc594e5edf13d90b06d4034fecf4fdd4fd4b719"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\742b61a28f6a20fe1d37.json",
+      "sha256": "ac3f6aa3855d2abdca21cf5a2a389d412e256d8a1b65b32c274ca907e665b2c8"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\8182d01f370e4b3cb84c.json",
+      "sha256": "ce57a21b642597279bd37b26b5e01208d4930d86689b88f660a788ab96008136"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\8401db6ca4c9ee0728bc.json",
+      "sha256": "511c395fbc3f8cdf3cd47d4389ad9462f8c89030d9aedb5d596811959232872e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\859690ad92f9f5011c64.json",
+      "sha256": "803768819dd1dc7aa0983561b33e8ef7ed42f6a504381c053135b8ff141292d7"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\8758df9652083dc50228.json",
+      "sha256": "51b1ea1a7d1064bcebf2fe6378f0533b13c1b59953bd1b0b67c75d7bf9e7124c"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\adf18174ea6ab4fbebca.json",
+      "sha256": "c732d78d44aad04e515c1fe713f21e1521519e29627ae5f2260ef241df712014"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\aeb830c539aeb5c9eea3.json",
+      "sha256": "1019ded9a4be1120d21914c1ec066cf0912f7cf3f7d590f87c1ed72e6b8e5f4e"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\b4ab6917a734b14d5448.json",
+      "sha256": "744be00ae488ab4b7e32e4ff65f0f41ebe982c30f45dcceddcf36b76768dfd52"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\c0d0236b29eb209a6451.json",
+      "sha256": "4980eb0276268a52f6cfc85cc57d47e4ec22c0b0c792cbc489763da2dcc7bf19"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\legacy39_cv\\fold_2\\seed_2026\\evaluation\\test\\geometry_pretrained\\f5bbd28b5484c4aeff62.json",
+      "sha256": "8589299bbe713eb76013d43f687c67402b4187a435631cb85f8cb7d4d01cb5cb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\error_analysis\\gt_error_source.csv",
+      "sha256": "db3a558c56f7e76e993b36472e2c34df4ed942f0d0516b39ef26deb2b73be8f9"
+    },
+    {
+      "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018\\results\\error_analysis\\error_counts.csv",
+      "sha256": "088f003f36d0c4d5542664e7fabb1336105049ff5cb949031e7c9468c9ba7caf"
+    }
+  ]
+}

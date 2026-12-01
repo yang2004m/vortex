@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Descriptive paired date-group bootstrap of the completed historical39 OOF predictions",
+  "replicates": 2000,
+  "bootstrap_seed": 2026,
+  "fine_tuning_seeds": [26, 42, 2026],
+  "arms": ["box_pretrained", "geometry_pretrained"],
+  "images_per_seed_arm": 39,
+  "boxes_per_seed_arm": 45,
+  "date_proxy_groups": 28,
+  "input_records": 234,
+  "sampling": "Sort the28 date-group IDs; draw28 groups uniformly with replacement for each replicate using Python random.Random(2026).randrange. Use the identical sampled groups and multiplicities for both arms and all three fine-tuning seeds. Every image in a sampled date receives that date's multiplicity.",
+  "statistic": "Within each replicate and each seed-arm, pool weighted TP/FP/FN over all sampled images, then calculate2TP/(2TP+FP+FN). Average the three seed-specific F1 values within each arm. The paired difference is geometry mean F1 minus box mean F1, equivalently the mean of the three paired seed differences. Never average fold F1 values.",
+  "interval": "Descriptive central95% percentile interval: linearly interpolated empirical2.5th and97.5th percentiles with index(n-1)*q. No null-hypothesis test, p-value, or statistical-significance claim.",
+  "conditioned_on": "The observed OOF predictions, fixed fold assignment, the three fine-tuning/sampling seeds, and the same fixed source checkpoint within each arm. Models are not refitted inside bootstrap replicates; this does not estimate full training-procedure or pretraining uncertainty.",
+  "scope": "Internal exploratory reanalysis of39 historically inspected positive images and45 existing provided boxes. Filename dates are temporal proxies, not confirmed independent physical events. The intervals do not establish external generalization, independence from prior workflow decisions, or external-population confidence coverage.",
+  "requires_complete_cv": true,
+  "writes_only": ["review/bootstrap_result.json", "review/bootstrap_source.csv"],
+  "formal_command": "python -B review/bootstrap_oof.py --run",
+  "fixture_command": "python -B review/bootstrap_oof.py --check-fixture"
+}

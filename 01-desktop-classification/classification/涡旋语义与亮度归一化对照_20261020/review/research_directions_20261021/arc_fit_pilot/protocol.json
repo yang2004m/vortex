@@ -1,0 +1,139 @@
+{
+  "name": "CPU ordered-oracle-skeleton circular-arc pilot",
+  "version": 1,
+  "seed": 2026,
+  "frozen_utc": "2026-10-21T02:57:40.343489+00:00",
+  "scope": "Procedural geometry only; no real aurora images, extraction, neural training or new gallery",
+  "classes": [
+    "straight",
+    "ordinary_arc",
+    "ring",
+    "spiral",
+    "opposed_curls",
+    "wave"
+  ],
+  "groups_per_class": 20,
+  "views": [
+    "clean",
+    "coordinate_jitter",
+    "resampled"
+  ],
+  "splits_per_class": {
+    "train": 12,
+    "dev": 4,
+    "test": 4
+  },
+  "leakage_rule": "All views of a parameter group stay in the same split; group split before feature extraction",
+  "canvas": 128,
+  "normalization": "Bounding-box diagonal sampled uniformly 76..104; center64 plus jitter4; random rotation and traversal",
+  "sampling": {
+    "dense": 1025,
+    "clean": 65,
+    "resampled": 97,
+    "jitter_sigma": 0.6,
+    "patch_fit_spacing": 2.0,
+    "patch_min_points": 2,
+    "patch_max_points": 65,
+    "smoothing": "none; only polyline arclength resampling"
+  },
+  "patches": [
+    32,
+    64,
+    128
+  ],
+  "shift_fractions": [
+    0.0,
+    0.5
+  ],
+  "tolerances": [
+    1.0,
+    2.0
+  ],
+  "primary_tolerance": 1.0,
+  "secondary_tolerance": 2.0,
+  "classifier_shift_fraction": 0.0,
+  "scale_stability": {
+    "views": [
+      "clean"
+    ],
+    "factors": [
+      0.75,
+      1.25
+    ],
+    "patch_size": 64,
+    "shift": 0.0,
+    "tolerances": [
+      1.0,
+      2.0
+    ],
+    "mode": "Fixed physical patch/epsilon; not coordinate-invariant"
+  },
+  "fitting": {
+    "min_radius": 2.0,
+    "max_abs_curvature": 0.5,
+    "max_sweep": 6.283185307179586,
+    "circle_min_support": 5,
+    "line_min_support": 2,
+    "candidate": "Endpoint straight line or centered algebraic least-squares circle per contiguous sample interval",
+    "selection": "DP minimum count within this finite candidate graph; line preferred if feasible; residual tie-break",
+    "error": "Maximum sampled-point Euclidean distance to finite segment/arc, not continuous Hausdorff",
+    "coverage": "Every resampled fit point covered; clipping preserves original polyline edge length",
+    "branch_rule": "Only ordered unbranched paths; patch exits/reentries separate; no branch extraction tested",
+    "orientation": "Traversal determines curvature sign; angles in radians; only rotation-invariant features",
+    "projection_backtracking": "Recorded; finite arc endpoints follow unwrapped start/end angle; no monotone correspondence theorem"
+  },
+  "feature_sets": {
+    "L": "Source polyline length only (confounding control)",
+    "A0": "Total fitted piece count at each of the three patch sizes",
+    "A": "A0 plus count*100/source length at each size; this can implicitly encode length",
+    "B": "A plus unordered absolute curvature, segment length, line fraction and error summaries; no coordinates/order",
+    "C": "B plus fitted endpoint closure, eigenvalue shape ratio, ordered turning, adjacency gaps/tangents and polar relations"
+  },
+  "feature_limit": "Only fitter outputs plus source length; no class id, group id, parameters or true curve-center input",
+  "classifier": {
+    "name": "StandardScaler(train only) + LogisticRegression",
+    "C": 1.0,
+    "max_iter": 2000,
+    "class_weight": "balanced",
+    "random_state": 2026,
+    "tuning": false,
+    "fitting_per_tolerance": "One model per fixed feature set; train all216 views, dev72 descriptive, test72 once"
+  },
+  "diagnostic": "Four separate quarter-circle components; rigid translations preserve their local arc bag while breaking endpoint connections",
+  "limitations": [
+    "Six hand-coded generator families only; held-out parameters, not held-out generator families",
+    "Ideal ordered skeleton supplied; no grayscale brightness/raster/noise robustness or auroral semantic ground truth",
+    "Class length, width, turn and closure distributions not matched; measure/report length confound",
+    "C uses fixed classical features, not a learned communication architecture or novelty proof"
+  ],
+  "resource_limits": {
+    "cpu_seconds": 1800,
+    "artifact_bytes": 52428800,
+    "threads": 1,
+    "preparations_cpu_seconds": 7.453125
+  },
+  "original_binding": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\涡旋语义与亮度归一化对照_20261020\\results\\binding.json",
+    "sha256": "e33a8cd959b3d824cabfe8891b3d96f6aaa23d47093a15535069499f0f733e4c"
+  },
+  "environment": {
+    "python": "3.10.22 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:15:38) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "1.23.5",
+    "scipy": "1.14.1",
+    "sklearn": "1.5.2"
+  },
+  "preregistered_decision": "Count-only failure rejects count as sufficient. C gain is only synthetic evidence; no automatic real/GPU phase. Report every tolerance and view, no selection.",
+  "frozen_files": {
+    "arc_core.py": "86a9505617f78b76277e06afa592246914236bb16f175c96ac3913a5e87e6fe0",
+    "prepare_pilot.py": "7cd3363f231b7da0900958d6ea7e1b0e3db660f8d75a482eec2a47e4c0c00433",
+    "run_pilot.py": "f94cee013ee671cf8edc386774718d7613f37403bfaefaafa7c39d709837520b",
+    "summarize_pilot.py": "1bd170d1cfec7ddee4b4096dc4d089a5caa42adfa7306563e3b2743bfb263677",
+    "analytical_checks.csv": "dca5b378068368816bfd45627bbf7d9e1d324bf80afff60017ed3f1684f5f5da",
+    "preflight.json": "8cd874f9b0acb672cef41ba98165f019a6bbacf795abdf49b4e7dc32dc7c5f60",
+    "inputs/curves.npz": "617207e09240fa9a48b28676fb961a01fd93bd23cb1689d63b7e1e23c4cd955d",
+    "inputs/groups.json": "01dd29953090214276c5ffbc7d8e54b5433b37238e01438e6f03102c5c1142d7",
+    "inputs/measured_curve_stats.csv": "ae72e9830ed24073e2f6a099879a3fd05c38dd1ab95ff4173bac9e25ee10a281",
+    "任务清单.md": "83ff17158a3cd86aac7d1951e4413528f537a8c8d9981cd4a8d336add7d3bb21"
+  }
+}

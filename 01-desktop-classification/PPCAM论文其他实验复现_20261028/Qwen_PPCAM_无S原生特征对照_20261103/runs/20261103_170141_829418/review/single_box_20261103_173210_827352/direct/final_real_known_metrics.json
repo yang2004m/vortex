@@ -1,0 +1,37 @@
+{
+  "images": 142,
+  "threshold": 0.3,
+  "classification": {
+    "accuracy": 0.6126760563380281,
+    "macro_f1": 0.5017543859649123,
+    "weighted_f1": 0.6673091178650852,
+    "micro_f1": 0.6126760563380281,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.18518518518518517,
+        "recall": 0.47619047619047616,
+        "f1": 0.26666666666666666,
+        "support": 21
+      },
+      {
+        "class": 1,
+        "precision": 0.875,
+        "recall": 0.6363636363636364,
+        "f1": 0.7368421052631579,
+        "support": 121
+      }
+    ]
+  },
+  "mean_delta_ratio": 0.0,
+  "known_matches": 51,
+  "known_targets": 129,
+  "known_recall": 0.3953488372093023,
+  "known_mean_best_iou": 0.37357537482709374,
+  "localization_f1": null,
+  "limitation": "Potentially incomplete, previously inspected real development boxes; unmatched predictions are not certified false positives.",
+  "export_policy": "highest scoring valid local maximum above original fixed threshold; at most one box; empty allowed",
+  "max_detections": 1,
+  "posthoc_export": true,
+  "weight_or_threshold_reselected": false
+}

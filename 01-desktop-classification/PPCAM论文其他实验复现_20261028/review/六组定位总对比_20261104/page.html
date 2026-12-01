@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六组实验 · 定位框与热力图总对比</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui,"Microsoft YaHei",sans-serif;background:#f3f6f8;color:#193044;margin:18px}h1{font-size:26px;margin:12px 0}a{color:#075b94}button,select,input{font:inherit;padding:6px;margin:3px;border:1px solid #b8c9d5;border-radius:5px;background:white}button{cursor:pointer}button:disabled{opacity:.4}header{position:sticky;top:0;z-index:5;background:#f3f6f8f5;padding:8px 0;border-bottom:1px solid #ccd9e2}.note{background:#e5edf3;padding:13px;border-radius:7px;line-height:1.65}.methods{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.methods label{background:white;border:1px solid #c4d2dd;padding:4px 9px;border-radius:5px;cursor:pointer}.methods input{margin-right:5px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.legend{display:inline-flex;align-items:center;gap:6px;margin:5px 8px;font-size:12px}.bar{height:12px;width:145px;background:linear-gradient(to right,#000004,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf)}.bar.original{background:linear-gradient(to right,#30123b,#4459cb,#18b7d6,#a4fc3c,#fba938,#7a0403)}article{background:white;margin:22px 0;padding:14px;border-radius:7px;border:1px solid #d4dfe7}.path{overflow-wrap:anywhere;font-size:12px;color:#586f80}.scroll{overflow-x:auto}.grid{display:grid;gap:11px}.panel-title{min-height:60px;font-size:15px;font-weight:600;line-height:1.5}.summary{min-height:63px;font-size:12px;color:#4f6575;overflow-wrap:anywhere}.image{width:100%;display:block;aspect-ratio:1;object-fit:contain}.aux-note{font-size:12px;min-height:24px;margin:10px 0 3px}.caption{font-size:12px;margin:4px 0;color:#536978}.badge{display:inline-block;border-radius:4px;background:#e7eef3;padding:3px 7px;font-size:12px}.plate{margin:8px 0}.method-table{border-collapse:collapse;width:100%;font-size:13px}.method-table th,.method-table td{border:1px solid #cfdae3;padding:7px;text-align:left}.method-table th{background:#e7eef4}.table-scroll{overflow-x:auto}#status{margin:8px 0;font-weight:600}details{margin:12px 0;line-height:1.7}#jump{width:72px}dialog{border:0;padding:15px;max-width:96vw;max-height:96vh}footer{padding:20px 0;color:#5f7584;font-size:13px}
+</style>
+<h1>六组实验：同100张图片的定位框与热力图</h1>
+<div class="note">本页汇总三个已完成运行的六组最终结果，按图片 SHA 对齐。所有原框和空输出均保留，未重新训练、推理或计算 F1／IoU。默认采用统一 <b>magma</b> 配色，便于观察；可切换原有配色。<b>CAM 是按图归一化，objectness 保留0–1概率，两者颜色不可作为跨模型置信度排名。</b></div>
+<details><summary><b>六组方法及对照边界</b></summary><div class="table-scroll"><table class="method-table"><thead><tr><th>方法</th><th>训练流程</th><th>S</th><th>监督</th><th>定位读出</th><th>真实轮数</th><th>有效更新／AMP跳步</th></tr></thead><tbody id="methodRows"></tbody></table></div>
+<p>A/C：原版PPCAM，类别CE；A′/C′：去S后使用独立分类＋图像级presence，热图取框；B：Qwen＋PSAM＋检测头，使用合成框/掩膜；Q：Qwen视觉前端接保留的原PPCAM耦合块与S。各流程还存在预训练、输入、损失、取框和学习率差异，不能将所有差异归因于单一模块。Qwen视觉编码器本身也是ViT。</p><p>24张是训练集同帧名的其他版本，逐图标记；其余未命中也不保证事件独立。定位语义是否正确仍由你核查。独立P/S只展示实际导出的数据，不补造缺失分支。</p></details>
+<p><a href="comparison.csv">下载600组原始框坐标</a> · <a href="对比说明.md">汇总说明</a> · <a href="data_profile.json">完整性清点</a> · <a href="completion_receipt.json">交付收据</a></p>
+<header>
+<div class="controls"><label>对照预设 <select id="preset"><option value="all">全部六组</option><option value="AAQ">原A / 去S A′ / Qwen前端Q</option><option value="CC">原C / 去S C′</option><option value="BQ">两种Qwen流程 B / Q</option><option value="newAC">去S A′ / C′</option><option value="originalAC">原版 A / C</option><option value="custom">自选方法</option></select></label>
+<select id="view"><option value="both">框＋热力图</option><option value="box">只看框</option><option value="heat">只看主热图</option></select>
+<select id="palette"><option value="magma">统一配色（默认）</option><option value="original">原有配色（追溯）</option></select>
+<label><input id="aux" type="checkbox">展开P/S辅助图</label><label><input id="empty" type="checkbox">只看所选方法有空输出的图</label>
+<input id="search" placeholder="搜索文件名、路径或编号"></div>
+<div class="methods">
+<label><input class="method" value="A" type="checkbox" checked>A 原PPCAM</label>
+<label><input class="method" value="A_noS" type="checkbox" checked>A′ 去S</label>
+<label><input class="method" value="C" type="checkbox" checked>C 合成类别→PPCAM</label>
+<label><input class="method" value="C_noS" type="checkbox" checked>C′ 合成类别→去S</label>
+<label><input class="method" value="B" type="checkbox" checked>B Qwen＋检测头</label>
+<label><input class="method" value="Q" type="checkbox" checked>Q Qwen＋原PPCAM</label></div>
+<div class="controls"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button><input id="jump" type="number" min="1" placeholder="页码"><button id="go">跳页</button><span class="legend">0<span class="bar" id="colorbar"></span>1</span><span class="caption">色阶含义见各组；橙色为预测框。点击小图查看原尺寸。</span></div><div id="status"></div>
+</header>
+<main id="cards"></main><footer>屏幕核对图册；逐张总图以300 DPI PNG导出。首张另有SVG/PDF。保持原图对应与模型固定最终轮次，未进行“选最好看的图”筛选。</footer>
+<script src="data.js"></script>
+<script>
+let page=1,filtered=DATA;const pageSize=10;const byId=Object.fromEntries(METHODS.map(m=>[m.id,m]));
+const selections={all:METHODS.map(m=>m.id),AAQ:['A','A_noS','Q'],CC:['C','C_noS'],BQ:['B','Q'],newAC:['A_noS','C_noS'],originalAC:['A','C']};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function selected(){return [...document.querySelectorAll('.method')].filter(x=>x.checked).map(x=>x.value)}
+function img(src,alt){return `<a href="${src}" target="_blank"><img class="image" loading="lazy" src="${src}" alt="${esc(alt)}"></a>`}
+function panel(r,id){let m=r.methods[id],spec=byId[id],v=document.querySelector('#view').value,palette=document.querySelector('#palette').value,aux=document.querySelector('#aux').checked;
+let text=m.predictions.length?'单框 xyxy：'+m.predictions[0].xyxy.map(x=>x.toFixed(1)).join(', '):'无输出框（原样保留）';let extra='';
+if(aux){let keys=Object.keys(m.aux);extra=keys.length?keys.map(k=>{let a=m.aux[k],note=a.scale==='signed S centered on0'?'S：蓝负／白0／红正；按本张绝对最大值显示':a.scale==='probability0..1'?'P：结构预测概率0–1':'P：结构注意力，按图归一化';return `<div class="aux-note">${note}</div>${img(a.path,spec.title+' '+k)}`}).join(''):'<p class="caption">本组未导出独立P/S，未补造。</p>'}
+return `<section><div class="panel-title">${esc(spec.title)}</div><div class="summary">${esc(text)}<br>${esc(m.scale)}</div>${v!=='heat'?img(m.base+'_box.jpg',spec.title+'定位框'):''}${v!=='box'?img(m.base+'_heat_'+palette+'.jpg',spec.title+'主热图'):''}${extra}</section>`}
+function render(){const ids=selected(),n=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.max(1,Math.min(page,n));document.querySelector('#page').textContent=`第 ${page}/${n} 页 · 当前 ${filtered.length} 张`;
+document.querySelector('#status').textContent=`总计100张原图 · 六组600项完整结果 · 当前选择${ids.length}组；横向滚动查看并排结果`;
+document.querySelector('#cards').innerHTML=filtered.slice((page-1)*pageSize,page*pageSize).map(r=>`<article><b>${r.id} · ${esc(r.relative)}</b><p class="path">${esc(r.image)}</p><p><span class="badge">${r.exact_training_overlap?'与训练图内容相同':r.frame_name_training_overlap?'训练集同帧名的其他版本':'未命中精确内容或帧名重叠；不保证事件独立'}</span></p><div class="plate"><a href="${r.plate}" download>下载本张完整六组总图（PNG）</a> · <a href="${r.plate}" target="_blank">打开大总图</a></div><div class="scroll"><div class="grid" style="grid-template-columns:repeat(${ids.length+1},minmax(210px,1fr))"><section><div class="panel-title">原图</div><div class="summary">${r.width}×${r.height}<br>同一图像SHA已核对</div>${img(r.original,'原图 '+r.id)}</section>${ids.map(id=>panel(r,id)).join('')}</div></div></article>`).join('');
+document.querySelector('#prev').disabled=page===1;document.querySelector('#next').disabled=page===n;document.querySelector('#colorbar').classList.toggle('original',document.querySelector('#palette').value==='original')}
+function filter(){let q=document.querySelector('#search').value.toLowerCase(),ids=selected(),empty=document.querySelector('#empty').checked;filtered=DATA.filter(r=>(!q||(r.id+' '+r.relative+' '+r.image).toLowerCase().includes(q))&&(!empty||ids.some(id=>!r.methods[id].predictions.length)));page=1;render()}
+document.querySelector('#preset').onchange=e=>{const ids=selections[e.target.value];if(ids)for(let x of document.querySelectorAll('.method'))x.checked=ids.includes(x.value);filter()};
+for(let x of document.querySelectorAll('.method'))x.onchange=()=>{document.querySelector('#preset').value='custom';filter()};
+for(let id of ['view','palette','aux'])document.querySelector('#'+id).onchange=render;document.querySelector('#empty').onchange=filter;document.querySelector('#search').oninput=filter;
+document.querySelector('#prev').onclick=()=>{page--;render()};document.querySelector('#next').onclick=()=>{page++;render()};document.querySelector('#go').onclick=()=>{page=Number(document.querySelector('#jump').value)||1;render()};
+document.querySelector('#methodRows').innerHTML=METHODS.map(m=>`<tr><td>${esc(m.title)}</td><td>${esc(m.train)}</td><td>${esc(m.S)}</td><td>${esc(m.supervision)}</td><td>${esc(m.readout)}</td><td>${m.real_epochs}</td><td>${m.counts.optimization_updates} / ${m.counts.amp_skips??0}</td></tr>`).join('');filter();
+</script></html>

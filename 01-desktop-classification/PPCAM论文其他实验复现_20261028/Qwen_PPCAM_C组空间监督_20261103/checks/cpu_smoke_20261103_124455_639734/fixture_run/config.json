@@ -1,0 +1,42 @@
+{
+  "seed": 26,
+  "sampling_seed": 126,
+  "init_seed": 27,
+  "python": "D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+  "image_size": 440,
+  "encoder_size": 448,
+  "feature_shape": [
+    2560,
+    14,
+    14
+  ],
+  "arm": "C_mask",
+  "epochs": 2,
+  "batch_size": 2,
+  "max_updates": 2,
+  "learning_rate": 0.0001,
+  "lr_floor_factor": 0.1,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "positive_erode_pixels": 2,
+  "negative_dilate_pixels": 6,
+  "positive_cell_coverage": 0.05,
+  "objective": "per-image positive/negative balanced spatial BCE on semantic foreground-minus-background logits; ambiguous boundary cells ignored",
+  "selection": "maximum synthetic full-image validation localization F1 at fixed0.5; ties minimum spatial validation BCE then earlier epoch",
+  "primary_threshold": 0.5,
+  "secondary_thresholds": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "iou_threshold": 0.5,
+  "arm_hours": 2,
+  "project_gib": 1,
+  "max_cuda_gib": 4.8,
+  "trainable": "semantic.weight, semantic.bias only;1154 parameters",
+  "qwen_frozen": true,
+  "real_training": false,
+  "automatic_resume": false,
+  "new_encoder_forwards": 0,
+  "scope": "synthetic spatial supervision with fixed original source split; real known boxes development diagnostics only; not a strict same-selection ablation of previous crop arms"
+}

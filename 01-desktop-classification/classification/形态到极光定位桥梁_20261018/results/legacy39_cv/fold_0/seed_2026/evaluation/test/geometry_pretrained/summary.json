@@ -1,0 +1,37 @@
+{
+  "split": "test",
+  "arm": "geometry_pretrained",
+  "image_count": 13,
+  "source_sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a",
+  "final_sha256": "0445bd455522a1d8d8b1dedc56dd1ff1968e28ab7447241fe7af9bf10316bdc9",
+  "binding_sha256": "ddf8493bd909904e610334f18a13ef91ca6b8807a29ee0d8bdf33afd16f6400a",
+  "thresholds": {
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "iou_threshold": 0.5,
+    "matching": "maximum one-to-one cardinality then IoU; strict IoU>0.5"
+  },
+  "metrics": {
+    "tp": 2,
+    "fp": 2,
+    "fn": 13,
+    "gt_count": 15,
+    "precision": 0.5,
+    "recall": 0.13333333333333333,
+    "f1": 0.21052631578947367,
+    "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+  },
+  "negative_images": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "gt_count": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "f1_definition": "pooled counts; F1 is null for GT-negative-only sets"
+  },
+  "scope": "internal date-group holdout; not external expert-confirmed new events",
+  "real_curve_loss_implemented": false,
+  "no_threshold_or_checkpoint_selection": true
+}

@@ -1,0 +1,33 @@
+{
+  "seed": 26,
+  "sampling_seed": 126,
+  "image_size": 440,
+  "encoder_size": 448,
+  "model_path": "D:/classification/教师接口试测_20261023/assets/qwen3_vl_4b",
+  "python": "D:/classification/教师接口试测_20261023/.venv/Scripts/python.exe",
+  "baseline_arm": "H",
+  "arms": [
+    "crop_only",
+    "crop_aligned"
+  ],
+  "epochs": 20,
+  "batch_size": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "aligned_weight": 0.5,
+  "crop_margin": 12,
+  "negative_margin": 16,
+  "thresholds": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "iou": 0.5,
+  "arm_hours": 2,
+  "project_gib": 8,
+  "cache_gib": 4,
+  "max_cuda_gib": 4.8,
+  "automatic_resume": false,
+  "real_training": false,
+  "scope": "only1154 semantic-head parameters trainable; source crop CE vs crop+aligned full-image region CE; same inputs/updates; frozen H baseline"
+}

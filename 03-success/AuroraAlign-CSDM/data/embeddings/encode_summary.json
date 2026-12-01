@@ -1,0 +1,65 @@
+{
+  "regions": {
+    "n_regions": 354,
+    "embed_dim": 2048,
+    "l2_normalized": true,
+    "source": "codex_native_vision_20261113/views/NVxxxx_target.png",
+    "encoder": {
+      "model": "D:\\success\\Qwen3-VL-Embedding-2B",
+      "dtype": "float16",
+      "instruction": "Represent the user's input.",
+      "embed_dim": 2048,
+      "min_pixels": 4096,
+      "max_pixels": 1843200,
+      "max_length": 8192,
+      "torch": "2.5.1+cu124",
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 2060",
+      "gpu_total_mem_gb": 6.442
+    },
+    "sanity_vs_old_positive_cache": {
+      "available": true,
+      "n": 150,
+      "mean_cosine": 1.0,
+      "min_cosine": 0.9996,
+      "max_cosine": 1.0
+    },
+    "sanity_vs_reference_msp": {
+      "available": true,
+      "n": 354,
+      "mean_cosine": 1.0,
+      "min_cosine": 1.0,
+      "max_cosine": 1.0
+    }
+  },
+  "texts": {
+    "n_texts": 112,
+    "embed_dim": 2048,
+    "l2_normalized": true,
+    "encoder": {
+      "model": "D:\\success\\Qwen3-VL-Embedding-2B",
+      "dtype": "float16",
+      "instruction": "Represent the user's input.",
+      "embed_dim": 2048,
+      "min_pixels": 4096,
+      "max_pixels": 1843200,
+      "max_length": 8192,
+      "torch": "2.5.1+cu124",
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 2060",
+      "gpu_total_mem_gb": 6.442
+    },
+    "sanity_vs_reference_msp": {
+      "available": true,
+      "n": 112,
+      "mean_cosine": 1.0,
+      "min_cosine": 1.0,
+      "max_cosine": 1.0
+    }
+  },
+  "probes": {
+    "n": 18,
+    "n_probe": 6,
+    "n_paraphrase": 12
+  }
+}

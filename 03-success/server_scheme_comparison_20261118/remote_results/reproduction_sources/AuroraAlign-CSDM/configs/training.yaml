@@ -1,0 +1,34 @@
+# AuroraAlign-CSDM — training protocol (identical budget for compared methods)
+train:
+  epochs: 80
+  batch_events: 8
+  optimizer: adamw
+  weight_decay: 0.01
+  grad_clip: 1.0
+  lr_grid: [0.0003, 0.001, 0.003]
+  lambda_a_grid: [0.25, 1.0]      # cross-modal alignment weight (inner val)
+  lambda_r_grid: [0.0, 0.01]      # spectral / preservation regularisation (inner val)
+  early_stop_patience: 20
+  eval_every: 10
+  seeds: [0, 1, 2]
+  device: auto
+  spectral_reg: 1.0               # weight of ||q||^2 inside lambda_r term
+
+supervision:
+  # supervision-source ablation (task 9.3)
+  modes: [region_only, category, selective, random_matched, category_plus_selective]
+  main_mode: category
+
+inner_validation:
+  source: data/splits/inner_folds.csv
+
+monitoring:
+  record_every_epoch:
+    - loss_total
+    - loss_region
+    - loss_align
+    - loss_reg
+    - image_effective_rank
+    - text_effective_rank
+    - pos_neg_centroid_cosine
+    - common_energy

@@ -1,0 +1,16 @@
+# Score fusion and reliability gate
+fusion:
+  lambda_grid: [0.0, 0.1, 0.25, 0.5, 1.0, 2.0]
+  normalize: zscore_inner_training_only
+  settings:
+    A: fixed top-N pool re-ranking
+    B: full candidate pool, described candidates fused, others keep D8
+  calibration: inner_train_only
+  lambda_and_detection_threshold_selection: inner_val_only
+gate:
+  features: [agree_LC, agree_CH, uncertainty_words, global_conflict, margin,
+             contrast, edge_truncation, description_words]
+  model: logistic
+  C: 0.1
+  seeds: [0, 1, 2]
+  random_gate_seed: 0

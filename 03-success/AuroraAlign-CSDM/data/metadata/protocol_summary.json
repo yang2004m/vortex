@@ -1,0 +1,129 @@
+{
+  "counts": {
+    "regions": 354,
+    "texts": 112,
+    "compatibility_rows": 39648,
+    "texts_v01": 80,
+    "texts_v02": 32,
+    "texts_by_polarity": {
+      "negative": 53,
+      "positive": 36,
+      "ambiguous": 11,
+      "context": 8,
+      "guidance": 4
+    }
+  },
+  "leakage": {
+    "regions_unmapped_to_a_fold": 0,
+    "images_crossing_folds": 0,
+    "duplicate_sha_groups_across_folds": 0,
+    "date_groups_across_folds": 0,
+    "calendar_days_across_folds": 1,
+    "n_date_groups": 206,
+    "fold_sizes": {
+      "0_0": 30,
+      "0_1": 38,
+      "1_0": 35,
+      "1_1": 38,
+      "2_0": 42,
+      "2_1": 31,
+      "3_0": 56,
+      "3_1": 17,
+      "4_0": 41,
+      "4_1": 26
+    },
+    "inner_val_sizes": {
+      "0": 33,
+      "1": 33,
+      "2": 33,
+      "3": 33,
+      "4": 33
+    }
+  },
+  "encoder": {
+    "model": "Qwen3-VL-Embedding-2B",
+    "dtype": "float16",
+    "instruction": "Represent the user's input.",
+    "embed_dim": 2048,
+    "min_pixels": 4096,
+    "max_pixels": 1843200,
+    "max_length": 8192,
+    "image_side": "codex views/NVxxxx_target.png (the crop the Codex auditor saw)",
+    "text_side": "112 knowledge-base descriptions",
+    "frozen": true,
+    "cross_check": "re-encoded in this project and compared with the MSP cache (mean cosine reported in data/embeddings/*_meta.json)"
+  },
+  "pair_counts": {
+    "p0": 5400,
+    "p1": 420,
+    "p3": 2234,
+    "p2_seed0": 420,
+    "p2_seed1": 420,
+    "p2_seed2": 420,
+    "p2u_seed0": 378,
+    "p2u_seed1": 378,
+    "p2u_seed2": 378
+  },
+  "msp_reference": {
+    "A0": {
+      "recall@5_iou0.5": 0.2109,
+      "mean_best_iou@5": 0.342,
+      "fpr": 0.4311
+    },
+    "A1": {
+      "recall@5_iou0.5": 0.3539,
+      "mean_best_iou@5": 0.4615,
+      "fpr": 0.4461
+    },
+    "A2": {
+      "recall@5_iou0.5": 0.4616,
+      "mean_best_iou@5": 0.4998,
+      "fpr": 0.3157
+    },
+    "A3": {
+      "recall@5_iou0.5": 0.374,
+      "mean_best_iou@5": 0.4781,
+      "fpr": 0.2797
+    },
+    "A3h": {
+      "recall@5_iou0.5": 0.4499,
+      "mean_best_iou@5": 0.497,
+      "fpr": 0.3076
+    },
+    "A3m": {
+      "recall@5_iou0.5": 0.374,
+      "mean_best_iou@5": 0.4781,
+      "fpr": 0.2797
+    },
+    "A4": {
+      "recall@5_iou0.5": 0.4026,
+      "mean_best_iou@5": 0.4792,
+      "fpr": 0.3036
+    },
+    "A4u": {
+      "recall@5_iou0.5": 0.4271,
+      "mean_best_iou@5": 0.4939,
+      "fpr": 0.2241
+    },
+    "A5": {
+      "recall@5_iou0.5": 0.2797,
+      "mean_best_iou@5": 0.447,
+      "fpr": 0.4793
+    },
+    "A6": {
+      "recall@5_iou0.5": 0.4636,
+      "mean_best_iou@5": 0.5059,
+      "fpr": 0.2952
+    },
+    "A7": {
+      "recall@5_iou0.5": 0.47,
+      "mean_best_iou@5": 0.5073,
+      "fpr": 0.2672
+    },
+    "A8": {
+      "recall@5_iou0.5": 0.471,
+      "mean_best_iou@5": 0.511,
+      "fpr": 0.2542
+    }
+  }
+}

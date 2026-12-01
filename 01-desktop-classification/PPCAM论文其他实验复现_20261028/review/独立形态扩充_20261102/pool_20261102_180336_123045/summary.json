@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-11-02T10:03:36.123045+00:00",
+  "legacy_current_records": 321,
+  "legacy_status_counts": {
+    "accepted": 307,
+    "negative_confirmed": 14
+  },
+  "latest_review_status_counts": {
+    "approved_complete:target_present": 121,
+    "approved_complete:no_target": 21,
+    "needs_review:uncertain": 1,
+    "unreviewed": 77
+  },
+  "latest_clear_images": 121,
+  "latest_clear_boxes": 129,
+  "evaluated_images_reserved": 50,
+  "evaluated_dates_reserved": 45,
+  "primary_eligible_box_candidates": 63,
+  "primary_eligible_images": 57,
+  "primary_date_similarity_source_groups": 41,
+  "proposed_split_counts": {
+    "train": 25,
+    "validation": 8,
+    "test": 8
+  },
+  "new_groups_vs_old_five_parent_ids": 40,
+  "near_duplicate_links": 2,
+  "legacy_only_positive_images_pending_standardization": 172,
+  "new_gpu_forwards": 0,
+  "new_optimization": 0,
+  "new_synthetic_images": 0,
+  "new_human_labels": 0,
+  "heldout_source_thumbnails_generated": false,
+  "semantic_shapes": "S/spiral not inferred from boxes alone",
+  "physical_event_independence_established": false
+}

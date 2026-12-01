@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "updates": 900,
+  "attempts_started": 900,
+  "arm": "mobilenet",
+  "policy": "soft_curriculum",
+  "lr_mode": "fixed",
+  "variant": "v1",
+  "best_validation_f1": 0.9010416666666666,
+  "threshold": 0.2,
+  "best_update": 650,
+  "counters": {
+    "train_head_forward_images": 14400,
+    "validation_head_forward_images": 6912,
+    "test_head_forward_images": 768,
+    "new_encoder_forward_images": 0
+  },
+  "sample_order_sha256": "ea0185f675c7fcc927fe22256b4bf8c7ffa1674e42be5f0755a40c5ef8c48345",
+  "initial_head_sha256": "6299e0f939a08ce483f3c6384c89b68d7869ffca8a6d0f9d84570591bbbed646",
+  "final_head_sha256": "f5c4c6347bce415b25d17aa9a68fa0be16fc644748cd2b2dd360fd37e255ef5b",
+  "peak_cuda_allocated_bytes": 26793472,
+  "amp": false,
+  "replay": false,
+  "encoder_frozen": true,
+  "real_inference": 0,
+  "lr_control": {
+    "mode": "fixed",
+    "ema": 1.3263100970823247,
+    "validation_checks": 18,
+    "scheduler": null
+  }
+}

@@ -1,0 +1,28 @@
+# AuroraAlign-MSP — evaluation protocol
+evaluation:
+  iou_thresholds: [0.3, 0.5, 0.75]
+  recall_k: [1, 5]
+  nms_iou: 0.3
+  max_boxes: 5
+  ap50: refused        # annotation completeness unknown -> AP is not reported
+  threshold_selection: inner_val_f1   # thresholds from inner val only
+  bootstrap:
+    n_resamples: 2000
+    cluster_by: date_group
+    alpha: 0.05
+  statistics:
+    primary_metric: recall@5_iou0.5
+    secondary_metrics: [recall@1_iou0.3, recall@5_iou0.3, recall@5_iou0.75,
+                        mean_best_iou@5, median_best_iou@5, pointing@1, fpr, region_auc]
+    paired_unit: image
+    test: sign_test_and_bootstrap
+
+text_conditioned:
+  probes:
+    - "Localized spiral winding"
+    - "Compact curl"
+    - "Hook-shaped returning bend"
+    - "Smoothly curved arc"
+    - "Crossing auroral arcs"
+    - "Bright diffuse auroral emission"
+  topk: [1, 5]

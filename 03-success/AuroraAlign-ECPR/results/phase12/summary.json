@@ -1,0 +1,76 @@
+{
+  "n_images": 354,
+  "n_teacher_rows": 9538,
+  "knowledge_acc": 0.7179,
+  "knowledge_d8_acc": 0.7144,
+  "order_consistent": 0.5319,
+  "order_flip": 0.3689,
+  "wrong_acc": 0.6667,
+  "wrong_tie": 0.8484,
+  "cost": {
+    "calls": 9538,
+    "seconds": 1273.7,
+    "input_tokens": 4085650,
+    "output_tokens": 340314,
+    "sec_per_call": 0.134
+  },
+  "graph": [
+    {
+      "method": "D8",
+      "recall@5_iou0.5": 0.476,
+      "recall@1_iou0.5": 0.3561,
+      "mean_best_iou@5": 0.5088,
+      "fpr": 0.4279
+    },
+    {
+      "method": "BT",
+      "recall@5_iou0.5": 0.4545,
+      "recall@1_iou0.5": 0.3444,
+      "mean_best_iou@5": 0.5022,
+      "fpr": 0.4943
+    },
+    {
+      "method": "BT+D8",
+      "recall@5_iou0.5": 0.4545,
+      "recall@1_iou0.5": 0.3444,
+      "mean_best_iou@5": 0.5022,
+      "fpr": 0.4943
+    },
+    {
+      "method": "win_count",
+      "recall@5_iou0.5": 0.4435,
+      "recall@1_iou0.5": 0.3371,
+      "mean_best_iou@5": 0.494,
+      "fpr": 0.6331
+    }
+  ],
+  "paired": [
+    {
+      "a": "win_count",
+      "b": "D8",
+      "n": 150,
+      "mean_diff": -0.0101,
+      "ci_low": -0.0237,
+      "ci_high": 0.0034,
+      "frac_improved": 0.0467
+    },
+    {
+      "a": "BT",
+      "b": "D8",
+      "n": 150,
+      "mean_diff": -0.0042,
+      "ci_low": -0.0242,
+      "ci_high": 0.0144,
+      "frac_improved": 0.0867
+    },
+    {
+      "a": "BT+D8",
+      "b": "D8",
+      "n": 150,
+      "mean_diff": -0.0042,
+      "ci_low": -0.0242,
+      "ci_high": 0.0144,
+      "frac_improved": 0.0867
+    }
+  ]
+}

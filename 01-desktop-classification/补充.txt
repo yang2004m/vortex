@@ -1,0 +1,5 @@
+1. 先消融不够：Spatial attention，Channel attention，Alternating mechanism，PSAM，PSA，SAF，Coupling，这些比较简单
+2 Robustness Analysis（Noise Brightness Contrast Blur Weak vortex Strong arc background）这些也不麻烦，就是增加数据量分类实验即可
+3 Generalization Analysis（Cross-year，Cross-event，Cross-site）这些需要下一些别的站的数据
+4 Sensitivity and Stability （threshold，IoU threshold，random seeds）这个比较多，比较麻烦
+5 Computational Complexity（Params，FLOPs，inference time）这个最后算下即可，结果应该不好，备选

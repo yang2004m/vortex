@@ -1,0 +1,20 @@
+graph_ranking:
+  methods: [D8, win_count, BT, BT_D8, BT_D8_uncertainty]
+  bt:
+    lr: 0.1
+    epochs: 500
+    l2: 1.0e-4
+    mu_grid: [0.0, 0.1, 1.0, 10.0]
+  weights:
+    decisive: 1.0
+    tie: 0.3
+    uncertain: 0.0
+    order_unstable: 0.3
+  anchors: D8_zscore
+
+evaluation:
+  iou_thresholds: [0.1, 0.3, 0.5, 0.75]
+  recall_k: [1, 5]
+  nms_iou: 0.3
+  metrics: [recall@5_iou0.5, recall@1_iou0.5, mean_best_iou@5, fpr]
+  bootstrap: {n: 2000, cluster: date_group, seed: 0}

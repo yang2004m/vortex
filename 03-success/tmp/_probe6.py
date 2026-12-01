@@ -1,0 +1,11 @@
+import pandas as pd
+a = pd.read_csv(r"D:\success\AuroraAlign-CDG\results\frozen_differential_all_candidates.csv")
+print("top-level file: rows", len(a), "methods", a.method.unique().tolist())
+b = pd.read_csv(r"D:\success\AuroraAlign-CDG\results\phase2\frozen_differential_all_candidates.csv")
+print("identical to phase2 copy:", a.equals(b))
+s = pd.read_csv(r"D:\success\predict_boxes_all_schemes\data\setB_windows_index.csv")
+e = __import__("numpy").load(r"D:\success\predict_boxes_all_schemes\data\setB_emb.npy")
+print("setB idx", s.shape, "emb", e.shape, e.dtype, "norm mean", (e**2).sum(1).mean())
+print(s.groupby("image_id").size().to_dict())
+print(s.head(3).to_string())
+print("scales", s.scale.value_counts().to_dict())

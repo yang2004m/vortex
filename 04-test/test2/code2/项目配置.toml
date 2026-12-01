@@ -1,0 +1,162 @@
+# 日常运行只改本文件。路径相对于本文件，也支持绝对路径。
+# Windows 路径推荐写成 D:/test/test2/...，空字符串表示该项未指定。
+# 在 code2 执行 .\run_project.bat，先检查可执行 .\run_project.bat --check。
+
+[run]
+# 按列出的顺序执行。准备好数据后，同一输出目录可切换到尚未执行的步骤。
+steps = ["import-manual-labels", "split-data", "prepare-training"]
+output_dir = "../极光运行/从原始数据"
+# 训练和检索验证示例：["train-embedding", "evaluate-retrieval"]
+# 也可选 train-instruct、train-projection、detect、detect-batch、evaluate、
+# bootstrap-review、queue-candidates。换实验时指定一个新的 output_dir。
+
+[data]
+annotations = "../vortex_samples_old"
+shape_kb = "auroral_knowledge_base/manual_shape_kb"
+event_map = ""                # 可填真实的日期到事件编号 JSON。
+reviews = ""                  # 空值读取本轮 reviews.jsonl。已有复核清单可填它的路径。
+split_manifest = ""           # 空值读取本轮 split.jsonl。复用 v3 时可填其 split.jsonl。
+night_proxy = true            # 事件未知时用拍摄日期分组。
+split_seed = 42
+held_out_fraction = 0.15      # 验证和测试各自的分组比例。
+crop_seed = 20261126
+import_workers = 6
+include_test_embedding = true
+
+[paths]
+# 本地基础模型与扩充知识库。index 是动态检索缓存的文件名前缀。
+instruct = "Qwen_Model_Kit/models/Qwen3-VL-4B"
+embedding = "Qwen_Model_Kit/models/Qwen3-VL-Embedding-2B"
+dino = "aurora_pilot/models/grounding-dino-tiny-a2bb814d"
+image_cards = "auroral_knowledge_base/expansion_03/image_cards.jsonl"
+text_cards = [
+    "auroral_knowledge_base/cards.jsonl",
+    "auroral_knowledge_base/cards_context.jsonl",
+    "auroral_knowledge_base/expansion_03/text_cards.jsonl",
+]
+index = "aurora_qwen/cache/gallery_expanded.npz"
+
+[models]
+# 低显存设置和模型输入大小。
+instruct_4bit = true
+instruct_bf16 = false
+embedding_8bit = true
+embedding_bf16 = false
+dino_device = "cuda"
+image_side = 224
+reference_side = 140
+max_new_tokens = 144
+embedding_batch_size = 2
+dino_side = 320
+
+[embedding_training]
+dataset = ""                  # 空值读取本轮 prepared/train_embedding.jsonl。
+resume_from = ""              # 可填上一轮训练目录或完整检查点。
+epochs = 1
+max_steps = 0                 # 0 表示按轮数训练。设 1 可做单步试跑。
+seed = 42
+lr = 5e-5
+rank = 4
+lora_alpha_multiplier = 2
+lora_dropout = 0.05
+grad_accum = 4
+weight_decay = 0.01
+max_grad_norm = 1.0
+contrastive_temperature = 0.10
+save_every_epochs = 2
+save_every_steps = 0
+
+[instruct_training]
+dataset = ""                  # 空值读取本轮 prepared/train_instruct.jsonl。
+resume_from = ""
+epochs = 1
+max_steps = 0
+seed = 42
+lr = 5e-5
+rank = 4
+lora_alpha_multiplier = 2
+lora_dropout = 0.05
+grad_accum = 2
+micro_batch_size = 1
+weight_decay = 0.01
+max_grad_norm = 1.0
+save_every_epochs = 2
+save_every_steps = 0
+
+[projection_training]
+dataset = ""                  # 空值读取本轮 prepared/train_embedding.jsonl。
+resume_from = ""
+embedding_adapter = ""        # 可指定要冻结的 Embedding LoRA。
+epochs = 1
+max_steps = 0
+seed = 42
+lr = 5e-3
+rank = 8
+grad_accum = 1
+weight_decay = 0.01
+max_grad_norm = 1.0
+contrastive_temperature = 0.10
+projection_init_std = 0.015
+projection_regularization = 0.01
+save_every_epochs = 2
+save_every_steps = 0
+
+[artifacts]
+# 指定路径时优先加载指定文件。空值时按 use_run_* 选择本轮产物或基础权重。
+embedding_adapter = ""
+instruct_adapter = ""
+projection = ""
+use_run_embedding_adapter = true
+use_run_instruct_adapter = true
+use_run_projection = false
+
+[detection]
+image = "../vortex_samples_old/c_N20031219G033143_be2a35c65d99/original.jpg"
+date = ""                     # 一般由文件名或样本目录识别。
+event = ""
+reference_split = ""          # 单图允许参考的训练日期清单，可留空。
+exclude_dates = []            # 格式示例 ["20031219"]。
+branches = "both"             # both、qwen、dino
+knowledge = "dynamic"         # dynamic、fixed、none
+verify = true
+static_phrase = false
+geometry_only_tiles = false
+batch_split = "test"          # train、val、test，也用于定位评估。
+batch_limit = 0               # 0 表示全量；少量试跑时可设 1。
+
+[inference]
+scales = [1.0, 0.70]
+tiles_per_scale = [1, 1]
+overlap = 0.35
+tile_overlap_penalty = 0.35
+tile_context_padding = 0.25
+tight_view_weight = 0.70       # 宽图权重由 1 减去此值，变更时会重新建索引。
+context_padding = 0.65
+dino_top_per_tile = 5
+qwen_top_per_tile = 3
+verify_top = 2
+nms_iou = 0.55
+large_box_weight = 0.25
+fixed_ids = ["T02", "R248", "T09"]
+fallback_phrase = "locally curling auroral arc"
+location_protocol = "nested"
+repair_flat_box = false
+candidate_ranking = "consensus"
+
+[retrieval]
+positive = 1
+lookalike = 1
+rule = 1
+
+[evaluation]
+retrieval_split = "val"        # val 或 test。
+retrieval_val = ""             # 空值读取本轮 prepared/val_embedding.jsonl。
+retrieval_test = ""            # 空值读取本轮 prepared/test_embedding.jsonl。
+detection_runs = ""            # 空值读取本轮 batch_<划分> 目录。
+top_k = 8
+
+[review]
+hints = ""                    # 仅 bootstrap-review 使用，可选的历史目视说明。
+queue_source = ""             # 空值用 [data] 的分组清单。
+candidate_runs = ""           # 空值用本轮 batch_<划分>。
+top_k = 8

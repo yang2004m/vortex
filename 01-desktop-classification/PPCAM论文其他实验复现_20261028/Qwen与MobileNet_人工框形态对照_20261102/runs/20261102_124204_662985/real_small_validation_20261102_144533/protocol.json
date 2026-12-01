@@ -1,0 +1,18 @@
+{
+  "score_thresholds": {
+    "mobilenet": 0.2,
+    "qwen": 0.35
+  },
+  "checkpoint_sha256": {
+    "mobilenet": "cbd68ceeea90c5a8e0acedb791e147b598398e1d6429178a7c3a09af4af59011",
+    "qwen": "32604ecf703e7eefe87a582d0eb1175a85777a602994f25f9514ff99ba0a8173"
+  },
+  "iou_match_threshold": 0.5,
+  "whole_image_input": true,
+  "real_finetuning": false,
+  "threshold_calibration_on_real": false,
+  "max_hours": 0.5,
+  "max_output_mib": 512,
+  "min_free_gib": 20,
+  "metric": "known-annotation recall only; unmatched outputs unverified, no real precision or F1"
+}

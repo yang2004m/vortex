@@ -1,0 +1,17 @@
+# Qwen3-VL-Embedding-2B — frozen cross-modal encoder
+model:
+  path: D:/success/Qwen3-VL-Embedding-2B
+  name: Qwen3-VL-Embedding-2B
+  dim: 2048
+  dtype: float16
+  instruction: "Represent the user's input."
+  min_pixels: 4096
+  max_pixels: 1843200
+  max_length: 8192
+  local_files_only: true
+  batch_size: 8
+
+cache:
+  region: region_emb.npz
+  text: text_emb.npy
+  text_index: text_emb_index.csv

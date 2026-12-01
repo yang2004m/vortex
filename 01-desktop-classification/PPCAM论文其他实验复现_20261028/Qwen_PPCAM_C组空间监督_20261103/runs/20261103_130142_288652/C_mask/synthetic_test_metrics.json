@@ -1,0 +1,48 @@
+{
+  "images": 384,
+  "threshold": 0.5,
+  "classification": {
+    "accuracy": 0.9557291666666666,
+    "macro_f1": 0.9556422295759239,
+    "weighted_f1": 0.955642229575924,
+    "micro_f1": 0.9557291666666666,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.9186602870813397,
+        "recall": 1.0,
+        "f1": 0.9576059850374065,
+        "support": 192
+      },
+      {
+        "class": 1,
+        "precision": 1.0,
+        "recall": 0.9114583333333334,
+        "f1": 0.9536784741144414,
+        "support": 192
+      }
+    ]
+  },
+  "spatial": {
+    "balanced_bce": 0.15701772978839776,
+    "grid_classification": {
+      "tp": 1567,
+      "fp": 92,
+      "fn": 368,
+      "valid_cells": 55671,
+      "f1": 0.8720089037284363
+    },
+    "scope": "14x14 confirmed cells only; not box localization F1"
+  },
+  "localization": {
+    "tp": 173,
+    "fp": 18,
+    "fn": 19,
+    "precision": 0.9057591623036649,
+    "recall": 0.9010416666666666,
+    "f1": 0.9033942558746736,
+    "threshold": 0.5,
+    "iou_threshold": 0.5,
+    "known_mean_best_iou": 0.6447490350870245
+  }
+}

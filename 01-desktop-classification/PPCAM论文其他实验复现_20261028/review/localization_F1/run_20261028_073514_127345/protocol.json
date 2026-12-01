@@ -1,0 +1,95 @@
+{
+  "prepared_before_scoring_at": "2026-10-28T07:35:14.127345+08:00",
+  "authorization": "用户提供定位集150_v1并明确要求用其标注计算定位F1；随后确认部分图片可能还有漏标。",
+  "scope": "CPU-only evaluation of existing saved final/best box outputs; no new experiment launch",
+  "annotation_source": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\data\\定位集150_v1\\标注\\box_已有39_原样副本.txt",
+  "annotation_sha256": "35a68ba6b0d642d869a579427247672412d5c7fcef71abe4ca7a9a1ccaa842c4",
+  "annotation_images": 39,
+  "reference_box_count": 45,
+  "directory_name_is_not_sample_count": true,
+  "annotation_completeness": "KNOWN_INCOMPLETE; per-image missing boxes not identified",
+  "coordinate_interpretation": "filename followed by one or more continuous original-image x1 y1 x2 y2 quadruples; no rounding or +1 pixels",
+  "coordinate_convention": "original_image_xyxy_right_bottom_exclusive",
+  "matching": "maximum cardinality one-to-one within image at IoU>=0.5; maximize totalIoU among max cardinality solutions; crosscheck sparse bipartite matching count",
+  "IoU_threshold": 0.5,
+  "prediction_rule": "all saved class1 boxes, heatmap threshold0.2/min_area1 unchanged; no classification gating, ranking, NMS, score tuning or box alteration",
+  "checkpoint_selection": "report final100 separately from original validation-accuracy selected best; no location/F1 checkpoint selection",
+  "main_readouts": [
+    "PPCAM:M3_PPCAM",
+    "CAM:CAM",
+    "BCAM:BCAM_object_score",
+    "BCAM:BCAM_binary_mask"
+  ],
+  "other_readouts": "PPCAM M1=without-readoutPSAM, M0/M2 supplementary; BCAM_background_score diagnostic, not foreground method ranking",
+  "valid_metrics": "known-reference matching count and recall on supplied45 annotations only",
+  "conditional_F1": "2*matched/(saved_prediction_count+45), AS_IF all current annotations were complete; not actual full-GT precision/recall/F1 and not a guaranteed lower bound",
+  "unmatched_predictions": "UNJUDGED, not established false positives; missing-annotation count unknown",
+  "exclude_unannotated_images": true,
+  "TSCAM_CATR": "paused, no formal predictions, not scored",
+  "no_forward_passes": true,
+  "no_optimizer_updates": true,
+  "source_code_sha256": "404fe4320ecf2724b5f5327c3471edb54214add6baccd1cee8d39a6bb7303712",
+  "reference_manifest_sha256": "86f234e96efe93b09244bc4d9d7c6533835720bfa3af39f6363b154557360bc1",
+  "prediction_sources": [
+    {
+      "method": "PPCAM",
+      "tag": "final",
+      "file": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\results\\maps_final\\predictions.json",
+      "sha256": "ad8b11c5d66db8186934647f86bf8dee022ccbc058728e6c93337629eb1174ba",
+      "checkpoint_sha256": [
+        "a57462a075c5c0920ecc17b9edf06bd3236abfefe4d9d61e06832da30359fc18"
+      ],
+      "protocol_sha256": "4ee24d87a78cd32e66c85da5d9dd4f338ede14190242cc57a9d19ce54c013864"
+    },
+    {
+      "method": "PPCAM",
+      "tag": "best",
+      "file": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\results\\maps_best\\predictions.json",
+      "sha256": "3f95d1e151ef66e888c83a7251db0bd482ad831371b7654c7b3a2aa000d7571c",
+      "checkpoint_sha256": [
+        "31f9b48e8d3394d3ea0094d013511b387d2b22f6980cea0ef6080f45ed17ecd7"
+      ],
+      "protocol_sha256": "4ee24d87a78cd32e66c85da5d9dd4f338ede14190242cc57a9d19ce54c013864"
+    },
+    {
+      "method": "CAM",
+      "tag": "final",
+      "file": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\results\\maps_final\\predictions.json",
+      "sha256": "050363fd3ac76d00f891607f887a7f4b49b6b6c6015840a7d93673b120e8d43b",
+      "checkpoint_sha256": [
+        "7a8431ff72a8de1b6bd7b384f65273e1231782ebaf0c453e1c19fc0ef391c431"
+      ],
+      "protocol_sha256": "2fafb236258c8be01e0cbaa08a88c24b2b4f84a38f00370cf4dddd03feb28655"
+    },
+    {
+      "method": "CAM",
+      "tag": "best",
+      "file": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\results\\maps_best\\predictions.json",
+      "sha256": "b61ae104962b0aba0e47ba93d6679c816540ba19863ecb24ddb8ad92f847c2cb",
+      "checkpoint_sha256": [
+        "8a439836b54b42540c1d03f9ff58bf19982198f4eb1ceb3befcb977b11d43a70"
+      ],
+      "protocol_sha256": "2fafb236258c8be01e0cbaa08a88c24b2b4f84a38f00370cf4dddd03feb28655"
+    },
+    {
+      "method": "BCAM",
+      "tag": "final",
+      "file": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\results\\maps_final\\predictions.json",
+      "sha256": "dfc93c030accd7072e4566367a29b7bf8c50688e568722e13c057b6c6cb11342",
+      "checkpoint_sha256": [
+        "4473f6073c9d8c0b05ffd7654fdb695398992d432b737cbfcd3c1f84d2f2da2f"
+      ],
+      "protocol_sha256": "ffdd2d094992021de2afaef9fa58f9b0d75686add564f8e992ee07117961ef18"
+    },
+    {
+      "method": "BCAM",
+      "tag": "best",
+      "file": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\results\\maps_best\\predictions.json",
+      "sha256": "6ae2a903227fede1d34e7d7c7ab4ad5f2f01adef3066d1cc2144c1794ddbbbf7",
+      "checkpoint_sha256": [
+        "4473f6073c9d8c0b05ffd7654fdb695398992d432b737cbfcd3c1f84d2f2da2f"
+      ],
+      "protocol_sha256": "ffdd2d094992021de2afaef9fa58f9b0d75686add564f8e992ee07117961ef18"
+    }
+  ]
+}

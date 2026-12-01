@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极光涡旋图像知识库</title>
+<style>
+:root{color-scheme:dark;--surface:#171d27;--edge:#303d4c;--muted:#afbdd0;--text:#eef3fa;--link:#92ddd4;--accent:#ffe18c}
+*{box-sizing:border-box}
+body{margin:0;background:#0f141b;color:var(--text);font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,48px)}
+h1{font-size:clamp(29px,5vw,45px);line-height:1.2;margin:0 0 13px}
+h2{font-size:clamp(19px,3vw,23px);line-height:1.45;margin:0}
+p{margin:0 0 10px}
+a{color:var(--link);text-underline-offset:.18em}
+header>p,.meta,figcaption,.toolbar{color:var(--muted)}
+nav{display:flex;gap:8px 21px;flex-wrap:wrap;margin-top:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;margin:24px 0 14px}
+.toolbar input,.toolbar select{min-width:0;background:#151f2a;color:var(--text);border:1px solid #4b5e74;padding:8px 10px;border-radius:5px;font:inherit}
+.toolbar input[type=search]{max-width:100%;width:255px}
+.toolbar input[type=checkbox]{accent-color:var(--link)}
+.case{background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:clamp(14px,3vw,24px);margin:0 0 18px;scroll-margin-top:16px}
+.case-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.case-heading h2 a{font:600 .74em ui-monospace,monospace;margin-right:.25em}
+.grade{color:var(--accent);font-size:14px}
+.meta{font-size:14px;margin:4px 0 12px;overflow-wrap:anywhere}
+.description strong{display:inline-block;color:var(--link);margin-right:.4em}
+.images{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:start;gap:clamp(8px,2vw,18px);margin-top:16px}
+figure{min-width:0;margin:0}
+figcaption{font-size:13px;margin-top:5px}
+.photo{position:relative;display:block;background:#0d131a}
+.photo img{display:block;width:100%;height:auto}
+.photo canvas,.photo .box{position:absolute;pointer-events:none}
+.photo canvas{inset:0;width:100%;height:100%;display:none}
+.show-traces canvas{display:block}
+.photo .box{border:2px solid var(--accent)}
+@media(max-width:600px){.images{grid-template-columns:1fr 1fr}.images figure:first-child{grid-column:1/-1;max-width:370px;width:100%}}
+@media(print){body{background:white;color:black}.case{break-inside:avoid;background:white}h2 a,a,.meta,figcaption,.description strong,.grade{color:black}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>极光涡旋图像知识库</h1>
+  <p>从 <code>image</code> 新增的 12 个局部。图卡记录亮脊从哪里进入、怎样回卷，以及哪里还能看出同一处卷心。</p>
+  <p>判读基于单帧投影形态。示意线标出可见亮脊，圆圈标出近似暗隙中心。</p>
+  <nav aria-label="文件与已有图鉴"><a href="../full_image_kb/index.html">查看 image 全量图鉴</a><a href="README.md">筛选方法</a><a href="image_cards.jsonl">图像卡 JSONL</a><a href="source_inventory.jsonl">筛选清单</a><a href="../image_atlas.html">已有图鉴</a></nav>
+</header>
+<div class="toolbar">
+  <label>搜索 <input id="filter" type="search" placeholder="图号、原图文件名或形态"></label>
+  <label>证据 <select id="filter-grade"><option value="">全部</option><option value="strong">回卷清晰</option><option value="supported">可见回卷线索</option></select></label>
+  <label><input type="checkbox" id="show-traces"> 显示亮脊示意</label>
+  <output id="count" aria-live="polite">12 张</output>
+</div>
+<section id="cases" aria-label="新增图卡">
+
+    <article class="case" id="I0072" data-search="I0072 细亮弧绕出窄小卷心 N20031230G154424.jpg 回卷清晰 斜亮弧从左下进入，向右上绕到钩顶，随即折向左下，末端再向右收。亮脊在同一条狭暗缝的上侧、左侧和下侧依次出现，支持局部回卷。 周边图可沿左下的细弧追进入卷位置。右下另有平行亮弧，和卷心之间有间隔。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0072">I0072</a> 细亮弧绕出窄小卷心</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20031230G154424.jpg">N20031230G154424.jpg</a> · 裁剪坐标 194, 202, 269, 266</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 斜亮弧从左下进入，向右上绕到钩顶，随即折向左下，末端再向右收。亮脊在同一条狭暗缝的上侧、左侧和下侧依次出现，支持局部回卷。</p>
+        <p><strong>周边关系</strong> 周边图可沿左下的细弧追进入卷位置。右下另有平行亮弧，和卷心之间有间隔。</p>
+        <p><strong>图像限制</strong> 钩尖右侧逐渐变淡，卷心的完整边界只能近似定位。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0072/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0072/tight.png" width="75" height="64" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="225" height="192" data-trace="[[[5,58],[21,41],[33,26],[45,17],[53,14],[55,18],[50,26],[43,35],[43,41],[49,44],[55,41]],[45,26]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0072/context.png"><img src="crops/I0072/context.png" width="154" height="154" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20031230G154424.jpg"><img src="../../image/N20031230G154424.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:44.09090909090909%;top:45.90909090909091%;width:17.045454545454547%;height:14.545454545454545%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0117" data-search="I0117 横向亮弧围绕楔形暗隙回折 N20040116G022543.jpg 回卷清晰 亮脊由左向右伸到圆钝亮端，随后从亮端向左下折入，经过较低的位置再转向右。上方亮端和下方回折共同围住一条楔形暗隙。 左右两侧可接回同一条横贯视场的主发光弧。更低处另有宽亮弧，位于目标之外。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0117">I0117</a> 横向亮弧围绕楔形暗隙回折</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20040116G022543.jpg">N20040116G022543.jpg</a> · 裁剪坐标 163, 231, 257, 308</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 亮脊由左向右伸到圆钝亮端，随后从亮端向左下折入，经过较低的位置再转向右。上方亮端和下方回折共同围住一条楔形暗隙。</p>
+        <p><strong>周边关系</strong> 左右两侧可接回同一条横贯视场的主发光弧。更低处另有宽亮弧，位于目标之外。</p>
+        <p><strong>图像限制</strong> 右上转折处较亮，能跟踪总体走向，细小分支难以分辨。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0117/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0117/tight.png" width="94" height="77" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="282" height="231" data-trace="[[[3,14],[29,19],[53,22],[69,25],[66,33],[49,38],[30,44],[18,56],[26,64],[42,66],[67,60],[86,51]],[50,45]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0117/context.png"><img src="crops/I0117/context.png" width="193" height="193" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20040116G022543.jpg"><img src="../../image/N20040116G022543.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:37.04545454545455%;top:52.5%;width:21.363636363636363%;height:17.5%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0173" data-search="I0173 粗亮弧内侧形成清楚的卷口 N20040204G032633.jpg 回卷清晰 上方粗亮脊往右下包到暗楔右侧，右端随后折向左，内侧短段贴近暗楔下缘，再接到向右伸展的细弧。能看清同一暗区周围的连续回卷。 周边图保留左侧来弧及右侧横向延伸。右上方的尖亮点和细斜线与这个结构分离。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0173">I0173</a> 粗亮弧内侧形成清楚的卷口</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20040204G032633.jpg">N20040204G032633.jpg</a> · 裁剪坐标 169, 137, 278, 232</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 上方粗亮脊往右下包到暗楔右侧，右端随后折向左，内侧短段贴近暗楔下缘，再接到向右伸展的细弧。能看清同一暗区周围的连续回卷。</p>
+        <p><strong>周边关系</strong> 周边图保留左侧来弧及右侧横向延伸。右上方的尖亮点和细斜线与这个结构分离。</p>
+        <p><strong>图像限制</strong> 卷口粗亮处掩盖部分细脊，可判断卷形，卷内细丝连接仍有不确定性。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0173/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0173/tight.png" width="109" height="95" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="327" height="285" data-trace="[[[4,20],[29,17],[53,19],[74,27],[92,44],[95,51],[82,60],[63,61],[43,61],[29,68],[38,76],[57,81],[87,81]],[59,45]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0173/context.png"><img src="crops/I0173/context.png" width="223" height="223" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20040204G032633.jpg"><img src="../../image/N20040204G032633.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:38.40909090909091%;top:31.136363636363637%;width:24.772727272727273%;height:21.59090909090909%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0208" data-search="I0208 沿主弧拉长的双层回卷 N20041227G064030.jpg 回卷清晰 左侧亮脊斜升后沿上侧向右展开，右端回折到暗缝中间，较低一段再从左侧兜向右。两层亮脊围绕的是同一条斜向暗缝。 相邻亮纹沿同一斜率延伸，局部折回只集中在框内。右上边缘的强亮源离目标较远。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0208">I0208</a> 沿主弧拉长的双层回卷</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20041227G064030.jpg">N20041227G064030.jpg</a> · 裁剪坐标 142, 226, 241, 288</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 左侧亮脊斜升后沿上侧向右展开，右端回折到暗缝中间，较低一段再从左侧兜向右。两层亮脊围绕的是同一条斜向暗缝。</p>
+        <p><strong>周边关系</strong> 相邻亮纹沿同一斜率延伸，局部折回只集中在框内。右上边缘的强亮源离目标较远。</p>
+        <p><strong>图像限制</strong> 内侧返回段较弱，中心位置按亮脊夹出的暗区近似标示。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0208/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0208/tight.png" width="99" height="62" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="297" height="186" data-trace="[[[4,37],[18,28],[35,23],[49,20],[61,16],[65,21],[60,28],[50,33],[38,47],[47,50],[61,48],[77,41],[91,33]],[51,34]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0208/context.png"><img src="crops/I0208/context.png" width="203" height="203" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20041227G064030.jpg"><img src="../../image/N20041227G064030.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:32.27272727272727%;top:51.36363636363637%;width:22.5%;height:14.090909090909092%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0418" data-search="I0418 薄亮脊绕过狭长暗沟 N20051225G050230.jpg 回卷清晰 上方细脊往右抵达尖端，紧接着斜向左下返回暗沟内侧；下边较亮的细脊又向右伸出。暗沟附近的来弧、回头段和下侧出弧都可沿像素追踪。 目标位于几道几乎平行的横向发光弧里。紧贴下方的粗亮带和选中细脊之间有暗间隔。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0418">I0418</a> 薄亮脊绕过狭长暗沟</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20051225G050230.jpg">N20051225G050230.jpg</a> · 裁剪坐标 162, 201, 272, 261</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 上方细脊往右抵达尖端，紧接着斜向左下返回暗沟内侧；下边较亮的细脊又向右伸出。暗沟附近的来弧、回头段和下侧出弧都可沿像素追踪。</p>
+        <p><strong>周边关系</strong> 目标位于几道几乎平行的横向发光弧里。紧贴下方的粗亮带和选中细脊之间有暗间隔。</p>
+        <p><strong>图像限制</strong> 上下弧距离近，卷口的最暗部分较薄，分辨率限制了对更细亮纹的判断。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0418/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0418/tight.png" width="110" height="60" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="330" height="180" data-trace="[[[6,18],[28,18],[50,18],[70,20],[83,25],[75,31],[56,35],[36,36],[24,41],[37,46],[58,46],[80,44],[106,39]],[48,32]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0418/context.png"><img src="crops/I0418/context.png" width="225" height="225" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20051225G050230.jpg"><img src="../../image/N20051225G050230.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:36.81818181818182%;top:45.68181818181818%;width:25.0%;height:13.636363636363637%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0480" data-search="I0480 靠近视场右缘的小卷曲 N20060227G051750.jpg 可见回卷线索 靠右的短亮脊从左下抬升，沿暗缝上方伸到右端，再折回暗缝左下侧，下面还有向右挑出的亮尖。局部能辨出围绕同一小间隙的转向。 宽图里横弧上有几个起伏，裁剪只保留最右侧这一段。卷曲主体仍在圆形视场内。" data-grade="supported">
+      <header class="case-heading">
+        <h2><a href="#I0480">I0480</a> 靠近视场右缘的小卷曲</h2>
+        <span class="grade">可见回卷线索</span>
+      </header>
+      <p class="meta"><a href="../../image/N20060227G051750.jpg">N20060227G051750.jpg</a> · 裁剪坐标 361, 172, 425, 227</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 靠右的短亮脊从左下抬升，沿暗缝上方伸到右端，再折回暗缝左下侧，下面还有向右挑出的亮尖。局部能辨出围绕同一小间隙的转向。</p>
+        <p><strong>周边关系</strong> 宽图里横弧上有几个起伏，裁剪只保留最右侧这一段。卷曲主体仍在圆形视场内。</p>
+        <p><strong>图像限制</strong> 目标靠视场边缘，投影可能拉伸外观。上下亮段之间的连接偏弱。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0480/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0480/tight.png" width="64" height="55" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="192" height="165" data-trace="[[[6,25],[17,18],[30,11],[40,10],[45,14],[44,20],[35,26],[32,31],[40,37],[54,37],[59,30]],[43,19]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0480/context.png"><img src="crops/I0480/context.png" width="131" height="131" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20060227G051750.jpg"><img src="../../image/N20060227G051750.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:82.04545454545455%;top:39.09090909090909%;width:14.545454545454545%;height:12.5%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0624" data-search="I0624 亮弧中段绕着小暗楔倒钩 N20070201G063820.jpg 回卷清晰 主脊从左进入，中右部形成向下折的圆头，内缘沿着一小块暗楔向左伸回，再从暗楔下方转向右上。回头段在亮区内缘仍可分辨。 框外，两端继续接成近横向弧。相邻的较暗纹理没有一同绕进这个卷口。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0624">I0624</a> 亮弧中段绕着小暗楔倒钩</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20070201G063820.jpg">N20070201G063820.jpg</a> · 裁剪坐标 249, 187, 339, 238</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 主脊从左进入，中右部形成向下折的圆头，内缘沿着一小块暗楔向左伸回，再从暗楔下方转向右上。回头段在亮区内缘仍可分辨。</p>
+        <p><strong>周边关系</strong> 框外，两端继续接成近横向弧。相邻的较暗纹理没有一同绕进这个卷口。</p>
+        <p><strong>图像限制</strong> 接近白亮的部分会压低内部对比，线条示意沿可见边缘取点。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0624/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0624/tight.png" width="90" height="51" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="270" height="153" data-trace="[[[3,20],[25,17],[46,17],[58,21],[64,27],[57,30],[42,29],[31,33],[42,40],[63,37],[84,24]],[53,26]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0624/context.png"><img src="crops/I0624/context.png" width="184" height="184" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20070201G063820.jpg"><img src="../../image/N20070201G063820.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:56.59090909090909%;top:42.5%;width:20.454545454545453%;height:11.590909090909092%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0740" data-search="I0740 亮弧下沿包住扁长暗隙 N20071222G042640.jpg 可见回卷线索 下方细长亮弧在局部先向右探出一截短亮脊，右尖沿暗缝折向左下，左下的返回段又沿暗缝下缘回到右侧。支持这一小段发光结构发生回卷。 完整视场中最亮的宽弧在上方。这里框选的是下方较窄、横向延伸的那条弧。" data-grade="supported">
+      <header class="case-heading">
+        <h2><a href="#I0740">I0740</a> 亮弧下沿包住扁长暗隙</h2>
+        <span class="grade">可见回卷线索</span>
+      </header>
+      <p class="meta"><a href="../../image/N20071222G042640.jpg">N20071222G042640.jpg</a> · 裁剪坐标 204, 220, 296, 271</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 下方细长亮弧在局部先向右探出一截短亮脊，右尖沿暗缝折向左下，左下的返回段又沿暗缝下缘回到右侧。支持这一小段发光结构发生回卷。</p>
+        <p><strong>周边关系</strong> 完整视场中最亮的宽弧在上方。这里框选的是下方较窄、横向延伸的那条弧。</p>
+        <p><strong>图像限制</strong> 下缘有局部亮斑，近亮斑处的细亮脊宽度和连通范围难以细分。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0740/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0740/tight.png" width="92" height="51" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="276" height="153" data-trace="[[[4,28],[16,23],[29,21],[46,22],[64,23],[79,22],[74,26],[59,29],[48,33],[46,38],[58,40],[73,37],[87,31]],[49,28]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0740/context.png"><img src="crops/I0740/context.png" width="189" height="189" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20071222G042640.jpg"><img src="../../image/N20071222G042640.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:46.36363636363637%;top:50.0%;width:20.90909090909091%;height:11.590909090909092%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0774" data-search="I0774 弱亮弧左端的小钩向内收回 N20080109G041630.jpg 可见回卷线索 从右侧宽亮褶沿其较细的下侧追向左，亮脊在小暗隙下方兜过，左端向内折并回到右上。上方更短的一段亮脊可作位置参照。 这个卷口位于下方起伏亮弧的左端，右侧还有其他波峰。宽图可沿亮弧把这些相邻波峰分开。" data-grade="supported">
+      <header class="case-heading">
+        <h2><a href="#I0774">I0774</a> 弱亮弧左端的小钩向内收回</h2>
+        <span class="grade">可见回卷线索</span>
+      </header>
+      <p class="meta"><a href="../../image/N20080109G041630.jpg">N20080109G041630.jpg</a> · 裁剪坐标 43, 247, 147, 307</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 从右侧宽亮褶沿其较细的下侧追向左，亮脊在小暗隙下方兜过，左端向内折并回到右上。上方更短的一段亮脊可作位置参照。</p>
+        <p><strong>周边关系</strong> 这个卷口位于下方起伏亮弧的左端，右侧还有其他波峰。宽图可沿亮弧把这些相邻波峰分开。</p>
+        <p><strong>图像限制</strong> 钩口位置靠视场左缘，向内的短末段较弱。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0774/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0774/tight.png" width="104" height="60" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="312" height="180" data-trace="[[[93,33],[80,27],[68,26],[55,28],[43,34],[31,39],[21,37],[14,32],[19,29],[27,27]],[30,30]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0774/context.png"><img src="crops/I0774/context.png" width="213" height="213" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20080109G041630.jpg"><img src="../../image/N20080109G041630.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:9.772727272727273%;top:56.13636363636363%;width:23.636363636363637%;height:13.636363636363637%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0848" data-search="I0848 连续亮褶中一处较深的局部回卷 N20080302G040540.jpg 可见回卷线索 中央较亮的脊向右上伸出，细尖沿暗楔的右边转向左下，框中下方的亮脊随后又转向右。暗楔被同一处局部转折围出，回头段比相邻波峰更深。 主弧上有一串起伏，周边图保留两侧亮褶，便于对照转折深度。" data-grade="supported">
+      <header class="case-heading">
+        <h2><a href="#I0848">I0848</a> 连续亮褶中一处较深的局部回卷</h2>
+        <span class="grade">可见回卷线索</span>
+      </header>
+      <p class="meta"><a href="../../image/N20080302G040540.jpg">N20080302G040540.jpg</a> · 裁剪坐标 236, 148, 336, 241</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 中央较亮的脊向右上伸出，细尖沿暗楔的右边转向左下，框中下方的亮脊随后又转向右。暗楔被同一处局部转折围出，回头段比相邻波峰更深。</p>
+        <p><strong>周边关系</strong> 主弧上有一串起伏，周边图保留两侧亮褶，便于对照转折深度。</p>
+        <p><strong>图像限制</strong> 局部叠着其他亮纹，深折返仍是可能解释，可信度低于细脊清楚的案例。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0848/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0848/tight.png" width="100" height="93" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="300" height="279" data-trace="[[[7,31],[25,27],[43,23],[61,21],[75,24],[71,32],[61,43],[47,55],[30,65],[18,71],[20,77],[39,78],[67,67],[91,56]],[46,44]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0848/context.png"><img src="crops/I0848/context.png" width="205" height="205" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20080302G040540.jpg"><img src="../../image/N20080302G040540.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:53.63636363636363%;top:33.63636363636363%;width:22.727272727272727%;height:21.136363636363637%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0902" data-search="I0902 下方斜弧向内折出钩尖 N20081126G140750.jpg 回卷清晰 靠左下的亮脊往右上进入，在小暗隙上方形成拱顶，端头向左下内折，下面的较淡一支又转向右侧。短钩和入弧围着同一个小暗区。 宽图可见左下来的斜亮弧及向右上延伸的发光带。中心附近的放射状亮纹和本框在不同位置。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0902">I0902</a> 下方斜弧向内折出钩尖</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20081126G140750.jpg">N20081126G140750.jpg</a> · 裁剪坐标 54, 244, 157, 321</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 靠左下的亮脊往右上进入，在小暗隙上方形成拱顶，端头向左下内折，下面的较淡一支又转向右侧。短钩和入弧围着同一个小暗区。</p>
+        <p><strong>周边关系</strong> 宽图可见左下来的斜亮弧及向右上延伸的发光带。中心附近的放射状亮纹和本框在不同位置。</p>
+        <p><strong>图像限制</strong> 钩下段亮度较低，往右接回大弧的边界逐渐变浅。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0902/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0902/tight.png" width="103" height="77" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="309" height="231" data-trace="[[[4,72],[19,58],[34,42],[49,31],[63,25],[77,22],[83,25],[80,33],[70,41],[63,46],[72,50],[87,46],[97,39]],[58,39]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0902/context.png"><img src="crops/I0902/context.png" width="211" height="211" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20081126G140750.jpg"><img src="../../image/N20081126G140750.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:12.272727272727273%;top:55.45454545454545%;width:23.40909090909091%;height:17.5%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="I0937" data-search="I0937 曲率集中的宽弧回卷 N20081205G040500.jpg 回卷清晰 较淡的上方弯弧向右兜到暗部上缘，再折向左下，沿暗部左下侧弯回后连接下方的亮脊。上下线段和左端转口连成局部回卷。 较亮的主弧从右上斜伸至此，卷口位于主弧的左端。右下的另一条亮弧保持分离。" data-grade="strong">
+      <header class="case-heading">
+        <h2><a href="#I0937">I0937</a> 曲率集中的宽弧回卷</h2>
+        <span class="grade">回卷清晰</span>
+      </header>
+      <p class="meta"><a href="../../image/N20081205G040500.jpg">N20081205G040500.jpg</a> · 裁剪坐标 135, 144, 246, 246</p>
+      <div class="description">
+        <p><strong>判读依据</strong> 较淡的上方弯弧向右兜到暗部上缘，再折向左下，沿暗部左下侧弯回后连接下方的亮脊。上下线段和左端转口连成局部回卷。</p>
+        <p><strong>周边关系</strong> 较亮的主弧从右上斜伸至此，卷口位于主弧的左端。右下的另一条亮弧保持分离。</p>
+        <p><strong>图像限制</strong> 上方卷臂比主弧暗，最外侧末端逐渐并入背景。</p>
+      </div>
+      <div class="images">
+        <figure><a class="photo" href="crops/I0937/tight.png" aria-label="打开无损涡旋裁剪">
+          <img src="crops/I0937/tight.png" width="111" height="102" loading="lazy" alt="涡旋局部裁剪">
+          <canvas width="333" height="306" data-trace="[[[36,24],[51,21],[63,22],[69,30],[64,41],[52,50],[36,56],[22,63],[18,75],[25,87],[39,92],[61,88],[89,80],[105,75]],[42,37]]" aria-hidden="true"></canvas>
+        </a><figcaption>涡旋局部 · 点击查看原尺寸</figcaption></figure>
+        <figure><a class="photo" href="crops/I0937/context.png"><img src="crops/I0937/context.png" width="228" height="228" loading="lazy" alt="保留主弧的周边裁剪"></a>
+          <figcaption>周边亮弧</figcaption></figure>
+        <figure><a class="photo" href="../../image/N20081205G040500.jpg"><img src="../../image/N20081205G040500.jpg" width="440" height="440" loading="lazy" alt="带裁剪位置框的全天空原图"><span class="box" style="left:30.681818181818183%;top:32.72727272727273%;width:25.227272727272727%;height:23.181818181818183%"></span></a>
+          <figcaption>全天空原图 · 黄框为裁剪位置</figcaption></figure>
+      </div>
+    </article>
+
+</section>
+</main>
+<script>
+const cases = [...document.querySelectorAll(".case")];
+const query = document.querySelector("#filter");
+const grade = document.querySelector("#filter-grade");
+const count = document.querySelector("#count");
+function filter() {
+  const term = query.value.trim().toLocaleLowerCase();
+  let visible = 0;
+  for (const card of cases) {
+    const match = card.dataset.search.toLocaleLowerCase().includes(term)
+      && (!grade.value || card.dataset.grade === grade.value);
+    card.hidden = !match;
+    if (match) visible += 1;
+  }
+  count.value = visible ? visible + " 张" : "没有匹配的图卡";
+}
+query.addEventListener("input", filter);
+grade.addEventListener("change", filter);
+for (const canvas of document.querySelectorAll("canvas[data-trace]")) {
+  const [line, center] = JSON.parse(canvas.dataset.trace);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(3, 3);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(...line[0]);
+  for (const point of line.slice(1)) ctx.lineTo(...point);
+  ctx.strokeStyle = "#121820";
+  ctx.lineWidth = 2.1;
+  ctx.stroke();
+  ctx.strokeStyle = "#92ffea";
+  ctx.lineWidth = 1.05;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(...center, 3, 0, 2 * Math.PI);
+  ctx.strokeStyle = "#ffe18c";
+  ctx.lineWidth = 0.9;
+  ctx.stroke();
+}
+document.querySelector("#show-traces").addEventListener("change", (event) => {
+  document.body.classList.toggle("show-traces", event.target.checked);
+});
+</script>
+</body></html>

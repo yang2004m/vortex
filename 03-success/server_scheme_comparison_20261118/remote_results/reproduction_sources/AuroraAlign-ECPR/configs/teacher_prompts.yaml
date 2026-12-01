@@ -1,0 +1,10 @@
+teacher_prompts:
+  version: env_v2
+  modes: [neutral, evidence, knowledge, wrong_knowledge, direct]
+  swap_modes: [neutral, evidence, knowledge]
+  required_fields: [winner, evidence_type, evidence, visibility]
+  winner_values: [A, B, tie, uncertain]
+  max_new_tokens: 160
+  evidence_word_limit: 20
+  no_motion_inference: true
+  no_complete_spiral_assumption: true

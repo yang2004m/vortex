@@ -1,0 +1,26 @@
+{
+  "failure_modes": 60,
+  "failure_groups": {
+    "定义与形态": 8,
+    "数据与监督": 8,
+    "主动选择与反馈": 10,
+    "生成与扩增": 8,
+    "Qwen与训练": 10,
+    "评价与归因": 8,
+    "运行与研究管理": 8
+  },
+  "ideas": 30,
+  "idea_decisions": {
+    "首版保留": 11,
+    "先作低成本试点": 6,
+    "条件满足后": 7,
+    "后置研究": 2,
+    "当前舍弃": 3,
+    "另立后续课题": 1
+  },
+  "probability_or_success_rate_estimated": false,
+  "real_dataset_created": false,
+  "model_forwards": 0,
+  "new_optimization": 0,
+  "scope": "systematic single-author brainstorming; hypotheses kept separate from local facts and analytic constructions"
+}

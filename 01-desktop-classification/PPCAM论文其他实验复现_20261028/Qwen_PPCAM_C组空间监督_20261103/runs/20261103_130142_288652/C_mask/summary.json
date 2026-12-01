@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "state": {
+    "arm": "C_mask",
+    "epoch": 30,
+    "updates": 2880,
+    "best_validation_f1": 0.8682170542635659,
+    "best_spatial_bce": 0.12327513021106522,
+    "selected_epoch": 2
+  },
+  "counts": {
+    "attempts_started": 2880,
+    "attempts_completed": 2880,
+    "optimization_updates": 2880,
+    "amp_skips": 0,
+    "training_head_images": 46080,
+    "evaluation_head_images": 12507,
+    "new_encoder_forwards": 0,
+    "new_real_training_images": 0
+  },
+  "frozen_before": "b1be6042c7993dc9712b118bb6af82731a296e8197addb8f1e62e052ed979462",
+  "frozen_after": "b1be6042c7993dc9712b118bb6af82731a296e8197addb8f1e62e052ed979462",
+  "sample_order_sha256": "fda2c85cbf9aefd9dd2afa7583292aef2924e336835b04cbb464ac8358328a00",
+  "trainable_parameters": 1154,
+  "qwen_frozen": true,
+  "real_boxes_used_in_training_or_selection": false,
+  "peak_cuda_allocated_bytes": 133181952,
+  "scope": "synthetic spatial supervision; real diagnostic only"
+}

@@ -1,0 +1,36 @@
+# AuroraAlign-CSDM — models
+adapter:
+  dim: 2048
+  hidden: 256
+  dropout: 0.1
+  gamma_init: 0.1
+  text_lr_mult: 0.5
+
+csdm:
+  # shared spectral mapping W = I + Uc diag(a * tanh(q)) Uc^T
+  spectral_scale_a: 0.8
+  init_q: 0.0                    # W = I at initialisation
+  # common/specific fusion z' = Norm(gamma * Pc z + beta * (I-Pc) z)
+  fusion_init_gamma: 1.0
+  fusion_init_beta: 1.0
+  fusion_bounds: [0.05, 20.0]
+  # learnable common subspace: U = QR(U0 + low-rank perturbation), anchored to U0
+  learnable_subspace:
+    low_rank: 8
+    anchor_weight: 1.0
+    reorthonormalize: true
+  # modality-specific low-rank residual adapters (D5/D6), zero-initialised
+  residual:
+    hidden: 256
+    dropout: 0.1
+    zero_init: true
+  # parameter-matched ordinary adapter (D7): same budget as D5/D6
+  budget_adapter:
+    hidden: 256
+  # small parameter-matched control for D2 (k spectral params)
+  budget_adapter_small:
+    rank: 1
+
+scoring:
+  temperature: 0.07
+  aggregation: logsumexp

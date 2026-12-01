@@ -1,0 +1,35 @@
+[
+  {
+    "method": "M0",
+    "dataset": "synthetic_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.3333333333333333,
+      "sd": null
+    },
+    "synthetic_localization_f1": {
+      "mean": 0.0,
+      "sd": null
+    },
+    "synthetic_mean_iou": {
+      "mean": 0.0,
+      "sd": null
+    },
+    "synthetic_negative_box_rate": {
+      "mean": 0.0,
+      "sd": null
+    }
+  },
+  {
+    "method": "M0",
+    "dataset": "real_test",
+    "n": 1,
+    "classification_macro_f1": {
+      "mean": 0.5,
+      "sd": null
+    },
+    "synthetic_localization_f1": null,
+    "synthetic_mean_iou": null,
+    "synthetic_negative_box_rate": null
+  }
+]

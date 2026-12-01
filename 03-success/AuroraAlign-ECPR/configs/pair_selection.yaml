@@ -1,0 +1,12 @@
+pair_selection:
+  strategies:
+    P0: random_connected
+    P1: hard_score_gap
+    P2: spatially_separated
+    P3: overlapping_multiscale
+    P4: mixed_main
+  edges_per_image: 18
+  probe_edges_per_image: 12
+  min_connected: true
+  delta_iou: 0.10
+  swap_fraction: 0.25

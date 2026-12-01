@@ -1,0 +1,33 @@
+{
+  "images": 142,
+  "threshold": 0.3,
+  "classification": {
+    "accuracy": 0.4788732394366197,
+    "macro_f1": 0.423524248409041,
+    "weighted_f1": 0.5493174098353562,
+    "micro_f1": 0.4788732394366197,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.15584415584415584,
+        "recall": 0.5714285714285714,
+        "f1": 0.24489795918367346,
+        "support": 21
+      },
+      {
+        "class": 1,
+        "precision": 0.8615384615384616,
+        "recall": 0.4628099173553719,
+        "f1": 0.6021505376344086,
+        "support": 121
+      }
+    ]
+  },
+  "mean_delta_ratio": 0.0,
+  "known_matches": 18,
+  "known_targets": 129,
+  "known_recall": 0.13953488372093023,
+  "known_mean_best_iou": 0.14088714402867653,
+  "localization_f1": null,
+  "limitation": "Potentially incomplete, previously inspected real development boxes; unmatched predictions are not certified false positives."
+}

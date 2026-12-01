@@ -1,0 +1,32 @@
+project: {name: AuroraAlign-HVRG, root: D:/success/AuroraAlign-HVRG, seed: 20261115}
+paths:
+  old_project: D:/success/AuroraAlign
+  msp_project: D:/success/AuroraAlign-MSP
+  csdm_project: D:/success/AuroraAlign-CSDM
+  cdg_project: D:/success/AuroraAlign-CDG
+  codex_dir: D:/success/AuroraAlign/results/codex_native_vision_20261113
+  embeddings: D:/success/aurora_qwen_embedding_study/embeddings
+  old_cache: D:/success/AuroraAlign/data/cached_embeddings
+  old_splits: D:/success/AuroraAlign/data/manifests/outer_folds.csv
+  inner_splits: D:/success/AuroraAlign/data/manifests/inner_validation_splits.csv
+  qwen_src: D:/success/aurora_qwen_embedding_study/src
+  qwen_instruct: D:/success/Qwen3-VL-4B
+  qwen_embedding: D:/success/Qwen3-VL-Embedding-2B
+  cdg_baseline_predictions: D:/success/AuroraAlign-CDG/results/phase0b/predictions/E3
+  cdg_baseline_runs: D:/success/AuroraAlign-CDG/results/phase0b/runs.csv
+  cdg_checkpoints: D:/success/AuroraAlign-CDG/checkpoints/baseline/E3
+  out_manifests: D:/success/AuroraAlign-HVRG/data/manifests
+  out_splits: D:/success/AuroraAlign-HVRG/data/splits
+  out_proposals: D:/success/AuroraAlign-HVRG/data/proposal_lists
+  out_global: D:/success/AuroraAlign-HVRG/data/global_captions
+  out_patch: D:/success/AuroraAlign-HVRG/data/patch_captions
+  out_caption_emb: D:/success/AuroraAlign-HVRG/data/caption_embeddings
+  out_image_emb: D:/success/AuroraAlign-HVRG/data/image_embeddings
+  out_kb: D:/success/AuroraAlign-HVRG/data/text_knowledge_base
+  out_emb: D:/success/AuroraAlign-HVRG/data/image_embeddings
+  out_results: D:/success/AuroraAlign-HVRG/results
+  out_reports: D:/success/AuroraAlign-HVRG/reports
+  out_figures: D:/success/AuroraAlign-HVRG/figures
+  out_ckpt: D:/success/AuroraAlign-HVRG/checkpoints
+  out_pred: D:/success/AuroraAlign-HVRG/predictions
+  out_logs: D:/success/AuroraAlign-HVRG/logs

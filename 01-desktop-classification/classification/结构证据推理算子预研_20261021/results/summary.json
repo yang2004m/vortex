@@ -1,0 +1,26 @@
+{
+  "status": "correctness_pass_known_baseline_not_novel_method",
+  "started_utc": "2026-10-21T08:18:33.725395+00:00",
+  "binding_sha256": "e35da0007757cb35d05744a943cac36b10f841b6f49809aa6c2658d200331a15",
+  "gpu_updates": 0,
+  "training_updates": 0,
+  "counts": {
+    "exhaustive_cases": 3456,
+    "random_cases": 96,
+    "world_assignments_enumerated": 113590,
+    "scalar_comparisons": 31864,
+    "bound_intervals_checked": 6205,
+    "duplicate_variants": 200,
+    "fragment_variants": 300,
+    "named_fixtures": 8
+  },
+  "max_absolute_error": 2.220446049250313e-16,
+  "elapsed_seconds": 0.9980028998106718,
+  "new_images": 0,
+  "real_f1": null,
+  "originality_established": false,
+  "next_training_authorized_by_this_result": false,
+  "class_certificate_does_not_certify_support": true,
+  "new_algorithm_completed": false,
+  "completed_utc": "2026-10-21T08:18:34.720893+00:00"
+}

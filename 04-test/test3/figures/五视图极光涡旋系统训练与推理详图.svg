@@ -1,0 +1,1239 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1440pt" height="1992pt" viewBox="0 0 1440 1992" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T10:51:20.874229</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1992 
+L 1440 1992 
+L 1440 0 
+L 0 0 
+z
+" style="fill: #f8fafc"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 54.6 216 
+L 456.6 216 
+Q 465.6 216 465.6 225 
+L 465.6 354.6 
+Q 465.6 363.6 456.6 363.6 
+L 54.6 363.6 
+Q 45.6 363.6 45.6 354.6 
+L 45.6 225 
+Q 45.6 216 54.6 216 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #ffffff; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 519 216 
+L 921 216 
+Q 930 216 930 225 
+L 930 354.6 
+Q 930 363.6 921 363.6 
+L 519 363.6 
+Q 510 363.6 510 354.6 
+L 510 225 
+Q 510 216 519 216 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #ffffff; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 983.4 216 
+L 1385.4 216 
+Q 1394.4 216 1394.4 225 
+L 1394.4 354.6 
+Q 1394.4 363.6 1385.4 363.6 
+L 983.4 363.6 
+Q 974.4 363.6 974.4 354.6 
+L 974.4 225 
+Q 974.4 216 983.4 216 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #ffffff; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 54.6 451.8 
+L 456.6 451.8 
+Q 465.6 451.8 465.6 460.8 
+L 465.6 480.6 
+Q 465.6 489.6 456.6 489.6 
+L 54.6 489.6 
+Q 45.6 489.6 45.6 480.6 
+L 45.6 460.8 
+Q 45.6 451.8 54.6 451.8 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 519 451.8 
+L 921 451.8 
+Q 930 451.8 930 460.8 
+L 930 480.6 
+Q 930 489.6 921 489.6 
+L 519 489.6 
+Q 510 489.6 510 480.6 
+L 510 460.8 
+Q 510 451.8 519 451.8 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 983.4 451.8 
+L 1385.4 451.8 
+Q 1394.4 451.8 1394.4 460.8 
+L 1394.4 480.6 
+Q 1394.4 489.6 1385.4 489.6 
+L 983.4 489.6 
+Q 974.4 489.6 974.4 480.6 
+L 974.4 460.8 
+Q 974.4 451.8 983.4 451.8 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 54.6 506.4 
+L 456.6 506.4 
+Q 465.6 506.4 465.6 515.4 
+L 465.6 599.4 
+Q 465.6 608.4 456.6 608.4 
+L 54.6 608.4 
+Q 45.6 608.4 45.6 599.4 
+L 45.6 515.4 
+Q 45.6 506.4 54.6 506.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 54.6 623.4 
+L 456.6 623.4 
+Q 465.6 623.4 465.6 632.4 
+L 465.6 716.4 
+Q 465.6 725.4 456.6 725.4 
+L 54.6 725.4 
+Q 45.6 725.4 45.6 716.4 
+L 45.6 632.4 
+Q 45.6 623.4 54.6 623.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 54.6 740.4 
+L 456.6 740.4 
+Q 465.6 740.4 465.6 749.4 
+L 465.6 833.4 
+Q 465.6 842.4 456.6 842.4 
+L 54.6 842.4 
+Q 45.6 842.4 45.6 833.4 
+L 45.6 749.4 
+Q 45.6 740.4 54.6 740.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 54.6 857.4 
+L 456.6 857.4 
+Q 465.6 857.4 465.6 866.4 
+L 465.6 950.4 
+Q 465.6 959.4 456.6 959.4 
+L 54.6 959.4 
+Q 45.6 959.4 45.6 950.4 
+L 45.6 866.4 
+Q 45.6 857.4 54.6 857.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 519 506.4 
+L 921 506.4 
+Q 930 506.4 930 515.4 
+L 930 599.4 
+Q 930 608.4 921 608.4 
+L 519 608.4 
+Q 510 608.4 510 599.4 
+L 510 515.4 
+Q 510 506.4 519 506.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 519 623.4 
+L 921 623.4 
+Q 930 623.4 930 632.4 
+L 930 716.4 
+Q 930 725.4 921 725.4 
+L 519 725.4 
+Q 510 725.4 510 716.4 
+L 510 632.4 
+Q 510 623.4 519 623.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 519 740.4 
+L 921 740.4 
+Q 930 740.4 930 749.4 
+L 930 833.4 
+Q 930 842.4 921 842.4 
+L 519 842.4 
+Q 510 842.4 510 833.4 
+L 510 749.4 
+Q 510 740.4 519 740.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 519 857.4 
+L 921 857.4 
+Q 930 857.4 930 866.4 
+L 930 950.4 
+Q 930 959.4 921 959.4 
+L 519 959.4 
+Q 510 959.4 510 950.4 
+L 510 866.4 
+Q 510 857.4 519 857.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 983.4 506.4 
+L 1385.4 506.4 
+Q 1394.4 506.4 1394.4 515.4 
+L 1394.4 599.4 
+Q 1394.4 608.4 1385.4 608.4 
+L 983.4 608.4 
+Q 974.4 608.4 974.4 599.4 
+L 974.4 515.4 
+Q 974.4 506.4 983.4 506.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 983.4 623.4 
+L 1385.4 623.4 
+Q 1394.4 623.4 1394.4 632.4 
+L 1394.4 716.4 
+Q 1394.4 725.4 1385.4 725.4 
+L 983.4 725.4 
+Q 974.4 725.4 974.4 716.4 
+L 974.4 632.4 
+Q 974.4 623.4 983.4 623.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 983.4 740.4 
+L 1385.4 740.4 
+Q 1394.4 740.4 1394.4 749.4 
+L 1394.4 833.4 
+Q 1394.4 842.4 1385.4 842.4 
+L 983.4 842.4 
+Q 974.4 842.4 974.4 833.4 
+L 974.4 749.4 
+Q 974.4 740.4 983.4 740.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 983.4 857.4 
+L 1385.4 857.4 
+Q 1394.4 857.4 1394.4 866.4 
+L 1394.4 950.4 
+Q 1394.4 959.4 1385.4 959.4 
+L 983.4 959.4 
+Q 974.4 959.4 974.4 950.4 
+L 974.4 866.4 
+Q 974.4 857.4 983.4 857.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 54.6 1081.8 
+L 1385.4 1081.8 
+Q 1394.4 1081.8 1394.4 1090.8 
+L 1394.4 1141.2 
+Q 1394.4 1150.2 1385.4 1150.2 
+L 54.6 1150.2 
+Q 45.6 1150.2 45.6 1141.2 
+L 45.6 1090.8 
+Q 45.6 1081.8 54.6 1081.8 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #ffffff; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 54.6 1181.4 
+L 456.6 1181.4 
+Q 465.6 1181.4 465.6 1190.4 
+L 465.6 1275 
+Q 465.6 1284 456.6 1284 
+L 54.6 1284 
+Q 45.6 1284 45.6 1275 
+L 45.6 1190.4 
+Q 45.6 1181.4 54.6 1181.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 519 1181.4 
+L 921 1181.4 
+Q 930 1181.4 930 1190.4 
+L 930 1275 
+Q 930 1284 921 1284 
+L 519 1284 
+Q 510 1284 510 1275 
+L 510 1190.4 
+Q 510 1181.4 519 1181.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 54.6 1310.4 
+L 456.6 1310.4 
+Q 465.6 1310.4 465.6 1319.4 
+L 465.6 1389.6 
+Q 465.6 1398.6 456.6 1398.6 
+L 54.6 1398.6 
+Q 45.6 1398.6 45.6 1389.6 
+L 45.6 1319.4 
+Q 45.6 1310.4 54.6 1310.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 519 1310.4 
+L 921 1310.4 
+Q 930 1310.4 930 1319.4 
+L 930 1389.6 
+Q 930 1398.6 921 1398.6 
+L 519 1398.6 
+Q 510 1398.6 510 1389.6 
+L 510 1319.4 
+Q 510 1310.4 519 1310.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 983.4 1181.4 
+L 1385.4 1181.4 
+Q 1394.4 1181.4 1394.4 1190.4 
+L 1394.4 1275 
+Q 1394.4 1284 1385.4 1284 
+L 983.4 1284 
+Q 974.4 1284 974.4 1275 
+L 974.4 1190.4 
+Q 974.4 1181.4 983.4 1181.4 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 720 1427.4 
+L 858.6 1464.6 
+L 720 1501.8 
+L 581.4 1464.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #234e82; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 54.6 1431.6 
+L 456.6 1431.6 
+Q 465.6 1431.6 465.6 1440.6 
+L 465.6 1510.2 
+Q 465.6 1519.2 456.6 1519.2 
+L 54.6 1519.2 
+Q 45.6 1519.2 45.6 1510.2 
+L 45.6 1440.6 
+Q 45.6 1431.6 54.6 1431.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #fbf1e7; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 983.4 1431.6 
+L 1385.4 1431.6 
+Q 1394.4 1431.6 1394.4 1440.6 
+L 1394.4 1510.2 
+Q 1394.4 1519.2 1385.4 1519.2 
+L 983.4 1519.2 
+Q 974.4 1519.2 974.4 1510.2 
+L 974.4 1440.6 
+Q 974.4 1431.6 983.4 1431.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 519 1551 
+L 921 1551 
+Q 930 1551 930 1560 
+L 930 1636.2 
+Q 930 1645.2 921 1645.2 
+L 519 1645.2 
+Q 510 1645.2 510 1636.2 
+L 510 1560 
+Q 510 1551 519 1551 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #ffffff; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 983.4 1551 
+L 1385.4 1551 
+Q 1394.4 1551 1394.4 1560 
+L 1394.4 1636.2 
+Q 1394.4 1645.2 1385.4 1645.2 
+L 983.4 1645.2 
+Q 974.4 1645.2 974.4 1636.2 
+L 974.4 1560 
+Q 974.4 1551 983.4 1551 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 54.6 1680 
+L 1385.4 1680 
+Q 1394.4 1680 1394.4 1689 
+L 1394.4 1762.8 
+Q 1394.4 1771.8 1385.4 1771.8 
+L 54.6 1771.8 
+Q 45.6 1771.8 45.6 1762.8 
+L 45.6 1689 
+Q 45.6 1680 54.6 1680 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #ffffff; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 54.6 1866.6 
+L 456.6 1866.6 
+Q 465.6 1866.6 465.6 1875.6 
+L 465.6 1941 
+Q 465.6 1950 456.6 1950 
+L 54.6 1950 
+Q 45.6 1950 45.6 1941 
+L 45.6 1875.6 
+Q 45.6 1866.6 54.6 1866.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf1fa; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 519 1866.6 
+L 921 1866.6 
+Q 930 1866.6 930 1875.6 
+L 930 1941 
+Q 930 1950 921 1950 
+L 519 1950 
+Q 510 1950 510 1941 
+L 510 1875.6 
+Q 510 1866.6 519 1866.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #f1ecf8; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 983.4 1866.6 
+L 1385.4 1866.6 
+Q 1394.4 1866.6 1394.4 1875.6 
+L 1394.4 1941 
+Q 1394.4 1950 1385.4 1950 
+L 983.4 1950 
+Q 974.4 1950 974.4 1941 
+L 974.4 1875.6 
+Q 974.4 1866.6 983.4 1866.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #eaf6f0; stroke: #e7edf2; stroke-linejoin: miter"/>
+   </g>
+   <g clip-path="url(#pb9a89412d7)">
+    <image xlink:href="data:image/png;base64,
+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" id="imaged82480459f" transform="scale(1 -1) translate(0 -100.08)" x="1269.6" y="-245.52" width="100.08" height="100.08"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 465.6 897 
+L 485.4 897 
+L 485.4 556.2 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke-dasharray: 6.8,6.8; stroke-dashoffset: 0; stroke: #18675a; stroke-width: 1.7"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 1269.6 246 
+L 1324.38 246 
+L 1324.38 300.78 
+L 1269.6 300.78 
+L 1269.6 246 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #61d9e0; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 1314.42 246 
+L 1369.2 246 
+L 1369.2 300.78 
+L 1314.42 300.78 
+L 1314.42 246 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #fcc66d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 1269.6 290.82 
+L 1324.38 290.82 
+L 1324.38 345.6 
+L 1269.6 345.6 
+L 1269.6 290.82 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #e4b4ff; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 1314.42 290.82 
+L 1369.2 290.82 
+L 1369.2 345.6 
+L 1314.42 345.6 
+L 1314.42 290.82 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #a4f2a8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 465.6 288 
+Q 487.300012 288 507.099367 288 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #515f73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 501.099367 285 
+L 507.099367 288 
+L 501.099367 291 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #515f73; stroke: #515f73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 930 288 
+Q 951.700012 288 971.499367 288 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #515f73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 965.499367 285 
+L 971.499367 288 
+L 965.499367 291 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #515f73; stroke: #515f73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 255.6 489.6 
+Q 255.6 497.50166 255.6 503.502663 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 497.502663 
+L 255.6 503.502663 
+L 252.6 497.502663 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 255.6 608.4 
+Q 255.6 615.400122 255.6 620.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 614.499586 
+L 255.6 620.499586 
+L 252.6 614.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 255.6 725.4 
+Q 255.6 732.400122 255.6 737.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 731.499586 
+L 255.6 737.499586 
+L 252.6 731.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 255.6 842.4 
+Q 255.6 849.400122 255.6 854.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 848.499586 
+L 255.6 854.499586 
+L 252.6 848.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 720 489.6 
+Q 720 497.50166 720 503.502663 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 497.502663 
+L 720 503.502663 
+L 717 497.502663 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 720 608.4 
+Q 720 615.400122 720 620.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 614.499586 
+L 720 620.499586 
+L 717 614.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 720 725.4 
+Q 720 732.400122 720 737.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 731.499586 
+L 720 737.499586 
+L 717 731.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 720 842.4 
+Q 720 849.400122 720 854.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 848.499586 
+L 720 854.499586 
+L 717 848.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 1184.4 489.6 
+Q 1184.4 497.50166 1184.4 503.502663 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 497.502663 
+L 1184.4 503.502663 
+L 1181.4 497.502663 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 1184.4 608.4 
+Q 1184.4 615.400122 1184.4 620.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 614.499586 
+L 1184.4 620.499586 
+L 1181.4 614.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 1184.4 725.4 
+Q 1184.4 732.400122 1184.4 737.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 731.499586 
+L 1184.4 737.499586 
+L 1181.4 731.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 1184.4 842.4 
+Q 1184.4 849.400122 1184.4 854.499586 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 848.499586 
+L 1184.4 854.499586 
+L 1181.4 848.499586 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 485.4 556.2 
+Q 497.200012 556.2 507.099367 556.2 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke-dasharray: 6.8,6.8; stroke-dashoffset: 0; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 501.099367 553.2 
+L 507.099367 556.2 
+L 501.099367 559.2 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke-dasharray: 6.8,6.8; stroke-dashoffset: 0; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 255.6 1150.2 
+Q 255.6 1165.29917 255.6 1178.497682 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 1172.497682 
+L 255.6 1178.497682 
+L 252.6 1172.497682 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_55">
+    <path d="M 720 1150.2 
+Q 720 1165.29917 720 1178.497682 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 1172.497682 
+L 720 1178.497682 
+L 717 1172.497682 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_56">
+    <path d="M 255.6 1284 
+Q 255.6 1296.698877 255.6 1307.497096 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 1301.497096 
+L 255.6 1307.497096 
+L 252.6 1301.497096 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 465.6 1356.6 
+Q 487.300012 1356.6 507.099367 1356.6 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 501.099367 1353.6 
+L 507.099367 1356.6 
+L 501.099367 1359.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #18675a; stroke: #18675a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_58">
+    <path d="M 720 1284 
+Q 720 1296.698877 720 1307.497096 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 1301.497096 
+L 720 1307.497096 
+L 717 1301.497096 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_59">
+    <path d="M 1184.4 1150.2 
+Q 1184.4 1165.29917 1184.4 1178.497682 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 1172.497682 
+L 1184.4 1178.497682 
+L 1181.4 1172.497682 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_60">
+    <path d="M 720 1398.6 
+Q 720 1412.499023 720 1424.497389 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 723 1418.497389 
+L 720 1424.497389 
+L 717 1418.497389 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_61">
+    <path d="M 581.4 1464.6 
+Q 524.000052 1464.6 468.500762 1464.6 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #884520; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 474.500762 1467.6 
+L 468.500762 1464.6 
+L 474.500762 1461.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #884520; stroke: #884520; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_62">
+    <path d="M 858.6 1464.6 
+Q 915.999948 1464.6 971.499238 1464.6 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 965.499238 1461.6 
+L 971.499238 1464.6 
+L 965.499238 1467.6 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #234e82; stroke: #234e82; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_63">
+    <path d="M 1184.4 1284 
+Q 1184.4 1357.29776 1184.4 1428.694862 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke-dasharray: 6.8,6.8; stroke-dashoffset: 0; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 1422.694862 
+L 1184.4 1428.694862 
+L 1181.4 1422.694862 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke-dasharray: 6.8,6.8; stroke-dashoffset: 0; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_64">
+    <path d="M 1184.4 1519.2 
+Q 1184.4 1534.601184 1184.4 1548.10171 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 1542.10171 
+L 1184.4 1548.10171 
+L 1181.4 1542.10171 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_65">
+    <path d="M 255.6 1519.2 
+Q 255.6 1599.101917 255.6 1677.103175 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #884520; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 258.6 1671.103175 
+L 255.6 1677.103175 
+L 252.6 1671.103175 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #884520; stroke: #884520; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_66">
+    <path d="M 1184.4 1645.2 
+Q 1184.4 1662.100854 1184.4 1677.101051 
+" clip-path="url(#pb9a89412d7)" style="fill: none; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1187.4 1671.101051 
+L 1184.4 1677.101051 
+L 1181.4 1671.101051 
+z
+" clip-path="url(#pb9a89412d7)" style="fill: #60448b; stroke: #60448b; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #142935; font: 700 49px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="70.369375" transform="rotate(-0 45.6 70.369375)">极光涡旋识别训练与推理全流程</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #425969; font: 21px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="103.528594" transform="rotate(-0 45.6 103.528594)">五视图输入　·　Embedding 正反例检索　·　Instruct 整图二分类　·　DINO 最高分单框</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #234e82; font: 700 16px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="130.9975" transform="rotate(-0 45.6 130.9975)">拟改造方案　|　复用现有模型权重作为起点，整图二分类头与检索融合仍需训练和验证</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #142935; font: 700 27px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="182.383125" transform="rotate(-0 45.6 182.383125)">一　共享数据与五视图生成</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #425969; font: 15px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="202.190625" transform="rotate(-0 45.6 202.190625)">先对原始帧分组，再生成模型输入。所有派生窗口和裁图都继承原图的集合归属。</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #142935; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="240.948" transform="rotate(-0 59.4 240.948)">原始观测和人工标注</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="259.911" transform="rotate(-0 59.4 259.911)">输入　极光原图、观测日期、时刻与事件 ID</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="277.911" transform="rotate(-0 59.4 277.911)">帧级监督　至少一个确认涡旋 → 正例</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="295.911" transform="rotate(-0 59.4 295.911)">完整复核且确认无涡旋 → 负例</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="314.45775" transform="rotate(-0 59.4 314.45775)">框级监督　涡旋框 [x0, y0, x1, y1]</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="331.911" transform="rotate(-0 59.4 331.911)">输出　完整标注帧清单、原图哈希和真值框</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #142935; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="240.948" transform="rotate(-0 523.8 240.948)">划分训练、验证和测试</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="259.911" transform="rotate(-0 523.8 259.911)">输入　逐帧标签、框、日期与原始图像指纹</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="277.911" transform="rotate(-0 523.8 277.911)">按观测日期隔离，绑定同一时刻的各处理版本</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="295.911" transform="rotate(-0 523.8 295.911)">训练集学习参数并建图库，验证集选择阈值和权重</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="313.911" transform="rotate(-0 523.8 313.911)">测试集在配置锁定后运行</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="331.911" transform="rotate(-0 523.8 331.911)">输出　训练、验证、测试清单及训练参考图库</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #142935; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="240.948" transform="rotate(-0 988.2 240.948)">生成整图与四个重叠象限</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="260.511" transform="rotate(-0 988.2 260.511)">输入　同一张 440 × 440 原图</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="280.911" transform="rotate(-0 988.2 280.911)">按 45%／55% 的边界裁四个角</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="301.83075" transform="rotate(-0 988.2 301.83075)">相邻象限重叠 44 px</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="321.711" transform="rotate(-0 988.2 321.711)">输出　原图、四个窗口与各自偏移</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="342.111" transform="rotate(-0 988.2 342.111)">依据偏移把局部框映射回原图</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #142935; font: 700 27px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="417.583125" transform="rotate(-0 45.6 417.583125)">二　离线训练与权重产物</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #425969; font: 15px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="438.063281" transform="rotate(-0 45.6 438.063281)">Embedding 先训练与建库。Instruct 分类头学习整图表示和检索特征的联合判别。DINO 使用真值框独立训练。</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #ffffff; font: 700 19.5px 'Microsoft YaHei'; text-anchor: start" x="60" y="475.273359" transform="rotate(-0 60 475.273359)">E　Qwen Embedding　形态检索</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #ffffff; font: 700 19.5px 'Microsoft YaHei'; text-anchor: start" x="524.4" y="474.587812" transform="rotate(-0 524.4 474.587812)">Q　Qwen Instruct　整图判别</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #ffffff; font: 700 19.5px 'Microsoft YaHei'; text-anchor: start" x="988.8" y="475.309922" transform="rotate(-0 988.8 475.309922)">D　Grounding DINO　目标定位</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="531.348" transform="rotate(-0 59.4 531.348)">构造正反例三元组</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="550.311" transform="rotate(-0 59.4 550.311)">输入　训练集中的带标签整帧、人工裁图与局部窗</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="566.511" transform="rotate(-0 59.4 566.511)">一条记录　查询、跨日期同类正例、形似反例</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="582.711" transform="rotate(-0 59.4 582.711)">优先用折返、邻弧等难反例，区分整图与局部配对</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="598.911" transform="rotate(-0 59.4 598.911)">输出　图像三元组与训练、验证配对清单</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="648.348" transform="rotate(-0 59.4 648.348)">微调共享编码器</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="667.85775" transform="rotate(-0 59.4 667.85775)">初始化　Qwen3-VL-Embedding-2B 与已有 LoRA</text>
+   </g>
+   <g id="text_36">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="683.511" transform="rotate(-0 59.4 683.511)">输入　查询、正例、反例，分别编码并归一化</text>
+   </g>
+   <g id="text_37">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="699.711" transform="rotate(-0 59.4 699.711)">优化　让正例余弦相似度高于反例</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="716.52975" transform="rotate(-0 59.4 716.52975)">输出　Embedding LoRA 与分尺度检索评估</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="765.348" transform="rotate(-0 59.4 765.348)">构建训练参考索引</text>
+   </g>
+   <g id="text_40">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="784.311" transform="rotate(-0 59.4 784.311)">输入　训练集正例、负例与微调编码器</text>
+   </g>
+   <g id="text_41">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="800.511" transform="rotate(-0 59.4 800.511)">整图查整图库，局部查相近尺度图库</text>
+   </g>
+   <g id="text_42">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="816.711" transform="rotate(-0 59.4 816.711)">过滤查询自身、同拍摄时刻、日期与已知同事件</text>
+   </g>
+   <g id="text_43">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="832.911" transform="rotate(-0 59.4 832.911)">输出　训练图库索引、参考 ID 和检索结果</text>
+   </g>
+   <g id="text_44">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="882.348" transform="rotate(-0 59.4 882.348)">固定特征接口</text>
+   </g>
+   <g id="text_45">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="901.311" transform="rotate(-0 59.4 901.311)">每个视图取两类各自最高相似度 s+、s−</text>
+   </g>
+   <g id="text_46">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="917.511" transform="rotate(-0 59.4 917.511)">记录差值 Δ=s+−s−，保留参考编号与分数</text>
+   </g>
+   <g id="text_47">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="933.711" transform="rotate(-0 59.4 933.711)">产物 E　LoRA、索引、特征定义及缺失值规则</text>
+   </g>
+   <g id="text_48">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="949.911" transform="rotate(-0 59.4 949.911)">供训练与推理的 Instruct 分类头使用</text>
+   </g>
+   <g id="text_49">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="531.348" transform="rotate(-0 523.8 531.348)">构造帧级分类样本</text>
+   </g>
+   <g id="text_50">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="550.311" transform="rotate(-0 523.8 550.311)">输入　完整原图 + 固定整图判断提示</text>
+   </g>
+   <g id="text_51">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="567.05775" transform="rotate(-0 523.8 567.05775)">人工标签 y∈{非涡旋, 涡旋}，每帧只有一个</text>
+   </g>
+   <g id="text_52">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="582.711" transform="rotate(-0 523.8 582.711)">同步生成 E 的五视图正反检索数值特征</text>
+   </g>
+   <g id="text_53">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="598.911" transform="rotate(-0 523.8 598.911)">输出　整图、帧标签、检索特征三者一一对应</text>
+   </g>
+   <g id="text_54">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="648.348" transform="rotate(-0 523.8 648.348)">学习整图视觉表示与分类头</text>
+   </g>
+   <g id="text_55">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="667.311" transform="rotate(-0 523.8 667.311)">初始化　Qwen Instruct 与已有 LoRA 权重</text>
+   </g>
+   <g id="text_56">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="683.511" transform="rotate(-0 523.8 683.511)">提取固定位置隐藏向量 h，拼接检索特征 e</text>
+   </g>
+   <g id="text_57">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="699.711" transform="rotate(-0 523.8 699.711)">Linear([h; e]) 输出两个类别分数</text>
+   </g>
+   <g id="text_58">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="715.911" transform="rotate(-0 523.8 715.911)">帧级交叉熵，先冻结主干训分类头，再验证联训</text>
+   </g>
+   <g id="text_59">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="766.077" transform="rotate(-0 523.8 766.077)">验证 Embedding 的增益</text>
+   </g>
+   <g id="text_60">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="784.311" transform="rotate(-0 523.8 784.311)">在相同验证集比较仅整图表示与检索特征融合</text>
+   </g>
+   <g id="text_61">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="800.511" transform="rotate(-0 523.8 800.511)">比较涡旋图召回、非涡旋图误放行和概率分布</text>
+   </g>
+   <g id="text_62">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="816.711" transform="rotate(-0 523.8 816.711)">按预先定义的验证目标选择阈值 τ 与权重</text>
+   </g>
+   <g id="text_63">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="832.911" transform="rotate(-0 523.8 832.911)">输出　锁定的分类头、概率阈值和预处理设置</text>
+   </g>
+   <g id="text_64">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="882.348" transform="rotate(-0 523.8 882.348)">导出整图分类器</text>
+   </g>
+   <g id="text_65">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="901.311" transform="rotate(-0 523.8 901.311)">产物 Q　底模／LoRA、二分类头及阈值 τ</text>
+   </g>
+   <g id="text_66">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="917.511" transform="rotate(-0 523.8 917.511)">保留固定提示、图像缩放、隐藏向量提取位置</text>
+   </g>
+   <g id="text_67">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="933.711" transform="rotate(-0 523.8 933.711)">推理输出　两个类别分数与整图涡旋概率</text>
+   </g>
+   <g id="text_68">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="949.911" transform="rotate(-0 523.8 949.911)">每帧分类一次，判决控制 DINO 是否运行</text>
+   </g>
+   <g id="text_69">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="531.348" transform="rotate(-0 988.2 531.348)">构造整图和窗口定位监督</text>
+   </g>
+   <g id="text_70">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="550.311" transform="rotate(-0 988.2 550.311)">输入　五个视图、人工涡旋框与固定英文短语</text>
+   </g>
+   <g id="text_71">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="566.511" transform="rotate(-0 988.2 566.511)">把完整可见的真框转换成对应窗口坐标</text>
+   </g>
+   <g id="text_72">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="582.711" transform="rotate(-0 988.2 582.711)">完整确认无目标的视图赋空框，跳过切断的真框窗</text>
+   </g>
+   <g id="text_73">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="598.911" transform="rotate(-0 988.2 598.911)">输出　图像、短语、框坐标和目标列表</text>
+   </g>
+   <g id="text_74">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="648.348" transform="rotate(-0 988.2 648.348)">微调文本条件检测器</text>
+   </g>
+   <g id="text_75">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="667.311" transform="rotate(-0 988.2 667.311)">初始化　已有微调 DINO 权重，先做五视图基线</text>
+   </g>
+   <g id="text_76">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="683.511" transform="rotate(-0 988.2 683.511)">如继续适配，沿用冻结图像骨干和文本编码器方案</text>
+   </g>
+   <g id="text_77">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="699.711" transform="rotate(-0 988.2 699.711)">输入　视图和短语，优化模型原生检测损失</text>
+   </g>
+   <g id="text_78">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="715.911" transform="rotate(-0 988.2 715.911)">输出　检测器检查点及框、分数的评估记录</text>
+   </g>
+   <g id="text_79">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="765.348" transform="rotate(-0 988.2 765.348)">用验证集选择定位权重</text>
+   </g>
+   <g id="text_80">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="784.311" transform="rotate(-0 988.2 784.311)">五视图候选全部换算回原图后统一排序</text>
+   </g>
+   <g id="text_81">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="800.511" transform="rotate(-0 988.2 800.511)">主要指标　最高分框是否命中任一真框</text>
+   </g>
+   <g id="text_82">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="816.711" transform="rotate(-0 988.2 816.711)">IoU ≥ 0.50 计命中，同时保留逐窗候选诊断</text>
+   </g>
+   <g id="text_83">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="832.911" transform="rotate(-0 988.2 832.911)">输出　入选检测器、固定短语和视图配置</text>
+   </g>
+   <g id="text_84">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="882.348" transform="rotate(-0 988.2 882.348)">导出定位器</text>
+   </g>
+   <g id="text_85">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="901.311" transform="rotate(-0 988.2 901.311)">产物 D　检测器参数、处理器和 tokenizer</text>
+   </g>
+   <g id="text_86">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="917.511" transform="rotate(-0 988.2 917.511)">固定整图与四象限的裁剪比例及输入尺寸</text>
+   </g>
+   <g id="text_87">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="933.711" transform="rotate(-0 988.2 933.711)">推理输出　每个视图的候选框和文本匹配分数</text>
+   </g>
+   <g id="text_88">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="949.911" transform="rotate(-0 988.2 949.911)">与整图分类头的概率分别记录</text>
+   </g>
+   <g id="text_89">
+    <text style="fill: #425969; font: 14px 'Microsoft YaHei'; text-anchor: start" x="52.8" y="983.79125" transform="rotate(-0 52.8 983.79125)">实线为执行或数据流。绿色虚线为训练索引特征进入 Q 的分类样本。</text>
+   </g>
+   <g id="text_90">
+    <text style="fill: #142935; font: 700 27px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="1048.783125" transform="rotate(-0 45.6 1048.783125)">三　单张原图推理与输出规则</text>
+   </g>
+   <g id="text_91">
+    <text style="fill: #425969; font: 15px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="1068.590625" transform="rotate(-0 45.6 1068.590625)">装载训练产物 E、Q 和 D。两个分支先为整帧分类提供信息，只有分类通过才触发五视图检测。</text>
+   </g>
+   <g id="text_92">
+    <text style="fill: #142935; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1106.748" transform="rotate(-0 59.4 1106.748)">读取待测整帧并准备五个视图</text>
+   </g>
+   <g id="text_93">
+    <text style="fill: #425969; font: 15px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1126.190625" transform="rotate(-0 59.4 1126.190625)">输入　原图、帧编号、日期或事件信息　　输出　整图 + 四个重叠象限，保存每个窗口在原图中的坐标与尺寸</text>
+   </g>
+   <g id="text_94">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1206.348" transform="rotate(-0 59.4 1206.348)">E  五个视图进行正反检索</text>
+   </g>
+   <g id="text_95">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1225.311" transform="rotate(-0 59.4 1225.311)">输入　整图、四个象限、微调编码器与训练索引</text>
+   </g>
+   <g id="text_96">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1241.511" transform="rotate(-0 59.4 1241.511)">分别编码后，在相应尺度内独立查正例和形似反例</text>
+   </g>
+   <g id="text_97">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1257.711" transform="rotate(-0 59.4 1257.711)">执行同源排除并保存每路的参考 ID 和排名</text>
+   </g>
+   <g id="text_98">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1273.911" transform="rotate(-0 59.4 1273.911)">输出　各视图的参考卡与相似度</text>
+   </g>
+   <g id="text_99">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1206.348" transform="rotate(-0 523.8 1206.348)">Q  整图提取一个视觉表示</text>
+   </g>
+   <g id="text_100">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1225.311" transform="rotate(-0 523.8 1225.311)">输入　完整原图 + 固定整图分类提示</text>
+   </g>
+   <g id="text_101">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1241.511" transform="rotate(-0 523.8 1241.511)">经过 Instruct 的视觉编码与语言主干</text>
+   </g>
+   <g id="text_102">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1257.711" transform="rotate(-0 523.8 1257.711)">从固定位置提取帧级向量 h</text>
+   </g>
+   <g id="text_103">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1273.911" transform="rotate(-0 523.8 1273.911)">输出　每张原图一个向量 h</text>
+   </g>
+   <g id="text_104">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1335.348" transform="rotate(-0 59.4 1335.348)">检索结果转为模型特征</text>
+   </g>
+   <g id="text_105">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1354.311" transform="rotate(-0 59.4 1354.311)">输入　五个视图分别检索出的正例与反例</text>
+   </g>
+   <g id="text_106">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1371.111" transform="rotate(-0 59.4 1371.111)">输出　每视图 [s+, s−, Δ]，拼成向量 e</text>
+   </g>
+   <g id="text_107">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1387.911" transform="rotate(-0 59.4 1387.911)">按训练时约定的顺序、归一化与缺失规则生成</text>
+   </g>
+   <g id="text_108">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1335.348" transform="rotate(-0 523.8 1335.348)">融合并计算整图概率</text>
+   </g>
+   <g id="text_109">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1354.311" transform="rotate(-0 523.8 1354.311)">输入　[h; e] → 计算涡旋与非涡旋两个分数</text>
+   </g>
+   <g id="text_110">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1371.65775" transform="rotate(-0 523.8 1371.65775)">Softmax 得到 p_vortex，阈值 τ 来自验证集</text>
+   </g>
+   <g id="text_111">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1387.911" transform="rotate(-0 523.8 1387.911)">输出　一帧一个概率与二分类判决</text>
+   </g>
+   <g id="text_112">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1206.348" transform="rotate(-0 988.2 1206.348)">保存用于定位的五个视图</text>
+   </g>
+   <g id="text_113">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1225.311" transform="rotate(-0 988.2 1225.311)">输入　整图、四个重叠象限和窗口原图坐标</text>
+   </g>
+   <g id="text_114">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1241.511" transform="rotate(-0 988.2 1241.511)">定位使用相同的固定形态描述</text>
+   </g>
+   <g id="text_115">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1257.711" transform="rotate(-0 988.2 1257.711)">locally curling auroral arc.</text>
+   </g>
+   <g id="text_116">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1273.911" transform="rotate(-0 988.2 1273.911)">输出　仅在整图为涡旋时交给 DINO</text>
+   </g>
+   <g id="text_117">
+    <text style="fill: #234e82; font: 700 18.2px 'Microsoft YaHei'; text-anchor: middle" x="720" y="1466.30975" transform="rotate(-0 720 1466.30975)">p_vortex ≥ τ ？</text>
+   </g>
+   <g id="text_118">
+    <text style="fill: #884520; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1456.548" transform="rotate(-0 59.4 1456.548)">非涡旋  直接结束定位</text>
+   </g>
+   <g id="text_119">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1475.988" transform="rotate(-0 59.4 1475.988)">条件　p_vortex &lt; τ</text>
+   </g>
+   <g id="text_120">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1493.511" transform="rotate(-0 59.4 1493.511)">输出　类别为非涡旋，框列表 []</text>
+   </g>
+   <g id="text_121">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1511.511" transform="rotate(-0 59.4 1511.511)">记录　概率、阈值与检索证据</text>
+   </g>
+   <g id="text_122">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1456.548" transform="rotate(-0 988.2 1456.548)">涡旋  启动 DINO 五视图检测</text>
+   </g>
+   <g id="text_123">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1475.988" transform="rotate(-0 988.2 1475.988)">条件　p_vortex ≥ τ</text>
+   </g>
+   <g id="text_124">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1493.511" transform="rotate(-0 988.2 1493.511)">每视图输入　窗口图像 + 同一个固定短语</text>
+   </g>
+   <g id="text_125">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1511.511" transform="rotate(-0 988.2 1511.511)">每视图输出　局部框、匹配分数与窗口 ID</text>
+   </g>
+   <g id="text_126">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1575.948" transform="rotate(-0 523.8 1575.948)">回映示例　右上象限</text>
+   </g>
+   <g id="text_127">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1594.911" transform="rotate(-0 523.8 1594.911)">原图中的窗口　[198, 0, 440, 242]</text>
+   </g>
+   <g id="text_128">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1610.511" transform="rotate(-0 523.8 1610.511)">DINO 框换算到窗口像素　[22, 70, 86, 143]</text>
+   </g>
+   <g id="text_129">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1626.111" transform="rotate(-0 523.8 1626.111)">加窗口偏移 (198, 0) → [220, 70, 284, 143]</text>
+   </g>
+   <g id="text_130">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1641.711" transform="rotate(-0 523.8 1641.711)">五个视图的候选都转成同一原图坐标后再比较</text>
+   </g>
+   <g id="text_131">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1575.948" transform="rotate(-0 988.2 1575.948)">回映原图并统一按分数排序</text>
+   </g>
+   <g id="text_132">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1594.911" transform="rotate(-0 988.2 1594.911)">先从模型输出换算到本窗口的像素坐标</text>
+   </g>
+   <g id="text_133">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1610.511" transform="rotate(-0 988.2 1610.511)">加窗口偏移，裁到原图范围，排除无效框</text>
+   </g>
+   <g id="text_134">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1626.111" transform="rotate(-0 988.2 1626.111)">汇总五个视图，按 DINO 分数选最高的一框</text>
+   </g>
+   <g id="text_135">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1641.711" transform="rotate(-0 988.2 1641.711)">输出　原图坐标、DINO 分数与来源视图</text>
+   </g>
+   <g id="text_136">
+    <text style="fill: #142935; font: 700 22px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1707.18625" transform="rotate(-0 59.4 1707.18625)">最终结果　每帧最多一个框</text>
+   </g>
+   <g id="text_137">
+    <text style="fill: #425969; font: 15.7px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1724.950187" transform="rotate(-0 59.4 1724.950187)">非涡旋　class=非涡旋，boxes=[]　　涡旋且有有效候选　class=涡旋，boxes=[最高分框]</text>
+   </g>
+   <g id="text_138">
+    <text style="fill: #425969; font: 15.7px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1742.950187" transform="rotate(-0 59.4 1742.950187)">涡旋但无有效候选　boxes=[]，保留“分类为正、定位未产框”的状态</text>
+   </g>
+   <g id="text_139">
+    <text style="fill: #425969; font: 15.7px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1761.578187" transform="rotate(-0 59.4 1761.578187)">分别记录整图概率 p_vortex 和 DINO 框分数，同时导出原图坐标与单框叠图</text>
+   </g>
+   <g id="text_140">
+    <text style="fill: #142935; font: 700 27px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="1834.783125" transform="rotate(-0 45.6 1834.783125)">四　验证与失败定位</text>
+   </g>
+   <g id="text_141">
+    <text style="fill: #425969; font: 15px 'Microsoft YaHei'; text-anchor: start" x="45.6" y="1854.590625" transform="rotate(-0 45.6 1854.590625)">在同一批独立测试帧上分别检查检索、整图门控、区域定位及最终输出。</text>
+   </g>
+   <g id="text_142">
+    <text style="fill: #234e82; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1891.548" transform="rotate(-0 59.4 1891.548)">查分类</text>
+   </g>
+   <g id="text_143">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1910.511" transform="rotate(-0 59.4 1910.511)">整图召回、非涡旋图误放行率</text>
+   </g>
+   <g id="text_144">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="59.4" y="1928.511" transform="rotate(-0 59.4 1928.511)">检查被拒绝的真涡旋及其正反参考</text>
+   </g>
+   <g id="text_145">
+    <text style="fill: #60448b; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1891.548" transform="rotate(-0 523.8 1891.548)">查定位</text>
+   </g>
+   <g id="text_146">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1911.087" transform="rotate(-0 523.8 1911.087)">人工涡旋帧 Top-1 真框命中率</text>
+   </g>
+   <g id="text_147">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="523.8" y="1928.511" transform="rotate(-0 523.8 1928.511)">检查五个窗口中最高分框的 IoU 和来源</text>
+   </g>
+   <g id="text_148">
+    <text style="fill: #18675a; font: 700 19.2px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1891.548" transform="rotate(-0 988.2 1891.548)">查整套系统</text>
+   </g>
+   <g id="text_149">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1910.511" transform="rotate(-0 988.2 1910.511)">最终正确框比例、非涡旋图出框率</text>
+   </g>
+   <g id="text_150">
+    <text style="fill: #425969; font: 14.4px 'Microsoft YaHei'; text-anchor: start" x="988.2" y="1928.511" transform="rotate(-0 988.2 1928.511)">保留原图、阈值、检索、候选及最终结果</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb9a89412d7">
+   <rect x="0" y="0" width="1440" height="1992"/>
+  </clipPath>
+ </defs>
+</svg>

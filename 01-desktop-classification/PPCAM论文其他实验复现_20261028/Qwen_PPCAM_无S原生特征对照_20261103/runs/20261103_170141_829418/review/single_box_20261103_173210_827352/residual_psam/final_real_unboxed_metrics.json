@@ -1,0 +1,33 @@
+{
+  "images": 77,
+  "threshold": 0.3,
+  "classification": {
+    "accuracy": 0.8571428571428571,
+    "macro_f1": 0.8571428571428571,
+    "weighted_f1": 0.8571428571428571,
+    "micro_f1": 0.8571428571428571,
+    "classes": [
+      {
+        "class": 0,
+        "precision": 0.8461538461538461,
+        "recall": 0.868421052631579,
+        "f1": 0.8571428571428571,
+        "support": 38
+      },
+      {
+        "class": 1,
+        "precision": 0.868421052631579,
+        "recall": 0.8461538461538461,
+        "f1": 0.8571428571428571,
+        "support": 39
+      }
+    ]
+  },
+  "mean_delta_ratio": 0.6905612349510193,
+  "localization_f1": null,
+  "limitation": "No complete localization ground truth",
+  "export_policy": "highest scoring valid local maximum above original fixed threshold; at most one box; empty allowed",
+  "max_detections": 1,
+  "posthoc_export": true,
+  "weight_or_threshold_reselected": false
+}

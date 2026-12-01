@@ -1,0 +1,9 @@
+{
+  "run_v2.py": "ac802d802a20e5cf58ff6f3e16f22bdf523ac3e447305789aa154e6177a135a0",
+  "configs/protocol_v2.yaml": "819eeb1fd7d26681afd2ddc55f1ed990679d74df7a15a16bed6435cc2ded07ac",
+  "src/models/qwen4b_teacher.py": "a6d5d097c4b05a9fd08df18de41cec8db96dd8efc32f362dc95f39af83ad4d4f",
+  "experiments/run_formal_v2.py": "d7e7a3721c7a21b540bcb216856b823ed292665001fed7407b5ac8d00c42cb15",
+  "src/ecpr_v2/__init__.py": "099084807005d9c5e331d65c790e1fee42600412021aa0c597f42f4cad491b7e",
+  "src/ecpr_v2/core.py": "d65faa61b772b9d664f111e823ae1f92a7093f93c9f966f2a763576639c6e7e7",
+  "src/ecpr_v2/pipeline.py": "a52c43375553e99d624c2169083350c99ab25b17b27e94a1459a5971be9e46b2"
+}

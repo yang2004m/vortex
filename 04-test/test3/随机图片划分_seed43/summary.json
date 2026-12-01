@@ -1,0 +1,51 @@
+{
+  "method": "global_image_shuffle",
+  "seed": 43,
+  "source": "../data_last/split.jsonl",
+  "images": 5475,
+  "verified_files": 16489,
+  "partitions": {
+    "train": {
+      "images": 3039,
+      "non_vortex": 1658,
+      "vortex": 1381,
+      "crops": 3081,
+      "variants": {
+        "c": 679,
+        "h": 681,
+        "m": 340,
+        "plain": 677,
+        "r": 662
+      }
+    },
+    "val": {
+      "images": 1218,
+      "non_vortex": 669,
+      "vortex": 549,
+      "crops": 1233,
+      "variants": {
+        "c": 301,
+        "h": 258,
+        "m": 131,
+        "plain": 237,
+        "r": 291
+      }
+    },
+    "test": {
+      "images": 1218,
+      "vortex": 555,
+      "non_vortex": 663,
+      "crops": 1225,
+      "variants": {
+        "c": 238,
+        "h": 279,
+        "m": 132,
+        "plain": 304,
+        "r": 265
+      }
+    }
+  },
+  "capture_times": 1218,
+  "capture_times_shared_by_multiple_splits": 1113,
+  "capture_times_shared_by_all_splits": 471
+}

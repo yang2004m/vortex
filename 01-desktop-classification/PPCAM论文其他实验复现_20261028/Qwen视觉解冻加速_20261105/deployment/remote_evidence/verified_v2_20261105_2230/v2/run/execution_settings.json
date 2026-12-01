@@ -1,0 +1,23 @@
+{
+  "U0": {
+    "micro": 8,
+    "checkpoint": false,
+    "source_speedup": 5.639633312567943,
+    "projected_full_cache_vram_bytes": 4997170176,
+    "benchmark_receipt": "/root/autodl-tmp/qwen_unfreeze_fast_v2_20261105/run/benchmark/U0_micro8_gc0/receipt.json"
+  },
+  "U3": {
+    "micro": 16,
+    "checkpoint": false,
+    "source_speedup": 5.638686739434348,
+    "projected_full_cache_vram_bytes": 15893133824,
+    "benchmark_receipt": "/root/autodl-tmp/qwen_unfreeze_fast_v2_20261105/run/benchmark/U3_micro16_gc0/receipt.json"
+  },
+  "U6": {
+    "micro": 16,
+    "checkpoint": false,
+    "source_speedup": 2.9350525444737094,
+    "projected_full_cache_vram_bytes": 22977452032,
+    "benchmark_receipt": "/root/autodl-tmp/qwen_unfreeze_fast_v2_20261105/run/benchmark/U6_micro16_gc0/receipt.json"
+  }
+}

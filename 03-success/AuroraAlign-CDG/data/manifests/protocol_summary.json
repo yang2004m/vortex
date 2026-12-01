@@ -1,0 +1,191 @@
+{
+  "counts": {
+    "regions": 354,
+    "texts": 112,
+    "compatibility_rows": 39648,
+    "texts_by_polarity": {
+      "negative": 53,
+      "positive": 36,
+      "ambiguous": 11,
+      "context": 8,
+      "guidance": 4
+    },
+    "candidates": {
+      "n_candidates": 81352,
+      "n_images": 354,
+      "per_image_min": 224,
+      "per_image_median": 230.0,
+      "per_image_max": 230,
+      "scales": {
+        "small": 58342,
+        "medium": 17346,
+        "large": 5664
+      },
+      "duplicate_patch_ids": 0,
+      "boxes_outside_image": 0,
+      "invalid_boxes": 0
+    }
+  },
+  "integrity": {
+    "regions": 354,
+    "texts": 112,
+    "compatibility_rows": 39648,
+    "expected_rows": 39648,
+    "row_count_matches": true,
+    "duplicate_region_ids": 0,
+    "duplicate_text_ids": 0,
+    "duplicate_image_sha256": 0,
+    "images_with_multiple_regions": 0,
+    "n_unique_images": 354,
+    "invalid_boxes": 0,
+    "missing_original_images": 0,
+    "image_sizes_observed": [
+      [
+        440,
+        440
+      ]
+    ],
+    "compatibility_status": {
+      "M": 2385,
+      "P": 9500,
+      "X": 12795,
+      "U": 14968
+    }
+  },
+  "leakage": {
+    "regions_unmapped_to_a_fold": 0,
+    "images_crossing_folds": 0,
+    "duplicate_sha_groups_across_folds": 0,
+    "date_groups_across_folds": 0,
+    "calendar_days_across_folds": 1,
+    "n_date_groups": 206,
+    "candidates_unmapped_to_a_fold": 0,
+    "candidate_images_crossing_folds": 0,
+    "n_candidate_images": 354,
+    "fold_sizes": {
+      "0_0": 30,
+      "0_1": 38,
+      "1_0": 35,
+      "1_1": 38,
+      "2_0": 42,
+      "2_1": 31,
+      "3_0": 56,
+      "3_1": 17,
+      "4_0": 41,
+      "4_1": 26
+    },
+    "inner_val_sizes": {
+      "0": 33,
+      "1": 33,
+      "2": 33,
+      "3": 33,
+      "4": 33
+    }
+  },
+  "pair_counts": {
+    "p0": 5400,
+    "p1": 420,
+    "p3": 2234,
+    "p2_seed0": 420,
+    "p2_seed1": 420,
+    "p2_seed2": 420,
+    "p2u_seed0": 378,
+    "p2u_seed1": 378,
+    "p2u_seed2": 378
+  },
+  "fold_pair_counts": {
+    "0": {
+      "p0": 4032,
+      "p1": 268,
+      "p3": 1600,
+      "p2_seed0": 268,
+      "p2_seed1": 268,
+      "p2_seed2": 268,
+      "p2u_seed0": 254,
+      "p2u_seed1": 254,
+      "p2u_seed2": 254
+    },
+    "1": {
+      "p0": 4032,
+      "p1": 328,
+      "p3": 1674,
+      "p2_seed0": 328,
+      "p2_seed1": 328,
+      "p2_seed2": 328,
+      "p2u_seed0": 286,
+      "p2u_seed1": 286,
+      "p2u_seed2": 286
+    },
+    "2": {
+      "p0": 4284,
+      "p1": 329,
+      "p3": 1777,
+      "p2_seed0": 329,
+      "p2_seed1": 329,
+      "p2_seed2": 329,
+      "p2u_seed0": 301,
+      "p2u_seed1": 301,
+      "p2u_seed2": 301
+    },
+    "3": {
+      "p0": 4788,
+      "p1": 379,
+      "p3": 2000,
+      "p2_seed0": 379,
+      "p2_seed1": 379,
+      "p2_seed2": 379,
+      "p2u_seed0": 337,
+      "p2u_seed1": 337,
+      "p2u_seed2": 337
+    },
+    "4": {
+      "p0": 4464,
+      "p1": 376,
+      "p3": 1885,
+      "p2_seed0": 376,
+      "p2_seed1": 376,
+      "p2_seed2": 376,
+      "p2u_seed0": 334,
+      "p2u_seed1": 334,
+      "p2u_seed2": 334
+    }
+  },
+  "text_pairs": {
+    "T1": 2,
+    "T2": 11,
+    "T3_seed0": 11,
+    "T3_seed1": 11,
+    "T3_seed2": 11
+  },
+  "text_pair_audit": {
+    "n_high_similarity": 0,
+    "max_cos": 0.8039,
+    "mean_cos": 0.6813652173913044
+  },
+  "csdm_reference": {
+    "D0": {
+      "recall@5_iou0.5_mean": 0.3802,
+      "mean_best_iou@5_mean": 0.472,
+      "fpr_mean": 0.5175
+    },
+    "D1": {
+      "recall@5_iou0.5_mean": 0.4697,
+      "mean_best_iou@5_mean": 0.5014,
+      "fpr_mean": 0.2752
+    },
+    "D8": {
+      "recall@5_iou0.5_mean": 0.4941,
+      "mean_best_iou@5_mean": 0.5149,
+      "fpr_mean": 0.2643
+    }
+  },
+  "codex_sha256": {
+    "codex_native_vision_annotations.csv": "75c70fa0860f05a00feafe2ca217f311d01827317e62d901aa6fb0cc786ec1a8",
+    "codex_image_text_compatibility.csv": "cf285e402ff268ccf307ceb93aa3e51a382ee59261da07b712ee423dd37df8e4"
+  },
+  "usage_rules": {
+    "source_type": "codex_native_vision",
+    "verification_status": "unverified",
+    "confidence_is_calibrated": false
+  }
+}

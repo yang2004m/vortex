@@ -1,0 +1,473 @@
+{
+  "created_at": "2026-10-28T07:21:38.360007+08:00",
+  "metric_scope": "classification only",
+  "primary_display": "macro F1; also class0/class1, weighted and micro F1",
+  "definition": "pooled samples; argmax of saved raw two-class logits, no new threshold; zero_division=0",
+  "validation_lineage": "603 fixed contrast1.05/brightness0.90 edits of training parents; not independent observations",
+  "posthoc_metrics_do_not_change_frozen_training_protocol_or_selection": true,
+  "localization_metrics_computed": false,
+  "source_code_sha256": "ee19a612b92b3eda4f87a89a326a3ec8983262e8d091ddb91fba8985f7a1c85a",
+  "methods": [
+    {
+      "method": "PPCAM",
+      "state": "FINAL100_METRICS",
+      "latest_complete_epoch": 100,
+      "latest_validation": {
+        "method": "PPCAM",
+        "epoch": 100,
+        "actual_optimizer_updates": 68369,
+        "AMP_skips": 31,
+        "train_CE": 0.2507691992043752,
+        "validation_CE": 0.22620104280320516,
+        "n": 603,
+        "correct": 552,
+        "accuracy": 0.9154228855721394,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            251,
+            17
+          ],
+          [
+            34,
+            301
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.8807017543859649,
+            "recall": 0.9365671641791045,
+            "F1": 0.9077757685352622
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.9465408805031447,
+            "recall": 0.8985074626865671,
+            "F1": 0.9218989280245024
+          }
+        ],
+        "macro_F1": 0.9148373482798823,
+        "weighted_F1": 0.9156219682515067,
+        "micro_F1": 0.9154228855721394,
+        "class1_binary_F1": 0.9218989280245024
+      },
+      "accuracy_selected_epoch": 96,
+      "accuracy_selected_validation": {
+        "method": "PPCAM",
+        "epoch": 96,
+        "actual_optimizer_updates": 65634,
+        "AMP_skips": 30,
+        "train_CE": 0.24799573213019957,
+        "validation_CE": 0.22605277025055875,
+        "n": 603,
+        "correct": 553,
+        "accuracy": 0.9170812603648425,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            252,
+            16
+          ],
+          [
+            34,
+            301
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.8811188811188811,
+            "recall": 0.9402985074626866,
+            "F1": 0.9097472924187726
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.9495268138801262,
+            "recall": 0.8985074626865671,
+            "F1": 0.9233128834355828
+          }
+        ],
+        "macro_F1": 0.9165300879271777,
+        "weighted_F1": 0.9172837318725561,
+        "micro_F1": 0.9170812603648425,
+        "class1_binary_F1": 0.9233128834355828
+      },
+      "selection_unchanged": "maximum validation accuracy, earlier tie; no F1 reselection",
+      "new_model_forwards": 0,
+      "new_optimizer_updates": 0,
+      "sources": {
+        "events": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\results\\events.jsonl",
+          "prefix_bytes": 32835542,
+          "prefix_sha256": "373279b657d650d83e2901d18445d86a72fbfad8f62fa2f73416a872fcc71ccc",
+          "complete_json_records": 137003,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_predictions": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\results\\validation_predictions.jsonl",
+          "prefix_bytes": 14374086,
+          "prefix_sha256": "69d23776beff08577c06afb0190a596b79030c43fb522dd776a2b09168a3d241",
+          "complete_json_records": 60300,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_manifest": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\data\\validation_edited603.csv",
+          "prefix_bytes": 338834,
+          "prefix_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0"
+        },
+        "protocol_sha256": "4ee24d87a78cd32e66c85da5d9dd4f338ede14190242cc57a9d19ce54c013864",
+        "reported_raw_subset_sha256": "40946e32ee71a735bbc100417d0205f78cde6763efd611d430c5e0805d504fa5",
+        "per_epoch_csv_sha256": "dc9202b97f5b3bfb3c1bd7f61e64a4b0b62fbde3bbe3ac9a66e127bea6caa1f1",
+        "final_training_predictions": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\results\\final_training_predictions.jsonl",
+          "prefix_bytes": 1393553,
+          "prefix_sha256": "dcda89b4fb1d8daeb261602fb0d07e7436e2bb56169552076f994b7b596dbbf0",
+          "complete_json_records": 5475,
+          "incomplete_final_line_ignored": false
+        },
+        "train_manifest": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM原方案复现_20261027\\data\\train_5475.csv",
+          "prefix_bytes": 2551490,
+          "prefix_sha256": "dd05321f276727adfd9252e1709b9e738bf44b14ecd74fbf5f89eccfe328073f"
+        }
+      },
+      "prior_technical_completion_receipt_sha256": "4a30c1d1ff6250ddf72cd0cbedf31fd95877d24f5f0cb08fc1f0bd00ddfdbc68",
+      "final_unaugmented_training": {
+        "n": 5475,
+        "correct": 5011,
+        "accuracy": 0.9152511415525114,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            2229,
+            153
+          ],
+          [
+            311,
+            2782
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 2382,
+            "precision": 0.8775590551181103,
+            "recall": 0.9357682619647355,
+            "F1": 0.9057293783015035
+          },
+          {
+            "label": 1,
+            "support": 3093,
+            "precision": 0.9478705281090289,
+            "recall": 0.8994503718073068,
+            "F1": 0.9230258792302588
+          }
+        ],
+        "macro_F1": 0.9143776287658811,
+        "weighted_F1": 0.9155007166344059,
+        "micro_F1": 0.9152511415525114,
+        "class1_binary_F1": 0.9230258792302588
+      }
+    },
+    {
+      "method": "CAM",
+      "state": "FINAL100_METRICS",
+      "latest_complete_epoch": 100,
+      "latest_validation": {
+        "method": "CAM",
+        "epoch": 100,
+        "actual_optimizer_updates": 68374,
+        "AMP_skips": 26,
+        "train_CE": 0.00887572435861387,
+        "validation_CE": 0.017606462187050087,
+        "n": 603,
+        "correct": 596,
+        "accuracy": 0.988391376451078,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            266,
+            2
+          ],
+          [
+            5,
+            330
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.981549815498155,
+            "recall": 0.9925373134328358,
+            "F1": 0.987012987012987
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.9939759036144579,
+            "recall": 0.9850746268656716,
+            "F1": 0.9895052473763118
+          }
+        ],
+        "macro_F1": 0.9882591171946494,
+        "weighted_F1": 0.988397576103723,
+        "micro_F1": 0.988391376451078,
+        "class1_binary_F1": 0.9895052473763118
+      },
+      "accuracy_selected_epoch": 40,
+      "accuracy_selected_validation": {
+        "method": "CAM",
+        "epoch": 40,
+        "actual_optimizer_updates": 27347,
+        "AMP_skips": 13,
+        "train_CE": 0.036819369325377535,
+        "validation_CE": 0.029003151553832797,
+        "n": 603,
+        "correct": 598,
+        "accuracy": 0.9917081260364843,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            264,
+            4
+          ],
+          [
+            1,
+            334
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.9962264150943396,
+            "recall": 0.9850746268656716,
+            "F1": 0.9906191369606003
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.9881656804733728,
+            "recall": 0.9970149253731343,
+            "F1": 0.9925705794947994
+          }
+        ],
+        "macro_F1": 0.9915948582276999,
+        "weighted_F1": 0.9917032717018219,
+        "micro_F1": 0.9917081260364843,
+        "class1_binary_F1": 0.9925705794947994
+      },
+      "selection_unchanged": "maximum validation accuracy, earlier tie; no F1 reselection",
+      "new_model_forwards": 0,
+      "new_optimizer_updates": 0,
+      "sources": {
+        "events": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\results\\events.jsonl",
+          "prefix_bytes": 33009064,
+          "prefix_sha256": "a24f4adb44f96695dcb58d84cdbffa7d84f66e13f11056727077a126ff431734",
+          "complete_json_records": 137003,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_predictions": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\results\\validation_predictions.jsonl",
+          "prefix_bytes": 14455662,
+          "prefix_sha256": "378c73dfcfbc234f715420752b17bae00f4b04238da7695715b8bcc606b1c4dd",
+          "complete_json_records": 60300,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_manifest": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\data\\validation_edited603.csv",
+          "prefix_bytes": 338834,
+          "prefix_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0"
+        },
+        "protocol_sha256": "2fafb236258c8be01e0cbaa08a88c24b2b4f84a38f00370cf4dddd03feb28655",
+        "reported_raw_subset_sha256": "9ca62e3ca4d9d1f79b85b088c727b3aacd7afd2cd53d8e23f491c05741e16b3f",
+        "per_epoch_csv_sha256": "7506ba15ec6337d581df52d7a0edd2d1c0920a7cef06b46b20ed24d30985354a",
+        "final_training_predictions": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\results\\final_training_predictions.jsonl",
+          "prefix_bytes": 1398807,
+          "prefix_sha256": "80f12a848d65cb3bdd63dc07ac874b1054a35713fc8ac67a1f269de48d6ee294",
+          "complete_json_records": 5475,
+          "incomplete_final_line_ignored": false
+        },
+        "train_manifest": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\CAM\\data\\train_5475.csv",
+          "prefix_bytes": 2551490,
+          "prefix_sha256": "dd05321f276727adfd9252e1709b9e738bf44b14ecd74fbf5f89eccfe328073f"
+        }
+      },
+      "prior_technical_completion_receipt_sha256": "60d8b98357a1ed751b5faec2123a8698f478c3f622e1f36f6d832ba222a4eb60",
+      "final_unaugmented_training": {
+        "n": 5475,
+        "correct": 5436,
+        "accuracy": 0.9928767123287672,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            2373,
+            9
+          ],
+          [
+            30,
+            3063
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 2382,
+            "precision": 0.9875156054931336,
+            "recall": 0.9962216624685138,
+            "F1": 0.9918495297805643
+          },
+          {
+            "label": 1,
+            "support": 3093,
+            "precision": 0.9970703125,
+            "recall": 0.9903006789524733,
+            "F1": 0.9936739659367396
+          }
+        ],
+        "macro_F1": 0.9927617478586519,
+        "weighted_F1": 0.9928802112474228,
+        "micro_F1": 0.9928767123287672,
+        "class1_binary_F1": 0.9936739659367396
+      }
+    },
+    {
+      "method": "BCAM",
+      "state": "CURRENT_COMPLETE_EPOCH_NOT_FINAL",
+      "latest_complete_epoch": 98,
+      "latest_validation": {
+        "method": "BCAM",
+        "epoch": 98,
+        "actual_optimizer_updates": 66999,
+        "AMP_skips": 33,
+        "train_CE": 0.01749625204599413,
+        "validation_CE": 0.02236018481406238,
+        "n": 603,
+        "correct": 594,
+        "accuracy": 0.9850746268656716,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            263,
+            5
+          ],
+          [
+            4,
+            331
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.9850187265917603,
+            "recall": 0.9813432835820896,
+            "F1": 0.983177570093458
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.9851190476190477,
+            "recall": 0.9880597014925373,
+            "F1": 0.9865871833084948
+          }
+        ],
+        "macro_F1": 0.9848823767009764,
+        "weighted_F1": 0.9850717996573675,
+        "micro_F1": 0.9850746268656716,
+        "class1_binary_F1": 0.9865871833084948
+      },
+      "accuracy_selected_epoch": 79,
+      "accuracy_selected_validation": {
+        "method": "BCAM",
+        "epoch": 79,
+        "actual_optimizer_updates": 54009,
+        "AMP_skips": 27,
+        "train_CE": 0.036053714528420294,
+        "validation_CE": 0.029783983245742187,
+        "n": 603,
+        "correct": 597,
+        "accuracy": 0.9900497512437811,
+        "confusion_matrix_true_rows_predicted_columns_labels_0_1": [
+          [
+            266,
+            2
+          ],
+          [
+            4,
+            331
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "support": 268,
+            "precision": 0.9851851851851852,
+            "recall": 0.9925373134328358,
+            "F1": 0.9888475836431226
+          },
+          {
+            "label": 1,
+            "support": 335,
+            "precision": 0.993993993993994,
+            "recall": 0.9880597014925373,
+            "F1": 0.9910179640718563
+          }
+        ],
+        "macro_F1": 0.9899327738574895,
+        "weighted_F1": 0.9900533505479745,
+        "micro_F1": 0.9900497512437811,
+        "class1_binary_F1": 0.9910179640718563
+      },
+      "selection_unchanged": "maximum validation accuracy, earlier tie; no F1 reselection",
+      "new_model_forwards": 0,
+      "new_optimizer_updates": 0,
+      "sources": {
+        "events": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\results\\events.jsonl",
+          "prefix_bytes": 45064475,
+          "prefix_sha256": "f391f616036d1742ec6daaa648729fdd4efbbc50b1af71ca05bc949fa1b62582",
+          "complete_json_records": 134384,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_predictions": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\results\\validation_predictions.jsonl",
+          "prefix_bytes": 14163160,
+          "prefix_sha256": "2b9f8f22b370339078788ddc91847c407a66b5813240555fde7af478b2e84f0d",
+          "complete_json_records": 59094,
+          "incomplete_final_line_ignored": false
+        },
+        "validation_manifest": {
+          "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\PPCAM论文其他实验复现_20261028\\BCAM\\data\\validation_edited603.csv",
+          "prefix_bytes": 338834,
+          "prefix_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0"
+        },
+        "protocol_sha256": "ffdd2d094992021de2afaef9fa58f9b0d75686add564f8e992ee07117961ef18",
+        "reported_raw_subset_sha256": "27950212362914e4e872d091a422478ce016a7f225a38e74fe17706726bea6d3",
+        "per_epoch_csv_sha256": "59b2d5435724edc4f2fa865d3eb891b6455c4bd87b92e990481f44bab5dbc74a"
+      }
+    },
+    {
+      "method": "TSCAM",
+      "state": "PENDING_FORMAL_RUN",
+      "new_model_forwards": 0,
+      "new_optimizer_updates": 0
+    },
+    {
+      "method": "CATR",
+      "state": "PENDING_FORMAL_RUN",
+      "new_model_forwards": 0,
+      "new_optimizer_updates": 0
+    }
+  ],
+  "PSAM_readout_variants": {
+    "without_PSAM": "reuse PPCAM classification metrics",
+    "with_PSAM": "reuse identical PPCAM classification metrics",
+    "supplementary_M0_M2_M3": "same shared classifier; same classification F1",
+    "new_forwards": 0,
+    "new_updates": 0,
+    "reason": "localization readouts differ while locked weights and saved classification logits are identical"
+  }
+}

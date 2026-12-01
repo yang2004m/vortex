@@ -1,0 +1,21 @@
+{
+  "accuracy": 0.8054794520547945,
+  "confusion_matrix": [
+    [
+      383,
+      77
+    ],
+    [
+      136,
+      499
+    ]
+  ],
+  "correct_count": 882,
+  "image_count": 1095,
+  "negative_classifier_fpr": 0.1673913043478261,
+  "negative_false_positive_count": 77,
+  "negative_image_count": 460,
+  "vortex_f1": 0.82411230388109,
+  "vortex_precision": 0.8663194444444444,
+  "vortex_recall": 0.7858267716535433
+}

@@ -1,0 +1,30 @@
+{
+  "model": "D:\\success\\Qwen3-VL-4B",
+  "quantization": "NF4 double quant, compute fp16",
+  "torch": "2.5.1+cu124",
+  "prompt": "Inspect two static grayscale auroral images: image 1 is a target crop, image 2 is its 1.5x context. Describe the SAME CENTRAL target, not an unrelated feature in the context. No source label is provided. Do not infer real rotation, motion, current, color, or physical scale. A simple U bend is NOT a spiral. Spiral requires a traceable arm winding around a local center; curl a localized returning/rolled segment; hook a hooked tip without necessarily a full winding. Fold is a doubled-back ribbon; crossing needs separate paths. When obscured or unresolved use uncertain. Output ONLY compact JSON using EXACT keys and values:\n{\"morphology_labels\":[\"spiral|curl|hook|bend|fold|crossing|diffuse|uncertain\"],\"winding_evidence\":\"clear|partial|absent|uncertain\",\"arc_continuity\":\"continuous|fragmented|uncertain\",\"contrast\":\"high|medium|low\",\"context_needed\":true,\"visual_evidence\":\"one short concrete English sentence\",\"confidence\":0.0,\"features\":{\"local_center\":\"yes|no|unknown\",\"returning_tip\":\"yes|no|unknown\",\"attached_arc\":\"yes|no|unknown\",\"multiple_centers\":\"yes|no|unknown\",\"multiple_curls\":\"yes|no|unknown\",\"parallel_arcs\":\"yes|no|unknown\",\"open_curve\":\"yes|no|unknown\",\"wave\":\"yes|no|unknown\",\"brightness_variation\":\"yes|no|unknown\",\"occluded\":\"yes|no|unknown\",\"truncated\":\"yes|no|unknown\",\"inner_outer_connection\":\"yes|no|unknown\"}}.\nUse an actual array of selected labels, actual booleans, and a number from 0 to 1. Features describe visible evidence, not logical implications of class names. When no narrow arc is resolved, arc continuity is uncertain. Confidence is subjective, not calibrated.",
+  "prompt_sha256": "1b8eaa1205f2ab7b4d5d95ee2da5774186387cf0258126cc2b65720ec604e404",
+  "primary_do_sample": false,
+  "repeat_do_sample": true,
+  "repeat_temperature": 0.35,
+  "max_new_tokens": 480,
+  "training": false,
+  "test_labels_provided": false,
+  "feature_schema": [
+    "attached_arc",
+    "brightness_variation",
+    "inner_outer_connection",
+    "local_center",
+    "multiple_centers",
+    "multiple_curls",
+    "occluded",
+    "open_curve",
+    "parallel_arcs",
+    "returning_tip",
+    "truncated",
+    "wave"
+  ],
+  "schema_retry": false,
+  "batch_size": 8,
+  "provenance_note": "Original prompt recovered from unchanged source constant; initial run used this prompt, legacy metadata filename was mutable."
+}

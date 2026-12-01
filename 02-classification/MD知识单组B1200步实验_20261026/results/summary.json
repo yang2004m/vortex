@@ -1,0 +1,32 @@
+{
+  "development_loss": [
+    {
+      "step": 0,
+      "arm": "B_knowledge",
+      "images": 46,
+      "image_mean_CE": 2.0448070189146246,
+      "token_weighted_CE": 2.121593356402379
+    },
+    {
+      "step": 1200,
+      "arm": "B_knowledge",
+      "images": 46,
+      "image_mean_CE": 1.3055403824571683,
+      "token_weighted_CE": 1.2806783015486982
+    }
+  ],
+  "counts": {
+    "source_train_images": 275,
+    "development_images": 46,
+    "human_reannotated_images_used": 0,
+    "global_tasks": 275,
+    "region_tasks": 0,
+    "unique_images_in_actual_tasks": 275,
+    "total_reference_boxes": 338
+  },
+  "final_step": 1200,
+  "automatic_correctness_scoring": false,
+  "human_review": "pending",
+  "not_blind_test": true,
+  "format_anomalies": 28
+}

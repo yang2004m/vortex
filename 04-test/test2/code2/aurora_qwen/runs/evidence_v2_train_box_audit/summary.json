@@ -1,0 +1,24 @@
+{
+  "reviewed_boxes": 1172,
+  "expected_boxes": 1172,
+  "by_grade": {
+    "可用": 816,
+    "截断": 173,
+    "需原生图再判": 152,
+    "偏松": 18,
+    "偏离或框内缺乏对应结构": 13
+  },
+  "positive_box_grades": {
+    "可用": 22,
+    "截断": 18,
+    "偏松": 2,
+    "偏离或框内缺乏对应结构": 2
+  },
+  "positive_morphology": {
+    "连接关系待核实": 28,
+    "弧段支持同一局部回卷": 12,
+    "更接近其他结构": 4
+  },
+  "fully_reviewed_images": 988,
+  "expected_images": 988
+}

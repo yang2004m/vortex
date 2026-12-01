@@ -1,0 +1,7 @@
+proposals:
+  primary_top_n: 10
+  extensions: [20, 40]
+  selection: D8_score
+  nms_iou: 0.3
+  min_candidates: 224
+  max_candidates: 230

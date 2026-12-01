@@ -1,0 +1,24 @@
+{
+  "state": "PROPOSED_NOT_APPLIED",
+  "main_metric": "localization_object_micro_F1",
+  "classification_F1_is_not_localization_F1": true,
+  "main_iou_threshold": 0.5,
+  "threshold_operator": ">=",
+  "diagnostic_iou_thresholds": [
+    0.3,
+    0.7
+  ],
+  "coordinates": "continuous original-image xyxy; no rounding before IoU",
+  "matching": "per image max-cardinality bipartite matching on eligible edges; tie-break total IoU then deterministic indices",
+  "required_ground_truth": "exhaustive human-confirmed target inventory within fixed evaluable domain; prespecified ignore policy",
+  "partial_label_reporting": "conditional score only; unmatched predictions are not established biological false targets",
+  "formula": "2TP/(2TP+FP+FN)",
+  "all_empty_denominator": "N/A; report negative-image false-positive count separately",
+  "confidence_threshold": "select on development only; fixed across test",
+  "test_policy": "new event/date groups, SHA and parent lineage disjoint from all compared training sources; no model-based image selection",
+  "uncertainty": "paired date/event cluster bootstrap; if too few groups report limitation",
+  "explanation": "separate visible-fact correctness, region correspondence, unsupported physical claim and uncertainty review",
+  "new_model_forwards_this_research": 0,
+  "new_optimizer_updates_this_research": 0,
+  "new_localization_scores_this_research": 0
+}

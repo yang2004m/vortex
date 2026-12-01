@@ -1,0 +1,32 @@
+{
+  "status": "TRAINING_AND_EXPORT_COMPLETE_AWAITING_AUDIT",
+  "time": "2026-10-28T01:28:41.761225+08:00",
+  "epochs": 100,
+  "attempts": 68400,
+  "actual_optimizer_updates": 68369,
+  "AMP_skips": 31,
+  "best_epoch": 96,
+  "best_validation_accuracy": 0.9170812603648425,
+  "final_validation": {
+    "images": 603,
+    "accuracy_existing_image_labels": 0.9154228855721394,
+    "correct_image_labels": 552,
+    "legacy_batch_weighted_CE": 0.22620104280320516,
+    "global_class_weighted_CE": 0.2245805334874362
+  },
+  "final_unaugmented_training": {
+    "images": 5475,
+    "accuracy_existing_image_labels": 0.9152511415525114,
+    "correct_image_labels": 5011,
+    "legacy_batch_weighted_CE": 0.20686360332842038,
+    "global_class_weighted_CE": 0.20559812758202808
+  },
+  "original_edited_prediction_agreement": 0.9618573797678275,
+  "maps_per_checkpoint": {
+    "final": 39,
+    "best": 39
+  },
+  "localization_correctness": "manual_pending",
+  "automatic_localization_F1": false,
+  "independent_validation": false
+}

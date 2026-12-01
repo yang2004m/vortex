@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>区域—描述配对审查（48 项）</title>
+<style>
+ body{font-family:"Microsoft YaHei",system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1f2933}
+ header{position:sticky;top:0;background:#16324f;color:#fff;padding:12px 20px;z-index:9}
+ header h1{margin:0 0 6px;font-size:18px}
+ header ol{margin:4px 0 0 18px;padding:0;font-size:12px;line-height:1.6;opacity:.92}
+ .bar{margin-top:8px;font-size:13px}
+ .bar b{color:#ffd166}
+ button{margin-left:8px;padding:5px 12px;border:0;border-radius:4px;background:#ffd166;color:#16324f;font-weight:600;cursor:pointer}
+ .card{background:#fff;margin:14px 20px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
+ .head{display:flex;gap:14px;align-items:baseline;padding:8px 14px;background:#eef2f7;font-size:13px}
+ .idx{font-weight:700;color:#3b6ea5}
+ .cat{font-weight:600}
+ .meta{margin-left:auto;color:#5b7a99;font-size:12px}
+ .body{display:grid;grid-template-columns:520px 1fr;gap:14px;padding:12px 14px}
+ .imgs{display:flex;gap:10px}
+ figure{margin:0;text-align:center}
+ figure img{width:240px;height:240px;object-fit:contain;background:#111;border-radius:4px}
+ figcaption{font-size:11px;color:#5b7a99;margin-top:3px}
+ .lbl{font-size:11px;color:#b4762a;font-weight:600;margin-top:6px}
+ .def{font-size:12px;color:#4b5563;background:#fffaf0;border-left:3px solid #b4762a;padding:6px 8px}
+ ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5}
+ .verdict{margin-top:10px;font-size:13px}
+ .verdict label{margin-right:14px;cursor:pointer}
+ .note{width:100%;margin-top:6px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:4px}
+</style></head>
+<body>
+<header>
+  <h1>区域—描述配对审查（48 项：12 类 × 2 几何组 × 亮暗）</h1>
+  <ol><li><b>fold</b>：裁剪里是 S/Z 形折返，还是发夹式沿原路返回？（当前文本定义为 S/Z）</li><li><b>multiple_spiral</b>：单个裁剪里是否真的有<b>多个</b>独立中心？</li><li><b>dark_gap_cavity</b>：是闭合环围住暗腔，还是带体被切断成间隙？（当前文本定义为闭合腔）</li><li><b>spiral</b>：是否真的绕中心闭合接近一圈，还是文本写得太严格？</li></ol>
+  <div class="bar">已标注 <b id="cnt">0</b> / 48　
+    <button onclick="exportJSON()">导出 JSON</button>
+    <button onclick="window.scrollTo(0,0)">回到顶部</button></div>
+</header>
+
+<div class="card" id="c0">
+  <div class="head">
+    <span class="idx">#01</span>
+    <span class="cat">亮核加弯臂 <code>core_arms</code></span>
+    <span class="meta">core_arms_g33_bright · core_arms_g33 · bright · box=[76, 73, 379, 343] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/core_arms_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/core_arms_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：一个紧凑中心连接两条及以上向外弯离的臂；臂必须有弯曲，避免匹配星状直线亮斑。<br>兼容组：multiple_spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A compact central region joins two or more arms that curve away from it.</li><li>Several outwardly curving limbs converge on one small central knot.</li><li>A rounded central concentration connects to multiple limbs, each bending as it extends away.</li><li>One compact junction gives rise to two or more curved limbs.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Two or more curved limbs meet at a single compact center.</li><li>A small central junction carries several bending limbs.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The curved limbs meeting at the compact center are long and gently bent.</li><li>The curved limbs meeting at the compact center are short and sharply bent.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_0" value="ok"> 符合</label>
+        <label><input type="radio" name="v_0" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_0" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_0" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c1">
+  <div class="head">
+    <span class="idx">#02</span>
+    <span class="cat">亮核加弯臂 <code>core_arms</code></span>
+    <span class="meta">core_arms_g33_dim · core_arms_g33 · dim · box=[76, 73, 379, 343] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/core_arms_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/core_arms_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：一个紧凑中心连接两条及以上向外弯离的臂；臂必须有弯曲，避免匹配星状直线亮斑。<br>兼容组：multiple_spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A compact central region joins two or more arms that curve away from it.</li><li>Several outwardly curving limbs converge on one small central knot.</li><li>A rounded central concentration connects to multiple limbs, each bending as it extends away.</li><li>One compact junction gives rise to two or more curved limbs.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Two or more curved limbs meet at a single compact center.</li><li>A small central junction carries several bending limbs.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The curved limbs meeting at the compact center are long and gently bent.</li><li>The curved limbs meeting at the compact center are short and sharply bent.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_1" value="ok"> 符合</label>
+        <label><input type="radio" name="v_1" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_1" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_1" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c2">
+  <div class="head">
+    <span class="idx">#03</span>
+    <span class="cat">亮核加弯臂 <code>core_arms</code></span>
+    <span class="meta">core_arms_g34_bright · core_arms_g34 · bright · box=[98, 85, 407, 380] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/core_arms_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/core_arms_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：一个紧凑中心连接两条及以上向外弯离的臂；臂必须有弯曲，避免匹配星状直线亮斑。<br>兼容组：multiple_spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A compact central region joins two or more arms that curve away from it.</li><li>Several outwardly curving limbs converge on one small central knot.</li><li>A rounded central concentration connects to multiple limbs, each bending as it extends away.</li><li>One compact junction gives rise to two or more curved limbs.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Two or more curved limbs meet at a single compact center.</li><li>A small central junction carries several bending limbs.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The curved limbs meeting at the compact center are long and gently bent.</li><li>The curved limbs meeting at the compact center are short and sharply bent.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_2" value="ok"> 符合</label>
+        <label><input type="radio" name="v_2" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_2" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_2" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c3">
+  <div class="head">
+    <span class="idx">#04</span>
+    <span class="cat">亮核加弯臂 <code>core_arms</code></span>
+    <span class="meta">core_arms_g34_dim · core_arms_g34 · dim · box=[98, 85, 407, 380] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/core_arms_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/core_arms_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：一个紧凑中心连接两条及以上向外弯离的臂；臂必须有弯曲，避免匹配星状直线亮斑。<br>兼容组：multiple_spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A compact central region joins two or more arms that curve away from it.</li><li>Several outwardly curving limbs converge on one small central knot.</li><li>A rounded central concentration connects to multiple limbs, each bending as it extends away.</li><li>One compact junction gives rise to two or more curved limbs.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Two or more curved limbs meet at a single compact center.</li><li>A small central junction carries several bending limbs.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The curved limbs meeting at the compact center are long and gently bent.</li><li>The curved limbs meeting at the compact center are short and sharply bent.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_3" value="ok"> 符合</label>
+        <label><input type="radio" name="v_3" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_3" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_3" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c4">
+  <div class="head">
+    <span class="idx">#05</span>
+    <span class="cat">极光卷曲 <code>curl</code></span>
+    <span class="meta">curl_g33_bright · curl_g33 · bright · box=[89, 105, 280, 240] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/curl_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/curl_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单个不闭合的开放弯曲（U 形或带尾的卷钩），不绕任何中心闭合；与 spiral 的区别是不成圈。<br>兼容组：hook_ear、spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band bends through a single open curve whose two ends stay apart and do not close.</li><li>One ribbon forms an open U-like bend without encircling any local center.</li><li>A band turns once along its length and remains open, neither closing a loop nor folding back on itself.</li><li>An auroral ribbon sweeps through one broad open curve, its extremities pointing in different directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A single open curvature bends the band without closing a loop.</li><li>The ribbon turns through one open bend and stops short of a full coil.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band makes one wide shallow open bend whose ends stay far apart.</li><li>A band makes one narrow deep open bend whose ends stay apart.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_4" value="ok"> 符合</label>
+        <label><input type="radio" name="v_4" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_4" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_4" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c5">
+  <div class="head">
+    <span class="idx">#06</span>
+    <span class="cat">极光卷曲 <code>curl</code></span>
+    <span class="meta">curl_g33_dim · curl_g33 · dim · box=[89, 105, 280, 240] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/curl_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/curl_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单个不闭合的开放弯曲（U 形或带尾的卷钩），不绕任何中心闭合；与 spiral 的区别是不成圈。<br>兼容组：hook_ear、spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band bends through a single open curve whose two ends stay apart and do not close.</li><li>One ribbon forms an open U-like bend without encircling any local center.</li><li>A band turns once along its length and remains open, neither closing a loop nor folding back on itself.</li><li>An auroral ribbon sweeps through one broad open curve, its extremities pointing in different directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A single open curvature bends the band without closing a loop.</li><li>The ribbon turns through one open bend and stops short of a full coil.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band makes one wide shallow open bend whose ends stay far apart.</li><li>A band makes one narrow deep open bend whose ends stay apart.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_5" value="ok"> 符合</label>
+        <label><input type="radio" name="v_5" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_5" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_5" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c6">
+  <div class="head">
+    <span class="idx">#07</span>
+    <span class="cat">极光卷曲 <code>curl</code></span>
+    <span class="meta">curl_g34_bright · curl_g34 · bright · box=[132, 231, 267, 379] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/curl_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/curl_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单个不闭合的开放弯曲（U 形或带尾的卷钩），不绕任何中心闭合；与 spiral 的区别是不成圈。<br>兼容组：hook_ear、spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band bends through a single open curve whose two ends stay apart and do not close.</li><li>One ribbon forms an open U-like bend without encircling any local center.</li><li>A band turns once along its length and remains open, neither closing a loop nor folding back on itself.</li><li>An auroral ribbon sweeps through one broad open curve, its extremities pointing in different directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A single open curvature bends the band without closing a loop.</li><li>The ribbon turns through one open bend and stops short of a full coil.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band makes one wide shallow open bend whose ends stay far apart.</li><li>A band makes one narrow deep open bend whose ends stay apart.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_6" value="ok"> 符合</label>
+        <label><input type="radio" name="v_6" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_6" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_6" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c7">
+  <div class="head">
+    <span class="idx">#08</span>
+    <span class="cat">极光卷曲 <code>curl</code></span>
+    <span class="meta">curl_g34_dim · curl_g34 · dim · box=[132, 231, 267, 379] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/curl_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/curl_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单个不闭合的开放弯曲（U 形或带尾的卷钩），不绕任何中心闭合；与 spiral 的区别是不成圈。<br>兼容组：hook_ear、spiral</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band bends through a single open curve whose two ends stay apart and do not close.</li><li>One ribbon forms an open U-like bend without encircling any local center.</li><li>A band turns once along its length and remains open, neither closing a loop nor folding back on itself.</li><li>An auroral ribbon sweeps through one broad open curve, its extremities pointing in different directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A single open curvature bends the band without closing a loop.</li><li>The ribbon turns through one open bend and stops short of a full coil.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band makes one wide shallow open bend whose ends stay far apart.</li><li>A band makes one narrow deep open bend whose ends stay apart.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_7" value="ok"> 符合</label>
+        <label><input type="radio" name="v_7" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_7" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_7" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c8">
+  <div class="head">
+    <span class="idx">#09</span>
+    <span class="cat">暗极光卷曲 <code>dark_aurora_curl</code></span>
+    <span class="meta">dark_aurora_curl_g33_bright · dark_aurora_curl_g33 · bright · box=[96, 187, 203, 284] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_aurora_curl_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_aurora_curl_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：较暗的卷曲结构相对周围发光背景可见；只作相对明暗描述，不断言物理上无发射。<br>兼容组：spiral、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved structure appears darker than the surrounding glow against which it is seen.</li><li>A dark coiled trace stands out against a luminous background.</li><li>A curved band of reduced emission curls inward, visibly darker than its surroundings.</li><li>A dark hook-like trace is enclosed by a broader luminous field.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A curled trace appears darker than the glow surrounding it.</li><li>A dark coil-like structure is visible against a lighter background.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The dark coiled trace is strongly contrasted against the surrounding glow.</li><li>The dark coiled trace is only slightly darker than the surrounding glow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_8" value="ok"> 符合</label>
+        <label><input type="radio" name="v_8" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_8" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_8" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c9">
+  <div class="head">
+    <span class="idx">#10</span>
+    <span class="cat">暗极光卷曲 <code>dark_aurora_curl</code></span>
+    <span class="meta">dark_aurora_curl_g33_dim · dark_aurora_curl_g33 · dim · box=[96, 187, 203, 284] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_aurora_curl_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_aurora_curl_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：较暗的卷曲结构相对周围发光背景可见；只作相对明暗描述，不断言物理上无发射。<br>兼容组：spiral、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved structure appears darker than the surrounding glow against which it is seen.</li><li>A dark coiled trace stands out against a luminous background.</li><li>A curved band of reduced emission curls inward, visibly darker than its surroundings.</li><li>A dark hook-like trace is enclosed by a broader luminous field.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A curled trace appears darker than the glow surrounding it.</li><li>A dark coil-like structure is visible against a lighter background.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The dark coiled trace is strongly contrasted against the surrounding glow.</li><li>The dark coiled trace is only slightly darker than the surrounding glow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_9" value="ok"> 符合</label>
+        <label><input type="radio" name="v_9" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_9" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_9" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c10">
+  <div class="head">
+    <span class="idx">#11</span>
+    <span class="cat">暗极光卷曲 <code>dark_aurora_curl</code></span>
+    <span class="meta">dark_aurora_curl_g34_bright · dark_aurora_curl_g34 · bright · box=[95, 120, 307, 281] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_aurora_curl_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_aurora_curl_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：较暗的卷曲结构相对周围发光背景可见；只作相对明暗描述，不断言物理上无发射。<br>兼容组：spiral、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved structure appears darker than the surrounding glow against which it is seen.</li><li>A dark coiled trace stands out against a luminous background.</li><li>A curved band of reduced emission curls inward, visibly darker than its surroundings.</li><li>A dark hook-like trace is enclosed by a broader luminous field.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A curled trace appears darker than the glow surrounding it.</li><li>A dark coil-like structure is visible against a lighter background.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The dark coiled trace is strongly contrasted against the surrounding glow.</li><li>The dark coiled trace is only slightly darker than the surrounding glow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_10" value="ok"> 符合</label>
+        <label><input type="radio" name="v_10" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_10" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_10" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c11">
+  <div class="head">
+    <span class="idx">#12</span>
+    <span class="cat">暗极光卷曲 <code>dark_aurora_curl</code></span>
+    <span class="meta">dark_aurora_curl_g34_dim · dark_aurora_curl_g34 · dim · box=[95, 120, 307, 281] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_aurora_curl_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_aurora_curl_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：较暗的卷曲结构相对周围发光背景可见；只作相对明暗描述，不断言物理上无发射。<br>兼容组：spiral、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved structure appears darker than the surrounding glow against which it is seen.</li><li>A dark coiled trace stands out against a luminous background.</li><li>A curved band of reduced emission curls inward, visibly darker than its surroundings.</li><li>A dark hook-like trace is enclosed by a broader luminous field.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A curled trace appears darker than the glow surrounding it.</li><li>A dark coil-like structure is visible against a lighter background.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The dark coiled trace is strongly contrasted against the surrounding glow.</li><li>The dark coiled trace is only slightly darker than the surrounding glow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_11" value="ok"> 符合</label>
+        <label><input type="radio" name="v_11" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_11" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_11" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c12">
+  <div class="head">
+    <span class="idx">#13</span>
+    <span class="cat">暗间隙或暗腔 <code>dark_gap_cavity</code></span>
+    <span class="meta">dark_gap_cavity_g33_bright · dark_gap_cavity_g33 · bright · box=[149, 99, 337, 308] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_gap_cavity_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_gap_cavity_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：闭合环带围住内部无发光区域；以闭合包围为主，不写切断带体的间隙。<br>兼容组：spiral、omega_band</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band closes a loop around an interior region where emission is absent.</li><li>An oval ring of auroral emission encloses a dark interior void.</li><li>A ribbon surrounds an empty central area and closes back on itself.</li><li>One band forms a closed outline around a dark hollow interior.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A closed band encircles an emission-free interior region.</li><li>The ribbon encloses a dark void within a closed loop.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The enclosed void is large relative to the surrounding ring.</li><li>The enclosed void is small relative to the surrounding ring.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_12" value="ok"> 符合</label>
+        <label><input type="radio" name="v_12" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_12" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_12" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c13">
+  <div class="head">
+    <span class="idx">#14</span>
+    <span class="cat">暗间隙或暗腔 <code>dark_gap_cavity</code></span>
+    <span class="meta">dark_gap_cavity_g33_dim · dark_gap_cavity_g33 · dim · box=[149, 99, 337, 308] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_gap_cavity_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_gap_cavity_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：闭合环带围住内部无发光区域；以闭合包围为主，不写切断带体的间隙。<br>兼容组：spiral、omega_band</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band closes a loop around an interior region where emission is absent.</li><li>An oval ring of auroral emission encloses a dark interior void.</li><li>A ribbon surrounds an empty central area and closes back on itself.</li><li>One band forms a closed outline around a dark hollow interior.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A closed band encircles an emission-free interior region.</li><li>The ribbon encloses a dark void within a closed loop.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The enclosed void is large relative to the surrounding ring.</li><li>The enclosed void is small relative to the surrounding ring.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_13" value="ok"> 符合</label>
+        <label><input type="radio" name="v_13" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_13" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_13" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c14">
+  <div class="head">
+    <span class="idx">#15</span>
+    <span class="cat">暗间隙或暗腔 <code>dark_gap_cavity</code></span>
+    <span class="meta">dark_gap_cavity_g34_bright · dark_gap_cavity_g34 · bright · box=[110, 56, 316, 308] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_gap_cavity_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_gap_cavity_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：闭合环带围住内部无发光区域；以闭合包围为主，不写切断带体的间隙。<br>兼容组：spiral、omega_band</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band closes a loop around an interior region where emission is absent.</li><li>An oval ring of auroral emission encloses a dark interior void.</li><li>A ribbon surrounds an empty central area and closes back on itself.</li><li>One band forms a closed outline around a dark hollow interior.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A closed band encircles an emission-free interior region.</li><li>The ribbon encloses a dark void within a closed loop.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The enclosed void is large relative to the surrounding ring.</li><li>The enclosed void is small relative to the surrounding ring.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_14" value="ok"> 符合</label>
+        <label><input type="radio" name="v_14" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_14" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_14" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c15">
+  <div class="head">
+    <span class="idx">#16</span>
+    <span class="cat">暗间隙或暗腔 <code>dark_gap_cavity</code></span>
+    <span class="meta">dark_gap_cavity_g34_dim · dark_gap_cavity_g34 · dim · box=[110, 56, 316, 308] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/dark_gap_cavity_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/dark_gap_cavity_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：闭合环带围住内部无发光区域；以闭合包围为主，不写切断带体的间隙。<br>兼容组：spiral、omega_band</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band closes a loop around an interior region where emission is absent.</li><li>An oval ring of auroral emission encloses a dark interior void.</li><li>A ribbon surrounds an empty central area and closes back on itself.</li><li>One band forms a closed outline around a dark hollow interior.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A closed band encircles an emission-free interior region.</li><li>The ribbon encloses a dark void within a closed loop.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The enclosed void is large relative to the surrounding ring.</li><li>The enclosed void is small relative to the surrounding ring.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_15" value="ok"> 符合</label>
+        <label><input type="radio" name="v_15" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_15" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_15" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c16">
+  <div class="head">
+    <span class="idx">#17</span>
+    <span class="cat">弥散亮斑 <code>diffuse_patch</code></span>
+    <span class="meta">diffuse_patch_g33_bright · diffuse_patch_g33 · bright · box=[114, 146, 277, 306] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/diffuse_patch_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/diffuse_patch_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：无结构弥散发光区域，追踪不到任何带状、折返或卷曲结构；不限定为紧凑圆形。<br>兼容组：无</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A soft diffuse region of glow with no traceable ribbon, fold, or coil.</li><li>An extended luminous haze whose boundary fades gradually in every direction.</li><li>A broad unstructured patch of emission lacking any curved band.</li><li>A single diffuse area where no elongated or coiled structure can be traced.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A featureless haze of glow without an elongated band.</li><li>An unstructured luminous region with no ribbon.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A broad haze covers most of the field without a traceable band.</li><li>A small haze occupies a limited part of the field without a traceable band.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_16" value="ok"> 符合</label>
+        <label><input type="radio" name="v_16" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_16" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_16" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c17">
+  <div class="head">
+    <span class="idx">#18</span>
+    <span class="cat">弥散亮斑 <code>diffuse_patch</code></span>
+    <span class="meta">diffuse_patch_g33_dim · diffuse_patch_g33 · dim · box=[114, 146, 277, 306] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/diffuse_patch_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/diffuse_patch_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：无结构弥散发光区域，追踪不到任何带状、折返或卷曲结构；不限定为紧凑圆形。<br>兼容组：无</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A soft diffuse region of glow with no traceable ribbon, fold, or coil.</li><li>An extended luminous haze whose boundary fades gradually in every direction.</li><li>A broad unstructured patch of emission lacking any curved band.</li><li>A single diffuse area where no elongated or coiled structure can be traced.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A featureless haze of glow without an elongated band.</li><li>An unstructured luminous region with no ribbon.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A broad haze covers most of the field without a traceable band.</li><li>A small haze occupies a limited part of the field without a traceable band.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_17" value="ok"> 符合</label>
+        <label><input type="radio" name="v_17" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_17" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_17" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c18">
+  <div class="head">
+    <span class="idx">#19</span>
+    <span class="cat">弥散亮斑 <code>diffuse_patch</code></span>
+    <span class="meta">diffuse_patch_g34_bright · diffuse_patch_g34 · bright · box=[186, 193, 347, 355] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/diffuse_patch_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/diffuse_patch_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：无结构弥散发光区域，追踪不到任何带状、折返或卷曲结构；不限定为紧凑圆形。<br>兼容组：无</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A soft diffuse region of glow with no traceable ribbon, fold, or coil.</li><li>An extended luminous haze whose boundary fades gradually in every direction.</li><li>A broad unstructured patch of emission lacking any curved band.</li><li>A single diffuse area where no elongated or coiled structure can be traced.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A featureless haze of glow without an elongated band.</li><li>An unstructured luminous region with no ribbon.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A broad haze covers most of the field without a traceable band.</li><li>A small haze occupies a limited part of the field without a traceable band.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_18" value="ok"> 符合</label>
+        <label><input type="radio" name="v_18" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_18" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_18" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c19">
+  <div class="head">
+    <span class="idx">#20</span>
+    <span class="cat">弥散亮斑 <code>diffuse_patch</code></span>
+    <span class="meta">diffuse_patch_g34_dim · diffuse_patch_g34 · dim · box=[186, 193, 347, 355] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/diffuse_patch_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/diffuse_patch_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：无结构弥散发光区域，追踪不到任何带状、折返或卷曲结构；不限定为紧凑圆形。<br>兼容组：无</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A soft diffuse region of glow with no traceable ribbon, fold, or coil.</li><li>An extended luminous haze whose boundary fades gradually in every direction.</li><li>A broad unstructured patch of emission lacking any curved band.</li><li>A single diffuse area where no elongated or coiled structure can be traced.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A featureless haze of glow without an elongated band.</li><li>An unstructured luminous region with no ribbon.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A broad haze covers most of the field without a traceable band.</li><li>A small haze occupies a limited part of the field without a traceable band.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_19" value="ok"> 符合</label>
+        <label><input type="radio" name="v_19" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_19" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_19" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c20">
+  <div class="head">
+    <span class="idx">#21</span>
+    <span class="cat">极光弧局部回折 <code>fold</code></span>
+    <span class="meta">fold_g33_bright · fold_g33 · bright · box=[97, 89, 296, 188] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/fold_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/fold_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：S/Z 型局部折返：带在一次行进中连续反向两次，两个弯折方向相反；不含发夹式沿原路返回。<br>兼容组：omega_band、rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band reverses direction twice in quick succession, producing two linked bends of opposite sense.</li><li>An elongated ribbon forms a compact S-shaped kink along its length and continues beyond it.</li><li>A single band bends one way and then the other, with a short connecting segment between the two turns.</li><li>An auroral ribbon doubles back through a tight local zigzag, the two bends facing opposite directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>The band makes two successive bends of opposing direction joined by a short segment.</li><li>A local S-shaped reversal interrupts an otherwise extended band.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The two opposing bends of the band are joined by a long straight segment.</li><li>A band reverses twice with almost no straight segment between the bends.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_20" value="ok"> 符合</label>
+        <label><input type="radio" name="v_20" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_20" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_20" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c21">
+  <div class="head">
+    <span class="idx">#22</span>
+    <span class="cat">极光弧局部回折 <code>fold</code></span>
+    <span class="meta">fold_g33_dim · fold_g33 · dim · box=[97, 89, 296, 188] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/fold_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/fold_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：S/Z 型局部折返：带在一次行进中连续反向两次，两个弯折方向相反；不含发夹式沿原路返回。<br>兼容组：omega_band、rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band reverses direction twice in quick succession, producing two linked bends of opposite sense.</li><li>An elongated ribbon forms a compact S-shaped kink along its length and continues beyond it.</li><li>A single band bends one way and then the other, with a short connecting segment between the two turns.</li><li>An auroral ribbon doubles back through a tight local zigzag, the two bends facing opposite directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>The band makes two successive bends of opposing direction joined by a short segment.</li><li>A local S-shaped reversal interrupts an otherwise extended band.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The two opposing bends of the band are joined by a long straight segment.</li><li>A band reverses twice with almost no straight segment between the bends.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_21" value="ok"> 符合</label>
+        <label><input type="radio" name="v_21" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_21" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_21" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c22">
+  <div class="head">
+    <span class="idx">#23</span>
+    <span class="cat">极光弧局部回折 <code>fold</code></span>
+    <span class="meta">fold_g34_bright · fold_g34 · bright · box=[182, 136, 252, 303] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/fold_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/fold_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：S/Z 型局部折返：带在一次行进中连续反向两次，两个弯折方向相反；不含发夹式沿原路返回。<br>兼容组：omega_band、rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band reverses direction twice in quick succession, producing two linked bends of opposite sense.</li><li>An elongated ribbon forms a compact S-shaped kink along its length and continues beyond it.</li><li>A single band bends one way and then the other, with a short connecting segment between the two turns.</li><li>An auroral ribbon doubles back through a tight local zigzag, the two bends facing opposite directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>The band makes two successive bends of opposing direction joined by a short segment.</li><li>A local S-shaped reversal interrupts an otherwise extended band.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The two opposing bends of the band are joined by a long straight segment.</li><li>A band reverses twice with almost no straight segment between the bends.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_22" value="ok"> 符合</label>
+        <label><input type="radio" name="v_22" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_22" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_22" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c23">
+  <div class="head">
+    <span class="idx">#24</span>
+    <span class="cat">极光弧局部回折 <code>fold</code></span>
+    <span class="meta">fold_g34_dim · fold_g34 · dim · box=[182, 136, 252, 303] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/fold_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/fold_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：S/Z 型局部折返：带在一次行进中连续反向两次，两个弯折方向相反；不含发夹式沿原路返回。<br>兼容组：omega_band、rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band reverses direction twice in quick succession, producing two linked bends of opposite sense.</li><li>An elongated ribbon forms a compact S-shaped kink along its length and continues beyond it.</li><li>A single band bends one way and then the other, with a short connecting segment between the two turns.</li><li>An auroral ribbon doubles back through a tight local zigzag, the two bends facing opposite directions.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>The band makes two successive bends of opposing direction joined by a short segment.</li><li>A local S-shaped reversal interrupts an otherwise extended band.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The two opposing bends of the band are joined by a long straight segment.</li><li>A band reverses twice with almost no straight segment between the bends.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_23" value="ok"> 符合</label>
+        <label><input type="radio" name="v_23" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_23" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_23" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c24">
+  <div class="head">
+    <span class="idx">#25</span>
+    <span class="cat">钩形或耳状臂 <code>hook_ear</code></span>
+    <span class="meta">hook_ear_g33_bright · hook_ear_g33 · bright · box=[174, 160, 349, 278] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/hook_ear_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/hook_ear_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带的一端折回成钩；以末端钩形为主，不用侧向附肢的写法。<br>兼容组：curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>One end of a continuous band turns back on itself into a compact hook.</li><li>A band terminates in a rounded hook, the rest of the ribbon extending away.</li><li>The tip of an otherwise extended ribbon curls sharply back, forming a hook.</li><li>A single hooked termination closes the end of a long ribbon.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A compact hook ends one long continuous ribbon.</li><li>The ribbon&#x27;s extremity turns back on itself in a hook.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The terminal hook is broad and opens widely.</li><li>The terminal hook is tight and nearly closes on itself.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_24" value="ok"> 符合</label>
+        <label><input type="radio" name="v_24" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_24" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_24" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c25">
+  <div class="head">
+    <span class="idx">#26</span>
+    <span class="cat">钩形或耳状臂 <code>hook_ear</code></span>
+    <span class="meta">hook_ear_g33_dim · hook_ear_g33 · dim · box=[174, 160, 349, 278] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/hook_ear_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/hook_ear_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带的一端折回成钩；以末端钩形为主，不用侧向附肢的写法。<br>兼容组：curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>One end of a continuous band turns back on itself into a compact hook.</li><li>A band terminates in a rounded hook, the rest of the ribbon extending away.</li><li>The tip of an otherwise extended ribbon curls sharply back, forming a hook.</li><li>A single hooked termination closes the end of a long ribbon.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A compact hook ends one long continuous ribbon.</li><li>The ribbon&#x27;s extremity turns back on itself in a hook.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The terminal hook is broad and opens widely.</li><li>The terminal hook is tight and nearly closes on itself.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_25" value="ok"> 符合</label>
+        <label><input type="radio" name="v_25" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_25" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_25" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c26">
+  <div class="head">
+    <span class="idx">#27</span>
+    <span class="cat">钩形或耳状臂 <code>hook_ear</code></span>
+    <span class="meta">hook_ear_g34_bright · hook_ear_g34 · bright · box=[47, 162, 245, 278] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/hook_ear_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/hook_ear_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带的一端折回成钩；以末端钩形为主，不用侧向附肢的写法。<br>兼容组：curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>One end of a continuous band turns back on itself into a compact hook.</li><li>A band terminates in a rounded hook, the rest of the ribbon extending away.</li><li>The tip of an otherwise extended ribbon curls sharply back, forming a hook.</li><li>A single hooked termination closes the end of a long ribbon.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A compact hook ends one long continuous ribbon.</li><li>The ribbon&#x27;s extremity turns back on itself in a hook.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The terminal hook is broad and opens widely.</li><li>The terminal hook is tight and nearly closes on itself.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_26" value="ok"> 符合</label>
+        <label><input type="radio" name="v_26" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_26" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_26" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c27">
+  <div class="head">
+    <span class="idx">#28</span>
+    <span class="cat">钩形或耳状臂 <code>hook_ear</code></span>
+    <span class="meta">hook_ear_g34_dim · hook_ear_g34 · dim · box=[47, 162, 245, 278] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/hook_ear_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/hook_ear_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带的一端折回成钩；以末端钩形为主，不用侧向附肢的写法。<br>兼容组：curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>One end of a continuous band turns back on itself into a compact hook.</li><li>A band terminates in a rounded hook, the rest of the ribbon extending away.</li><li>The tip of an otherwise extended ribbon curls sharply back, forming a hook.</li><li>A single hooked termination closes the end of a long ribbon.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A compact hook ends one long continuous ribbon.</li><li>The ribbon&#x27;s extremity turns back on itself in a hook.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The terminal hook is broad and opens widely.</li><li>The terminal hook is tight and nearly closes on itself.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_27" value="ok"> 符合</label>
+        <label><input type="radio" name="v_27" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_27" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_27" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c28">
+  <div class="head">
+    <span class="idx">#29</span>
+    <span class="cat">多螺旋/涡旋列 <code>multiple_spiral</code></span>
+    <span class="meta">multiple_spiral_g33_bright · multiple_spiral_g33 · bright · box=[59, 201, 190, 282] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/multiple_spiral_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/multiple_spiral_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：两个及以上彼此独立的卷绕中心；不要求排列成行或彼此平行。<br>兼容组：spiral、core_arms</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>Two or more separate coils each wind about their own local center.</li><li>Several distinct ribbons close their own turns about separate local centers.</li><li>Independent coiled structures appear in different parts of the same scene.</li><li>More than one band encircles a local center, the coils remaining spatially separate.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Separate coiled ribbons each close a turn about a distinct local center.</li><li>Multiple independent coils are present rather than one.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>Two widely separated coils each close about their own center.</li><li>Three or more closely spaced coils each close about their own center.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_28" value="ok"> 符合</label>
+        <label><input type="radio" name="v_28" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_28" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_28" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c29">
+  <div class="head">
+    <span class="idx">#30</span>
+    <span class="cat">多螺旋/涡旋列 <code>multiple_spiral</code></span>
+    <span class="meta">multiple_spiral_g33_dim · multiple_spiral_g33 · dim · box=[59, 201, 190, 282] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/multiple_spiral_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/multiple_spiral_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：两个及以上彼此独立的卷绕中心；不要求排列成行或彼此平行。<br>兼容组：spiral、core_arms</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>Two or more separate coils each wind about their own local center.</li><li>Several distinct ribbons close their own turns about separate local centers.</li><li>Independent coiled structures appear in different parts of the same scene.</li><li>More than one band encircles a local center, the coils remaining spatially separate.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Separate coiled ribbons each close a turn about a distinct local center.</li><li>Multiple independent coils are present rather than one.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>Two widely separated coils each close about their own center.</li><li>Three or more closely spaced coils each close about their own center.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_29" value="ok"> 符合</label>
+        <label><input type="radio" name="v_29" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_29" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_29" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c30">
+  <div class="head">
+    <span class="idx">#31</span>
+    <span class="cat">多螺旋/涡旋列 <code>multiple_spiral</code></span>
+    <span class="meta">multiple_spiral_g34_bright · multiple_spiral_g34 · bright · box=[53, 173, 186, 257] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/multiple_spiral_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/multiple_spiral_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：两个及以上彼此独立的卷绕中心；不要求排列成行或彼此平行。<br>兼容组：spiral、core_arms</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>Two or more separate coils each wind about their own local center.</li><li>Several distinct ribbons close their own turns about separate local centers.</li><li>Independent coiled structures appear in different parts of the same scene.</li><li>More than one band encircles a local center, the coils remaining spatially separate.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Separate coiled ribbons each close a turn about a distinct local center.</li><li>Multiple independent coils are present rather than one.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>Two widely separated coils each close about their own center.</li><li>Three or more closely spaced coils each close about their own center.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_30" value="ok"> 符合</label>
+        <label><input type="radio" name="v_30" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_30" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_30" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c31">
+  <div class="head">
+    <span class="idx">#32</span>
+    <span class="cat">多螺旋/涡旋列 <code>multiple_spiral</code></span>
+    <span class="meta">multiple_spiral_g34_dim · multiple_spiral_g34 · dim · box=[53, 173, 186, 257] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/multiple_spiral_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/multiple_spiral_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：两个及以上彼此独立的卷绕中心；不要求排列成行或彼此平行。<br>兼容组：spiral、core_arms</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>Two or more separate coils each wind about their own local center.</li><li>Several distinct ribbons close their own turns about separate local centers.</li><li>Independent coiled structures appear in different parts of the same scene.</li><li>More than one band encircles a local center, the coils remaining spatially separate.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Separate coiled ribbons each close a turn about a distinct local center.</li><li>Multiple independent coils are present rather than one.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>Two widely separated coils each close about their own center.</li><li>Three or more closely spaced coils each close about their own center.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_31" value="ok"> 符合</label>
+        <label><input type="radio" name="v_31" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_31" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_31" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c32">
+  <div class="head">
+    <span class="idx">#33</span>
+    <span class="cat">Omega 带 <code>omega_band</code></span>
+    <span class="meta">omega_band_g33_bright · omega_band_g33 · bright · box=[99, 114, 219, 323] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/omega_band_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/omega_band_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带在行进中形成一次圆拱状起伏，两侧肢体朝同一方向回弯；不以图像上下方位定义。<br>兼容组：fold、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band rises into a rounded crest and returns, both limbs curving toward the same side.</li><li>One ribbon makes a broad omega-like undulation, the two ends bending back toward one another.</li><li>A band arches outward and both extremities curve in the same direction, giving an omega outline.</li><li>An extended ribbon folds into a single rounded crest whose flanks turn the same way.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A rounded crest with both limbs curving the same way interrupts one continuous band.</li><li>The band forms one omega-shaped undulation along its length.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The limbs of the omega-shaped band are long and nearly straight.</li><li>The crest of the omega-shaped band is broad and shallow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_32" value="ok"> 符合</label>
+        <label><input type="radio" name="v_32" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_32" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_32" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c33">
+  <div class="head">
+    <span class="idx">#34</span>
+    <span class="cat">Omega 带 <code>omega_band</code></span>
+    <span class="meta">omega_band_g33_dim · omega_band_g33 · dim · box=[99, 114, 219, 323] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/omega_band_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/omega_band_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带在行进中形成一次圆拱状起伏，两侧肢体朝同一方向回弯；不以图像上下方位定义。<br>兼容组：fold、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band rises into a rounded crest and returns, both limbs curving toward the same side.</li><li>One ribbon makes a broad omega-like undulation, the two ends bending back toward one another.</li><li>A band arches outward and both extremities curve in the same direction, giving an omega outline.</li><li>An extended ribbon folds into a single rounded crest whose flanks turn the same way.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A rounded crest with both limbs curving the same way interrupts one continuous band.</li><li>The band forms one omega-shaped undulation along its length.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The limbs of the omega-shaped band are long and nearly straight.</li><li>The crest of the omega-shaped band is broad and shallow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_33" value="ok"> 符合</label>
+        <label><input type="radio" name="v_33" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_33" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_33" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c34">
+  <div class="head">
+    <span class="idx">#35</span>
+    <span class="cat">Omega 带 <code>omega_band</code></span>
+    <span class="meta">omega_band_g34_bright · omega_band_g34 · bright · box=[133, 141, 392, 250] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/omega_band_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/omega_band_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带在行进中形成一次圆拱状起伏，两侧肢体朝同一方向回弯；不以图像上下方位定义。<br>兼容组：fold、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band rises into a rounded crest and returns, both limbs curving toward the same side.</li><li>One ribbon makes a broad omega-like undulation, the two ends bending back toward one another.</li><li>A band arches outward and both extremities curve in the same direction, giving an omega outline.</li><li>An extended ribbon folds into a single rounded crest whose flanks turn the same way.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A rounded crest with both limbs curving the same way interrupts one continuous band.</li><li>The band forms one omega-shaped undulation along its length.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The limbs of the omega-shaped band are long and nearly straight.</li><li>The crest of the omega-shaped band is broad and shallow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_34" value="ok"> 符合</label>
+        <label><input type="radio" name="v_34" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_34" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_34" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c35">
+  <div class="head">
+    <span class="idx">#36</span>
+    <span class="cat">Omega 带 <code>omega_band</code></span>
+    <span class="meta">omega_band_g34_dim · omega_band_g34 · dim · box=[133, 141, 392, 250] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/omega_band_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/omega_band_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：带在行进中形成一次圆拱状起伏，两侧肢体朝同一方向回弯；不以图像上下方位定义。<br>兼容组：fold、curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band rises into a rounded crest and returns, both limbs curving toward the same side.</li><li>One ribbon makes a broad omega-like undulation, the two ends bending back toward one another.</li><li>A band arches outward and both extremities curve in the same direction, giving an omega outline.</li><li>An extended ribbon folds into a single rounded crest whose flanks turn the same way.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A rounded crest with both limbs curving the same way interrupts one continuous band.</li><li>The band forms one omega-shaped undulation along its length.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The limbs of the omega-shaped band are long and nearly straight.</li><li>The crest of the omega-shaped band is broad and shallow.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_35" value="ok"> 符合</label>
+        <label><input type="radio" name="v_35" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_35" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_35" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c36">
+  <div class="head">
+    <span class="idx">#37</span>
+    <span class="cat">普通极光弧 <code>ordinary_arc</code></span>
+    <span class="meta">ordinary_arc_g33_bright · ordinary_arc_g33 · bright · box=[176, 156, 280, 322] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/ordinary_arc_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/ordinary_arc_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单一宽弧，不反向、不折返、不闭合。<br>兼容组：rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous auroral band follows a single broad arc without reversing, folding, or closing.</li><li>One smooth elongated ribbon curves gently and ends with its two extremities wide apart.</li><li>A band sweeps along one direction with mild curvature and no local return.</li><li>A plain auroral ribbon bows once and does not turn back on itself.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>One shallow curve carries the band across its extent without a return.</li><li>The band describes a single gentle arc and stays open at both ends.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band follows one nearly straight path with only slight curvature.</li><li>A band follows one pronounced arc with strong curvature.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_36" value="ok"> 符合</label>
+        <label><input type="radio" name="v_36" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_36" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_36" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c37">
+  <div class="head">
+    <span class="idx">#38</span>
+    <span class="cat">普通极光弧 <code>ordinary_arc</code></span>
+    <span class="meta">ordinary_arc_g33_dim · ordinary_arc_g33 · dim · box=[176, 156, 280, 322] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/ordinary_arc_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/ordinary_arc_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单一宽弧，不反向、不折返、不闭合。<br>兼容组：rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous auroral band follows a single broad arc without reversing, folding, or closing.</li><li>One smooth elongated ribbon curves gently and ends with its two extremities wide apart.</li><li>A band sweeps along one direction with mild curvature and no local return.</li><li>A plain auroral ribbon bows once and does not turn back on itself.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>One shallow curve carries the band across its extent without a return.</li><li>The band describes a single gentle arc and stays open at both ends.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band follows one nearly straight path with only slight curvature.</li><li>A band follows one pronounced arc with strong curvature.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_37" value="ok"> 符合</label>
+        <label><input type="radio" name="v_37" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_37" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_37" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c38">
+  <div class="head">
+    <span class="idx">#39</span>
+    <span class="cat">普通极光弧 <code>ordinary_arc</code></span>
+    <span class="meta">ordinary_arc_g34_bright · ordinary_arc_g34 · bright · box=[199, 95, 286, 339] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/ordinary_arc_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/ordinary_arc_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单一宽弧，不反向、不折返、不闭合。<br>兼容组：rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous auroral band follows a single broad arc without reversing, folding, or closing.</li><li>One smooth elongated ribbon curves gently and ends with its two extremities wide apart.</li><li>A band sweeps along one direction with mild curvature and no local return.</li><li>A plain auroral ribbon bows once and does not turn back on itself.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>One shallow curve carries the band across its extent without a return.</li><li>The band describes a single gentle arc and stays open at both ends.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band follows one nearly straight path with only slight curvature.</li><li>A band follows one pronounced arc with strong curvature.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_38" value="ok"> 符合</label>
+        <label><input type="radio" name="v_38" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_38" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_38" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c39">
+  <div class="head">
+    <span class="idx">#40</span>
+    <span class="cat">普通极光弧 <code>ordinary_arc</code></span>
+    <span class="meta">ordinary_arc_g34_dim · ordinary_arc_g34 · dim · box=[199, 95, 286, 339] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/ordinary_arc_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/ordinary_arc_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：单一宽弧，不反向、不折返、不闭合。<br>兼容组：rayed_arc</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous auroral band follows a single broad arc without reversing, folding, or closing.</li><li>One smooth elongated ribbon curves gently and ends with its two extremities wide apart.</li><li>A band sweeps along one direction with mild curvature and no local return.</li><li>A plain auroral ribbon bows once and does not turn back on itself.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>One shallow curve carries the band across its extent without a return.</li><li>The band describes a single gentle arc and stays open at both ends.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band follows one nearly straight path with only slight curvature.</li><li>A band follows one pronounced arc with strong curvature.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_39" value="ok"> 符合</label>
+        <label><input type="radio" name="v_39" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_39" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_39" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c40">
+  <div class="head">
+    <span class="idx">#41</span>
+    <span class="cat">射线弧 <code>rayed_arc</code></span>
+    <span class="meta">rayed_arc_g33_bright · rayed_arc_g33 · bright · box=[96, 105, 250, 329] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/rayed_arc_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/rayed_arc_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：弧带被大量细短射线横跨其宽度方向切成梳状；射线方向横跨带，不是沿带长。<br>兼容组：ordinary_arc、fold</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved band carries numerous short fine rays arranged across its width like a fringe.</li><li>An auroral arc is fringed by many thin ray-like striations standing across the band.</li><li>A broad curved ribbon resolves into closely spaced filaments that cross the band transversely.</li><li>Fine parallel threads project across a single curved band, giving it a combed appearance.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Many slender striations cross the width of one curved band.</li><li>A curved band appears combed by thin transverse rays.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The transverse rays on the curved band are long and widely spaced.</li><li>The transverse rays on the curved band are short and densely packed.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_40" value="ok"> 符合</label>
+        <label><input type="radio" name="v_40" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_40" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_40" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c41">
+  <div class="head">
+    <span class="idx">#42</span>
+    <span class="cat">射线弧 <code>rayed_arc</code></span>
+    <span class="meta">rayed_arc_g33_dim · rayed_arc_g33 · dim · box=[96, 105, 250, 329] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/rayed_arc_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/rayed_arc_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：弧带被大量细短射线横跨其宽度方向切成梳状；射线方向横跨带，不是沿带长。<br>兼容组：ordinary_arc、fold</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved band carries numerous short fine rays arranged across its width like a fringe.</li><li>An auroral arc is fringed by many thin ray-like striations standing across the band.</li><li>A broad curved ribbon resolves into closely spaced filaments that cross the band transversely.</li><li>Fine parallel threads project across a single curved band, giving it a combed appearance.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Many slender striations cross the width of one curved band.</li><li>A curved band appears combed by thin transverse rays.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The transverse rays on the curved band are long and widely spaced.</li><li>The transverse rays on the curved band are short and densely packed.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_41" value="ok"> 符合</label>
+        <label><input type="radio" name="v_41" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_41" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_41" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c42">
+  <div class="head">
+    <span class="idx">#43</span>
+    <span class="cat">射线弧 <code>rayed_arc</code></span>
+    <span class="meta">rayed_arc_g34_bright · rayed_arc_g34 · bright · box=[135, 77, 316, 254] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/rayed_arc_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/rayed_arc_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：弧带被大量细短射线横跨其宽度方向切成梳状；射线方向横跨带，不是沿带长。<br>兼容组：ordinary_arc、fold</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved band carries numerous short fine rays arranged across its width like a fringe.</li><li>An auroral arc is fringed by many thin ray-like striations standing across the band.</li><li>A broad curved ribbon resolves into closely spaced filaments that cross the band transversely.</li><li>Fine parallel threads project across a single curved band, giving it a combed appearance.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Many slender striations cross the width of one curved band.</li><li>A curved band appears combed by thin transverse rays.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The transverse rays on the curved band are long and widely spaced.</li><li>The transverse rays on the curved band are short and densely packed.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_42" value="ok"> 符合</label>
+        <label><input type="radio" name="v_42" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_42" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_42" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c43">
+  <div class="head">
+    <span class="idx">#44</span>
+    <span class="cat">射线弧 <code>rayed_arc</code></span>
+    <span class="meta">rayed_arc_g34_dim · rayed_arc_g34 · dim · box=[135, 77, 316, 254] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/rayed_arc_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/rayed_arc_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：弧带被大量细短射线横跨其宽度方向切成梳状；射线方向横跨带，不是沿带长。<br>兼容组：ordinary_arc、fold</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A curved band carries numerous short fine rays arranged across its width like a fringe.</li><li>An auroral arc is fringed by many thin ray-like striations standing across the band.</li><li>A broad curved ribbon resolves into closely spaced filaments that cross the band transversely.</li><li>Fine parallel threads project across a single curved band, giving it a combed appearance.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>Many slender striations cross the width of one curved band.</li><li>A curved band appears combed by thin transverse rays.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>The transverse rays on the curved band are long and widely spaced.</li><li>The transverse rays on the curved band are short and densely packed.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_43" value="ok"> 符合</label>
+        <label><input type="radio" name="v_43" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_43" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_43" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c44">
+  <div class="head">
+    <span class="idx">#45</span>
+    <span class="cat">极光螺旋 <code>spiral</code></span>
+    <span class="meta">spiral_g33_bright · spiral_g33 · bright · box=[220, 155, 405, 327] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/spiral_g33_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/spiral_g33_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：绕局部中心闭合成一圈的连续卷绕，内端卷曲、外臂开放；圈数不写入判据。<br>兼容组：multiple_spiral、dark_aurora_curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band coils once around a local center, its inner end curling in while the outer arm stays open.</li><li>One ribbon closes a single loop about a compact local center and then extends outward as an open limb.</li><li>A luminous ribbon winds through a complete turn about a local center, leaving the outer portion unclosed.</li><li>A band curls back on itself to encircle a local center, then trails away as a single open arm.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A coiled band makes one closed turn around a small local center before extending outward.</li><li>One continuous ribbon loops fully about a local center and ends in an open trailing arm.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band coils two or more times about a local center, the inner turns lying close together.</li><li>A loosely coiled band closes one wide turn about a local center before extending outward.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_44" value="ok"> 符合</label>
+        <label><input type="radio" name="v_44" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_44" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_44" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c45">
+  <div class="head">
+    <span class="idx">#46</span>
+    <span class="cat">极光螺旋 <code>spiral</code></span>
+    <span class="meta">spiral_g33_dim · spiral_g33 · dim · box=[220, 155, 405, 327] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/spiral_g33_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/spiral_g33_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：绕局部中心闭合成一圈的连续卷绕，内端卷曲、外臂开放；圈数不写入判据。<br>兼容组：multiple_spiral、dark_aurora_curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band coils once around a local center, its inner end curling in while the outer arm stays open.</li><li>One ribbon closes a single loop about a compact local center and then extends outward as an open limb.</li><li>A luminous ribbon winds through a complete turn about a local center, leaving the outer portion unclosed.</li><li>A band curls back on itself to encircle a local center, then trails away as a single open arm.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A coiled band makes one closed turn around a small local center before extending outward.</li><li>One continuous ribbon loops fully about a local center and ends in an open trailing arm.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band coils two or more times about a local center, the inner turns lying close together.</li><li>A loosely coiled band closes one wide turn about a local center before extending outward.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_45" value="ok"> 符合</label>
+        <label><input type="radio" name="v_45" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_45" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_45" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c46">
+  <div class="head">
+    <span class="idx">#47</span>
+    <span class="cat">极光螺旋 <code>spiral</code></span>
+    <span class="meta">spiral_g34_bright · spiral_g34 · bright · box=[221, 102, 384, 289] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/spiral_g34_bright_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/spiral_g34_bright_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：绕局部中心闭合成一圈的连续卷绕，内端卷曲、外臂开放；圈数不写入判据。<br>兼容组：multiple_spiral、dark_aurora_curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band coils once around a local center, its inner end curling in while the outer arm stays open.</li><li>One ribbon closes a single loop about a compact local center and then extends outward as an open limb.</li><li>A luminous ribbon winds through a complete turn about a local center, leaving the outer portion unclosed.</li><li>A band curls back on itself to encircle a local center, then trails away as a single open arm.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A coiled band makes one closed turn around a small local center before extending outward.</li><li>One continuous ribbon loops fully about a local center and ends in an open trailing arm.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band coils two or more times about a local center, the inner turns lying close together.</li><li>A loosely coiled band closes one wide turn about a local center before extending outward.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_46" value="ok"> 符合</label>
+        <label><input type="radio" name="v_46" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_46" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_46" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card" id="c47">
+  <div class="head">
+    <span class="idx">#48</span>
+    <span class="cat">极光螺旋 <code>spiral</code></span>
+    <span class="meta">spiral_g34_dim · spiral_g34 · dim · box=[221, 102, 384, 289] · 440×440</span>
+  </div>
+  <div class="body">
+    <div class="imgs">
+      <figure><img src="assets/spiral_g34_dim_orig.png"><figcaption>原图（红框＝真值区域）</figcaption></figure>
+      <figure><img src="assets/spiral_g34_dim_crop.png"><figcaption>实际编码裁剪</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div class="def">类别定义：绕局部中心闭合成一圈的连续卷绕，内端卷曲、外臂开放；圈数不写入判据。<br>兼容组：multiple_spiral、dark_aurora_curl</div>
+      <ul><div class='block'><div class='lbl'>main（主评分，4 条）</div><li>A continuous band coils once around a local center, its inner end curling in while the outer arm stays open.</li><li>One ribbon closes a single loop about a compact local center and then extends outward as an open limb.</li><li>A luminous ribbon winds through a complete turn about a local center, leaving the outer portion unclosed.</li><li>A band curls back on itself to encircle a local center, then trails away as a single open arm.</li></div><div class='block'><div class='lbl'>heldout_paraphrase（Z3 用，2 条）</div><li>A coiled band makes one closed turn around a small local center before extending outward.</li><li>One continuous ribbon loops fully about a local center and ends in an open trailing arm.</li></div><div class='block'><div class='lbl'>attribute_variation（仅诊断，2 条）</div><li>A band coils two or more times about a local center, the inner turns lying close together.</li><li>A loosely coiled band closes one wide turn about a local center before extending outward.</li></div></ul>
+      <div class="verdict">
+        <label><input type="radio" name="v_47" value="ok"> 符合</label>
+        <label><input type="radio" name="v_47" value="mismatch"> 描述不符</label>
+        <label><input type="radio" name="v_47" value="unsure"> 类别不确定</label>
+        <input class="note" type="text" name="n_47" placeholder="备注（可选）">
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const TOTAL = 48;
+function update(){
+  let n=0;
+  for(let i=0;i<TOTAL;i++){ if(document.querySelector(`input[name="v_${i}"]:checked`)) n++; }
+  document.getElementById('cnt').textContent = n;
+}
+document.addEventListener('change', update);
+function exportJSON(){
+  const out = { exported_at: new Date().toISOString(), total: TOTAL, items: [] };
+  for(let i=0;i<TOTAL;i++){
+    const v = document.querySelector(`input[name="v_${i}"]:checked`);
+    const note = document.querySelector(`input[name="n_${i}"]`);
+    const card = document.getElementById('c'+i);
+    out.items.push({
+      index: i,
+      image_id: card.querySelector('.meta').textContent.split(' · ')[0],
+      category: card.querySelector('.cat code').textContent,
+      verdict: v ? v.value : null,
+      note: note ? note.value : ''
+    });
+  }
+  const blob = new Blob([JSON.stringify(out,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'verdicts.json';
+  a.click();
+}
+update();
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "tasks": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "skipped_tasks": [
+    3
+  ],
+  "data_split_policy": "Existing train/val retained by explicit user instruction; no resplitting or leakage remediation",
+  "classification_data_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\data\\Aurora-tscam调整后",
+  "train_count": 4380,
+  "validation_count": 1095,
+  "localization_images": 39,
+  "localization_boxes": 45,
+  "localization_scope": "local 39-image diagnostic; not recovery of the paper's original 150-image experiment",
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "epochs": 100,
+  "variants": [
+    "spatial_only",
+    "channel_only",
+    "spatial_channel",
+    "parallel_spatial_channel"
+  ],
+  "effective_batch_size": 8,
+  "microbatch_size": 8,
+  "input": [
+    1,
+    440,
+    440
+  ],
+  "primary_localization_class": "fixed vortex class 1; classifier-gated metrics reported separately",
+  "heatmap_threshold": 0.2,
+  "iou_threshold": 0.5,
+  "iou_comparison": ">",
+  "threshold_scan": "descriptive fixed grid; no test-set optimum presented as validated performance",
+  "scene_labels": "AI visual screening, exploratory, not expert annotation",
+  "robustness_anchor_seed": 26,
+  "legacy_checkpoint": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\VIT\\result\\p2_440_22\\model_best.pth",
+  "results_root": "D:\\CodexExperiments\\classification\\20261014_tasks1245",
+  "python": "D:\\CodexEnvs\\classification\\python.exe"
+}

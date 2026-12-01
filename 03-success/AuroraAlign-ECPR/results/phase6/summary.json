@@ -1,0 +1,41 @@
+{
+  "n_dev_pos": 30,
+  "results": [
+    {
+      "variant": "D8",
+      "n": 30,
+      "recall@5_iou0.5": 0.4667,
+      "mean_best_iou@5": 0.5355
+    },
+    {
+      "variant": "all_tie",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282
+    },
+    {
+      "variant": "decisive_only",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5453
+    },
+    {
+      "variant": "uncertainty",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5282
+    },
+    {
+      "variant": "consistent_only",
+      "n": 23,
+      "recall@5_iou0.5": 0.4783,
+      "mean_best_iou@5": 0.5369
+    },
+    {
+      "variant": "inconsistent_only",
+      "n": 30,
+      "recall@5_iou0.5": 0.5,
+      "mean_best_iou@5": 0.5289
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>极光定位预实验审阅</title>
+<style>body{font:16px system-ui;max-width:1400px;margin:28px auto;padding:0 16px;background:#111927;color:#eef2fa}a{color:#a4dbff}img{width:100%;display:block}td,th{padding:6px 12px;text-align:left}table{border-collapse:collapse}</style>
+<h1>极光定位预实验 · 逐图对照</h1><p>绿：人工框；黄：过阈值；蓝：未过阈值的候选；粉：重排第一。这是开发样本诊断，不是独立精度评估。</p>
+<h2>093 · c_N20071227G070040.jpg</h2><img src="093_comparison.png">
+<table><tr><th>方法</th><th>检测短语</th><th>第一框 IoU</th><th>前 10 最佳 IoU</th><th>过阈值框数</th><th>重排第一 IoU</th><th>详细日志</th></tr>
+<tr><td>static</td><td>a localized auroral arc curling around a compact center.</td><td>0.022</td><td>0.684</td><td>1</td><td>0.022</td><td><a href="../03_detection/static/093/boxes.json">框</a> · <a href="../04_rerank/static/093/ranking.json">重排</a></td></tr>
+<tr><td>fixed_cards</td><td>local arc bend with uncertain spiral development.</td><td>0.022</td><td>0.730</td><td>1</td><td>0.022</td><td><a href="../03_detection/fixed_cards/093/boxes.json">框</a> · <a href="../02_descriptions/fixed_cards/093.json">生成</a> · <a href="../04_rerank/fixed_cards/093/ranking.json">重排</a></td></tr>
+<tr><td>retrieved_cards</td><td>a localized auroral arc curling around a compact center.</td><td>0.022</td><td>0.684</td><td>1</td><td>0.022</td><td><a href="../03_detection/retrieved_cards/093/boxes.json">框</a> · <a href="../02_descriptions/retrieved_cards/093.json">生成</a> · <a href="../04_rerank/retrieved_cards/093/ranking.json">重排</a></td></tr>
+</table>
+<h2>111 · c_N20081221G071800.jpg</h2><img src="111_comparison.png">
+<table><tr><th>方法</th><th>检测短语</th><th>第一框 IoU</th><th>前 10 最佳 IoU</th><th>过阈值框数</th><th>重排第一 IoU</th><th>详细日志</th></tr>
+<tr><td>static</td><td>a localized auroral arc curling around a compact center.</td><td>0.021</td><td>0.796</td><td>1</td><td>0.021</td><td><a href="../03_detection/static/111/boxes.json">框</a> · <a href="../04_rerank/static/111/ranking.json">重排</a></td></tr>
+<tr><td>fixed_cards</td><td>s-shaped auroral fold near center.</td><td>0.021</td><td>0.804</td><td>2</td><td>0.122</td><td><a href="../03_detection/fixed_cards/111/boxes.json">框</a> · <a href="../02_descriptions/fixed_cards/111.json">生成</a> · <a href="../04_rerank/fixed_cards/111/ranking.json">重排</a></td></tr>
+<tr><td>retrieved_cards</td><td>a localized auroral arc curling around a compact center.</td><td>0.021</td><td>0.796</td><td>1</td><td>0.021</td><td><a href="../03_detection/retrieved_cards/111/boxes.json">框</a> · <a href="../02_descriptions/retrieved_cards/111.json">生成</a> · <a href="../04_rerank/retrieved_cards/111/ranking.json">重排</a></td></tr>
+</table>
+<h2>011 · c_N20031223G031401.jpg</h2><img src="011_comparison.png">
+<table><tr><th>方法</th><th>检测短语</th><th>第一框 IoU</th><th>前 10 最佳 IoU</th><th>过阈值框数</th><th>重排第一 IoU</th><th>详细日志</th></tr>
+<tr><td>static</td><td>a localized auroral arc curling around a compact center.</td><td>0.025</td><td>0.208</td><td>1</td><td>0.047</td><td><a href="../03_detection/static/011/boxes.json">框</a> · <a href="../04_rerank/static/011/ranking.json">重排</a></td></tr>
+<tr><td>fixed_cards</td><td>s-shaped fold in auroral arc.</td><td>0.025</td><td>0.653</td><td>1</td><td>0.023</td><td><a href="../03_detection/fixed_cards/011/boxes.json">框</a> · <a href="../02_descriptions/fixed_cards/011.json">生成</a> · <a href="../04_rerank/fixed_cards/011/ranking.json">重排</a></td></tr>
+<tr><td>retrieved_cards</td><td>s-shaped auroral fold with connecting threads.</td><td>0.025</td><td>0.311</td><td>1</td><td>0.025</td><td><a href="../03_detection/retrieved_cards/011/boxes.json">框</a> · <a href="../02_descriptions/retrieved_cards/011.json">生成</a> · <a href="../04_rerank/retrieved_cards/011/ranking.json">重排</a></td></tr>
+</table>
+<h2>040 · c_N20050123G232200.jpg</h2><img src="040_comparison.png">
+<table><tr><th>方法</th><th>检测短语</th><th>第一框 IoU</th><th>前 10 最佳 IoU</th><th>过阈值框数</th><th>重排第一 IoU</th><th>详细日志</th></tr>
+<tr><td>static</td><td>a localized auroral arc curling around a compact center.</td><td>0.030</td><td>0.192</td><td>1</td><td>0.000</td><td><a href="../03_detection/static/040/boxes.json">框</a> · <a href="../04_rerank/static/040/ranking.json">重排</a></td></tr>
+<tr><td>fixed_cards</td><td>local hook-shaped auroral bend.</td><td>0.030</td><td>0.105</td><td>1</td><td>0.030</td><td><a href="../03_detection/fixed_cards/040/boxes.json">框</a> · <a href="../02_descriptions/fixed_cards/040.json">生成</a> · <a href="../04_rerank/fixed_cards/040/ranking.json">重排</a></td></tr>
+<tr><td>retrieved_cards</td><td>spiral-like auroral structure under investigation.</td><td>0.030</td><td>0.051</td><td>1</td><td>0.030</td><td><a href="../03_detection/retrieved_cards/040/boxes.json">框</a> · <a href="../02_descriptions/retrieved_cards/040.json">生成</a> · <a href="../04_rerank/retrieved_cards/040/ranking.json">重排</a></td></tr>
+</table>
+<h2>083 · c_N20070202G072450.jpg</h2><img src="083_comparison.png">
+<table><tr><th>方法</th><th>检测短语</th><th>第一框 IoU</th><th>前 10 最佳 IoU</th><th>过阈值框数</th><th>重排第一 IoU</th><th>详细日志</th></tr>
+<tr><td>static</td><td>a localized auroral arc curling around a compact center.</td><td>0.069</td><td>0.851</td><td>2</td><td>0.069</td><td><a href="../03_detection/static/083/boxes.json">框</a> · <a href="../04_rerank/static/083/ranking.json">重排</a></td></tr>
+<tr><td>fixed_cards</td><td>a localized auroral arc curling around a compact center.</td><td>0.069</td><td>0.851</td><td>2</td><td>0.069</td><td><a href="../03_detection/fixed_cards/083/boxes.json">框</a> · <a href="../02_descriptions/fixed_cards/083.json">生成</a> · <a href="../04_rerank/fixed_cards/083/ranking.json">重排</a></td></tr>
+<tr><td>retrieved_cards</td><td>s-shaped auroral fold with diffuse glow.</td><td>0.069</td><td>0.842</td><td>1</td><td>0.069</td><td><a href="../03_detection/retrieved_cards/083/boxes.json">框</a> · <a href="../02_descriptions/retrieved_cards/083.json">生成</a> · <a href="../04_rerank/retrieved_cards/083/ranking.json">重排</a></td></tr>
+</table>
+<h2>107 · c_N20081030G040310.jpg</h2><img src="107_comparison.png">
+<table><tr><th>方法</th><th>检测短语</th><th>第一框 IoU</th><th>前 10 最佳 IoU</th><th>过阈值框数</th><th>重排第一 IoU</th><th>详细日志</th></tr>
+<tr><td>static</td><td>a localized auroral arc curling around a compact center.</td><td>0.025</td><td>0.748</td><td>1</td><td>0.000</td><td><a href="../03_detection/static/107/boxes.json">框</a> · <a href="../04_rerank/static/107/ranking.json">重排</a></td></tr>
+<tr><td>fixed_cards</td><td>local auroral fold with uncertain spiral structure.</td><td>0.025</td><td>0.770</td><td>1</td><td>0.043</td><td><a href="../03_detection/fixed_cards/107/boxes.json">框</a> · <a href="../02_descriptions/fixed_cards/107.json">生成</a> · <a href="../04_rerank/fixed_cards/107/ranking.json">重排</a></td></tr>
+<tr><td>retrieved_cards</td><td>spiral-like auroral feature under investigation.</td><td>0.025</td><td>0.790</td><td>1</td><td>0.144</td><td><a href="../03_detection/retrieved_cards/107/boxes.json">框</a> · <a href="../02_descriptions/retrieved_cards/107.json">生成</a> · <a href="../04_rerank/retrieved_cards/107/ranking.json">重排</a></td></tr>
+</table>
+</html>

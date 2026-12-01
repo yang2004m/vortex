@@ -1,0 +1,16 @@
+weak_label:
+  source_type: codex_native_vision
+  verification_status: unverified
+  confidence_is_calibrated: false
+
+regions: {n_expected: 354, positive: 150, negative: 204}
+candidates:
+  scales: [small, medium, large]
+  nms_iou: 0.3
+  topk: 5
+text:
+  positive_polarity: positive
+  negative_polarity: negative
+  positive_morphology: [spiral, curl]
+  distractor_morphology: [smooth_arc, crossing, diffuse]
+  ambiguous_morphology: [hook_fold, unknown]

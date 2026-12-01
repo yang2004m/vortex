@@ -1,0 +1,2167 @@
+{
+  "held_manifest_sha256": "64cf352a3c36f6818526fced4d2722f5272f5e35130dec69888226629d5176cc",
+  "hit_iou": 0.5,
+  "review_budget": 2,
+  "arms": {
+    "original": {
+      "date_held": {
+        "frames": 6,
+        "positive_regions": 3,
+        "fold_regions": 2,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 0,
+          "top5_iou": 0,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": 0,
+        "fold_final_overlap_at_iou50": 0,
+        "mean_positive_final_iou": 0.14354042059812192,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 12,
+        "dino_inputs": 12,
+        "dino_generated_phrases": 11
+      },
+      "replay_case": {
+        "frames": 1,
+        "positive_regions": 1,
+        "fold_regions": 0,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": 1,
+        "fold_final_overlap_at_iou50": 0,
+        "mean_positive_final_iou": 0.5033764627042631,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 2,
+        "dino_inputs": 2,
+        "dino_generated_phrases": 2
+      },
+      "per_frame": [
+        {
+          "frame_id": "c_N20060219G032140_f91c7ab85f38",
+          "date": "20060219",
+          "cohort": "replay_case",
+          "label": "supports_vortex",
+          "target_box": [
+            210,
+            172,
+            309,
+            277
+          ],
+          "best_candidate_iou": 0.8048100048100049,
+          "best_candidate_rank": 5,
+          "first_iou50_rank": 2,
+          "top1_iou": 0.0,
+          "top2_iou": 0.5033764627042631,
+          "top5_iou": 0.8048100048100049,
+          "final_iou": 0.5033764627042631,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 199.112,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20060219G032140_f91c7ab85f38",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040103G080653_0bab54f283cf",
+          "date": "20040103",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            234,
+            155,
+            334,
+            252
+          ],
+          "best_candidate_iou": 0.6177121771217712,
+          "best_candidate_rank": 6,
+          "first_iou50_rank": 6,
+          "top1_iou": 0.0,
+          "top2_iou": 0.3699774565707466,
+          "top5_iou": 0.3699774565707466,
+          "final_iou": 0.3699774565707466,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 59.579,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20040103G080653_0bab54f283cf",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20031221G142211_24a07da6b6b5",
+          "date": "20031221",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            207,
+            200,
+            276,
+            259
+          ],
+          "best_candidate_iou": 0.36406067677946324,
+          "best_candidate_rank": 9,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0811344068877551,
+          "top2_iou": 0.0811344068877551,
+          "top5_iou": 0.20255828118943464,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 64.129,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20031221G142211_24a07da6b6b5",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20051222G031010_6ee0fc0d5a26",
+          "date": "20051222",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            258,
+            221,
+            309,
+            259
+          ],
+          "best_candidate_iou": 0.1062111801242236,
+          "best_candidate_rank": 5,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.06064380522361917,
+          "top5_iou": 0.1062111801242236,
+          "final_iou": 0.06064380522361917,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 66.729,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20051222G031010_6ee0fc0d5a26",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "oblique curling bright auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040204G034323_29dfc665bc2d",
+          "date": "20040204",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            260,
+            157,
+            323,
+            217
+          ],
+          "best_candidate_iou": 0.2487206720092691,
+          "best_candidate_rank": 6,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.09503909409544352,
+          "top5_iou": 0.09503909409544352,
+          "final_iou": 0.09503909409544352,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 57.407,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20040204G034323_29dfc665bc2d",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070115G044140_56e01c59d806",
+          "date": "20070115",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            303,
+            140,
+            361,
+            202
+          ],
+          "best_candidate_iou": 0.0638267660631878,
+          "best_candidate_rank": 9,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.039617969579059074,
+          "top5_iou": 0.039617969579059074,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 64.006,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20070115G044140_56e01c59d806",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070202G072450_ac891cccabe2",
+          "date": "20070202",
+          "cohort": "date_held",
+          "label": "insufficient",
+          "target_box": [
+            200,
+            241,
+            303,
+            343
+          ],
+          "best_candidate_iou": 0.5193222920236056,
+          "best_candidate_rank": 7,
+          "first_iou50_rank": 7,
+          "top1_iou": 0.18267750297218813,
+          "top2_iou": 0.18267750297218813,
+          "top5_iou": 0.36205067766647026,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 63.346,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\original\\c_N20070202G072450_ac891cccabe2",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        }
+      ],
+      "scope": "end_to_end"
+    },
+    "repaired_old_weights": {
+      "date_held": {
+        "frames": 6,
+        "positive_regions": 3,
+        "fold_regions": 2,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 2
+        },
+        "positive_final_hits_at_iou50": 0,
+        "fold_final_overlap_at_iou50": 0,
+        "mean_positive_final_iou": 0.07351934545761386,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 5,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 12,
+        "dino_inputs": 12,
+        "dino_generated_phrases": 8
+      },
+      "replay_case": {
+        "frames": 1,
+        "positive_regions": 1,
+        "fold_regions": 0,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 1,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": 0,
+        "fold_final_overlap_at_iou50": 0,
+        "mean_positive_final_iou": 0.0,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 2,
+        "dino_inputs": 2,
+        "dino_generated_phrases": 2
+      },
+      "per_frame": [
+        {
+          "frame_id": "c_N20060219G032140_f91c7ab85f38",
+          "date": "20060219",
+          "cohort": "replay_case",
+          "label": "supports_vortex",
+          "target_box": [
+            210,
+            172,
+            309,
+            277
+          ],
+          "best_candidate_iou": 0.8048100048100049,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.8048100048100049,
+          "top2_iou": 0.8048100048100049,
+          "top5_iou": 0.8048100048100049,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 61.248,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20060219G032140_f91c7ab85f38",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040103G080653_0bab54f283cf",
+          "date": "20040103",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            234,
+            155,
+            334,
+            252
+          ],
+          "best_candidate_iou": 0.6177121771217712,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": 2,
+          "top1_iou": 0.19976463665784053,
+          "top2_iou": 0.6177121771217712,
+          "top5_iou": 0.6177121771217712,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 0,
+              "rejected_entries": 1,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 66.485,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20040103G080653_0bab54f283cf",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20031221G142211_24a07da6b6b5",
+          "date": "20031221",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            207,
+            200,
+            276,
+            259
+          ],
+          "best_candidate_iou": 0.36406067677946324,
+          "best_candidate_rank": 8,
+          "first_iou50_rank": null,
+          "top1_iou": 0.15197103180528596,
+          "top2_iou": 0.20255828118943464,
+          "top5_iou": 0.20255828118943464,
+          "final_iou": 0.15197103180528596,
+          "final_boxes": 1,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 0,
+              "rejected_entries": 1,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 62.423,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20031221G142211_24a07da6b6b5",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20051222G031010_6ee0fc0d5a26",
+          "date": "20051222",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            258,
+            221,
+            309,
+            259
+          ],
+          "best_candidate_iou": 0.5288957688338494,
+          "best_candidate_rank": 9,
+          "first_iou50_rank": 9,
+          "top1_iou": 0.07272045028142589,
+          "top2_iou": 0.07272045028142589,
+          "top5_iou": 0.07272045028142589,
+          "final_iou": 0.06858700456755562,
+          "final_boxes": 1,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 0,
+              "rejected_entries": 1,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 64.716,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20051222G031010_6ee0fc0d5a26",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040204G034323_29dfc665bc2d",
+          "date": "20040204",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            260,
+            157,
+            323,
+            217
+          ],
+          "best_candidate_iou": 0.2487206720092691,
+          "best_candidate_rank": 5,
+          "first_iou50_rank": null,
+          "top1_iou": 0.1160933660933661,
+          "top2_iou": 0.1160933660933661,
+          "top5_iou": 0.2487206720092691,
+          "final_iou": 0.1160933660933661,
+          "final_boxes": 1,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 0,
+              "rejected_entries": 1,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 71.899,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20040204G034323_29dfc665bc2d",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070115G044140_56e01c59d806",
+          "date": "20070115",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            303,
+            140,
+            361,
+            202
+          ],
+          "best_candidate_iou": 0.0638267660631878,
+          "best_candidate_rank": 9,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0029945904173106644,
+          "top2_iou": 0.0029945904173106644,
+          "top5_iou": 0.039617969579059074,
+          "final_iou": 0.0,
+          "final_boxes": 1,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 68.692,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20070115G044140_56e01c59d806",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070202G072450_ac891cccabe2",
+          "date": "20070202",
+          "cohort": "date_held",
+          "label": "insufficient",
+          "target_box": [
+            200,
+            241,
+            303,
+            343
+          ],
+          "best_candidate_iou": 0.5193222920236056,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.5193222920236056,
+          "top2_iou": 0.5193222920236056,
+          "top5_iou": 0.5193222920236056,
+          "final_iou": 0.5193222920236056,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 0,
+              "rejected_entries": 1,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 62.739,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\repaired_old_weights\\c_N20070202G072450_ac891cccabe2",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        }
+      ],
+      "scope": "end_to_end"
+    },
+    "retrained": {
+      "date_held": {
+        "frames": 6,
+        "positive_regions": 3,
+        "fold_regions": 2,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 0,
+          "top5_iou": 0,
+          "best_candidate_iou": 0
+        },
+        "positive_final_hits_at_iou50": 0,
+        "fold_final_overlap_at_iou50": 0,
+        "mean_positive_final_iou": 0.03540372670807453,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 12,
+        "dino_inputs": 12,
+        "dino_generated_phrases": 5
+      },
+      "replay_case": {
+        "frames": 1,
+        "positive_regions": 1,
+        "fold_regions": 0,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": 0,
+        "fold_final_overlap_at_iou50": 0,
+        "mean_positive_final_iou": 0.0,
+        "qwen_json_errors": 1,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 2,
+        "dino_inputs": 2,
+        "dino_generated_phrases": 0
+      },
+      "per_frame": [
+        {
+          "frame_id": "c_N20060219G032140_f91c7ab85f38",
+          "date": "20060219",
+          "cohort": "replay_case",
+          "label": "supports_vortex",
+          "target_box": [
+            210,
+            172,
+            309,
+            277
+          ],
+          "best_candidate_iou": 0.821933621933622,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": 2,
+          "top1_iou": 0.13406717471069715,
+          "top2_iou": 0.821933621933622,
+          "top5_iou": 0.821933621933622,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 0,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": "Extra data: line 4 column 1 (char 64)"
+            }
+          ],
+          "seconds": 154.474,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20060219G032140_f91c7ab85f38",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040103G080653_0bab54f283cf",
+          "date": "20040103",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            234,
+            155,
+            334,
+            252
+          ],
+          "best_candidate_iou": 0.3598256203890007,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": null,
+          "top1_iou": 0.3598256203890007,
+          "top2_iou": 0.3598256203890007,
+          "top5_iou": 0.3598256203890007,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 65.619,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20040103G080653_0bab54f283cf",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20031221G142211_24a07da6b6b5",
+          "date": "20031221",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            207,
+            200,
+            276,
+            259
+          ],
+          "best_candidate_iou": 0.36406067677946324,
+          "best_candidate_rank": 8,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0811344068877551,
+          "top2_iou": 0.20255828118943464,
+          "top5_iou": 0.20255828118943464,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 70.944,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20031221G142211_24a07da6b6b5",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20051222G031010_6ee0fc0d5a26",
+          "date": "20051222",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            258,
+            221,
+            309,
+            259
+          ],
+          "best_candidate_iou": 0.1062111801242236,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.1062111801242236,
+          "top5_iou": 0.1062111801242236,
+          "final_iou": 0.1062111801242236,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 68.148,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20051222G031010_6ee0fc0d5a26",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040204G034323_29dfc665bc2d",
+          "date": "20040204",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            260,
+            157,
+            323,
+            217
+          ],
+          "best_candidate_iou": 0.2487206720092691,
+          "best_candidate_rank": 6,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.13016528925619836,
+          "top5_iou": 0.13016528925619836,
+          "final_iou": 0.0,
+          "final_boxes": 1,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 62.104,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20040204G034323_29dfc665bc2d",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070115G044140_56e01c59d806",
+          "date": "20070115",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            303,
+            140,
+            361,
+            202
+          ],
+          "best_candidate_iou": 0.0638267660631878,
+          "best_candidate_rank": 8,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.0,
+          "top5_iou": 0.025101214574898785,
+          "final_iou": 0.0,
+          "final_boxes": 0,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 71.185,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20070115G044140_56e01c59d806",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070202G072450_ac891cccabe2",
+          "date": "20070202",
+          "cohort": "date_held",
+          "label": "insufficient",
+          "target_box": [
+            200,
+            241,
+            303,
+            343
+          ],
+          "best_candidate_iou": 0.5193222920236056,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.5193222920236056,
+          "top2_iou": 0.5193222920236056,
+          "top5_iou": 0.5193222920236056,
+          "final_iou": 0.5193222920236056,
+          "final_boxes": 2,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": 62.986,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\retrained\\c_N20070202G072450_ac891cccabe2",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        }
+      ],
+      "scope": "end_to_end"
+    },
+    "dino_fixed_phrase": {
+      "date_held": {
+        "frames": 6,
+        "positive_regions": 3,
+        "fold_regions": 2,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 0,
+          "top5_iou": 0,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": null,
+        "fold_final_overlap_at_iou50": null,
+        "mean_positive_final_iou": null,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 0,
+        "dino_inputs": 12,
+        "dino_generated_phrases": 0
+      },
+      "replay_case": {
+        "frames": 1,
+        "positive_regions": 1,
+        "fold_regions": 0,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": null,
+        "fold_final_overlap_at_iou50": null,
+        "mean_positive_final_iou": null,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 0,
+        "dino_inputs": 2,
+        "dino_generated_phrases": 0
+      },
+      "per_frame": [
+        {
+          "frame_id": "c_N20060219G032140_f91c7ab85f38",
+          "date": "20060219",
+          "cohort": "replay_case",
+          "label": "supports_vortex",
+          "target_box": [
+            210,
+            172,
+            309,
+            277
+          ],
+          "best_candidate_iou": 0.821933621933622,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": 2,
+          "top1_iou": 0.13406717471069715,
+          "top2_iou": 0.821933621933622,
+          "top5_iou": 0.821933621933622,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20060219G032140_f91c7ab85f38",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040103G080653_0bab54f283cf",
+          "date": "20040103",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            234,
+            155,
+            334,
+            252
+          ],
+          "best_candidate_iou": 0.49406884506222254,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": null,
+          "top1_iou": 0.19813247738546835,
+          "top2_iou": 0.49406884506222254,
+          "top5_iou": 0.49406884506222254,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20040103G080653_0bab54f283cf",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20031221G142211_24a07da6b6b5",
+          "date": "20031221",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            207,
+            200,
+            276,
+            259
+          ],
+          "best_candidate_iou": 0.20496118981707648,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": null,
+          "top1_iou": 0.20496118981707648,
+          "top2_iou": 0.20496118981707648,
+          "top5_iou": 0.20496118981707648,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20031221G142211_24a07da6b6b5",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20051222G031010_6ee0fc0d5a26",
+          "date": "20051222",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            258,
+            221,
+            309,
+            259
+          ],
+          "best_candidate_iou": 0.5851393188854489,
+          "best_candidate_rank": 8,
+          "first_iou50_rank": 8,
+          "top1_iou": 0.06972477064220184,
+          "top2_iou": 0.06972477064220184,
+          "top5_iou": 0.06972477064220184,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20051222G031010_6ee0fc0d5a26",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040204G034323_29dfc665bc2d",
+          "date": "20040204",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            260,
+            157,
+            323,
+            217
+          ],
+          "best_candidate_iou": 0.24582967515364354,
+          "best_candidate_rank": 5,
+          "first_iou50_rank": null,
+          "top1_iou": 0.03575361098516743,
+          "top2_iou": 0.03575361098516743,
+          "top5_iou": 0.24582967515364354,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20040204G034323_29dfc665bc2d",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070115G044140_56e01c59d806",
+          "date": "20070115",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            303,
+            140,
+            361,
+            202
+          ],
+          "best_candidate_iou": 0.0638267660631878,
+          "best_candidate_rank": 7,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.0015623031372054932,
+          "top5_iou": 0.05584718123932288,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20070115G044140_56e01c59d806",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070202G072450_ac891cccabe2",
+          "date": "20070202",
+          "cohort": "date_held",
+          "label": "insufficient",
+          "target_box": [
+            200,
+            241,
+            303,
+            343
+          ],
+          "best_candidate_iou": 0.5134209023415192,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.5134209023415192,
+          "top2_iou": 0.5134209023415192,
+          "top5_iou": 0.5134209023415192,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_fixed_phrase\\c_N20070202G072450_ac891cccabe2",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        }
+      ],
+      "scope": "proposal_only"
+    },
+    "dino_qwen_phrase": {
+      "date_held": {
+        "frames": 6,
+        "positive_regions": 3,
+        "fold_regions": 2,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 0,
+          "top5_iou": 0,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": null,
+        "fold_final_overlap_at_iou50": null,
+        "mean_positive_final_iou": null,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 12,
+        "dino_inputs": 12,
+        "dino_generated_phrases": 9
+      },
+      "replay_case": {
+        "frames": 1,
+        "positive_regions": 1,
+        "fold_regions": 0,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 1,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": null,
+        "fold_final_overlap_at_iou50": null,
+        "mean_positive_final_iou": null,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 2,
+        "dino_inputs": 2,
+        "dino_generated_phrases": 2
+      },
+      "per_frame": [
+        {
+          "frame_id": "c_N20060219G032140_f91c7ab85f38",
+          "date": "20060219",
+          "cohort": "replay_case",
+          "label": "supports_vortex",
+          "target_box": [
+            210,
+            172,
+            309,
+            277
+          ],
+          "best_candidate_iou": 0.8133718133718134,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.8133718133718134,
+          "top2_iou": 0.8133718133718134,
+          "top5_iou": 0.8133718133718134,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20060219G032140_f91c7ab85f38",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "compact curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040103G080653_0bab54f283cf",
+          "date": "20040103",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            234,
+            155,
+            334,
+            252
+          ],
+          "best_candidate_iou": 0.49406884506222254,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": null,
+          "top1_iou": 0.19813247738546835,
+          "top2_iou": 0.49406884506222254,
+          "top5_iou": 0.49406884506222254,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20040103G080653_0bab54f283cf",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20031221G142211_24a07da6b6b5",
+          "date": "20031221",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            207,
+            200,
+            276,
+            259
+          ],
+          "best_candidate_iou": 0.3796115239212619,
+          "best_candidate_rank": 7,
+          "first_iou50_rank": null,
+          "top1_iou": 0.184021113243762,
+          "top2_iou": 0.184021113243762,
+          "top5_iou": 0.184021113243762,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20031221G142211_24a07da6b6b5",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "compact curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20051222G031010_6ee0fc0d5a26",
+          "date": "20051222",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            258,
+            221,
+            309,
+            259
+          ],
+          "best_candidate_iou": 0.5634674922600619,
+          "best_candidate_rank": 6,
+          "first_iou50_rank": 6,
+          "top1_iou": 0.023651452282157676,
+          "top2_iou": 0.10744580584354382,
+          "top5_iou": 0.10744580584354382,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20051222G031010_6ee0fc0d5a26",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "compact curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "compact curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040204G034323_29dfc665bc2d",
+          "date": "20040204",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            260,
+            157,
+            323,
+            217
+          ],
+          "best_candidate_iou": 0.24821194721466708,
+          "best_candidate_rank": 6,
+          "first_iou50_rank": null,
+          "top1_iou": 0.10483120399356968,
+          "top2_iou": 0.10483120399356968,
+          "top5_iou": 0.10483120399356968,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20040204G034323_29dfc665bc2d",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "tight curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "compact curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070115G044140_56e01c59d806",
+          "date": "20070115",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            303,
+            140,
+            361,
+            202
+          ],
+          "best_candidate_iou": 0.1480566534914361,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": null,
+          "top1_iou": 0.1480566534914361,
+          "top2_iou": 0.1480566534914361,
+          "top5_iou": 0.1480566534914361,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20070115G044140_56e01c59d806",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "faint curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "faintly curled auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070202G072450_ac891cccabe2",
+          "date": "20070202",
+          "cohort": "date_held",
+          "label": "insufficient",
+          "target_box": [
+            200,
+            241,
+            303,
+            343
+          ],
+          "best_candidate_iou": 0.7367218732153056,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.7367218732153056,
+          "top2_iou": 0.7367218732153056,
+          "top5_iou": 0.7367218732153056,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [
+            {
+              "tile": "s00_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            },
+            {
+              "tile": "s01_r00_c00_qwen",
+              "valid_boxes": 1,
+              "rejected_entries": 0,
+              "repairs": [],
+              "parse_error": null
+            }
+          ],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_phrase\\c_N20070202G072450_ac891cccabe2",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "bright curling auroral arc",
+              "used_static_phrase": false
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "compact curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        }
+      ],
+      "scope": "proposal_only"
+    },
+    "dino_qwen_retrieval": {
+      "date_held": {
+        "frames": 6,
+        "positive_regions": 3,
+        "fold_regions": 2,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 0,
+          "top5_iou": 0,
+          "best_candidate_iou": 0
+        },
+        "positive_final_hits_at_iou50": null,
+        "fold_final_overlap_at_iou50": null,
+        "mean_positive_final_iou": null,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 0,
+        "dino_inputs": 12,
+        "dino_generated_phrases": 5
+      },
+      "replay_case": {
+        "frames": 1,
+        "positive_regions": 1,
+        "fold_regions": 0,
+        "pre_review_hits_at_iou50": {
+          "top1_iou": 0,
+          "top2_iou": 1,
+          "top5_iou": 1,
+          "best_candidate_iou": 1
+        },
+        "positive_final_hits_at_iou50": null,
+        "fold_final_overlap_at_iou50": null,
+        "mean_positive_final_iou": null,
+        "qwen_json_errors": 0,
+        "qwen_box_rejections": 0,
+        "qwen_single_box_repairs": 0,
+        "qwen_requests": 0,
+        "dino_inputs": 2,
+        "dino_generated_phrases": 0
+      },
+      "per_frame": [
+        {
+          "frame_id": "c_N20060219G032140_f91c7ab85f38",
+          "date": "20060219",
+          "cohort": "replay_case",
+          "label": "supports_vortex",
+          "target_box": [
+            210,
+            172,
+            309,
+            277
+          ],
+          "best_candidate_iou": 0.821933621933622,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": 2,
+          "top1_iou": 0.13406717471069715,
+          "top2_iou": 0.821933621933622,
+          "top5_iou": 0.821933621933622,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20060219G032140_f91c7ab85f38",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040103G080653_0bab54f283cf",
+          "date": "20040103",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            234,
+            155,
+            334,
+            252
+          ],
+          "best_candidate_iou": 0.3751920733322736,
+          "best_candidate_rank": 2,
+          "first_iou50_rank": null,
+          "top1_iou": 0.19976463665784053,
+          "top2_iou": 0.3751920733322736,
+          "top5_iou": 0.3751920733322736,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20040103G080653_0bab54f283cf",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "elongated curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20031221G142211_24a07da6b6b5",
+          "date": "20031221",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            207,
+            200,
+            276,
+            259
+          ],
+          "best_candidate_iou": 0.36406067677946324,
+          "best_candidate_rank": 8,
+          "first_iou50_rank": null,
+          "top1_iou": 0.20255828118943464,
+          "top2_iou": 0.20255828118943464,
+          "top5_iou": 0.20255828118943464,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20031221G142211_24a07da6b6b5",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20051222G031010_6ee0fc0d5a26",
+          "date": "20051222",
+          "cohort": "date_held",
+          "label": "supports_vortex",
+          "target_box": [
+            258,
+            221,
+            309,
+            259
+          ],
+          "best_candidate_iou": 0.1062111801242236,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": null,
+          "top1_iou": 0.1062111801242236,
+          "top2_iou": 0.1062111801242236,
+          "top5_iou": 0.1062111801242236,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20051222G031010_6ee0fc0d5a26",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20040204G034323_29dfc665bc2d",
+          "date": "20040204",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            260,
+            157,
+            323,
+            217
+          ],
+          "best_candidate_iou": 0.2487206720092691,
+          "best_candidate_rank": 4,
+          "first_iou50_rank": null,
+          "top1_iou": 0.03507495648107251,
+          "top2_iou": 0.03507495648107251,
+          "top5_iou": 0.2487206720092691,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20040204G034323_29dfc665bc2d",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070115G044140_56e01c59d806",
+          "date": "20070115",
+          "cohort": "date_held",
+          "label": "other_shape",
+          "target_box": [
+            303,
+            140,
+            361,
+            202
+          ],
+          "best_candidate_iou": 0.0638267660631878,
+          "best_candidate_rank": 7,
+          "first_iou50_rank": null,
+          "top1_iou": 0.0,
+          "top2_iou": 0.0015623031372054932,
+          "top5_iou": 0.05584718123932288,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20070115G044140_56e01c59d806",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            }
+          ]
+        },
+        {
+          "frame_id": "c_N20070202G072450_ac891cccabe2",
+          "date": "20070202",
+          "cohort": "date_held",
+          "label": "insufficient",
+          "target_box": [
+            200,
+            241,
+            303,
+            343
+          ],
+          "best_candidate_iou": 0.5193222920236056,
+          "best_candidate_rank": 1,
+          "first_iou50_rank": 1,
+          "top1_iou": 0.5193222920236056,
+          "top2_iou": 0.5193222920236056,
+          "top5_iou": 0.5193222920236056,
+          "final_iou": null,
+          "final_boxes": null,
+          "qwen_coordinates": [],
+          "seconds": null,
+          "artifacts": "D:\\test\\test1\\aurora_qwen\\runs\\candidate_retrain_01\\comparison\\dino_qwen_retrieval\\c_N20070202G072450_ac891cccabe2",
+          "dino_phrases": [
+            {
+              "tile": "s00_r00_c00_dino",
+              "phrase": "locally curling auroral arc",
+              "used_static_phrase": true
+            },
+            {
+              "tile": "s01_r00_c00_dino",
+              "phrase": "oblique curling auroral arc",
+              "used_static_phrase": false
+            }
+          ]
+        }
+      ],
+      "scope": "proposal_only"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "POST_HOC_READ_ONLY_DIAGNOSIS",
+  "created_utc": "2026-10-19T14:40:53.460483+00:00",
+  "training_binding_sha256": "ac0a8c51314bda4cad62fa3c6678ab54fba3ad603e370cc8b8fdfdbc7cd4ae7e",
+  "script_sha256": "511b017316a06e175c465b3cab66f507160f4ac78e364a8ea6486fc9d222a8ec",
+  "scope": [
+    "All117 heldout448 outputs /135GT presentations",
+    "Nine fixedfinal600 CPU training-resubstitution forwards /234images /270GT presentations",
+    "Existing first50/last50 training losses",
+    "Actual original-image inspection of all8 unique IoU-compatible low-score GT plusone no-candidate GT"
+  ],
+  "device": "cpu",
+  "optimizer_calls": 0,
+  "threshold_search": false,
+  "new_training": false,
+  "model_source_changes": false,
+  "existing_reports_unchanged": true,
+  "causal_claim": false,
+  "semantic_confidence_calibration": false,
+  "interpretation": "Distinguish score-target mismatch from training underfit and heldout-date generalization; none established in advance. The same39images have been repeatedly explored. No new independent validation or new expert annotation. No candidate is adopted for deployment."
+}

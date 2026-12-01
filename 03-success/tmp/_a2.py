@@ -1,0 +1,1 @@
+import pandas as pd; d=pd.read_csv(r"D:\success\AuroraAlign\results\phase2\runs.csv"); print(d.columns.tolist()); print(d.head(3).to_string()); print(d[["config","fold","seed","test_recall@5_iou0.3","test_recall@5_iou0.5","test_mean_best_iou@5"]].groupby("config").mean().round(4).to_string() if "config" in d else "")

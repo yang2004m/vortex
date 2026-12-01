@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen3-VL-4B-Instruct 的区域描述</title>
+<style>
+body{margin:36px auto;padding:0 20px;max-width:900px;font:16px/1.65 system-ui,sans-serif;color:#162535}
+article{border-top:1px solid #ccd5db;padding:14px 0}
+article div{display:flex;gap:18px;align-items:flex-start;margin-top:10px}
+img{width:min(32vw,168px);height:155px;object-fit:contain;background:#181818}
+p,h2{margin:0} h2{font-size:18px} article p{white-space:pre-wrap}
+blockquote{margin:8px 0 24px;padding:10px 16px;background:#eef3f6}
+</style>
+<h1>Qwen3-VL-4B-Instruct 的区域描述</h1>
+<p>原图来自「真实图片与人工框_150张_20261111」。V 组按人工目标框裁剪。N 组取与目标框不重叠、目视无明显涡旋的区域，未做独立负类标注。输入为原始像素裁剪。每张图单独推理，使用相同提示词，未提供分组。</p>
+<h2 style="margin-top:18px">统一提示词</h2>
+<blockquote>观察这张灰度极光局部图。用中文写两句：第一句只写图里最有辨识度的亮区形状以及它在画面中的位置；第二句写能直接看清的另一处形态细节，并说它和第一处的相对位置。如果图中只有一种显著形状，只写一句。只写能在图上指出的细节，省略看不清的部分。</blockquote><article><h2>V1 · 涡旋（人工确认目标框）</h2><small>original100_target_T0026 · xyxy [176, 190, 284, 295]</small><div><img src="V1.png" alt="V1"><p>图中左侧有一条明亮、弯曲的弧形光带，从左下角向右上方延伸。  
+在弧形光带右侧，可见一个较暗、呈椭圆形的模糊区域，位于弧形光带的右下方。</p></div></article><article><h2>V2 · 涡旋（人工确认目标框）</h2><small>new50_positive_N0017 · xyxy [152, 176, 258, 275]</small><div><img src="V2.png" alt="V2"><p>图中上方中央有一条明亮、弯曲的弧形光带，横贯画面。其下方偏左处可见一细长、略带波浪状的暗区，与上方亮弧呈上下相对分布。</p></div></article><article><h2>V3 · 涡旋（人工确认目标框）</h2><small>original100_target_T0083 · xyxy [206, 233, 320, 340]</small><div><img src="V3.png" alt="V3"><p>第一处亮区呈弯曲的带状，横贯画面中央偏上区域。  
+第二处亮区为细长的弧形光带，位于第一处亮区右下方，与之呈斜向交错。</p></div></article><article><h2>V4 · 涡旋（人工确认目标框）</h2><small>new50_positive_N0016 · xyxy [151, 87, 252, 195]</small><div><img src="V4.png" alt="V4"><p>第一处亮区呈波浪状曲线，横贯画面左上至右下；  
+第二处亮区呈细长条状，位于第一处亮区右下方，与之平行延伸。</p></div></article><article><h2>V5 · 涡旋（人工确认目标框）</h2><small>original100_target_T0038 · xyxy [199, 143, 328, 273]</small><div><img src="V5.png" alt="V5"><p>图中中央偏上位置有一团明亮的弧形光斑，形似弯曲的钩状。在其右下方，可见一条细长的亮带，从弧形光斑的右下角延伸而出。</p></div></article><article><h2>N1 · 非涡旋对照（目视挑选）</h2><small>new50_positive_N0017 · xyxy [270, 176, 376, 275]</small><div><img src="N1.png" alt="N1"><p>图中上方偏左处有一条横向延展的明亮弧形光带。  
+其下方右侧可见一簇细小的、呈放射状散开的亮斑，与上方弧形光带呈斜向相对位置。</p></div></article><article><h2>N2 · 非涡旋对照（目视挑选）</h2><small>original100_target_T0083 · xyxy [80, 233, 194, 340]</small><div><img src="N2.png" alt="N2"><p>第一处亮区呈弧形，横贯画面中上部。  
+第二处形态为细长光带，从弧形亮区下方斜向延伸，与弧形亮区呈对角关系。</p></div></article><article><h2>N3 · 非涡旋对照（目视挑选）</h2><small>new50_positive_N0016 · xyxy [264, 87, 365, 195]</small><div><img src="N3.png" alt="N3"><p>画面中央偏右是一条明亮的弧形光带，呈斜向延伸。其下方左侧可见一个微小的圆形光斑，与弧形光带呈对角分布。</p></div></article><article><h2>N4 · 非涡旋对照（目视挑选）</h2><small>original100_target_T0061 · xyxy [272, 71, 366, 171]</small><div><img src="N4.png" alt="N4"><p>画面右上角有一道明亮的弧形光带，呈斜向延伸。左下角可见一簇较细的光斑，与右上角的弧形光带呈对角分布。</p></div></article><article><h2>N5 · 非涡旋对照（目视挑选）</h2><small>new50_positive_N0026 · xyxy [151, 138, 258, 247]</small><div><img src="N5.png" alt="N5"><p>图中一条明亮的弧形光带从左下角斜向右上角延伸。  
+该光带右侧边缘处可见一细小的、略呈锯齿状的亮区，位于弧形光带的右上方。</p></div></article></html>

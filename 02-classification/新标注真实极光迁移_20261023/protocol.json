@@ -1,0 +1,183 @@
+{
+  "date": "2026-10-23",
+  "authorization": "User authorized continuing project, GPU, D storage and completed the 48-image whole-image annotation task; new train/dev/test partitions preserved.",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "source_smoke_root": "D:\\classification\\教师接口试测_20261023",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "quantization": {
+    "kind": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "device": "cuda:0",
+    "cpu_offload": false,
+    "runtime_bias_normalization": "Two no-grad fixture forwards before frozen digest; only exact float16-to-float32 bias promotions allowed and proven equal values; subsequent full state stable.",
+    "frozen_guard": "exact canonical numerical hash, only80 signed bias dtype equivalents and removal of two newly wrapped merger base_layer name segments; no actual weight value conversions by this guard"
+  },
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "prompt": "Locate every auroral vortex in this image. Return only a JSON array of bounding boxes [x1,y1,x2,y2] in normalized coordinates from 0 to 1000. Return [] if none.",
+  "supervision": {
+    "kind": "original uniform answer-only causal language CE",
+    "target": "all boxes in fixed annotation snapshot, sorted original coordinates -> normalized integers; [] only for confirmed negatives",
+    "augmentation": "none",
+    "negative_data": "three explicit user-confirmed whole-image negatives from new train only; historical provided-box completeness assumption remains",
+    "loss_normalization": "mean answer token CE per image, then mean four images, all weights1"
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "(model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)|model\\.visual\\.merger\\.(linear_fc1|linear_fc2))",
+    "expected_target_modules": 74,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true,
+    "language_target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "visual_main_merger_lora_trainable": true,
+    "visual_deepstack_mergers_frozen": true,
+    "language_init_identical_to_uniform_reference": true
+  },
+  "training": {
+    "seed": 26,
+    "folds": [],
+    "updates_each": 60,
+    "total_formal_updates": 120,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "optimizer": "AdamW",
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "schedule": "fixed constant lr",
+    "amp": "float16 GradScaler initial128",
+    "gradient_checkpointing": "non-reentrant",
+    "final_step": 60,
+    "checkpoints": [
+      20,
+      40,
+      60
+    ],
+    "weight_selection": "final60 only; both arms locked before dev/test inference",
+    "sample_order": "signed fixed plans; same two legacy anchor examples each update; control two more legacy examples, treatment two new-train examples"
+  },
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_seconds_each": 90
+  },
+  "scoring": {
+    "primary": "strict valid JSON list of boxes; reject invalid coordinates, retain valid boxes; no NMS/no score; original coordinates",
+    "secondary": "transparent format-only removal of fenced JSON and wrapping a flat 4-number tuple, never coordinate edits",
+    "iou_primary": 0.5,
+    "iou_supplementary": [
+      0.3,
+      0.7
+    ],
+    "comparison": "strict IoU>threshold; one-to-one global highest IoU greedy; counts pooled separately over dev9 and test11 before F1",
+    "f1": "2TP/(2TP+FP+FN)",
+    "invalid_output": "raw saved, no re-asking; unparsable boxes not treated as valid predictions; invalid rate separately reported"
+  },
+  "eval": {
+    "dev_images": 9,
+    "test_images": 11,
+    "uncertain_dev": 3,
+    "uncertain_test": 1,
+    "variants": [
+      "frozen_source_fold0",
+      "legacy_replay",
+      "new_label_replay"
+    ],
+    "generation_calls": 60,
+    "all_two_final60_locked_before_any_eval": true,
+    "test_gate": "all9 dev outputs x3 variants persisted first, no training/config mutation allowed between dev and test",
+    "freshness": "labels new to this VLM; candidate dates differ from legacy39, but drawn from historical train4380, candidate selection previously made, possible pretrained/unsupervised exposure; not external blind events",
+    "negative_F1_recall": null
+  },
+  "preflight": {
+    "artificial_only_optimizer_updates_max": 3,
+    "real_preflight_updates": 0,
+    "full_disk_restore_next_step_exact_required": true,
+    "counts_fixture": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "CPU_inputs": "all48 candidate geometry/image hashes; all48 supervised training-pool input tensors (26old+22new) plus20 GT-free eval inputs; no eval supervised forward before lock",
+    "not_independent_P1": true
+  },
+  "budget": {
+    "formal_optimizer_updates_max": 120,
+    "artificial_preflight_updates_max": 3,
+    "new_disk_GiB": 2,
+    "free_disk_floor_GiB": 20,
+    "formal_wall_seconds_max": 3600,
+    "generation_call_limit": 60,
+    "no_search": true,
+    "no_automatic_additional_trial": true,
+    "no_replay_without_new_budget": true
+  },
+  "limitations": [
+    "This is one bounded data-addition feasibility experiment, not a novel method or CVPR claim.",
+    "Original24/12/12 fixed candidate partitions become22/9/11 evaluable after6 explicitly uncertain exclusions; test remains11, not relabelled as12 completed.",
+    "Historical source fold0 predetermined by index0, not chosen using new dev/test; source learned26 legacy images, not pooled all39.",
+    "Source has historical visual-merger LoRA; original Qwen vision backbone remains frozen. Both new arms share same base/adapter initialization, optimizer and step count.",
+    "Only one fine-tuning seed; source was developed using legacy39. Reviewer y is the user, no expert credential or inter-rater agreement claimed.",
+    "New candidate pool is from originaltrain4380; date separation alone does not prove new events or rule out prior unlabeled exposure.",
+    "New test contains only two verified negative images and14 targets; no deployment false-positive claim or guaranteed70% F1.",
+    "Development set has no confirmed negative-only images; all fixed variants reported and no dev tuning performed.",
+    "Negative image F1/recall null; negative FP/image and empty-output rate reported separately."
+  ],
+  "experiment": "complete_new_human_labels_equal_step_replay_control",
+  "reference_root": "D:\\classification\\视觉投影适配对照_20261023",
+  "prior_null_weighted_root": "D:\\classification\\多目标均衡_IO恢复_20261023",
+  "reference_initial_adapter_sha256": "8f1ec5bfed703d6ee4f3130701fd2b196f92b743939120b0e6cdc76f56ff064d",
+  "treatment": {
+    "extra_adapter_init_seed": 20261023,
+    "only_learning_change": "replace two of four legacy replay images per optimizer batch with two new completely human-labelled train images; both arms restart optimizer from same signed visual-merger fold0 final60 source",
+    "new_train_images": 22,
+    "new_train_targets": 26,
+    "new_verified_negative_images": 3,
+    "uncertain_excluded": 6,
+    "inference": "one whole image, original fixed prompt; no supplied counts, second pass or patch verifier"
+  },
+  "whole_improvement_work_budget": {
+    "completed_weighted_actual_updates": 190,
+    "this_visual_actual_updates_limit": 180,
+    "total_actual_formal_limit": 370,
+    "total_artificial_updates_limit": 6,
+    "total_new_generate_limit": 78,
+    "no_third_round": true
+  },
+  "source_adapter": {
+    "path": "D:\\classification\\视觉投影适配对照_20261023\\results\\fold_0\\final.pt",
+    "file_sha256": "608670ca074761203aad2e5241de878eb97614ca24128129e6bad2dd8374b507",
+    "adapter_state_sha256": "a7e28c992da588b98a0adb98cdd8bf884111db629f53a9f23c45a3f778844c85",
+    "step": 60,
+    "fold": 0
+  },
+  "arms": [
+    "legacy_replay",
+    "new_label_replay"
+  ],
+  "reference_arm": "frozen_source_fold0",
+  "selection": "all three fixed variants reported; no dev/test checkpoint, threshold, seed, prompt or fold selection",
+  "reference_initial_full_adapter_sha256": "73bd95f018503b7e457a7062dce7a70ac7fb7b79aabc0182f23b344e387627b6"
+}

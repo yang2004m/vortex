@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "hypothesis": "Synthetic geometry replay may preserve curve/direction semantics during real-box adaptation and improve held-out real localization.",
+  "source": {
+    "name": "geometry_pretrained",
+    "checkpoint": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G1A0\\seed_2026\\final.pt",
+    "sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a"
+  },
+  "comparison": "geometry_replay versus reused historical geometry_pretrained ordinary G1 fine-tuning",
+  "parent_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\形态到极光定位桥梁_20261018",
+  "parent_cv_binding_sha256": "d594a9a511a9025db6abd6669ec25ea0fabe4502183229cee914fd2d40f5a44a",
+  "folds": 3,
+  "seeds": [
+    26,
+    42,
+    2026
+  ],
+  "steps": 600,
+  "real_batch": 4,
+  "real_microbatch": 2,
+  "aux_batch": 2,
+  "aux_microbatch": 2,
+  "geometry_weight": 1.0,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "encoder_frozen": true,
+  "precision": "float32; no AMP or gradient clipping",
+  "augmentation": "none",
+  "real_objective": "Same full-real-batch normalized center focal + 10*normalized wh L1 + offset smooth L1 as old G1 control",
+  "aux_objective": "Balanced foreground/background soft BCE (mean over present classes) plus valid-only axial 1-dot loss; normalized across full auxiliary batch; NO synthetic detection loss",
+  "total_objective": "real_detection + 1.0*(aux_curve + aux_axial)",
+  "synthetic": {
+    "split": "train",
+    "target_family": "log_spiral",
+    "base_seed": "fine-tuning seed",
+    "logical_index": "2*(one-based optimizer step - 1)+aux index",
+    "generator_changed": false,
+    "same_per_seed_cache_across_folds": true,
+    "images_per_seed": 1200
+  },
+  "selection": {
+    "checkpoint": "fixed final600",
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "strict_iou_greater_than": 0.5,
+    "topk": 10,
+    "choose_variant": false,
+    "threshold_search": false,
+    "early_stopping": false
+  },
+  "controls": {
+    "reuse_runs": 9,
+    "retrain": false,
+    "same_source": true,
+    "real_batch_order_verified_against_control_history": true
+  },
+  "budget": {
+    "formal_new_runs": 9,
+    "formal_new_updates": 5400,
+    "preflight_updates": "small synthetic-only checks, separately logged",
+    "additional_synthetic_images_per_update": 2,
+    "equal_optimizer_and_real_image_budget": true,
+    "equal_FLOPs": false,
+    "no_automatic_third_round": true
+  },
+  "evaluation": {
+    "real": "Each seed pools TP/FP/FN over all 39 OOF cases; never average fold F1 as pooled F1",
+    "retention": "Same 256 synthetic arch_spiral validation cases as completed retention diagnostic; purely descriptive, no selection",
+    "scope": "Exploratory historical date-group OOF, 39 positive images/45 provided boxes; same previously viewed cases and fixed source checkpoint. Repeated workflow decisions may overfit these cases. Not fresh blind data, independent physical events, expert verification, or deployment-negative evaluation.",
+    "real_negatives_available": false,
+    "new_human_curve_targets": false
+  },
+  "preflight_review": "Local executable checks built on previously independently audited components; not a new independent human/agent P1 review",
+  "user_authorization": "User allowed date-group CV on historical39 and explicitly authorized GPU training; originals immutable"
+}

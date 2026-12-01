@@ -1,0 +1,399 @@
+{
+  "image_count": 39,
+  "non_vortex_count": 16,
+  "non_vortex_images": [
+    {
+      "filename": "N20051222G141740.jpg",
+      "image_index": 5,
+      "logits": [
+        1.6775826215744019,
+        -1.0671980381011963
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20061216G071200.jpg",
+      "image_index": 9,
+      "logits": [
+        0.38996416330337524,
+        0.21720990538597107
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20061217G062910.jpg",
+      "image_index": 10,
+      "logits": [
+        0.5963936448097229,
+        -0.010498187504708767
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20061223G045240.jpg",
+      "image_index": 11,
+      "logits": [
+        0.730739414691925,
+        -0.10619641840457916
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20070122G043950.jpg",
+      "image_index": 13,
+      "logits": [
+        1.1616904735565186,
+        -0.5041103363037109
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20071115G005200.jpg",
+      "image_index": 15,
+      "logits": [
+        0.9487894773483276,
+        -0.31188076734542847
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20080111G054410.jpg",
+      "image_index": 20,
+      "logits": [
+        0.52491295337677,
+        0.07097730785608292
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20080128G164750.jpg",
+      "image_index": 25,
+      "logits": [
+        1.0899327993392944,
+        -0.514230489730835
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20080130G031740.jpg",
+      "image_index": 27,
+      "logits": [
+        1.1643836498260498,
+        -0.5278374552726746
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20080229G023200.jpg",
+      "image_index": 28,
+      "logits": [
+        0.417141854763031,
+        0.16811516880989075
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20080304G034400.jpg",
+      "image_index": 30,
+      "logits": [
+        1.463574767112732,
+        -0.8658203482627869
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20080311G023700.jpg",
+      "image_index": 31,
+      "logits": [
+        0.549681544303894,
+        0.1347649097442627
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20081128G040700.jpg",
+      "image_index": 32,
+      "logits": [
+        0.7657885551452637,
+        -0.18373939394950867
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20081129G005320.jpg",
+      "image_index": 33,
+      "logits": [
+        1.3747732639312744,
+        -0.7347462773323059
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20091125G051800.jpg",
+      "image_index": 35,
+      "logits": [
+        0.5079053044319153,
+        0.14087232947349548
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    },
+    {
+      "filename": "N20091126G064220.jpg",
+      "image_index": 38,
+      "logits": [
+        0.3353833556175232,
+        0.2690705955028534
+      ],
+      "pred_class_name": "0",
+      "pred_cls": 0
+    }
+  ],
+  "vortex_count": 23,
+  "vortex_images": [
+    {
+      "filename": "N20031228G060010.jpg",
+      "image_index": 1,
+      "logits": [
+        -0.5265601277351379,
+        1.1257805824279785
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20041231G173900.jpg",
+      "image_index": 2,
+      "logits": [
+        -2.0413568019866943,
+        2.6971380710601807
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20051115G062100.jpg",
+      "image_index": 3,
+      "logits": [
+        -0.15737757086753845,
+        0.748153805732727
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20051222G060220.jpg",
+      "image_index": 4,
+      "logits": [
+        -0.3150213658809662,
+        0.8938612341880798
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20060303G040750.jpg",
+      "image_index": 6,
+      "logits": [
+        -1.9197325706481934,
+        2.565051794052124
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20061103G013500.jpg",
+      "image_index": 7,
+      "logits": [
+        -4.967595100402832,
+        5.512427806854248
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20061103G025820.jpg",
+      "image_index": 8,
+      "logits": [
+        -1.1683366298675537,
+        1.8080185651779175
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20061224G054610.jpg",
+      "image_index": 12,
+      "logits": [
+        -1.2998533248901367,
+        1.8919811248779297
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20070123G141150.jpg",
+      "image_index": 14,
+      "logits": [
+        -1.9944250583648682,
+        2.540860891342163
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20071126G130140.jpg",
+      "image_index": 16,
+      "logits": [
+        -0.42980971932411194,
+        1.0269192457199097
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20071126G234900.jpg",
+      "image_index": 17,
+      "logits": [
+        -0.030276115983724594,
+        0.5568684339523315
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20071221G080010.jpg",
+      "image_index": 18,
+      "logits": [
+        -2.088820695877075,
+        2.715810537338257
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080111G052920.jpg",
+      "image_index": 19,
+      "logits": [
+        0.2749207317829132,
+        0.3021293580532074
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080120G055940.jpg",
+      "image_index": 21,
+      "logits": [
+        -1.791776180267334,
+        2.3229196071624756
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080126G145840.jpg",
+      "image_index": 22,
+      "logits": [
+        0.10812675952911377,
+        0.5042401552200317
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080127G025810.jpg",
+      "image_index": 23,
+      "logits": [
+        -0.9961534142494202,
+        1.6023778915405273
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080127G043930.jpg",
+      "image_index": 24,
+      "logits": [
+        -2.1793203353881836,
+        2.7275445461273193
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080128G173840.jpg",
+      "image_index": 26,
+      "logits": [
+        -1.5898940563201904,
+        2.166379690170288
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20080304G010750.jpg",
+      "image_index": 29,
+      "logits": [
+        -3.1817028522491455,
+        3.602064847946167
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20091125G050710.jpg",
+      "image_index": 34,
+      "logits": [
+        -0.1817232072353363,
+        0.8203258514404297
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20091125G054530.jpg",
+      "image_index": 36,
+      "logits": [
+        -0.7262575626373291,
+        1.3138930797576904
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20091126G064210.jpg",
+      "image_index": 37,
+      "logits": [
+        -1.5514291524887085,
+        2.118938446044922
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    },
+    {
+      "filename": "N20091126G065140.jpg",
+      "image_index": 39,
+      "logits": [
+        -0.9752742648124695,
+        1.5458322763442993
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1
+    }
+  ]
+}

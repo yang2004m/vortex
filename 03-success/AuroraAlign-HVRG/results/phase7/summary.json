@@ -1,0 +1,24 @@
+{
+  "n_features": 750,
+  "gate_auc": {
+    "learned": 0.6773,
+    "none": 0.5,
+    "random": 0.4904,
+    "rule": 0.5322,
+    "visual": 0.5717
+  },
+  "gated_test_recall": {
+    "learned": 0.476,
+    "none": 0.476,
+    "random": 0.476,
+    "rule": 0.476,
+    "visual": 0.476
+  },
+  "gate_mean": {
+    "learned": 0.5186,
+    "none": 1.0,
+    "random": 0.5009,
+    "rule": 0.7468,
+    "visual": 0.7923
+  }
+}

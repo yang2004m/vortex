@@ -1,0 +1,101 @@
+{
+  "time": "2026-10-28T02:44:04.680177+08:00",
+  "methods": {
+    "BCAM": {
+      "status": "PASS",
+      "time": "2026-10-28T02:29:17.312122+08:00",
+      "CUDA_visible": false,
+      "new_optimizer_updates": 0,
+      "new_GPU_forwards": 0,
+      "synthetic_CPU_forward_batch": 2,
+      "synthetic_CPU_backward_no_update": true,
+      "source_images_SHA_verified": 5475,
+      "validation_images_SHA_verified": 603,
+      "official_loss_CPU_placement_only_fixture_sha256": "d443639762ba5a76590711a6bb0ed9b55cc7658275493fe84b49bf4bea5792fb",
+      "unweighted_loss_exact_author_formula_match": true,
+      "four_loss_terms_NumPy_match": true,
+      "weighted_primary_CE_NumPy_match": true,
+      "all_parameter_gradients_present_finite": true,
+      "zero_initialized_aggregators": true,
+      "binary_allones_and_allzeros_not_minmax_collapsed": true,
+      "state_keys": 324,
+      "optimizer_parameters": 165,
+      "parameters": 23761988,
+      "native_map_shape": [
+        28,
+        28
+      ],
+      "train_manifest_sha256": "dd05321f276727adfd9252e1709b9e738bf44b14ecd74fbf5f89eccfe328073f",
+      "validation_manifest_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0",
+      "paired_batch_order_sha256": "3047361d74f62004f8a8c151303e1ea1bac56f0a179a1f78d971c6e2e91ab6c7",
+      "runtime_compatibility_diff_sha256": "54a4edb81c6aae5ef60ed65b464e429632e940bc50196e0fa3c31980716aac40",
+      "pretraining": "none, fresh initialization fixed before outcomes; differs from author ImageNet-pretrained condition"
+    },
+    "TSCAM": {
+      "status": "PASS",
+      "time": "2026-10-28T02:31:27.033190+08:00",
+      "CUDA_visible": false,
+      "new_optimizer_updates": 0,
+      "new_GPU_forwards": 0,
+      "synthetic_CPU_backward_no_update": true,
+      "pure_spatial_blocks": 12,
+      "native_embedding": 384,
+      "native_heads": 6,
+      "native_map_shape": [
+        14,
+        14
+      ],
+      "source_runtime_byte_identical": true,
+      "independent_NumPy_attention_semantic_coupling": "PASS",
+      "classification_GAP_match": "PASS",
+      "all_parameter_gradients_present_finite": true,
+      "state_keys": 152,
+      "optimizer_parameters": 152,
+      "parameters": 21672578,
+      "source_images_SHA_verified": 5475,
+      "validation_images_SHA_verified": 603,
+      "train_manifest_sha256": "dd05321f276727adfd9252e1709b9e738bf44b14ecd74fbf5f89eccfe328073f",
+      "validation_manifest_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0",
+      "paired_batch_order_sha256": "3047361d74f62004f8a8c151303e1ea1bac56f0a179a1f78d971c6e2e91ab6c7"
+    },
+    "CATR": {
+      "status": "PASS",
+      "time": "2026-10-28T02:35:45.246315+08:00",
+      "CUDA_visible": false,
+      "new_optimizer_updates": 0,
+      "new_GPU_forwards": 0,
+      "synthetic_CPU_backward_no_update": true,
+      "author_original_MSE_cross_sample_broadcast_confirmed": true,
+      "corrected_alignment_NumPy_per_image_match": true,
+      "four_term_automatic_weighted_loss_match": true,
+      "all_parameter_gradients_present_finite": true,
+      "CSM": true,
+      "OCM": true,
+      "OCM_learning_map_layers": 9,
+      "native_map_shape": [
+        14,
+        14
+      ],
+      "state_keys": 239,
+      "optimizer_parameters": 196,
+      "parameters": 21687105,
+      "source_images_SHA_verified": 5475,
+      "validation_images_SHA_verified": 603,
+      "train_manifest_sha256": "dd05321f276727adfd9252e1709b9e738bf44b14ecd74fbf5f89eccfe328073f",
+      "validation_manifest_sha256": "8b742f85243e1c402c678c0068ec7e07f139b68739fd893547dfcb4fb5ffb7a0",
+      "paired_batch_order_sha256": "3047361d74f62004f8a8c151303e1ea1bac56f0a179a1f78d971c6e2e91ab6c7",
+      "runtime_diff_sha256": "bfd0871976ba42038acdca70c8273598940d6a08ddd2da0ac5409f5df9deea67",
+      "reproduction_label": "dimension-corrected author CATR adaptation, not unmodified official execution"
+    }
+  },
+  "next_GPU_method": "BCAM after CAM completion delivery",
+  "additional_GPU_preflight_runs": 0,
+  "additional_formal_training_started": false,
+  "next_steps": [
+    "Run BCAM/code/gpu_preflight.py only after CAM completion receipt and five durable0 exits",
+    "Run code/finalize_method.py BCAM",
+    "Launch code/launch_method.ps1 BCAM",
+    "Repeat serially TSCAM then CATR"
+  ],
+  "do_not_rerun_prepare_scripts_after_CPU_seal": true
+}

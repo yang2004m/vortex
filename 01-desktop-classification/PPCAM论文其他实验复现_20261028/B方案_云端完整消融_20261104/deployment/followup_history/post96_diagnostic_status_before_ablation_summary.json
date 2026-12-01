@@ -1,0 +1,21 @@
+{
+  "status": "DIAGNOSTICS_IN_PROGRESS",
+  "remote_directory": "/root/autodl-tmp/aurora_ablation_20261104/post96_diagnostics/run_20261105_145740",
+  "training_completed": 96,
+  "total_training": 96,
+  "formal_updates": 673920,
+  "tasks": {
+    "completion_integrity": "PASS",
+    "coordinate_roundtrip": "PENDING",
+    "box_geometry": "PENDING",
+    "ablation_seed_summary": "PENDING",
+    "synthetic_train_fit": "PENDING",
+    "fixed_geometry_baselines": "PENDING",
+    "paired_shortcut_tests": "PENDING",
+    "synthetic_threshold_sensitivity": "PENDING"
+  },
+  "new_optimizer_updates": 0,
+  "new_head_forwards": 0,
+  "new_encoder_forwards": 0,
+  "real_localization_metrics_computed": false
+}

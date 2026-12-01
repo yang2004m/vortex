@@ -1,0 +1,50 @@
+{
+  "state": "PLAN_REVIEW_ONLY_NO_BATCH_FILL_NO_TRAINING",
+  "created_at": "2026-10-26T03:26:03.214518+00:00",
+  "source_app_root": "D:\\classification\\框与理由标注_20261026",
+  "source_app_binding_sha256": "5290fec9c496c5e9b1a125a3fed18bbe11255781dd93e56e6f966d71fcfb4446",
+  "annotation_snapshot_sha256": "0fe07147a423ec6bc1dde8eb3686c143d928ffd433ce9a7d7f632494dccad3a7",
+  "attachment_sha256": "6c38a7ef0d47d5c87cbcd63d50f725ea988d2d03a7e97bf921003dd18c258de4",
+  "saved_images": 29,
+  "saved_versions": 29,
+  "statuses": {
+    "draft": 29
+  },
+  "human_date_groups": 7,
+  "region_labels": {
+    "target": 27,
+    "non_target": 22,
+    "uncertain": 1
+  },
+  "regions_with_reason": 49,
+  "regions_with_process": 48,
+  "region_evidence_boxes": 4,
+  "train_not_reannotated": 246,
+  "development": 46,
+  "pending_image_assessment": [
+    "N20031221G125021.jpg",
+    "N20031221G142201.jpg",
+    "N20031221G142211.jpg"
+  ],
+  "no_target_needing_completion": [
+    {
+      "filename": "N20031221G060701.jpg",
+      "coverage": "whole_image_checked",
+      "reason_present": false
+    },
+    {
+      "filename": "N20031223G002951.jpg",
+      "coverage": "whole_image_checked",
+      "reason_present": false
+    },
+    {
+      "filename": "N20031225G015541.jpg",
+      "coverage": "partial",
+      "reason_present": true
+    }
+  ],
+  "shared_template_verbatim": "先找到连续的光带，再判断它是否有卷绕的特点涡旋极光一般不在极光带的两端",
+  "source_annotations_modified": false,
+  "automatic_training": false,
+  "model_forwards": 0
+}

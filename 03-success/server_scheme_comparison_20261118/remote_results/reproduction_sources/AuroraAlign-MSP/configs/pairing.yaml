@@ -1,0 +1,56 @@
+# AuroraAlign-MSP — Morphology-Aware Pair Construction (MAPC)
+#
+# C_ij in {M, P, X, U} is kept exactly as recorded by the Codex audit.
+# M = Match, P = Partial, X = Mismatch, U = Unknown.
+# Partial / Mismatch / Unknown are NEVER merged into a negative class.
+
+compatibility:
+  values:
+    match: M
+    partial: P
+    mismatch: X
+    unknown: U
+  # fine-grained positive supervision uses only M for P1 and M+P (weighted) for P3
+  positive_status: [match]
+  soft_status: [match, partial]
+
+pairing:
+  # P0: every positive-class region may pair with every positive-class text
+  P0:
+    pool_polarity: positive
+    statuses: [all]
+  # P1: region <-> texts with compatibility == match, positive-class text pool only
+  P1:
+    pool_polarity: positive
+    statuses: [match]
+  # P2: count-matched random, same per-region count, same positive text pool,
+  #     region's own true matches are excluded from the draw
+  P2:
+    pool_polarity: positive
+    statuses: [random]
+    seeds: [0, 1, 2]
+    exclude_true_matches: true
+    frequency_control: inverse_true_frequency
+  # P3: soft selective, match w=1.0, partial w=0.25 (starting point, selected on inner val)
+  P3:
+    pool_polarity: positive
+    statuses: [match, partial]
+    weight_match: 1.0
+    weight_partial: 0.25
+
+  # text candidates used as fine-grained negatives in the selective loss:
+  # reliable CATEGORY-LEVEL negative descriptions only.  Fine-grained Mismatch
+  # from the weak audit is NOT used as a hard negative by default.
+  negatives:
+    use_category_negative_texts: true
+    use_finegrained_mismatch: false
+
+reliability:
+  # fixed a priori, never tuned on outer-test results
+  high:
+    min_confidence: 0.80
+    exclude_uncertain: true
+  medium:
+    min_confidence: 0.60
+    exclude_uncertain: true
+  tiers: [Silver-High, Silver-Medium, Silver-Low, Unknown]

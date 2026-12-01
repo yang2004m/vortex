@@ -1,0 +1,1350 @@
+{
+  "device": "cuda:0",
+  "elapsed_seconds": 6.498209476470947,
+  "forward_count": 3,
+  "images": [
+    {
+      "filename": "N20031228G060010.jpg",
+      "gt_boxes_original_order": [
+        [
+          265.73913043478257,
+          169.9999999999999,
+          331.391304347826,
+          228.69565217391
+        ]
+      ],
+      "gt_source_line": 1,
+      "input_path": "D:\\Study\\classification\\data\\Aurora\\loc_test\\N20031228G060010.jpg",
+      "logits": [
+        -0.5265601277351379,
+        1.1257805824279785
+      ],
+      "map_results": {
+        "M0_SAF_only": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              265.73913043478257,
+              169.9999999999999,
+              331.391304347826,
+              228.69565217391
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M0_SAF_only",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 1.7445281744003296,
+            "input_min": 0.0004483077209442854
+          },
+          "predictions": [
+            {
+              "box": [
+                0.0,
+                0.0,
+                440.0,
+                440.0
+              ],
+              "component_area_pixels": 190084,
+              "component_id": 1
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M1_SA_x_SAF": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              265.73913043478257,
+              169.9999999999999,
+              331.391304347826,
+              228.69565217391
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M1_SA_x_SAF",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 0.4923495054244995,
+            "input_min": 5.084422082290985e-05
+          },
+          "predictions": [
+            {
+              "box": [
+                17.0,
+                325.0,
+                49.0,
+                357.0
+              ],
+              "component_area_pixels": 762,
+              "component_id": 8
+            },
+            {
+              "box": [
+                134.0,
+                183.0,
+                149.0,
+                214.0
+              ],
+              "component_area_pixels": 344,
+              "component_id": 4
+            },
+            {
+              "box": [
+                173.0,
+                371.0,
+                201.0,
+                399.0
+              ],
+              "component_area_pixels": 546,
+              "component_id": 9
+            },
+            {
+              "box": [
+                224.0,
+                224.0,
+                238.0,
+                238.0
+              ],
+              "component_area_pixels": 114,
+              "component_id": 7
+            },
+            {
+              "box": [
+                255.0,
+                191.0,
+                315.0,
+                246.0
+              ],
+              "component_area_pixels": 2509,
+              "component_id": 6
+            },
+            {
+              "box": [
+                289.0,
+                46.0,
+                305.0,
+                63.0
+              ],
+              "component_area_pixels": 169,
+              "component_id": 2
+            },
+            {
+              "box": [
+                292.0,
+                140.0,
+                302.0,
+                169.0
+              ],
+              "component_area_pixels": 203,
+              "component_id": 3
+            },
+            {
+              "box": [
+                327.0,
+                19.0,
+                375.0,
+                67.0
+              ],
+              "component_area_pixels": 1041,
+              "component_id": 1
+            },
+            {
+              "box": [
+                339.0,
+                189.0,
+                377.0,
+                224.0
+              ],
+              "component_area_pixels": 887,
+              "component_id": 5
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M2_PSA_only": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              265.73913043478257,
+              169.9999999999999,
+              331.391304347826,
+              228.69565217391
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M2_PSA_only",
+          "matches": [
+            {
+              "component_id": 3,
+              "gt_box": [
+                265.73913043478257,
+                169.9999999999999,
+                331.391304347826,
+                228.69565217391
+              ],
+              "gt_index": 0,
+              "iou": 0.6343205208989385,
+              "pred_box": [
+                257.0,
+                169.0,
+                338.0,
+                244.0
+              ],
+              "pred_original_index": 2,
+              "pred_rank": 2
+            }
+          ],
+          "metrics": {
+            "f1": 0.2857142857142857,
+            "fn": 0,
+            "fp": 5,
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 0.7434843182563782,
+            "input_min": 0.006237880326807499
+          },
+          "predictions": [
+            {
+              "box": [
+                29.0,
+                337.0,
+                37.0,
+                345.0
+              ],
+              "component_area_pixels": 44,
+              "component_id": 5
+            },
+            {
+              "box": [
+                176.0,
+                374.0,
+                198.0,
+                396.0
+              ],
+              "component_area_pixels": 300,
+              "component_id": 6
+            },
+            {
+              "box": [
+                257.0,
+                169.0,
+                338.0,
+                244.0
+              ],
+              "component_area_pixels": 3303,
+              "component_id": 3
+            },
+            {
+              "box": [
+                296.0,
+                143.0,
+                298.0,
+                144.0
+              ],
+              "component_area_pixels": 2,
+              "component_id": 2
+            },
+            {
+              "box": [
+                336.0,
+                28.0,
+                346.0,
+                38.0
+              ],
+              "component_area_pixels": 70,
+              "component_id": 1
+            },
+            {
+              "box": [
+                361.0,
+                207.0,
+                364.0,
+                210.0
+              ],
+              "component_area_pixels": 7,
+              "component_id": 4
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M3_PSA_x_SAF": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              265.73913043478257,
+              169.9999999999999,
+              331.391304347826,
+              228.69565217391
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M3_PSA_x_SAF",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 1.0150089263916016,
+            "input_min": 4.5190430682851e-05
+          },
+          "predictions": [
+            {
+              "box": [
+                27.0,
+                335.0,
+                39.0,
+                347.0
+              ],
+              "component_area_pixels": 84,
+              "component_id": 3
+            },
+            {
+              "box": [
+                176.0,
+                374.0,
+                198.0,
+                396.0
+              ],
+              "component_area_pixels": 330,
+              "component_id": 4
+            },
+            {
+              "box": [
+                256.0,
+                191.0,
+                305.0,
+                238.0
+              ],
+              "component_area_pixels": 1710,
+              "component_id": 2
+            },
+            {
+              "box": [
+                336.0,
+                28.0,
+                347.0,
+                39.0
+              ],
+              "component_area_pixels": 80,
+              "component_id": 1
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        }
+      },
+      "original_size": [
+        440,
+        440
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1,
+      "pred_semantic": "vortex",
+      "predicted_class_strategy": "predicted-class; never switched to GT class",
+      "preprocess": "PIL L -> Resize(440,440,BILINEAR) -> /255 -> Normalize([0.5],[0.5])"
+    },
+    {
+      "filename": "N20080111G052920.jpg",
+      "gt_boxes_original_order": [
+        [
+          130.52173913043475,
+          206.95652173913,
+          168.78260869565213,
+          239.5652173913043
+        ],
+        [
+          188.78260869565213,
+          219.99999999999997,
+          221.8260869565217,
+          259.1304347826087
+        ]
+      ],
+      "gt_source_line": 19,
+      "input_path": "D:\\Study\\classification\\data\\Aurora\\loc_test\\N20080111G052920.jpg",
+      "logits": [
+        0.2749207317829132,
+        0.3021293580532074
+      ],
+      "map_results": {
+        "M0_SAF_only": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              130.52173913043475,
+              206.95652173913,
+              168.78260869565213,
+              239.5652173913043
+            ],
+            [
+              188.78260869565213,
+              219.99999999999997,
+              221.8260869565217,
+              259.1304347826087
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M0_SAF_only",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 1.6302558183670044,
+            "input_min": 0.0
+          },
+          "predictions": [
+            {
+              "box": [
+                0.0,
+                191.0,
+                299.0,
+                440.0
+              ],
+              "component_area_pixels": 35339,
+              "component_id": 6
+            },
+            {
+              "box": [
+                21.0,
+                63.0,
+                201.0,
+                195.0
+              ],
+              "component_area_pixels": 10670,
+              "component_id": 3
+            },
+            {
+              "box": [
+                26.0,
+                0.0,
+                334.0,
+                102.0
+              ],
+              "component_area_pixels": 12847,
+              "component_id": 1
+            },
+            {
+              "box": [
+                140.0,
+                424.0,
+                150.0,
+                440.0
+              ],
+              "component_area_pixels": 136,
+              "component_id": 10
+            },
+            {
+              "box": [
+                157.0,
+                201.0,
+                173.0,
+                217.0
+              ],
+              "component_area_pixels": 144,
+              "component_id": 7
+            },
+            {
+              "box": [
+                239.0,
+                304.0,
+                285.0,
+                332.0
+              ],
+              "component_area_pixels": 781,
+              "component_id": 9
+            },
+            {
+              "box": [
+                251.0,
+                0.0,
+                440.0,
+                440.0
+              ],
+              "component_area_pixels": 24533,
+              "component_id": 2
+            },
+            {
+              "box": [
+                317.0,
+                117.0,
+                327.0,
+                123.0
+              ],
+              "component_area_pixels": 38,
+              "component_id": 5
+            },
+            {
+              "box": [
+                337.0,
+                75.0,
+                344.0,
+                85.0
+              ],
+              "component_area_pixels": 46,
+              "component_id": 4
+            },
+            {
+              "box": [
+                345.0,
+                281.0,
+                373.0,
+                307.0
+              ],
+              "component_area_pixels": 408,
+              "component_id": 8
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M1_SA_x_SAF": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              130.52173913043475,
+              206.95652173913,
+              168.78260869565213,
+              239.5652173913043
+            ],
+            [
+              188.78260869565213,
+              219.99999999999997,
+              221.8260869565217,
+              259.1304347826087
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M1_SA_x_SAF",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 0.5645967125892639,
+            "input_min": 0.0
+          },
+          "predictions": [
+            {
+              "box": [
+                0.0,
+                272.0,
+                13.0,
+                278.0
+              ],
+              "component_area_pixels": 72,
+              "component_id": 3
+            },
+            {
+              "box": [
+                44.0,
+                221.0,
+                71.0,
+                240.0
+              ],
+              "component_area_pixels": 313,
+              "component_id": 2
+            },
+            {
+              "box": [
+                80.0,
+                367.0,
+                117.0,
+                405.0
+              ],
+              "component_area_pixels": 1090,
+              "component_id": 4
+            },
+            {
+              "box": [
+                159.0,
+                203.0,
+                171.0,
+                215.0
+              ],
+              "component_area_pixels": 104,
+              "component_id": 1
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M2_PSA_only": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              130.52173913043475,
+              206.95652173913,
+              168.78260869565213,
+              239.5652173913043
+            ],
+            [
+              188.78260869565213,
+              219.99999999999997,
+              221.8260869565217,
+              259.1304347826087
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M2_PSA_only",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 0.3804183006286621,
+            "input_min": 0.004821034613996744
+          },
+          "predictions": [
+            {
+              "box": [
+                0.0,
+                257.0,
+                34.0,
+                293.0
+              ],
+              "component_area_pixels": 1004,
+              "component_id": 5
+            },
+            {
+              "box": [
+                46.0,
+                217.0,
+                93.0,
+                252.0
+              ],
+              "component_area_pixels": 959,
+              "component_id": 3
+            },
+            {
+              "box": [
+                79.0,
+                370.0,
+                114.0,
+                401.0
+              ],
+              "component_area_pixels": 766,
+              "component_id": 6
+            },
+            {
+              "box": [
+                106.0,
+                193.0,
+                247.0,
+                248.0
+              ],
+              "component_area_pixels": 4321,
+              "component_id": 1
+            },
+            {
+              "box": [
+                125.0,
+                389.0,
+                164.0,
+                425.0
+              ],
+              "component_area_pixels": 1044,
+              "component_id": 7
+            },
+            {
+              "box": [
+                264.0,
+                220.0,
+                286.0,
+                242.0
+              ],
+              "component_area_pixels": 306,
+              "component_id": 4
+            },
+            {
+              "box": [
+                305.0,
+                207.0,
+                344.0,
+                245.0
+              ],
+              "component_area_pixels": 905,
+              "component_id": 2
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M3_PSA_x_SAF": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              130.52173913043475,
+              206.95652173913,
+              168.78260869565213,
+              239.5652173913043
+            ],
+            [
+              188.78260869565213,
+              219.99999999999997,
+              221.8260869565217,
+              259.1304347826087
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M3_PSA_x_SAF",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 0.2628294825553894,
+            "input_min": 0.0
+          },
+          "predictions": [
+            {
+              "box": [
+                0.0,
+                261.0,
+                27.0,
+                289.0
+              ],
+              "component_area_pixels": 627,
+              "component_id": 5
+            },
+            {
+              "box": [
+                40.0,
+                217.0,
+                88.0,
+                245.0
+              ],
+              "component_area_pixels": 931,
+              "component_id": 3
+            },
+            {
+              "box": [
+                67.0,
+                366.0,
+                117.0,
+                404.0
+              ],
+              "component_area_pixels": 1411,
+              "component_id": 6
+            },
+            {
+              "box": [
+                152.0,
+                196.0,
+                178.0,
+                222.0
+              ],
+              "component_area_pixels": 472,
+              "component_id": 1
+            },
+            {
+              "box": [
+                310.0,
+                220.0,
+                335.0,
+                241.0
+              ],
+              "component_area_pixels": 358,
+              "component_id": 4
+            },
+            {
+              "box": [
+                338.0,
+                207.0,
+                344.0,
+                215.0
+              ],
+              "component_area_pixels": 29,
+              "component_id": 2
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        }
+      },
+      "original_size": [
+        440,
+        440
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1,
+      "pred_semantic": "vortex",
+      "predicted_class_strategy": "predicted-class; never switched to GT class",
+      "preprocess": "PIL L -> Resize(440,440,BILINEAR) -> /255 -> Normalize([0.5],[0.5])"
+    },
+    {
+      "filename": "N20060303G040750.jpg",
+      "gt_boxes_original_order": [
+        [
+          283.5652173913043,
+          173.478260869565,
+          325.73913043478257,
+          211.739130434782
+        ],
+        [
+          321.391304347826,
+          183.04347826086953,
+          378.78260869565213,
+          217.82608695652172
+        ],
+        [
+          222.695652173913,
+          169.56521739130432,
+          262.695652173913,
+          207.82608695652172
+        ]
+      ],
+      "gt_source_line": 6,
+      "input_path": "D:\\Study\\classification\\data\\Aurora\\loc_test\\N20060303G040750.jpg",
+      "logits": [
+        -1.9197325706481934,
+        2.565051794052124
+      ],
+      "map_results": {
+        "M0_SAF_only": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              283.5652173913043,
+              173.478260869565,
+              325.73913043478257,
+              211.739130434782
+            ],
+            [
+              321.391304347826,
+              183.04347826086953,
+              378.78260869565213,
+              217.82608695652172
+            ],
+            [
+              222.695652173913,
+              169.56521739130432,
+              262.695652173913,
+              207.82608695652172
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M0_SAF_only",
+          "matches": [],
+          "metrics": {
+            "f1": 0.0,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 3.4882009029388428,
+            "input_min": 0.4224125146865845
+          },
+          "predictions": [
+            {
+              "box": [
+                0.0,
+                0.0,
+                440.0,
+                440.0
+              ],
+              "component_area_pixels": 191780,
+              "component_id": 1
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M1_SA_x_SAF": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              283.5652173913043,
+              173.478260869565,
+              325.73913043478257,
+              211.739130434782
+            ],
+            [
+              321.391304347826,
+              183.04347826086953,
+              378.78260869565213,
+              217.82608695652172
+            ],
+            [
+              222.695652173913,
+              169.56521739130432,
+              262.695652173913,
+              207.82608695652172
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M1_SA_x_SAF",
+          "matches": [
+            {
+              "component_id": 5,
+              "gt_box": [
+                222.695652173913,
+                169.56521739130432,
+                262.695652173913,
+                207.82608695652172
+              ],
+              "gt_index": 2,
+              "iou": 0.5727174754062139,
+              "pred_box": [
+                213.0,
+                169.0,
+                252.0,
+                207.0
+              ],
+              "pred_original_index": 3,
+              "pred_rank": 3
+            }
+          ],
+          "metrics": {
+            "f1": 0.2222222222222222,
+            "fn": 2,
+            "fp": 5,
+            "precision": 0.16666666666666666,
+            "recall": 0.3333333333333333,
+            "tp": 1
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 1.479407548904419,
+            "input_min": 0.0034184828400611877
+          },
+          "predictions": [
+            {
+              "box": [
+                65.0,
+                153.0,
+                91.0,
+                177.0
+              ],
+              "component_area_pixels": 386,
+              "component_id": 2
+            },
+            {
+              "box": [
+                105.0,
+                169.0,
+                138.0,
+                203.0
+              ],
+              "component_area_pixels": 846,
+              "component_id": 4
+            },
+            {
+              "box": [
+                160.0,
+                160.0,
+                170.0,
+                170.0
+              ],
+              "component_area_pixels": 60,
+              "component_id": 3
+            },
+            {
+              "box": [
+                213.0,
+                169.0,
+                252.0,
+                207.0
+              ],
+              "component_area_pixels": 1130,
+              "component_id": 5
+            },
+            {
+              "box": [
+                295.0,
+                74.0,
+                299.0,
+                79.0
+              ],
+              "component_area_pixels": 14,
+              "component_id": 1
+            },
+            {
+              "box": [
+                355.0,
+                183.0,
+                367.0,
+                191.0
+              ],
+              "component_area_pixels": 62,
+              "component_id": 6
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M2_PSA_only": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              283.5652173913043,
+              173.478260869565,
+              325.73913043478257,
+              211.739130434782
+            ],
+            [
+              321.391304347826,
+              183.04347826086953,
+              378.78260869565213,
+              217.82608695652172
+            ],
+            [
+              222.695652173913,
+              169.56521739130432,
+              262.695652173913,
+              207.82608695652172
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M2_PSA_only",
+          "matches": [
+            {
+              "component_id": 4,
+              "gt_box": [
+                283.5652173913043,
+                173.478260869565,
+                325.73913043478257,
+                211.739130434782
+              ],
+              "gt_index": 0,
+              "iou": 0.6433562740113631,
+              "pred_box": [
+                285.0,
+                176.0,
+                327.0,
+                202.0
+              ],
+              "pred_original_index": 3,
+              "pred_rank": 3
+            },
+            {
+              "component_id": 2,
+              "gt_box": [
+                222.695652173913,
+                169.56521739130432,
+                262.695652173913,
+                207.82608695652172
+              ],
+              "gt_index": 2,
+              "iou": 0.6398138723280502,
+              "pred_box": [
+                213.0,
+                164.0,
+                265.0,
+                210.0
+              ],
+              "pred_original_index": 2,
+              "pred_rank": 2
+            }
+          ],
+          "metrics": {
+            "f1": 0.5714285714285715,
+            "fn": 1,
+            "fp": 2,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "tp": 2
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 0.6299333572387695,
+            "input_min": 0.007361277937889099
+          },
+          "predictions": [
+            {
+              "box": [
+                68.0,
+                156.0,
+                86.0,
+                174.0
+              ],
+              "component_area_pixels": 204,
+              "component_id": 1
+            },
+            {
+              "box": [
+                108.0,
+                173.0,
+                135.0,
+                200.0
+              ],
+              "component_area_pixels": 504,
+              "component_id": 3
+            },
+            {
+              "box": [
+                213.0,
+                164.0,
+                265.0,
+                210.0
+              ],
+              "component_area_pixels": 1805,
+              "component_id": 2
+            },
+            {
+              "box": [
+                285.0,
+                176.0,
+                327.0,
+                202.0
+              ],
+              "component_area_pixels": 745,
+              "component_id": 4
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        },
+        "M3_PSA_x_SAF": {
+          "box_coordinate_convention": "[x1,y1,x2_exclusive,y2_exclusive]",
+          "connectivity": 8,
+          "gt_boxes_original_order": [
+            [
+              283.5652173913043,
+              173.478260869565,
+              325.73913043478257,
+              211.739130434782
+            ],
+            [
+              321.391304347826,
+              183.04347826086953,
+              378.78260869565213,
+              217.82608695652172
+            ],
+            [
+              222.695652173913,
+              169.56521739130432,
+              262.695652173913,
+              207.82608695652172
+            ]
+          ],
+          "iou_coordinate_convention": "continuous, no +1",
+          "iou_match_condition": ">0.5",
+          "map": "M3_PSA_x_SAF",
+          "matches": [
+            {
+              "component_id": 5,
+              "gt_box": [
+                283.5652173913043,
+                173.478260869565,
+                325.73913043478257,
+                211.739130434782
+              ],
+              "gt_index": 0,
+              "iou": 0.6531935332708594,
+              "pred_box": [
+                285.0,
+                175.0,
+                319.0,
+                206.0
+              ],
+              "pred_original_index": 3,
+              "pred_rank": 3
+            },
+            {
+              "component_id": 3,
+              "gt_box": [
+                222.695652173913,
+                169.56521739130432,
+                262.695652173913,
+                207.82608695652172
+              ],
+              "gt_index": 2,
+              "iou": 0.6004503561339916,
+              "pred_box": [
+                213.0,
+                169.0,
+                255.0,
+                211.0
+              ],
+              "pred_original_index": 2,
+              "pred_rank": 2
+            }
+          ],
+          "metrics": {
+            "f1": 0.5,
+            "fn": 1,
+            "fp": 3,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "tp": 2
+          },
+          "minimum_component_area_pixels": 1,
+          "normalization": {
+            "constant": false,
+            "input_max": 1.1052650213241577,
+            "input_min": 0.0044053783640265465
+          },
+          "predictions": [
+            {
+              "box": [
+                64.0,
+                152.0,
+                90.0,
+                178.0
+              ],
+              "component_area_pixels": 442,
+              "component_id": 2
+            },
+            {
+              "box": [
+                104.0,
+                170.0,
+                138.0,
+                204.0
+              ],
+              "component_area_pixels": 836,
+              "component_id": 4
+            },
+            {
+              "box": [
+                213.0,
+                169.0,
+                255.0,
+                211.0
+              ],
+              "component_area_pixels": 1404,
+              "component_id": 3
+            },
+            {
+              "box": [
+                285.0,
+                175.0,
+                319.0,
+                206.0
+              ],
+              "component_area_pixels": 734,
+              "component_id": 5
+            },
+            {
+              "box": [
+                294.0,
+                73.0,
+                300.0,
+                80.0
+              ],
+              "component_area_pixels": 26,
+              "component_id": 1
+            }
+          ],
+          "threshold": 0.2,
+          "threshold_comparison": ">=",
+          "threshold_type": "absolute_after_per_map_minmax"
+        }
+      },
+      "original_size": [
+        440,
+        440
+      ],
+      "pred_class_name": "1",
+      "pred_cls": 1,
+      "pred_semantic": "vortex",
+      "predicted_class_strategy": "predicted-class; never switched to GT class",
+      "preprocess": "PIL L -> Resize(440,440,BILINEAR) -> /255 -> Normalize([0.5],[0.5])"
+    }
+  ],
+  "training_count": 0
+}

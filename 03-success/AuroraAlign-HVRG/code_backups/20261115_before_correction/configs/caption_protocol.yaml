@@ -1,0 +1,23 @@
+# Caption protocol — prompts are neutral and identical for positives and negatives
+length:
+  short_words: [20, 40]
+  medium_words: [40, 80]
+  default: medium
+context:
+  rho_grid: [1.5, 2.0]
+  default_rho: 1.5
+  edge_mode: clip
+  mark_target_in_context: false
+conditions:
+  L: patch only
+  C: patch + context image
+  H: patch + context image + global description
+  H_plus: patch + context + full image + global description (not run by default)
+json_fields:
+  global: [global_description, dominant_structures, arc_continuity, visible_bending,
+           crossings, diffuse_emission, visibility_limitations, uncertain_observations]
+  local: [local_description, primary_geometry, curvature, returning_structure,
+          winding_evidence, arc_continuity, crossing_evidence, visibility, uncertain_features]
+  hierarchical: [local_description, context_relation, primary_geometry, curvature,
+                 returning_structure, winding_evidence, crossing_evidence, visibility,
+                 global_context_support, global_context_conflict, uncertain_features]

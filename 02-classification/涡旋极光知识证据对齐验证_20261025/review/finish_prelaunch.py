@@ -1,0 +1,11 @@
+from pathlib import Path
+R=Path(r'D:\classification\涡旋极光知识证据对齐验证_20261025')
+p=R/'code/store.py';t=p.read_text(encoding='utf-8');t=t.replace('def __init__(self,storage=None):','def __init__(self,storage=None,test_mode=False):\n  self.test_mode=bool(test_mode)')
+t=t.replace("bodysha=hashlib.sha256(canonical(p).encode()).hexdigest()","bodysha=hashlib.sha256(canonical({'image_id':i,'payload':p}).encode()).hexdigest()")
+t=t.replace("'annotation_origin':'human_browser_confirmation'","'annotation_origin':'synthetic_qa_fixture' if self.test_mode else 'human_browser_confirmation'")
+t=t.replace("'training_eligible':r['split']=='train' and p['status']=='confirmed'","'training_eligible':not self.test_mode and r['split']=='train' and p['status']=='confirmed'")
+t=t.replace("'schema':'aurora_human_evidence_export_v1','export_id'","'schema':'aurora_human_evidence_export_v1','test_mode':self.test_mode,'export_id'")
+t=t.replace("[(lambda r:len(r['source_boxes'])>=2,6),(lambda r:len(r['source_boxes'])==1,18),(lambda r:len(r['source_boxes'])==0,10)]","[(lambda r:len(r['source_boxes'])==1,18),(lambda r:len(r['source_boxes'])>=2,6),(lambda r:len(r['source_boxes'])==0,10)]")
+p.write_text(t,encoding='utf-8')
+p=R/'code/server.py';t=p.read_text(encoding='utf-8').replace('store=Store(a.storage);','store=Store(a.storage,test_mode=a.test);');p.write_text(t,encoding='utf-8')
+p=R/'web/index.html';t=p.read_text(encoding='utf-8').replace('不要因为它已被框为目标，就强行把所有属性选成“可见”。','“未见”指看得清但该特征没有出现；弱光、遮挡或边界不足时选“无法判断”。不要因为它已被框为目标，就强行把所有属性选成“可见”。');p.write_text(t,encoding='utf-8')

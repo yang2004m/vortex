@@ -1,0 +1,295 @@
+{
+  "state": "PASS",
+  "probe_fits": 12,
+  "CPU_probe_iterations": {
+    "pre6": 14,
+    "pre12": 12,
+    "pre18": 12,
+    "pre24": 15,
+    "post6": 11,
+    "post12": 10,
+    "post18": 10,
+    "post24": 10,
+    "pre_fusion": 11,
+    "post_fusion": 11,
+    "geometry_only": 10,
+    "geometry_brightness_edges": 14
+  },
+  "Qwen_updates": 0,
+  "probe_results": [
+    {
+      "stage": "pre6",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.78125,
+      "date_cluster_bootstrap_low": 0.6138957509881423,
+      "date_cluster_bootstrap_high": 0.9360710227272728,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "pre12",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.9036458333333333,
+      "date_cluster_bootstrap_low": 0.8098069955406912,
+      "date_cluster_bootstrap_high": 0.9799148544931244,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "pre18",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.77734375,
+      "date_cluster_bootstrap_low": 0.6608220443349754,
+      "date_cluster_bootstrap_high": 0.9029268973214286,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "pre24",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.828125,
+      "date_cluster_bootstrap_low": 0.6992248877665544,
+      "date_cluster_bootstrap_high": 0.9229927884615385,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "post6",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.8098958333333333,
+      "date_cluster_bootstrap_low": 0.6721515400250156,
+      "date_cluster_bootstrap_high": 0.9447916666666667,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "post12",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.8750000000000001,
+      "date_cluster_bootstrap_low": 0.7528955113390149,
+      "date_cluster_bootstrap_high": 0.9661166958041958,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "post18",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.83984375,
+      "date_cluster_bootstrap_low": 0.7134375,
+      "date_cluster_bootstrap_high": 0.9566611842105264,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "post24",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.8958333333333334,
+      "date_cluster_bootstrap_low": 0.8097492163009404,
+      "date_cluster_bootstrap_high": 0.9566210284280936,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "pre_fusion",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.8984375,
+      "date_cluster_bootstrap_low": 0.7991781655844156,
+      "date_cluster_bootstrap_high": 0.9699803782810088,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "post_fusion",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 33,
+      "development_AUROC": 0.8450520833333334,
+      "date_cluster_bootstrap_low": 0.708033723522854,
+      "date_cluster_bootstrap_high": 0.9549816176470588,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "geometry_only",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 5,
+      "development_AUROC": 0.53125,
+      "date_cluster_bootstrap_low": 0.4319886363636363,
+      "date_cluster_bootstrap_high": 0.6431352459016393,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    },
+    {
+      "stage": "geometry_brightness_edges",
+      "train_positive": 290,
+      "train_negative": 40,
+      "development_positive": 48,
+      "development_negative": 16,
+      "readout_parameters": 13,
+      "development_AUROC": 0.8411458333333334,
+      "date_cluster_bootstrap_low": 0.7296642305570877,
+      "date_cluster_bootstrap_high": 0.9395288461538461,
+      "valid_bootstraps": 982,
+      "target": "reference-positive versus confirmed-negative control; not hard-negative optical morphology"
+    }
+  ],
+  "representation_variance": [
+    {
+      "stage": "pre6",
+      "global_feature_dim": 1024,
+      "image_count": 321,
+      "global_effective_rank": 2.7969123974456283,
+      "variance_PC1": 0.8123206066502298,
+      "variance_top10": 0.9595737876339083
+    },
+    {
+      "stage": "pre12",
+      "global_feature_dim": 1024,
+      "image_count": 321,
+      "global_effective_rank": 7.598877776095109,
+      "variance_PC1": 0.6342042589854107,
+      "variance_top10": 0.8481359207640049
+    },
+    {
+      "stage": "pre18",
+      "global_feature_dim": 1024,
+      "image_count": 321,
+      "global_effective_rank": 29.17049396801295,
+      "variance_PC1": 0.2611122093183982,
+      "variance_top10": 0.6855304962718198
+    },
+    {
+      "stage": "pre24",
+      "global_feature_dim": 1024,
+      "image_count": 321,
+      "global_effective_rank": 2.2073280399375173,
+      "variance_PC1": 0.8769539553216693,
+      "variance_top10": 0.9597599210073992
+    },
+    {
+      "stage": "post6",
+      "global_feature_dim": 2560,
+      "image_count": 321,
+      "global_effective_rank": 24.752802526633296,
+      "variance_PC1": 0.28029129500529465,
+      "variance_top10": 0.7295103926260594
+    },
+    {
+      "stage": "post12",
+      "global_feature_dim": 2560,
+      "image_count": 321,
+      "global_effective_rank": 38.29046356917735,
+      "variance_PC1": 0.17903453568622432,
+      "variance_top10": 0.6544261821228076
+    },
+    {
+      "stage": "post18",
+      "global_feature_dim": 2560,
+      "image_count": 321,
+      "global_effective_rank": 44.152745611150316,
+      "variance_PC1": 0.14731282033393647,
+      "variance_top10": 0.6081956002884892
+    },
+    {
+      "stage": "post24",
+      "global_feature_dim": 2560,
+      "image_count": 321,
+      "global_effective_rank": 28.031766320641072,
+      "variance_PC1": 0.17980267648764253,
+      "variance_top10": 0.7118213868450056
+    }
+  ],
+  "stability_median": {
+    "pre6": {
+      "0.8": 0.9881965454242321,
+      "1.2": 0.9929349374793394
+    },
+    "pre12": {
+      "0.8": 0.9898799869402976,
+      "1.2": 0.9936695058018925
+    },
+    "pre18": {
+      "0.8": 0.9963670212055328,
+      "1.2": 0.997368595141329
+    },
+    "pre24": {
+      "0.8": 0.9998795642282312,
+      "1.2": 0.9999130701684594
+    },
+    "post6": {
+      "0.8": 0.9956819857843666,
+      "1.2": 0.9967452896667779
+    },
+    "post12": {
+      "0.8": 0.9967935758538642,
+      "1.2": 0.9978705206331397
+    },
+    "post18": {
+      "0.8": 0.9954521147395652,
+      "1.2": 0.9963809062779634
+    },
+    "post24": {
+      "0.8": 0.9972965710227598,
+      "1.2": 0.997738228727532
+    }
+  },
+  "human_geometry": {
+    "correct": {
+      "n": 35,
+      "median_cells14": 3.8693732409838995
+    },
+    "incorrect": {
+      "n": 13,
+      "median_cells14": 3.6544030807225862
+    }
+  },
+  "plate_count": 5,
+  "predetermined_cases": 4,
+  "additional_known_size_error": 1,
+  "no_automatic_detection_correctness": true,
+  "no_F1": true,
+  "no_thresholded_probe_predictions": true,
+  "no_semantic_labels_from_incorrect_reviews": true,
+  "blind_test": false
+}

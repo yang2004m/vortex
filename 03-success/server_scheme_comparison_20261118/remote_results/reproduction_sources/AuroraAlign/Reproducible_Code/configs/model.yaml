@@ -1,0 +1,31 @@
+# AuroraAlign — model / adapter / losses
+model:
+  encoder: Qwen3-VL-Embedding-2B
+  name_or_path: /root/autodl-tmp/qwen/scheme_comparison_20261118/workspace/Qwen3-VL-Embedding-2B
+  dim: 2048
+  frozen: true
+
+adapter:
+  hidden: 256
+  dropout: 0.1
+  residual: true
+  gamma_init: 0.1          # residual scaling: g(z) = z + gamma * W2 sigma(W1 z)
+  learnable_gamma: true
+  l2_normalize: true
+
+prototypes:
+  learnable_per_class: 1   # T5 uses ONE learnable prototype per class
+  random_per_class: 12     # T4 uses 12 fixed random unit vectors per class
+  random_seeds: [0, 1, 2, 3, 4]
+
+loss:
+  temperature: 0.07
+  learnable_temperature: true
+  lambda_preserve: 0.1     # representation preservation
+  lambda_hard: 0.5         # margin ranking on hard negatives
+  hard_margin: 0.1
+  lambda_cons: 0.5         # multi-view consistency
+  lambda_box: 1.0
+  giou_weight: 1.0
+  box_ignore_low: 0.1      # IoU < 0.1 -> negative for classification, ignore for regression
+  box_pos_iou: 0.5         # IoU >= 0.5 -> positive for regression

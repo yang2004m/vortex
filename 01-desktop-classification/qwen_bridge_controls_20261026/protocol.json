@@ -1,0 +1,176 @@
+{
+  "experiment": "MD bridge-location and parameter-capacity controls",
+  "date": "2026-10-26",
+  "authorization": "User requested preparatory code now, next GPU task only after current B finishes. Recommended initial scope: merger and parameter-matched language controls.",
+  "production_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\qwen_bridge_controls_20261026",
+  "runtime_python": "D:\\classification\\教师接口试测_20261023\\.venv\\Scripts\\python.exe",
+  "dependency_root": "D:\\classification\\领域文本长程预算对照_20261024\\deps",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "model_path": "D:\\classification\\教师接口试测_20261023\\assets\\qwen3_vl_4b",
+  "input": {
+    "min_pixels": 50176,
+    "max_pixels": 200704,
+    "expected_size": [
+      448,
+      448
+    ],
+    "batch_micro": 1
+  },
+  "adapter": {
+    "method": "LoRA",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_regex": "model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)",
+    "expected_target_modules": 72,
+    "vision_encoder_frozen": true,
+    "base_all_frozen": true,
+    "adapter_dtype": "float32",
+    "no_blanket_kbit_fp32_cast": true
+  },
+  "arms": [
+    "P1_merger",
+    "Pcap_language"
+  ],
+  "knowledge_sha256": "6c38a7ef0d47d5c87cbcd63d50f725ea988d2d03a7e97bf921003dd18c258de4",
+  "training": {
+    "seed": 26,
+    "effective_batch": 4,
+    "micro_batch": 1,
+    "updates_each": 1200,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "schedule": "constant",
+    "augmentation": "none",
+    "checkpoints": [
+      300,
+      600,
+      900,
+      1200
+    ],
+    "primary_loss_weight": 1.0,
+    "auxiliary_loss_weight": 0.0,
+    "loss": "Original answer-only mean token CE, image/task mean then batch mean",
+    "causal_layout": "Single assistant JSON coordinate answer; no process or reason target",
+    "interpretation": "Knowledge conditioning during training and inference; not evidence of internal knowledge understanding",
+    "AMP": {
+      "initial_scale": 128.0,
+      "max_skips_entire_study": 24,
+      "same_batch_RNG_retry": true
+    },
+    "init": "Same original signed base + identical fresh rank8 LoRA/empty optimizer/scaler/RNG, never historical A/B/C weights.",
+    "max_sequence_tokens": 2600,
+    "task_mix": [
+      4,
+      0
+    ]
+  },
+  "evaluation": {
+    "stages": [
+      1200
+    ],
+    "final": 1200,
+    "whole_image_generations": 92,
+    "common_untrained_baseline": 0,
+    "trained_global_generations": 92,
+    "generation_max_tokens": 160,
+    "generation_max_seconds": 90,
+    "greedy": true,
+    "primary_output": "Original greedy160token/EOS with90s wall stop; no first-JSON early stop, no repair or reask",
+    "loss_forwards": 92,
+    "loss_token_weighting_reported": true,
+    "region_teacher_forced_diagnostic_forwards": 0,
+    "reason_generation_forwards": 0,
+    "explanation_quality": "Human review pending; no model self-score or automatic causal claim.",
+    "role": "Same46 previously used development images, no blind-test claim",
+    "no_best_checkpoint_selection": true,
+    "all_stage_locks_before_evaluation": true,
+    "automatic_F1": false,
+    "automatic_TP_FP_FN": false,
+    "automatic_accuracy_judgment": false,
+    "human_review": "User inspects raw images, predictions and original coordinates; optional legacy boxes only as references. No automatic correctness labels.",
+    "manual_prediction_labels": [
+      "correct",
+      "incorrect",
+      "uncertain"
+    ],
+    "baseline": "Parent B and initial state are inherited reference conditions, not newly trained arms.",
+    "inherited_comparisons": "Reuse signed parent initial+MD and parent B1200 92 answers/CE only after their integrity/technical delivery. Never regenerate."
+  },
+  "budget": {
+    "real_optimizer_unique_updates": 2400,
+    "actual_update_starts_max": 2560,
+    "synthetic_optimizer_updates_max": 6,
+    "AMP_skips_max": 24,
+    "preflight_real_forwards": 0,
+    "synthetic_generation_calls_max": 0,
+    "generation_calls_max": 92,
+    "wall_seconds_max": 43200,
+    "new_disk_GiB": 2,
+    "disk_free_floor_GiB": 20,
+    "automatic_resume": false,
+    "automatic_extension": false,
+    "anchor": "New study preflight start, only after prior B durable completion; never reset after failure"
+  },
+  "counts": {
+    "source_train_images": 275,
+    "development_images": 46,
+    "human_reannotated_images_used": 0,
+    "global_tasks": 275,
+    "region_tasks": 0,
+    "unique_images_in_actual_tasks": 275,
+    "total_reference_boxes": 338
+  },
+  "latest_human_steering": "User explicitly requested no final F1 calculation; correctness is determined by manual inspection. This supersedes metric sections in the earlier reviewed plan.",
+  "knowledge_verbatim_every_B_input": true,
+  "source_labels": "Original321 dataset, not new29 reannotations",
+  "no_rationale_supervision": true,
+  "comparison_boundary": "Single B condition. No concurrent A/C comparison and no automatic performance claim.",
+  "source_root": "D:\\classification\\MD知识单组B1200步实验_20261026",
+  "source_binding_sha256": "eb655bf774edc778bccb50d8572513f2e54a78b9683b67101b73c43bfa6659b5",
+  "source_protocol_sha256": "631159589a9d10c5cc2bdef13b505a72035708bf7072bd78aaee9189f91f490a",
+  "source_initial_sha256": "e243862e722315318c72bf38456a9063eb2585b542469f7d12deb951721686c4",
+  "source_initial_protocol_sha256": "1e9b76061f221548d0cbf7e8880a205f1d244dd324344b591d7bf9b5dc8cb463",
+  "execution_scope": "Parameter-location controls only; evidence training waits for confirmed annotations.",
+  "adapter_specs": {
+    "P1_merger": {
+      "tensors": 160,
+      "elements": 3424256,
+      "rank": 8,
+      "alpha": 16,
+      "merger": true
+    },
+    "Pcap_language": {
+      "tensors": 144,
+      "elements": 3424256,
+      "rank": 9,
+      "alpha": 18,
+      "rank10_q_layers": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "merger": false
+    }
+  },
+  "added_adapter_initialization_seed": 20261026
+}

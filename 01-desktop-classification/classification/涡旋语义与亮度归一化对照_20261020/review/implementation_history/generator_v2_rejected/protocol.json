@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "stage": "vortex_semantic_and_local_brightness_factorial_screen",
+  "authorization": "User explicitly approved this four-group experiment and paper-ready records on2026-10-20; previous GPU and historical39 date-group CV permission persists.",
+  "hypothesis": "Explicit procedural vortex-category supervision and object-blind local photometric normalization may reduce ordinary-curvature and bright-region detections. Neither benefit is assumed.",
+  "parent_root": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\高分辨率真实定位对照_20261019",
+  "parent_binding_sha256": "ac0a8c51314bda4cad62fa3c6678ab54fba3ad603e370cc8b8fdfdbc7cd4ae7e",
+  "source": {
+    "path": "C:\\Users\\DeepLearningGroup\\Desktop\\classification\\classification\\通用视觉与形态迁移_20261018\\results\\training\\screen\\G1A0\\seed_2026\\final.pt",
+    "sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a"
+  },
+  "source_sha256": "79e8d0e3460b8ca77fce9103a743bceb391b6456a19c8e4dde4eaae3f8115b6a",
+  "scope": "Exploratory historical date-group OOF:39 positive images/45 provided boxes/28 dates; repeatedly developed cases, common pretrained source. Screen uses one fine-tuning seed26. Not independent events, new expert annotation, blind external validation, or negative-image deployment validation.",
+  "cells": [
+    {
+      "arm": "B00_raw_replay448_reused",
+      "lcn": false,
+      "extra_semantic": false,
+      "reused": true
+    },
+    {
+      "arm": "B10_lcn448",
+      "lcn": true,
+      "extra_semantic": false,
+      "reused": false
+    },
+    {
+      "arm": "B01_semantic448",
+      "lcn": false,
+      "extra_semantic": true,
+      "reused": false
+    },
+    {
+      "arm": "B11_lcn_semantic448",
+      "lcn": true,
+      "extra_semantic": true,
+      "reused": false
+    }
+  ],
+  "screen": {
+    "seeds": [
+      26
+    ],
+    "folds": 3,
+    "new_models": 9,
+    "new_optimizer_updates": 5400,
+    "run_order": "fold0..2, then B10/B01/B11"
+  },
+  "confirmation": {
+    "only_candidate": "B11_lcn_semantic448",
+    "additional_seeds": [
+      42,
+      2026
+    ],
+    "new_models_if_qualified": 6,
+    "new_updates_if_qualified": 3600,
+    "gate": {
+      "screen_pooled_f1_gain_at_least": 0.02,
+      "fn_increase_at_most": 0,
+      "fp_increase_at_most": 1,
+      "local_numeric_audit_must_pass": true
+    },
+    "no_candidate_replacement": true,
+    "no_third_round": true,
+    "selection_scope": "Historical internal development OOF; additional seeds test fine-tuning stability, not independent event generalization."
+  },
+  "steps": 600,
+  "real_input_size": 448,
+  "real_batch": 4,
+  "real_microbatch": 2,
+  "aux_size": 224,
+  "aux_batch": 2,
+  "aux_microbatch": 2,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "encoder_frozen": true,
+  "precision": "float32; no AMP",
+  "real_augmentation": false,
+  "paired": "Same G1A0 source, initial full model and encoder, real sample order, old geometry replay cache and optimizer600. No previous failed augmentation or path-instance contrast. Extra semantic groups cost extra compute.",
+  "architecture": "Unmodified pinned ResolutionDetector; existing center/wh/offset heads. No extra learnable parameters, local verifier or second-pass inference. One whole-image448 forward.",
+  "photometry": {
+    "version": "masked-lcn-v1",
+    "sigma_fraction": 0.04,
+    "noise_floor": 0.03,
+    "clip_standard_units": 3.0,
+    "luminance_weights": [
+      0.2126,
+      0.7152,
+      0.0722
+    ],
+    "circle_center": "(size-1)/2",
+    "circle_radius_fraction": 0.49,
+    "formula": "Inside circle:0.5+clip((RGB-local_mean_Y)/sqrt(local_var_Y+0.03^2),-3,3)/6; Gaussian support normalized over circle; outside retain original RGB.",
+    "gaussian_truncate": 3.0,
+    "training_and_inference": true,
+    "fit_from_other_images": false,
+    "reads_GT": false,
+    "warps_coordinates": false,
+    "applied_to": [
+      "real448",
+      "old_aux224",
+      "extra_semantic224"
+    ],
+    "risk": "Noise/clipping may damage weak detail. Not exact brightness invariance or a physical illumination decomposition for self-emitting aurora."
+  },
+  "semantic": {
+    "version": "vortex-category-histogram-pair-v2",
+    "positive_families": [
+      "arch_spiral",
+      "log_spiral",
+      "elliptic_spiral"
+    ],
+    "negative_families": [
+      "c_arc",
+      "s_curve",
+      "wavy",
+      "straight",
+      "bright_blob",
+      "closed_ring"
+    ],
+    "positive": "Monotone-radius spiral,0.8..1.55turns; variable pose, ellipse, size, contrast. Known renderer bounding box.",
+    "negative": "Procedural ordinary arcs/S/wavy/straight/point/constant-radius ring only. Do not relabel natural curves, hooks, broken aurora or unreviewed real regions.",
+    "size": 224,
+    "batch": 4,
+    "microbatch": 2,
+    "order": [
+      "positive_dim",
+      "negative_dim",
+      "positive_bright",
+      "negative_bright"
+    ],
+    "loss": "Same center focal+10*wh/224 L1+offset smoothL1; full4-image denominator2 positives, including negative-image focal terms.",
+    "weight": 0.25,
+    "old_geometry_loss_weight": 1.0,
+    "generator_uses_real_backgrounds": false,
+    "brightness_control": "Each dim/bright positive-negative pair has bitwise identical sorted intensities within the fixed circular FOV. Spatial ordering differs. Common rank mapping preserves order, not pixelwise identical backgrounds.",
+    "seed": "SHA256(version/split/fine_tuning_seed/step), local NumPy RNG; folds and semantic arms share exactly the same group.",
+    "unique_train_groups_locked": 1800,
+    "unique_train_frames_locked": 7200,
+    "screen_unique_groups_used": 600,
+    "screen_extra_presentations": 14400,
+    "label_scope": "Procedural semantic labels, not real expert classes, masks, dynamics, physical vorticity, or natural necessary/sufficient vortex criteria."
+  },
+  "inference": {
+    "score_threshold": 0.3,
+    "nms_iou": 0.3,
+    "strict_iou_greater_than": 0.5,
+    "topk": 10,
+    "peak_window": 5,
+    "checkpoint": "fixed final600",
+    "all_phase_finals_locked_before_heldout": true,
+    "threshold_search": false,
+    "best_weight_selection": false
+  },
+  "evaluation": "Each arm-seed pools TP/FP/FN across39OOF images/45boxes; never averagefold F1. Preserve IoU series, raw top10 proposals, center and low-score diagnostics.",
+  "diagnostic": {
+    "groups": 32,
+    "split": "diagnostic",
+    "seed": 90317,
+    "used_for_selection": false,
+    "after_all_phase_finals_lock": true,
+    "measures": "Procedural detection F1 and negative FP/image separately by dim/bright, same fixed threshold. Not natural aurora or independent generator-family generalization."
+  },
+  "budget": {
+    "max_new_models": 15,
+    "max_formal_updates": 9000,
+    "screen_real_presentations": 21600,
+    "checkpoint_steps": [
+      200,
+      400,
+      600
+    ],
+    "checkpoint_format": "exact_nonencoder_delta_v1 plus optimizer/RNG/history; signed source reconstructs frozenencoder, full keys strict=True and full stateSHA equality.",
+    "preflight_optimizer_updates_max": 8,
+    "preflight_real_optimizer_updates": 0,
+    "new_disk_budget_GiB": 1.5,
+    "free_storage_floor_GiB": 1.5,
+    "equal_real_budget": true,
+    "equal_FLOPs": false,
+    "no_infinite_search": true
+  },
+  "interpretations": [
+    "Repeated historical development, no new event/expert/negative validation.",
+    "Frozen DINO does not acquire new domain weights.",
+    "One source pretraining seed; micro-finetuning repeats are not independent pretraining replicates.",
+    "The semantic treatment includes its extra synthetic compute; no compute-matched placebo so it does not isolate semantic information from extra training."
+  ],
+  "independent_P1": false,
+  "independent_P2": false
+}
