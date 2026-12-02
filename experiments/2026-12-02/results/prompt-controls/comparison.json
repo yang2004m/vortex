@@ -1,0 +1,214 @@
+{
+  "test_dates": 32,
+  "modes": {
+    "original_fixed": {
+      "test_frames": 741,
+      "positives": 348,
+      "negatives": 393,
+      "hits_iou50": 312,
+      "hits_iou75": 188,
+      "mean_positive_iou": 0.7079534120125416,
+      "hits_with_shared_gate": 73,
+      "negative_boxes_with_shared_gate": 19
+    },
+    "strong_fixed": {
+      "test_frames": 741,
+      "positives": 348,
+      "negatives": 393,
+      "hits_iou50": 306,
+      "hits_iou75": 185,
+      "mean_positive_iou": 0.6928644312822442,
+      "hits_with_shared_gate": 76,
+      "negative_boxes_with_shared_gate": 19
+    },
+    "routed_dynamic": {
+      "test_frames": 741,
+      "positives": 348,
+      "negatives": 393,
+      "hits_iou50": 306,
+      "hits_iou75": 179,
+      "mean_positive_iou": 0.6903794861344515,
+      "hits_with_shared_gate": 76,
+      "negative_boxes_with_shared_gate": 19
+    },
+    "shuffled_routed": {
+      "test_frames": 741,
+      "positives": 348,
+      "negatives": 393,
+      "hits_iou50": 303,
+      "hits_iou75": 184,
+      "mean_positive_iou": 0.6875514834478536,
+      "hits_with_shared_gate": 75,
+      "negative_boxes_with_shared_gate": 19
+    },
+    "own_cn_caption": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 298,
+      "hits_iou75": 194,
+      "mean_positive_iou": 0.6885269505821207,
+      "hits_with_shared_gate": 74
+    },
+    "own_cn_plus_localize_cn": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 296,
+      "hits_iou75": 190,
+      "mean_positive_iou": 0.6900759255666444,
+      "hits_with_shared_gate": 72
+    },
+    "own_cn_plus_localize_en": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 308,
+      "hits_iou75": 186,
+      "mean_positive_iou": 0.6938218051826865,
+      "hits_with_shared_gate": 75
+    },
+    "own_groundable_en": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 292,
+      "hits_iou75": 177,
+      "mean_positive_iou": 0.669158064941202,
+      "hits_with_shared_gate": 72
+    }
+  },
+  "vs_strong_fixed": {
+    "original_fixed": {
+      "gain": 18,
+      "loss": 12,
+      "date_bootstrap_95pct_pp": [
+        -0.9375,
+        4.136349900041841
+      ]
+    },
+    "routed_dynamic": {
+      "gain": 5,
+      "loss": 5,
+      "date_bootstrap_95pct_pp": [
+        -1.9313897517368932,
+        1.8588515089242403
+      ]
+    },
+    "shuffled_routed": {
+      "gain": 1,
+      "loss": 4,
+      "date_bootstrap_95pct_pp": [
+        -2.395329341317365,
+        0.40181216669958225
+      ]
+    },
+    "own_cn_caption": {
+      "gain": 19,
+      "loss": 27,
+      "date_bootstrap_95pct_pp": [
+        -6.630104022790055,
+        1.9869199797584187
+      ]
+    },
+    "own_cn_plus_localize_cn": {
+      "gain": 17,
+      "loss": 27,
+      "date_bootstrap_95pct_pp": [
+        -7.387948835608581,
+        1.1583011583011582
+      ]
+    },
+    "own_cn_plus_localize_en": {
+      "gain": 16,
+      "loss": 14,
+      "date_bootstrap_95pct_pp": [
+        -1.4534883720930232,
+        2.3599400738624476
+      ]
+    },
+    "own_groundable_en": {
+      "gain": 12,
+      "loss": 26,
+      "date_bootstrap_95pct_pp": [
+        -7.986138844515442,
+        -0.5846681922196815
+      ]
+    },
+    "routed_vs_shuffled": {
+      "gain": 6,
+      "loss": 3,
+      "date_bootstrap_95pct_pp": [
+        -0.8982710255165345,
+        2.8688524590163933
+      ]
+    }
+  },
+  "tokenization": {
+    "original_fixed": {
+      "model_limit": 256,
+      "max_tokens": 8,
+      "unique_prompts": 1,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    },
+    "strong_fixed": {
+      "model_limit": 256,
+      "max_tokens": 15,
+      "unique_prompts": 1,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    },
+    "routed_dynamic": {
+      "model_limit": 256,
+      "max_tokens": 18,
+      "unique_prompts": 4,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    },
+    "shuffled_routed": {
+      "model_limit": 256,
+      "max_tokens": 18,
+      "unique_prompts": 4,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    },
+    "own_cn_caption": {
+      "model_limit": 256,
+      "max_tokens": 102,
+      "unique_prompts": 348,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.6661338290341549
+    },
+    "own_cn_plus_localize_cn": {
+      "model_limit": 256,
+      "max_tokens": 117,
+      "unique_prompts": 348,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.6550902639293615
+    },
+    "own_cn_plus_localize_en": {
+      "model_limit": 256,
+      "max_tokens": 110,
+      "unique_prompts": 348,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.6019666347175119
+    },
+    "own_groundable_en": {
+      "model_limit": 256,
+      "max_tokens": 32,
+      "unique_prompts": 45,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    }
+  },
+  "dynamic_prompt_counts": {
+    "a locally curling auroral arc, partly surrounding a darker interior.": 624,
+    "a locally curling auroral arc, with a dark gap between nearby bright strands.": 107,
+    "a locally curling auroral arc, with a bright segment turning back.": 8,
+    "a locally curling auroral arc, with a hook-shaped curved tip.": 2
+  },
+  "strong_fixed": "a locally curling auroral arc, partly surrounding a darker interior.",
+  "own_cn_instruction": "请定位图中局部回卷的极光亮弧。",
+  "own_en_instruction": "locate the locally curling auroral arc."
+}

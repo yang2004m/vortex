@@ -1,0 +1,207 @@
+{
+  "fit_best_prompt": "partly surrounding a darker interior",
+  "cue_fit_lookup": {
+    "partly surrounding a darker interior": {
+      "training_support": 203,
+      "mean_gain_vs_best_fixed": 0.0
+    },
+    "with a dark gap between nearby bright strands": {
+      "training_support": 90,
+      "mean_gain_vs_best_fixed": 0.011111111111111112
+    },
+    "with a hook-shaped curved tip": {
+      "training_support": 10,
+      "mean_gain_vs_best_fixed": 0.0
+    },
+    "with a bright segment turning back": {
+      "training_support": 31,
+      "mean_gain_vs_best_fixed": -0.06451612903225806
+    }
+  },
+  "internal_partitions": {
+    "fit": {
+      "dates": 88,
+      "results": {
+        "generic": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 213,
+          "hits_iou75": 124,
+          "mean_positive_iou": 0.6949044396538617,
+          "hits_with_shared_gate": 213,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "partly surrounding a darker interior": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 216,
+          "hits_iou75": 119,
+          "mean_positive_iou": 0.6951063663590338,
+          "hits_with_shared_gate": 216,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "with a dark gap between nearby bright strands": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 214,
+          "hits_iou75": 121,
+          "mean_positive_iou": 0.6936873736286489,
+          "hits_with_shared_gate": 214,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "with a hook-shaped curved tip": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 212,
+          "hits_iou75": 115,
+          "mean_positive_iou": 0.6884512966307348,
+          "hits_with_shared_gate": 212,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "with a bright segment turning back": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 215,
+          "hits_iou75": 116,
+          "mean_positive_iou": 0.6939838692368282,
+          "hits_with_shared_gate": 215,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "annotation_selected": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 217,
+          "hits_iou75": 125,
+          "mean_positive_iou": 0.6975804652049874,
+          "hits_with_shared_gate": 217,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "label_aware_upper_bound": {
+          "test_frames": 237,
+          "positives": 237,
+          "negatives": 0,
+          "hits_iou50": 220,
+          "hits_iou75": 136,
+          "mean_positive_iou": 0.7192498566308181,
+          "hits_with_shared_gate": 220,
+          "negative_boxes_with_shared_gate": 0
+        }
+      },
+      "chosen_cues": {
+        "with a dark gap between nearby bright strands": 90,
+        "partly surrounding a darker interior": 147
+      },
+      "paired_annotation_vs_best": {
+        "gain": 4,
+        "loss": 3,
+        "date_bootstrap_95pct_pp": [
+          -1.8691588785046729,
+          2.4392732702837194
+        ]
+      }
+    },
+    "check": {
+      "dates": 44,
+      "results": {
+        "generic": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 115,
+          "hits_iou75": 62,
+          "mean_positive_iou": 0.7059247929986538,
+          "hits_with_shared_gate": 115,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "partly surrounding a darker interior": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 114,
+          "hits_iou75": 58,
+          "mean_positive_iou": 0.6938646759293565,
+          "hits_with_shared_gate": 114,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "with a dark gap between nearby bright strands": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 110,
+          "hits_iou75": 53,
+          "mean_positive_iou": 0.6638598146623188,
+          "hits_with_shared_gate": 110,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "with a hook-shaped curved tip": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 112,
+          "hits_iou75": 54,
+          "mean_positive_iou": 0.6655847702587826,
+          "hits_with_shared_gate": 112,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "with a bright segment turning back": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 114,
+          "hits_iou75": 54,
+          "mean_positive_iou": 0.6845463230393026,
+          "hits_with_shared_gate": 114,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "annotation_selected": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 110,
+          "hits_iou75": 53,
+          "mean_positive_iou": 0.6718854784708219,
+          "hits_with_shared_gate": 110,
+          "negative_boxes_with_shared_gate": 0
+        },
+        "label_aware_upper_bound": {
+          "test_frames": 127,
+          "positives": 127,
+          "negatives": 0,
+          "hits_iou50": 116,
+          "hits_iou75": 62,
+          "mean_positive_iou": 0.7058193988570468,
+          "hits_with_shared_gate": 116,
+          "negative_boxes_with_shared_gate": 0
+        }
+      },
+      "chosen_cues": {
+        "with a dark gap between nearby bright strands": 61,
+        "partly surrounding a darker interior": 66
+      },
+      "paired_annotation_vs_best": {
+        "gain": 1,
+        "loss": 5,
+        "date_bootstrap_95pct_pp": [
+          -8.035714285714286,
+          0.8695652173913043
+        ]
+      }
+    }
+  },
+  "advance_to_prompt_sft": false,
+  "prompt_candidates": {
+    "generic": "locally curling auroral arc.",
+    "partly surrounding a darker interior": "a locally curling auroral arc, partly surrounding a darker interior.",
+    "with a dark gap between nearby bright strands": "a locally curling auroral arc, with a dark gap between nearby bright strands.",
+    "with a hook-shaped curved tip": "a locally curling auroral arc, with a hook-shaped curved tip.",
+    "with a bright segment turning back": "a locally curling auroral arc, with a bright segment turning back."
+  },
+  "check_class": "positive",
+  "uses_formal_validation_or_test": false
+}

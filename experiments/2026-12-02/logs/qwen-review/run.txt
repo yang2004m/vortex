@@ -1,0 +1,155 @@
+Training candidates 2/3965
+Training candidates 102/3965
+Training candidates 202/3965
+Training candidates 302/3965
+Training candidates 402/3965
+Training candidates 502/3965
+Training candidates 602/3965
+Training candidates 702/3965
+Training candidates 802/3965
+Training candidates 902/3965
+Training candidates 1002/3965
+Training candidates 1102/3965
+Training candidates 1202/3965
+Training candidates 1302/3965
+Training candidates 1402/3965
+Training candidates 1502/3965
+Training candidates 1602/3965
+Training candidates 1702/3965
+Training candidates 1802/3965
+Training candidates 1902/3965
+Training candidates 2002/3965
+Training candidates 2102/3965
+Training candidates 2202/3965
+Training candidates 2302/3965
+Training candidates 2402/3965
+Training candidates 2502/3965
+Training candidates 2602/3965
+Training candidates 2702/3965
+Training candidates 2802/3965
+Training candidates 2902/3965
+Training candidates 3002/3965
+Training candidates 3102/3965
+Training candidates 3202/3965
+Training candidates 3302/3965
+Training candidates 3402/3965
+Training candidates 3502/3965
+Training candidates 3602/3965
+Training candidates 3702/3965
+Training candidates 3802/3965
+Training candidates 3902/3965
+Training candidates 3965/3965
+Candidate samples train: 2048
+Candidate samples val: 3840
+Candidate samples test: 3705
+Embedding ROI retrieval train 16/2048
+Embedding ROI retrieval train 416/2048
+Embedding ROI retrieval train 816/2048
+Embedding ROI retrieval train 1216/2048
+Embedding ROI retrieval train 1616/2048
+Embedding ROI retrieval train 2016/2048
+Embedding ROI retrieval train 2048/2048
+Embedding ROI retrieval val 16/3840
+Embedding ROI retrieval val 416/3840
+Embedding ROI retrieval val 816/3840
+Embedding ROI retrieval val 1216/3840
+Embedding ROI retrieval val 1616/3840
+Embedding ROI retrieval val 2016/3840
+Embedding ROI retrieval val 2416/3840
+Embedding ROI retrieval val 2816/3840
+Embedding ROI retrieval val 3216/3840
+Embedding ROI retrieval val 3616/3840
+Embedding ROI retrieval val 3840/3840
+Embedding ROI retrieval test 16/3705
+Embedding ROI retrieval test 416/3705
+Embedding ROI retrieval test 816/3705
+Embedding ROI retrieval test 1216/3705
+Embedding ROI retrieval test 1616/3705
+Embedding ROI retrieval test 2016/3705
+Embedding ROI retrieval test 2416/3705
+Embedding ROI retrieval test 2816/3705
+Embedding ROI retrieval test 3216/3705
+Embedding ROI retrieval test 3616/3705
+Embedding ROI retrieval test 3705/3705
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.03it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.03it/s]
+Instruct ROI visual train 8/2048
+Instruct ROI visual train 328/2048
+Instruct ROI visual train 648/2048
+Instruct ROI visual train 968/2048
+Instruct ROI visual train 1288/2048
+Instruct ROI visual train 1608/2048
+Instruct ROI visual train 1928/2048
+Instruct ROI visual train 2048/2048
+Instruct ROI visual val 8/3840
+Instruct ROI visual val 328/3840
+Instruct ROI visual val 648/3840
+Instruct ROI visual val 968/3840
+Instruct ROI visual val 1288/3840
+Instruct ROI visual val 1608/3840
+Instruct ROI visual val 1928/3840
+Instruct ROI visual val 2248/3840
+Instruct ROI visual val 2568/3840
+Instruct ROI visual val 2888/3840
+Instruct ROI visual val 3208/3840
+Instruct ROI visual val 3528/3840
+Instruct ROI visual val 3840/3840
+Instruct ROI visual test 8/3705
+Instruct ROI visual test 328/3705
+Instruct ROI visual test 648/3705
+Instruct ROI visual test 968/3705
+Instruct ROI visual test 1288/3705
+Instruct ROI visual test 1608/3705
+Instruct ROI visual test 1928/3705
+Instruct ROI visual test 2248/3705
+Instruct ROI visual test 2568/3705
+Instruct ROI visual test 2888/3705
+Instruct ROI visual test 3208/3705
+Instruct ROI visual test 3528/3705
+Instruct ROI visual test 3705/3705
+Instruct ROI retrieval train 8/2048
+Instruct ROI retrieval train 328/2048
+Instruct ROI retrieval train 648/2048
+Instruct ROI retrieval train 968/2048
+Instruct ROI retrieval train 1288/2048
+Instruct ROI retrieval train 1608/2048
+Instruct ROI retrieval train 1928/2048
+Instruct ROI retrieval train 2048/2048
+Instruct ROI retrieval val 8/3840
+Instruct ROI retrieval val 328/3840
+Instruct ROI retrieval val 648/3840
+Instruct ROI retrieval val 968/3840
+Instruct ROI retrieval val 1288/3840
+Instruct ROI retrieval val 1608/3840
+Instruct ROI retrieval val 1928/3840
+Instruct ROI retrieval val 2248/3840
+Instruct ROI retrieval val 2568/3840
+Instruct ROI retrieval val 2888/3840
+Instruct ROI retrieval val 3208/3840
+Instruct ROI retrieval val 3528/3840
+Instruct ROI retrieval val 3840/3840
+Instruct ROI retrieval test 8/3705
+Instruct ROI retrieval test 328/3705
+Instruct ROI retrieval test 648/3705
+Instruct ROI retrieval test 968/3705
+Instruct ROI retrieval test 1288/3705
+Instruct ROI retrieval test 1608/3705
+Instruct ROI retrieval test 1928/3705
+Instruct ROI retrieval test 2248/3705
+Instruct ROI retrieval test 2568/3705
+Instruct ROI retrieval test 2888/3705
+Instruct ROI retrieval test 3208/3705
+Instruct ROI retrieval test 3528/3705
+Instruct ROI retrieval test 3705/3705
+Trained candidate review head: visual
+Trained candidate review head: retrieval
+A/B/C/D review comparison complete
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.03s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.00it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.00s/it]
+{'A_DINO': {'mean_ms': 160.54878597788047, 'median_ms': 162.17823402257636, 'p95_ms': 165.0249823811464}, 'B_Qwen_top1': {'mean_ms': 293.11057813174557, 'median_ms': 294.048992509488, 'p95_ms': 297.66493261849973}, 'C_Qwen_top5': {'mean_ms': 400.36035534467374, 'median_ms': 401.30216151010245, 'p95_ms': 406.16580540372524}, 'D_Qwen_top5_retrieval': {'mean_ms': 782.4915704168234, 'median_ms': 783.2916025072336, 'p95_ms': 795.4260509082815}}

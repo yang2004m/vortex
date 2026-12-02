@@ -1,0 +1,127 @@
+Fresh Qwen LoRA and linear head. Train 3875, val 768, test 741
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.17s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.08s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.09s/it]
+Train epoch=1/5 step=1/243 loss=0.70617 loss_avg20=0.70617 lr=4e-07 micro=8 accum=2 peak_vram=9302MiB
+Train epoch=1/5 step=15/243 loss=0.63371 loss_avg20=0.68861 lr=6e-06 micro=8 accum=2 peak_vram=9348MiB
+Train epoch=1/5 step=30/243 loss=0.67413 loss_avg20=0.68850 lr=1.2e-05 micro=8 accum=2 peak_vram=9348MiB
+Train epoch=1/5 step=45/243 loss=0.59389 loss_avg20=0.67011 lr=1.8e-05 micro=8 accum=2 peak_vram=9348MiB
+Train epoch=1/5 step=60/243 loss=0.60886 loss_avg20=0.63949 lr=2e-05 micro=8 accum=2 peak_vram=9348MiB
+Train epoch=1/5 step=75/243 loss=0.71310 loss_avg20=0.65225 lr=2e-05 micro=8 accum=2 peak_vram=9348MiB
+Train epoch=1/5 step=90/243 loss=0.21247 loss_avg20=0.54397 lr=1.99e-05 micro=8 accum=2 peak_vram=9348MiB
+Train epoch=1/5 step=105/243 loss=0.27387 loss_avg20=0.51628 lr=1.99e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=120/243 loss=0.96554 loss_avg20=0.45088 lr=1.98e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=135/243 loss=0.27623 loss_avg20=0.51355 lr=1.98e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=150/243 loss=0.38708 loss_avg20=0.41573 lr=1.97e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=165/243 loss=0.70799 loss_avg20=0.42709 lr=1.96e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=180/243 loss=0.32340 loss_avg20=0.43447 lr=1.95e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=195/243 loss=0.51729 loss_avg20=0.46334 lr=1.93e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=210/243 loss=0.50504 loss_avg20=0.53724 lr=1.92e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=225/243 loss=0.30703 loss_avg20=0.49659 lr=1.9e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=240/243 loss=0.23685 loss_avg20=0.39869 lr=1.88e-05 micro=8 accum=2 peak_vram=9358MiB
+Train epoch=1/5 step=243/243 loss=0.20009 loss_avg20=0.38605 lr=1.88e-05 micro=8 accum=2 peak_vram=9358MiB
+Validation epoch=1 8/768
+Validation epoch=1 264/768
+Validation epoch=1 520/768
+Validation epoch=1 768/768
+epoch-01 primary validation hits=161/339 negative_boxes=21/429
+Train epoch=2/5 step=1/243 loss=0.46293 loss_avg20=0.46293 lr=1.88e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=15/243 loss=0.50766 loss_avg20=0.47301 lr=1.86e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=30/243 loss=0.64108 loss_avg20=0.43325 lr=1.84e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=45/243 loss=0.35990 loss_avg20=0.45292 lr=1.82e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=60/243 loss=0.46189 loss_avg20=0.41198 lr=1.8e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=75/243 loss=0.41412 loss_avg20=0.36186 lr=1.78e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=90/243 loss=0.48965 loss_avg20=0.43017 lr=1.75e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=105/243 loss=0.38399 loss_avg20=0.39578 lr=1.72e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=120/243 loss=0.55969 loss_avg20=0.37656 lr=1.7e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=135/243 loss=0.53844 loss_avg20=0.49638 lr=1.67e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=150/243 loss=0.17883 loss_avg20=0.39016 lr=1.64e-05 micro=8 accum=2 peak_vram=9359MiB
+Train epoch=2/5 step=165/243 loss=0.22926 loss_avg20=0.40038 lr=1.61e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=2/5 step=180/243 loss=0.65931 loss_avg20=0.35544 lr=1.58e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=2/5 step=195/243 loss=0.43142 loss_avg20=0.40612 lr=1.55e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=2/5 step=210/243 loss=0.21316 loss_avg20=0.36753 lr=1.52e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=2/5 step=225/243 loss=0.37496 loss_avg20=0.39483 lr=1.49e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=2/5 step=240/243 loss=0.39761 loss_avg20=0.38435 lr=1.45e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=2/5 step=243/243 loss=0.10390 loss_avg20=0.36817 lr=1.45e-05 micro=8 accum=2 peak_vram=9360MiB
+Validation epoch=2 8/768
+Validation epoch=2 264/768
+Validation epoch=2 520/768
+Validation epoch=2 768/768
+epoch-02 primary validation hits=158/339 negative_boxes=21/429
+Train epoch=3/5 step=1/243 loss=0.15000 loss_avg20=0.15000 lr=1.44e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=15/243 loss=0.31586 loss_avg20=0.39060 lr=1.41e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=30/243 loss=0.15801 loss_avg20=0.36411 lr=1.38e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=45/243 loss=0.20432 loss_avg20=0.33428 lr=1.34e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=60/243 loss=0.20264 loss_avg20=0.35430 lr=1.31e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=75/243 loss=0.42389 loss_avg20=0.36102 lr=1.27e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=90/243 loss=0.33328 loss_avg20=0.40511 lr=1.24e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=105/243 loss=0.22821 loss_avg20=0.34386 lr=1.2e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=120/243 loss=0.55485 loss_avg20=0.35112 lr=1.16e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=135/243 loss=0.22257 loss_avg20=0.30434 lr=1.13e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=150/243 loss=0.36638 loss_avg20=0.37493 lr=1.09e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=165/243 loss=0.44791 loss_avg20=0.45751 lr=1.06e-05 micro=8 accum=2 peak_vram=9360MiB
+Train epoch=3/5 step=180/243 loss=0.36336 loss_avg20=0.39191 lr=1.02e-05 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=3/5 step=195/243 loss=0.38478 loss_avg20=0.40485 lr=9.83e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=3/5 step=210/243 loss=0.48648 loss_avg20=0.35596 lr=9.47e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=3/5 step=225/243 loss=0.43531 loss_avg20=0.34635 lr=9.11e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=3/5 step=240/243 loss=0.31653 loss_avg20=0.34452 lr=8.75e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=3/5 step=243/243 loss=0.27295 loss_avg20=0.36922 lr=8.68e-06 micro=8 accum=2 peak_vram=9375MiB
+Validation epoch=3 8/768
+Validation epoch=3 264/768
+Validation epoch=3 520/768
+Validation epoch=3 768/768
+epoch-03 primary validation hits=166/339 negative_boxes=21/429
+Train epoch=4/5 step=1/243 loss=0.38546 loss_avg20=0.38546 lr=8.66e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=15/243 loss=0.42952 loss_avg20=0.38031 lr=8.33e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=30/243 loss=0.24909 loss_avg20=0.32962 lr=7.99e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=45/243 loss=0.31722 loss_avg20=0.37307 lr=7.65e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=60/243 loss=0.16053 loss_avg20=0.33912 lr=7.31e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=75/243 loss=0.28377 loss_avg20=0.35962 lr=6.98e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=90/243 loss=0.12937 loss_avg20=0.32892 lr=6.66e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=105/243 loss=0.46224 loss_avg20=0.34315 lr=6.35e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=120/243 loss=0.45933 loss_avg20=0.33555 lr=6.04e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=135/243 loss=0.20680 loss_avg20=0.39165 lr=5.74e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=150/243 loss=0.24579 loss_avg20=0.27790 lr=5.45e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=165/243 loss=0.28763 loss_avg20=0.30698 lr=5.17e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=180/243 loss=0.41009 loss_avg20=0.34989 lr=4.89e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=195/243 loss=0.27239 loss_avg20=0.36444 lr=4.63e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=210/243 loss=0.13203 loss_avg20=0.32059 lr=4.38e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=225/243 loss=0.56903 loss_avg20=0.33812 lr=4.14e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=240/243 loss=0.45547 loss_avg20=0.33528 lr=3.91e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=4/5 step=243/243 loss=0.09528 loss_avg20=0.32541 lr=3.86e-06 micro=8 accum=2 peak_vram=9375MiB
+Validation epoch=4 8/768
+Validation epoch=4 264/768
+Validation epoch=4 520/768
+Validation epoch=4 768/768
+epoch-04 primary validation hits=164/339 negative_boxes=21/429
+Train epoch=5/5 step=1/243 loss=0.39785 loss_avg20=0.39785 lr=3.85e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=15/243 loss=0.34147 loss_avg20=0.33490 lr=3.65e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=30/243 loss=0.16723 loss_avg20=0.34645 lr=3.44e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=45/243 loss=0.61009 loss_avg20=0.27777 lr=3.25e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=60/243 loss=0.71640 loss_avg20=0.36130 lr=3.07e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=75/243 loss=0.17794 loss_avg20=0.40163 lr=2.91e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=90/243 loss=0.37641 loss_avg20=0.30015 lr=2.76e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=105/243 loss=0.37169 loss_avg20=0.34450 lr=2.62e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=120/243 loss=0.19478 loss_avg20=0.31150 lr=2.49e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=135/243 loss=0.10613 loss_avg20=0.33349 lr=2.38e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=150/243 loss=0.06538 loss_avg20=0.28826 lr=2.28e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=165/243 loss=0.32002 loss_avg20=0.29468 lr=2.2e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=180/243 loss=0.65739 loss_avg20=0.34899 lr=2.13e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=195/243 loss=0.34862 loss_avg20=0.33198 lr=2.08e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=210/243 loss=0.30492 loss_avg20=0.30576 lr=2.04e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=225/243 loss=0.22426 loss_avg20=0.28337 lr=2.01e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=240/243 loss=0.42361 loss_avg20=0.29778 lr=2e-06 micro=8 accum=2 peak_vram=9375MiB
+Train epoch=5/5 step=243/243 loss=0.54355 loss_avg20=0.30791 lr=2e-06 micro=8 accum=2 peak_vram=9375MiB
+Validation epoch=5 8/768
+Validation epoch=5 264/768
+Validation epoch=5 520/768
+Validation epoch=5 768/768
+epoch-05 primary validation hits=150/339 negative_boxes=21/429
+Epoch 3 selected from validation. Starting the final test.
+Final test 8/741
+Final test 264/741
+Final test 520/741
+Final test 741/741
+Fresh Qwen LoRA training and test complete

@@ -7,7 +7,8 @@
 - [按研究方向浏览方案](方案导览.md)
 - [分区与方案索引](方案索引.md)
 - [逐文件来源、处理状态和 SHA-256](文件索引.csv)
-- [最新五视图文字检索与动态定位](04-test/test3/五视图文字检索动态定位/README.md)
+- [2026-12-02 实验日志和复现实验入口](experiments/2026-12-02/README.md)
+- [五视图文字检索与动态定位](04-test/test3/五视图文字检索动态定位/README.md)
 - [五视图联合微调](04-test/test3/五视图联合微调五轮/README.md)
 - [AuroraAlign](03-success/AuroraAlign/README.md) · [GeoAurora-VL-v2](03-success/GeoAurora-VL-v2/README.md)
 

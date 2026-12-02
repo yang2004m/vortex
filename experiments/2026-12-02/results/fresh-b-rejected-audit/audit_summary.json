@@ -1,0 +1,273 @@
+{
+  "correct_top1": 312,
+  "rejected": 130,
+  "retained": 182,
+  "threshold": 1.7247027158737183,
+  "rejected_iou_gte_075": 73,
+  "median_iou_rejected": 0.7693465242622546,
+  "median_iou_retained": 0.7964948453608247,
+  "median_margin_rejected": -1.1433454751968384,
+  "groups": {
+    "area_band": {
+      "1_to_3pct": {
+        "correct_top1": 196,
+        "rejected": 80
+      },
+      "lt_1pct": {
+        "correct_top1": 11,
+        "rejected": 6
+      },
+      "ge_3pct": {
+        "correct_top1": 105,
+        "rejected": 44
+      }
+    },
+    "view": {
+      "full": {
+        "correct_top1": 291,
+        "rejected": 117
+      },
+      "lower_right": {
+        "correct_top1": 4,
+        "rejected": 3
+      },
+      "upper_right": {
+        "correct_top1": 10,
+        "rejected": 6
+      },
+      "upper_left": {
+        "correct_top1": 5,
+        "rejected": 3
+      },
+      "lower_left": {
+        "correct_top1": 2,
+        "rejected": 1
+      }
+    },
+    "morphology": {
+      "return": {
+        "correct_top1": 120,
+        "rejected": 50
+      },
+      "opposite": {
+        "correct_top1": 153,
+        "rejected": 64
+      },
+      "inward": {
+        "correct_top1": 10,
+        "rejected": 0
+      },
+      "unclassified": {
+        "correct_top1": 8,
+        "rejected": 2
+      },
+      "arc": {
+        "correct_top1": 15,
+        "rejected": 9
+      },
+      "diffuse": {
+        "correct_top1": 3,
+        "rejected": 2
+      },
+      "multiple": {
+        "correct_top1": 3,
+        "rejected": 3
+      }
+    },
+    "gt_truncated_by_winning_view": {
+      "False": {
+        "correct_top1": 309,
+        "rejected": 129
+      },
+      "True": {
+        "correct_top1": 3,
+        "rejected": 1
+      }
+    },
+    "gt_truncated_by_qwen_context": {
+      "False": {
+        "correct_top1": 249,
+        "rejected": 99
+      },
+      "True": {
+        "correct_top1": 63,
+        "rejected": 31
+      }
+    },
+    "text_mentions_unclear_or_occluded": {
+      "False": {
+        "correct_top1": 208,
+        "rejected": 84
+      },
+      "True": {
+        "correct_top1": 104,
+        "rejected": 46
+      }
+    }
+  },
+  "date_counts": {
+    "20031222": {
+      "correct_top1": 17,
+      "rejected": 6
+    },
+    "20031223": {
+      "correct_top1": 7,
+      "rejected": 0
+    },
+    "20031225": {
+      "correct_top1": 4,
+      "rejected": 3
+    },
+    "20040103": {
+      "correct_top1": 10,
+      "rejected": 0
+    },
+    "20040112": {
+      "correct_top1": 20,
+      "rejected": 3
+    },
+    "20040122": {
+      "correct_top1": 5,
+      "rejected": 0
+    },
+    "20041111": {
+      "correct_top1": 5,
+      "rejected": 3
+    },
+    "20050106": {
+      "correct_top1": 5,
+      "rejected": 4
+    },
+    "20050123": {
+      "correct_top1": 5,
+      "rejected": 0
+    },
+    "20050308": {
+      "correct_top1": 20,
+      "rejected": 11
+    },
+    "20051108": {
+      "correct_top1": 10,
+      "rejected": 5
+    },
+    "20060117": {
+      "correct_top1": 16,
+      "rejected": 5
+    },
+    "20061111": {
+      "correct_top1": 4,
+      "rejected": 2
+    },
+    "20061222": {
+      "correct_top1": 5,
+      "rejected": 2
+    },
+    "20070118": {
+      "correct_top1": 5,
+      "rejected": 0
+    },
+    "20070119": {
+      "correct_top1": 5,
+      "rejected": 1
+    },
+    "20070206": {
+      "correct_top1": 4,
+      "rejected": 4
+    },
+    "20071123": {
+      "correct_top1": 20,
+      "rejected": 3
+    },
+    "20071230": {
+      "correct_top1": 5,
+      "rejected": 4
+    },
+    "20080118": {
+      "correct_top1": 27,
+      "rejected": 12
+    },
+    "20080201": {
+      "correct_top1": 12,
+      "rejected": 9
+    },
+    "20080222": {
+      "correct_top1": 5,
+      "rejected": 1
+    },
+    "20080229": {
+      "correct_top1": 9,
+      "rejected": 9
+    },
+    "20080301": {
+      "correct_top1": 15,
+      "rejected": 1
+    },
+    "20081123": {
+      "correct_top1": 10,
+      "rejected": 5
+    },
+    "20090102": {
+      "correct_top1": 5,
+      "rejected": 4
+    },
+    "20091124": {
+      "correct_top1": 54,
+      "rejected": 32
+    },
+    "20050112": {
+      "correct_top1": 2,
+      "rejected": 1
+    },
+    "20070125": {
+      "correct_top1": 1,
+      "rejected": 0
+    }
+  },
+  "threshold_check": [
+    {
+      "lower_by": 0.1,
+      "recover_correct": 14,
+      "extra_background_boxes": 1
+    },
+    {
+      "lower_by": 0.25,
+      "recover_correct": 22,
+      "extra_background_boxes": 4
+    },
+    {
+      "lower_by": 0.5,
+      "recover_correct": 33,
+      "extra_background_boxes": 8
+    },
+    {
+      "lower_by": 1.0,
+      "recover_correct": 57,
+      "extra_background_boxes": 21
+    }
+  ],
+  "capture_groups": 70,
+  "capture_groups_with_rejection": 45,
+  "capture_groups_with_mixed_decisions": 30,
+  "version_counts": {
+    "c": {
+      "correct_top1": 66,
+      "rejected": 32
+    },
+    "h": {
+      "correct_top1": 57,
+      "rejected": 26
+    },
+    "m": {
+      "correct_top1": 61,
+      "rejected": 19
+    },
+    "unprefixed": {
+      "correct_top1": 66,
+      "rejected": 27
+    },
+    "r": {
+      "correct_top1": 62,
+      "rejected": 26
+    }
+  }
+}

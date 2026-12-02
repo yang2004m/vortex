@@ -1,0 +1,399 @@
+{
+  "normalization_fit": {
+    "centers": [
+      0.2398444330738334,
+      0.058135622620498865,
+      1.2014269627881853
+    ],
+    "scales": [
+      0.08727828829292333,
+      0.04739641590611298,
+      5.9579601440911745
+    ]
+  },
+  "dates": {
+    "fit": [
+      "20031229",
+      "20031230",
+      "20040102",
+      "20041226",
+      "20050103",
+      "20051123",
+      "20051224",
+      "20061125",
+      "20061218",
+      "20061223",
+      "20061226",
+      "20070131",
+      "20071227",
+      "20080228",
+      "20081029",
+      "20081231"
+    ],
+    "calibration": [
+      "20031219",
+      "20040113",
+      "20041215",
+      "20050310",
+      "20051115",
+      "20051218",
+      "20051221",
+      "20051222",
+      "20051225",
+      "20060126",
+      "20061118",
+      "20070217",
+      "20070219",
+      "20070302",
+      "20081125",
+      "20081127"
+    ],
+    "test": [
+      "20031222",
+      "20031223",
+      "20031225",
+      "20040103",
+      "20040112",
+      "20040122",
+      "20041111",
+      "20041213",
+      "20050105",
+      "20050106",
+      "20050112",
+      "20050123",
+      "20050308",
+      "20051108",
+      "20060117",
+      "20061111",
+      "20061222",
+      "20070118",
+      "20070119",
+      "20070125",
+      "20070206",
+      "20071123",
+      "20071230",
+      "20080118",
+      "20080201",
+      "20080222",
+      "20080229",
+      "20080301",
+      "20081123",
+      "20090102",
+      "20091123",
+      "20091124"
+    ]
+  },
+  "qwen_clip": 1.5,
+  "weights_qwen_then_margin": {
+    "dino_only": [
+      0.0,
+      0.0
+    ],
+    "dino_with_margin": [
+      0.0,
+      0.15
+    ],
+    "dino_first_bounded_qwen": [
+      0.15,
+      0.0
+    ]
+  },
+  "thresholds": {
+    "0.01": {
+      "dino_only": 1.103554820009309,
+      "dino_with_margin": 1.268736343172672,
+      "dino_first_bounded_qwen": 1.0942133240768697,
+      "instruct_gate": 2.059002788694785
+    },
+    "0.03": {
+      "dino_only": 0.942604439980017,
+      "dino_with_margin": 1.1094434213503828,
+      "dino_first_bounded_qwen": 1.001781116600612,
+      "instruct_gate": 1.4737855453206983
+    },
+    "0.05": {
+      "dino_only": 0.8948713012113718,
+      "dino_with_margin": 1.0106141738493724,
+      "dino_first_bounded_qwen": 0.8849987298351429,
+      "instruct_gate": 0.8941455252584352
+    }
+  },
+  "results": {
+    "0.01": {
+      "calibration": {
+        "dino_only": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 57,
+          "negative_boxes": 2,
+          "qwen_uses": 0,
+          "dino_calls": 412
+        },
+        "dino_with_margin": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 37,
+          "negative_boxes": 2,
+          "qwen_uses": 0,
+          "dino_calls": 412
+        },
+        "dino_first_bounded_qwen": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 66,
+          "negative_boxes": 2,
+          "qwen_uses": 101,
+          "dino_calls": 412
+        },
+        "instruct_gate": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 10,
+          "negative_boxes": 2,
+          "qwen_uses": 412,
+          "dino_calls": 13
+        }
+      },
+      "test": {
+        "dino_only": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 103,
+          "negative_boxes": 17,
+          "qwen_uses": 0,
+          "dino_calls": 741
+        },
+        "dino_with_margin": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 86,
+          "negative_boxes": 18,
+          "qwen_uses": 0,
+          "dino_calls": 741
+        },
+        "dino_first_bounded_qwen": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 134,
+          "negative_boxes": 22,
+          "qwen_uses": 202,
+          "dino_calls": 741
+        },
+        "instruct_gate": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 16,
+          "negative_boxes": 6,
+          "qwen_uses": 741,
+          "dino_calls": 25
+        }
+      },
+      "paired_test_vs_dino_only": {
+        "dino_with_margin": {
+          "hit_difference_95pct_pp": [
+            -10.6284785363972,
+            -0.6607204961743577
+          ],
+          "false_difference_95pct_pp": [
+            -0.6191950464396285,
+            1.092971030765775
+          ]
+        },
+        "dino_first_bounded_qwen": {
+          "hit_difference_95pct_pp": [
+            5.027717262354134,
+            13.358967576146924
+          ],
+          "false_difference_95pct_pp": [
+            -0.3115508177570093,
+            3.423160291850253
+          ]
+        }
+      }
+    },
+    "0.03": {
+      "calibration": {
+        "dino_only": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 84,
+          "negative_boxes": 6,
+          "qwen_uses": 0,
+          "dino_calls": 412
+        },
+        "dino_with_margin": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 69,
+          "negative_boxes": 6,
+          "qwen_uses": 0,
+          "dino_calls": 412
+        },
+        "dino_first_bounded_qwen": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 78,
+          "negative_boxes": 6,
+          "qwen_uses": 101,
+          "dino_calls": 412
+        },
+        "instruct_gate": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 23,
+          "negative_boxes": 6,
+          "qwen_uses": 412,
+          "dino_calls": 31
+        }
+      },
+      "test": {
+        "dino_only": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 179,
+          "negative_boxes": 32,
+          "qwen_uses": 0,
+          "dino_calls": 741
+        },
+        "dino_with_margin": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 132,
+          "negative_boxes": 27,
+          "qwen_uses": 0,
+          "dino_calls": 741
+        },
+        "dino_first_bounded_qwen": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 166,
+          "negative_boxes": 26,
+          "qwen_uses": 194,
+          "dino_calls": 741
+        },
+        "instruct_gate": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 40,
+          "negative_boxes": 9,
+          "qwen_uses": 741,
+          "dino_calls": 53
+        }
+      },
+      "paired_test_vs_dino_only": {
+        "dino_with_margin": {
+          "hit_difference_95pct_pp": [
+            -17.442707157371867,
+            -9.917169235351057
+          ],
+          "false_difference_95pct_pp": [
+            -2.882483370288248,
+            0.0
+          ]
+        },
+        "dino_first_bounded_qwen": {
+          "hit_difference_95pct_pp": [
+            -7.126493683851144,
+            0.4202123887529689
+          ],
+          "false_difference_95pct_pp": [
+            -3.0437271822104215,
+            0.0
+          ]
+        }
+      }
+    },
+    "0.05": {
+      "calibration": {
+        "dino_only": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 96,
+          "negative_boxes": 10,
+          "qwen_uses": 0,
+          "dino_calls": 412
+        },
+        "dino_with_margin": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 81,
+          "negative_boxes": 11,
+          "qwen_uses": 0,
+          "dino_calls": 412
+        },
+        "dino_first_bounded_qwen": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 95,
+          "negative_boxes": 11,
+          "qwen_uses": 109,
+          "dino_calls": 412
+        },
+        "instruct_gate": {
+          "positives": 190,
+          "negatives": 222,
+          "true_boxes": 39,
+          "negative_boxes": 11,
+          "qwen_uses": 412,
+          "dino_calls": 55
+        }
+      },
+      "test": {
+        "dino_only": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 199,
+          "negative_boxes": 35,
+          "qwen_uses": 0,
+          "dino_calls": 741
+        },
+        "dino_with_margin": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 167,
+          "negative_boxes": 33,
+          "qwen_uses": 0,
+          "dino_calls": 741
+        },
+        "dino_first_bounded_qwen": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 202,
+          "negative_boxes": 35,
+          "qwen_uses": 180,
+          "dino_calls": 741
+        },
+        "instruct_gate": {
+          "positives": 348,
+          "negatives": 393,
+          "true_boxes": 87,
+          "negative_boxes": 25,
+          "qwen_uses": 741,
+          "dino_calls": 124
+        }
+      },
+      "paired_test_vs_dino_only": {
+        "dino_with_margin": {
+          "hit_difference_95pct_pp": [
+            -12.339358967346715,
+            -5.830762263296443
+          ],
+          "false_difference_95pct_pp": [
+            -1.160092807424594,
+            0.0
+          ]
+        },
+        "dino_first_bounded_qwen": {
+          "hit_difference_95pct_pp": [
+            -1.5326160449187172,
+            4.0817930945963266
+          ],
+          "false_difference_95pct_pp": [
+            -1.0309944324569114,
+            0.9780550361954063
+          ]
+        }
+      }
+    }
+  }
+}

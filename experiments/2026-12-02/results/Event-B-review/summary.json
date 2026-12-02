@@ -1,0 +1,62 @@
+{
+  "frames": 433,
+  "event_dates": [
+    "20180324",
+    "20180326",
+    "20180328",
+    "20180419",
+    "20180421",
+    "20180423",
+    "20180425"
+  ],
+  "by_date": {
+    "20180324": {
+      "frames": 31,
+      "box": 0,
+      "dino_only_accept": 0
+    },
+    "20180326": {
+      "frames": 76,
+      "box": 0,
+      "dino_only_accept": 0
+    },
+    "20180328": {
+      "frames": 7,
+      "box": 0,
+      "dino_only_accept": 0
+    },
+    "20180419": {
+      "frames": 60,
+      "box": 2,
+      "dino_only_accept": 0
+    },
+    "20180421": {
+      "frames": 227,
+      "box": 1,
+      "dino_only_accept": 3
+    },
+    "20180423": {
+      "frames": 10,
+      "box": 1,
+      "dino_only_accept": 0
+    },
+    "20180425": {
+      "frames": 22,
+      "box": 0,
+      "dino_only_accept": 0
+    }
+  },
+  "accepted": 4,
+  "dino_only_accepted": 3,
+  "date_overlap": {
+    "train": [],
+    "val": [],
+    "test": []
+  },
+  "exact_image_sha_overlap": 0,
+  "epoch": 4,
+  "qwen_threshold": 1.7247027158737183,
+  "dino_threshold": 0.32203972339630127,
+  "dino_prompt": "locally curling auroral arc.",
+  "event_manual_ground_truth_available": false
+}

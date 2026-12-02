@@ -1,0 +1,52 @@
+{
+  "epoch": 3,
+  "validation_budget": "0.05",
+  "selected_before_test": true,
+  "metrics": {
+    "0.01": {
+      "threshold": 3.1197190284729004,
+      "scores": {
+        "frames": 768,
+        "positives": 339,
+        "negatives": 429,
+        "hits": {
+          "0.40": 87,
+          "0.50": 84,
+          "0.75": 39
+        },
+        "false_boxes": 3,
+        "hits_from_rank_2_to_5": 0
+      }
+    },
+    "0.03": {
+      "threshold": 2.9023635387420654,
+      "scores": {
+        "frames": 768,
+        "positives": 339,
+        "negatives": 429,
+        "hits": {
+          "0.40": 133,
+          "0.50": 130,
+          "0.75": 72
+        },
+        "false_boxes": 12,
+        "hits_from_rank_2_to_5": 0
+      }
+    },
+    "0.05": {
+      "threshold": 2.619694948196411,
+      "scores": {
+        "frames": 768,
+        "positives": 339,
+        "negatives": 429,
+        "hits": {
+          "0.40": 171,
+          "0.50": 166,
+          "0.75": 95
+        },
+        "false_boxes": 21,
+        "hits_from_rank_2_to_5": 0
+      }
+    }
+  }
+}

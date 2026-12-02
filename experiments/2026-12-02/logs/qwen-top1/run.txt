@@ -1,0 +1,30 @@
+Training Top-1 composition: {'full': Counter({'background': 2168, 'matched': 1618, 'wrong_box': 89}), 'matched_size': Counter({'matched': 1024, 'background': 935, 'wrong_box': 89})}
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.05s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.05s/it]
+Instruct Top-1 features 8/3875
+Instruct Top-1 features 208/3875
+Instruct Top-1 features 408/3875
+Instruct Top-1 features 608/3875
+Instruct Top-1 features 808/3875
+Instruct Top-1 features 1008/3875
+Instruct Top-1 features 1208/3875
+Instruct Top-1 features 1408/3875
+Instruct Top-1 features 1608/3875
+Instruct Top-1 features 1808/3875
+Instruct Top-1 features 2008/3875
+Instruct Top-1 features 2208/3875
+Instruct Top-1 features 2408/3875
+Instruct Top-1 features 2608/3875
+Instruct Top-1 features 2808/3875
+Instruct Top-1 features 3008/3875
+Instruct Top-1 features 3208/3875
+Instruct Top-1 features 3408/3875
+Instruct Top-1 features 3608/3875
+Instruct Top-1 features 3808/3875
+Instruct Top-1 features 3875/3875
+Fitted B_top1_matched_size: 2048 samples
+Fitted B_top1_full: 3875 samples
+Top-1 specialization comparison complete

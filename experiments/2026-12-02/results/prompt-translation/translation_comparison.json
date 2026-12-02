@@ -1,0 +1,113 @@
+{
+  "translation_model": "/hy-tmp/aurora_project/test3/code/Qwen_Model_Kit/models/Qwen3-VL-4B",
+  "translation_adapter": null,
+  "instruction_en": "locate the locally curling auroral arc.",
+  "uses_heldout_annotations": true,
+  "test_observation_dates": 29,
+  "modes": {
+    "original_fixed": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 312,
+      "hits_iou75": 188,
+      "mean_positive_iou": 0.7079534120125416,
+      "hits_with_shared_gate": 73
+    },
+    "strong_fixed": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 306,
+      "hits_iou75": 185,
+      "mean_positive_iou": 0.6928644312822442,
+      "hits_with_shared_gate": 76
+    },
+    "own_cn_caption": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 298,
+      "hits_iou75": 194,
+      "mean_positive_iou": 0.6885269505821207,
+      "hits_with_shared_gate": 74
+    },
+    "own_cn_plus_localize_en": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 308,
+      "hits_iou75": 186,
+      "mean_positive_iou": 0.6938218051826865,
+      "hits_with_shared_gate": 75
+    },
+    "own_en_caption": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 259,
+      "hits_iou75": 149,
+      "mean_positive_iou": 0.6015322120802118,
+      "hits_with_shared_gate": 61
+    },
+    "own_en_plus_localize_en": {
+      "test_frames": 348,
+      "positives": 348,
+      "negatives": 0,
+      "hits_iou50": 286,
+      "hits_iou75": 181,
+      "mean_positive_iou": 0.6620592799483538,
+      "hits_with_shared_gate": 68
+    }
+  },
+  "tokenization": {
+    "own_en_caption": {
+      "model_limit": 256,
+      "max_tokens": 119,
+      "unique_prompts": 348,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    },
+    "own_en_plus_localize_en": {
+      "model_limit": 256,
+      "max_tokens": 127,
+      "unique_prompts": 348,
+      "unique_over_limit": 0,
+      "mean_unknown_fraction": 0.0
+    }
+  },
+  "contrast": {
+    "translation_only_vs_chinese_only": {
+      "gain": 21,
+      "loss": 60,
+      "date_bootstrap_95pct_pp": [
+        -17.15043847290178,
+        -6.2086245389244885
+      ]
+    },
+    "english_instruction_given_translation": {
+      "gain": 35,
+      "loss": 8,
+      "date_bootstrap_95pct_pp": [
+        3.9754845373351966,
+        11.285526822816314
+      ]
+    },
+    "translated_plus_instruction_vs_chinese_plus_instruction": {
+      "gain": 11,
+      "loss": 33,
+      "date_bootstrap_95pct_pp": [
+        -10.869565217391305,
+        -2.409558018168934
+      ]
+    },
+    "translated_plus_instruction_vs_original_fixed": {
+      "gain": 10,
+      "loss": 36,
+      "date_bootstrap_95pct_pp": [
+        -12.5,
+        -3.305687665679091
+      ]
+    }
+  }
+}
