@@ -1,0 +1,25 @@
+{
+  "frames": 892,
+  "frame_positives": 364,
+  "cue_support": {
+    "cue_0": {
+      "positives": 304,
+      "frames": 364
+    },
+    "cue_1": {
+      "positives": 144,
+      "frames": 364
+    },
+    "cue_2": {
+      "positives": 18,
+      "frames": 364
+    },
+    "cue_3": {
+      "positives": 40,
+      "frames": 364
+    }
+  },
+  "classifier_supervision": "whole_image_label",
+  "cue_supervision": "annotated_region_description",
+  "backbone_frozen": true
+}

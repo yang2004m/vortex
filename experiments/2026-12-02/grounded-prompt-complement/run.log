@@ -1,0 +1,62 @@
+DINO training-date screen; Qwen frozen BF16 whole-image features and separate heads.
+Five-view DINO 2/364
+Five-view DINO 82/364
+Five-view DINO 162/364
+Five-view DINO 242/364
+Five-view DINO 322/364
+Five-view DINO 364/364
+Training cue screen: {'fit': {'images': 270, 'baseline_hits': 243, 'each_uniform_additional_hits': {'cue_0': 3, 'cue_1': 5, 'cue_2': 6, 'cue_3': 4}, 'visible_cue_oracle_additional_hits': 5}, 'check': {'images': 94, 'baseline_hits': 84, 'each_uniform_additional_hits': {'cue_0': 5, 'cue_1': 3, 'cue_2': 3, 'cue_3': 5}, 'visible_cue_oracle_additional_hits': 5}}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]
+Qwen full image train: 8/892
+Qwen full image train: 136/892
+Qwen full image train: 264/892
+Qwen full image train: 392/892
+Qwen full image train: 520/892
+Qwen full image train: 648/892
+Qwen full image train: 776/892
+Qwen full image train: 892/892
+Qwen full image val: 8/768
+Qwen full image val: 136/768
+Qwen full image val: 264/768
+Qwen full image val: 392/768
+Qwen full image val: 520/768
+Qwen full image val: 648/768
+Qwen full image val: 768/768
+Qwen full image test: 8/741
+Qwen full image test: 136/741
+Qwen full image test: 264/741
+Qwen full image test: 392/741
+Qwen full image test: 520/741
+Qwen full image test: 648/741
+Qwen full image test: 741/741
+Qwen whole-image classifier and region cue heads fitted: {'cue_0': {'positives': 304, 'frames': 364}, 'cue_1': {'positives': 144, 'frames': 364}, 'cue_2': {'positives': 18, 'frames': 364}, 'cue_3': {'positives': 40, 'frames': 364}}
+DINO supplement replay: val, 768 frames
+Five-view DINO 2/768
+Five-view DINO 82/768
+Five-view DINO 162/768
+Five-view DINO 242/768
+Five-view DINO 322/768
+Five-view DINO 402/768
+Five-view DINO 482/768
+Five-view DINO 562/768
+Five-view DINO 642/768
+Five-view DINO 722/768
+Five-view DINO 768/768
+DINO supplement replay: test, 741 frames
+Five-view DINO 2/741
+Five-view DINO 82/741
+Five-view DINO 162/741
+Five-view DINO 242/741
+Five-view DINO 322/741
+Five-view DINO 402/741
+Five-view DINO 482/741
+Five-view DINO 562/741
+Five-view DINO 642/741
+Five-view DINO 722/741
+Five-view DINO 741/741
+fixed {'0.40': 183, '0.50': 179, '0.75': 115} false boxes 32
+fixed_qwen {'0.40': 185, '0.50': 182, '0.75': 119} false boxes 24
+uniform {'0.40': 185, '0.50': 182, '0.75': 118} false boxes 23
+dynamic {'0.40': 193, '0.50': 191, '0.75': 120} false boxes 24
+shuffled {'0.40': 167, '0.50': 166, '0.75': 103} false boxes 24
+Completed fixed-plus-dynamic complement experiment.

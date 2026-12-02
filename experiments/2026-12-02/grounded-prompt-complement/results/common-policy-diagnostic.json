@@ -1,0 +1,36 @@
+{
+  "priority_source": "dynamic validation selection",
+  "priority": 0.02,
+  "qwen_weight_and_scaling_source": "fixed Qwen validation policy",
+  "qwen_weight": 0.25,
+  "modes": {
+    "fixed_qwen": {
+      "val_hits": 157,
+      "val_false": 21,
+      "threshold": 0.7488341279952369,
+      "test_hits": 182,
+      "test_false": 24
+    },
+    "uniform": {
+      "val_hits": 148,
+      "val_false": 19,
+      "threshold": 0.7663209381789836,
+      "test_hits": 172,
+      "test_false": 22
+    },
+    "dynamic": {
+      "val_hits": 158,
+      "val_false": 21,
+      "threshold": 0.714890064227442,
+      "test_hits": 189,
+      "test_false": 24
+    },
+    "shuffled": {
+      "val_hits": 151,
+      "val_false": 21,
+      "threshold": 0.7488341279952369,
+      "test_hits": 181,
+      "test_false": 23
+    }
+  }
+}
