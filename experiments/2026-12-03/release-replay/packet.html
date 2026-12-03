@@ -2,15 +2,16 @@
 <style>body{max-width:900px;margin:25px auto;font:18px system-ui;padding:0 16px}section{display:flex;align-items:center;gap:16px}figure{margin:0}img{max-width:100%}textarea{width:95%;height:55px}button,select{padding:7px;margin:5px}small{color:#444}</style>
 <h1>极光形态独立判读 · __ROLE__</h1><p>观察整图方框内的结构，可用右侧扩边局部核对亮臂走向。请独立判读，先不要和另一位判读者讨论。</p>
 <strong id="status"></strong><section><figure><img id="full" width="440"><figcaption>整图与候选位置</figcaption></figure><figure><img id="crop" width="245"><figcaption>候选局部与周围区域</figcaption></figure></section>
-<p><label>区域形态 <select id="decision"><option value="">请选择</option><option value="supports">支持涡旋</option><option value="other">支持其他形态</option><option value="uncertain">证据不足</option></select></label>
-<label>亮臂走向 <select id="visible"><option value="">请选择</option><option value="clear">可清楚追踪</option><option value="partial">部分可追踪</option><option value="unclear">难以追踪</option></select></label></p>
-<label>判读依据 <small>写明位置、亮臂如何转折或分离。若难以判断，指出模糊或饱和处。</small><textarea id="note"></textarea></label>
+<p><label>只看这张图，能否认出框内的涡旋？ <select id="decision"><option value="">请选择</option><option value="supports">能认出涡旋</option><option value="other">能辨认出是其他形态</option><option value="uncertain">看不清或拿不准</option></select></label></p>
+<details id="optional"><summary>补充信息（选填）</summary>
+<p><label>亮臂走向 <select id="visible"><option value="">未填写</option><option value="clear">可清楚追踪</option><option value="partial">部分可追踪</option><option value="unclear">难以追踪</option></select></label></p>
+<label>判读依据<textarea id="note"></textarea></label></details>
 <p><button id="prev">上一张</button><button id="next">下一张</button><button id="pending">跳到未完成项</button><button id="save">导出当前记录</button></p><small>使用同一浏览器和文件可保留进度。换电脑前请导出。两位判读者分别交回自己的 JSON 文件。</small>
 <script>
 const deck=__DECK__,role="__ROLE__",key="aurora-review-__STAMP__";
 const get=id=>document.getElementById(id);
 let records=JSON.parse(localStorage.getItem(key)||"{}"), i=0;
-function complete(r){return Boolean(r?.decision && r?.visible && r?.note.trim())}
+function complete(r){return ["supports","other","uncertain"].includes(r?.decision)}
 function statusLine(){get("status").textContent=(i+1)+" / "+deck.length+"　"+deck[i].case+"　已完成 "+Object.values(records).filter(complete).length}
 function show(){const c=deck[i],r=records[c.case]||{};get("full").src=c.pics[0];get("crop").src=c.pics[1];for(const f of ["decision","visible","note"])get(f).value=r[f]||"";statusLine()}
 function store(){records[deck[i].case]=Object.fromEntries(["decision","visible","note"].map(f=>[f,get(f).value]));localStorage.setItem(key,JSON.stringify(records));statusLine()}

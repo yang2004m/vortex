@@ -10,15 +10,14 @@ from replay import write
 
 
 def accepted(path,role,cases):
-    form=json.loads(path.read_text(encoding="utf8-sig"))
+    form=json.loads(path.read_text(encoding="utf-8-sig"))
     ordered=list(cases)
     random.Random(73+("A","B").index(role)).shuffle(ordered)
     stamp=hashlib.sha256("|".join(ordered).encode()).hexdigest()[:16]
     if form["role"]!=role or form["packet"]!="aurora-review-"+stamp or set(form["records"])!=set(cases):
         raise ValueError(f"Expect complete packet {role} with its original identifiers")
     for case,row in form["records"].items():
-        if (row.get("decision") not in {"supports","other","uncertain"} or
-            row.get("visible") not in {"clear","partial","unclear"} or not row.get("note","").strip()):
+        if row.get("decision") not in {"supports","other","uncertain"}:
             raise ValueError(f"Unfinished judgement in {role}: {case}")
     return form["records"]
 
@@ -39,15 +38,18 @@ def main():
     groups=defaultdict(list)
     for r in cases:
         groups[r["capture"]].append(r)
-    queue=[]
+    queue, clear = [], []
     for key,rows in groups.items():
         if (len(rows)==2 and rows[0]["id"]!=rows[1]["id"] and
-            all(book[r["case"]]["decision"]=="supports" and book[r["case"]]["visible"]=="clear"
-                for book in (a,b) for r in rows)):
-            queue.append(dict(capture=key,cases=[r["case"] for r in rows]))
+            all(book[r["case"]]["decision"]=="supports" for book in (a,b) for r in rows)):
+            pair=dict(capture=key,cases=[r["case"] for r in rows])
+            queue.append(pair)
+            if all(book[r["case"]].get("visible")=="clear" for book in (a,b) for r in rows):
+                clear.append(pair)
     write(args.out,dict(cards=n,agreement=obs,kappa=(obs-chance)/(1-chance) if chance<1 else None,
                          joint={f"{left}/{right}":v for (left,right),v in joint.items()},
-                         double_clear_pairs_for_geometry_confirmation=queue))
+                         double_support_pairs_for_geometry_confirmation=queue,
+                         double_clear_pairs_for_geometry_confirmation=clear))
 
 
 if __name__=="__main__":
