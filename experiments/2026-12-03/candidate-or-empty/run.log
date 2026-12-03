@@ -1,0 +1,21 @@
+A_fixed_dino {'hits': 179, 'selected_correct': 312, 'proposal_misses': 11, 'rank_misses_when_available': 25, 'correct_candidates_rejected': 133} false non-vortex boxes 32
+B_frozen_local_top3 {'hits': 137, 'selected_correct': 309, 'proposal_misses': 11, 'rank_misses_when_available': 28, 'correct_candidates_rejected': 172} false non-vortex boxes 14
+B_shared_bce 42 validation-selected {'epoch': 13, 'loss': 0.3029238291476902, 'val_hits': 165, 'val_false': 21}
+B_shared_bce-42 {'hits': 186, 'selected_correct': 326, 'proposal_misses': 11, 'rank_misses_when_available': 11, 'correct_candidates_rejected': 140} false non-vortex boxes 19
+B_shared_bce 43 validation-selected {'epoch': 12, 'loss': 0.31228846782132197, 'val_hits': 166, 'val_false': 21}
+B_shared_bce-43 {'hits': 182, 'selected_correct': 325, 'proposal_misses': 11, 'rank_misses_when_available': 12, 'correct_candidates_rejected': 143} false non-vortex boxes 19
+B_shared_bce 44 validation-selected {'epoch': 10, 'loss': 0.33254999706619665, 'val_hits': 167, 'val_false': 21}
+B_shared_bce-44 {'hits': 182, 'selected_correct': 323, 'proposal_misses': 11, 'rank_misses_when_available': 14, 'correct_candidates_rejected': 141} false non-vortex boxes 18
+C_set_scalar_empty 42 validation-selected {'epoch': 23, 'loss': 0.34138060478787674, 'val_hits': 171, 'val_false': 21}
+C_set_scalar_empty-42 {'hits': 202, 'selected_correct': 323, 'proposal_misses': 11, 'rank_misses_when_available': 14, 'correct_candidates_rejected': 121} false non-vortex boxes 22
+C_set_scalar_empty 43 validation-selected {'epoch': 5, 'loss': 0.7127435081883481, 'val_hits': 166, 'val_false': 21}
+C_set_scalar_empty-43 {'hits': 178, 'selected_correct': 321, 'proposal_misses': 11, 'rank_misses_when_available': 16, 'correct_candidates_rejected': 143} false non-vortex boxes 17
+C_set_scalar_empty 44 validation-selected {'epoch': 22, 'loss': 0.3436873484598963, 'val_hits': 169, 'val_false': 21}
+C_set_scalar_empty-44 {'hits': 195, 'selected_correct': 325, 'proposal_misses': 11, 'rank_misses_when_available': 12, 'correct_candidates_rejected': 130} false non-vortex boxes 20
+C_set_context_empty 42 validation-selected {'epoch': 16, 'loss': 0.32049774888314697, 'val_hits': 165, 'val_false': 21}
+C_set_context_empty-42 {'hits': 190, 'selected_correct': 321, 'proposal_misses': 11, 'rank_misses_when_available': 16, 'correct_candidates_rejected': 131} false non-vortex boxes 19
+C_set_context_empty 43 validation-selected {'epoch': 20, 'loss': 0.2997476929112485, 'val_hits': 159, 'val_false': 21}
+C_set_context_empty-43 {'hits': 181, 'selected_correct': 322, 'proposal_misses': 11, 'rank_misses_when_available': 15, 'correct_candidates_rejected': 141} false non-vortex boxes 19
+C_set_context_empty 44 validation-selected {'epoch': 18, 'loss': 0.31526075460408864, 'val_hits': 160, 'val_false': 21}
+C_set_context_empty-44 {'hits': 172, 'selected_correct': 320, 'proposal_misses': 11, 'rank_misses_when_available': 17, 'correct_candidates_rejected': 148} false non-vortex boxes 15
+Completed frozen candidate-or-empty experiment.

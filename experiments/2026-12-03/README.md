@@ -148,6 +148,24 @@
 
 [训练代码](code/qwen_separate_rank_release.py) · [完整结果](separate-rank/summary.json) · [相同候选分数审计](separate-rank/release-score-audit.json) · [主运行日志](separate-rank/run.log) · [补充对照日志](separate-rank/controls.log)
 
+## 从固定词候选中选框或输出空框
+
+固定 DINO Top-3 和无标记 Qwen 区域特征，使用训练日期的 892 张代表图拟合。在候选联合目标中，一张图上任何达到 IoU 0.50 的候选都可以成为正确选择。无合格候选时监督空框动作。真实涡旋图无合格候选仍计入候选生成漏检。对照组用完全相同的候选特征拟合独立二分类头。联合组区分固定空框分数和随候选集合变化的空框分数。每组运行三个随机种子，每个种子最多 25 轮，由验证集选择轮次和阈值。反转候选顺序后最大分数变化小于 0.000001。
+
+| 方案 | 测试真框 IoU ≥ 0.50 | 测试非涡旋误出框 |
+| --- | ---: | ---: |
+| 固定词 DINO | 179 | 32 |
+| 冻结旧 Qwen 复核头对 Top-3 独立评分 | 137 | 14 |
+| 同数据重训独立 BCE 头 | 183.3（182–186） | 18.7（18–19） |
+| 联合选择，固定空框分数 | 191.7（178–202） | 19.7（17–22） |
+| 联合选择，随图学习空框分数 | 181.0（172–190） | 17.7（15–19） |
+
+阈值均按验证集 5% 非涡旋误出框预算确定。后三组为三种子均值及范围。当测试误出框事后固定在最多 18 张，独立 BCE、固定空框和随图学习空框的三种子平均命中上限分别为 181.3、183.3 和 188.7。严格到最多 13 张时，平均上限分别为 161.7、132.7 和 147.0。事后扫描用于诊断，不能使用同一测试集确定部署规则。
+
+Top-3 能覆盖 337/348 张涡旋图。随图学习空框组的 320–322 个正确首选仍有 131–148 个没有放行。首轮结果未显示冻结区域表征下的联合选择有稳定优势，人工形态监督和区域 LoRA 留作独立后续实验。
+
+[候选与空框对照代码](code/qwen_candidate_or_empty.py) · [三个种子的完整结果](candidate-or-empty/summary.json) · [服务器日志](candidate-or-empty/run.log)
+
 ## 复现入口
 
 在仓库根目录运行。路径变量分别指向项目的观测日期清单、缓存候选目录、旧 B 检查点目录、逐图形态线索结果目录、训练集 Top-5 文件、模型配置及输出目录。模型和数据通过原有项目渠道取得。
@@ -176,4 +194,6 @@ python "$day/code/system_bottleneck_ablation.py" \
   "$MANIFEST" "$TOP5_VAL_TEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$REGION_OUT" "$CONFIG" "$BOTTLENECK_OUT" --batch 8
 python "$day/code/qwen_separate_rank_release.py" \
   "$MANIFEST" "$TRAIN_TOP5" "$TOP5_VAL_TEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$CONFIG" "$SEPARATE_OUT" --batch 8
+python "$day/code/qwen_candidate_or_empty.py" \
+  "$MANIFEST" "$TRAIN_TOP5" "$TOP5_VAL_TEST" "$OLD_B" "$HARD_OUT" "$SEPARATE_OUT" "$CHOICE_OUT" --epochs 25
 ```
