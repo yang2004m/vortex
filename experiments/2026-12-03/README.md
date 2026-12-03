@@ -124,6 +124,16 @@
 
 [系统瓶颈对照代码](code/system_bottleneck_ablation.py) · [所有对照与日期统计](system-bottleneck/summary.json) · [候选流程和共同误报核查](system-bottleneck/mechanism-audit.json) · [服务器日志](system-bottleneck/run.log)
 
+## 分别训练候选排序和最终放行
+
+训练集按观测时刻与图像标签选代表图像，正负样本合计 892 张，每张保留固定词 Top-3。验证和测试都把固定词 Top-3 与原混合方案候选合并去重。Qwen3-VL 的权重、LoRA、裁剪方式和 Grounding DINO 保持冻结，通过服务器复用并补算候选特征。
+
+第一阶段仅用涡旋训练图中的同图框对拟合排序，学习将 IoU 更高的候选排在前面。用三个按日期划分的训练折产生放行训练所用的样本，避免排序模型打分时直接看到同一日期的监督。第二阶段只对每图排第一的候选打最终出框分。对照使用常规 BCE，困难版本还要求跨日期的低分真框排到高分背景与错位候选之前。两个放行头使用同样的候选特征和数据，区别是是否加入跨图排序损失。
+
+对比原混合方案、共享候选池里的原始联合评分、只替换排序、只替换放行，以及同时替换两者。验证集预算为 3%、4%、5%。测试日期曾用于前序开发分析。
+
+状态为服务器运行中。[排序与放行实验代码](code/qwen_separate_rank_release.py)
+
 ## 复现入口
 
 在仓库根目录运行。路径变量分别指向项目的观测日期清单、缓存候选目录、旧 B 检查点目录、逐图形态线索结果目录、训练集 Top-5 文件、模型配置及输出目录。模型和数据通过原有项目渠道取得。
@@ -150,4 +160,6 @@ python "$day/code/qwen_region_evidence_lora.py" \
   "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$CONFIG" "$QUALITY_OUT" --batch 6 --epochs 2 --train-size 1200 --arms quality
 python "$day/code/system_bottleneck_ablation.py" \
   "$MANIFEST" "$TOP5_VAL_TEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$REGION_OUT" "$CONFIG" "$BOTTLENECK_OUT" --batch 8
+python "$day/code/qwen_separate_rank_release.py" \
+  "$MANIFEST" "$TRAIN_TOP5" "$TOP5_VAL_TEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$CONFIG" "$SEPARATE_OUT" --batch 8
 ```
