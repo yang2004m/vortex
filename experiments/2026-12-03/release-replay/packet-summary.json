@@ -1,0 +1,18 @@
+{
+  "training_frames": 3965,
+  "training_dates": 147,
+  "source_sha256": "303af58293bb4c09e27c8c97f614fa322a43c80ea2fa5613a2a5f76cfcbd7c83",
+  "observations": 72,
+  "cards": 144,
+  "sample_dates": 72,
+  "strata": {
+    "correct_accepted": 18,
+    "high_scoring_background": 18,
+    "correct_rejected": 18,
+    "wrong_on_positive": 18
+  },
+  "paired_observations": 72,
+  "other_versions": 54,
+  "same_frame_alternate_boxes": 18,
+  "completed_human_reviews_at_creation": 0
+}

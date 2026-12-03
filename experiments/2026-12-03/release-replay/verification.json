@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "f9a09d851776f0c7674f92bf415c4927afcbe743614d0d6f05e15fb958475e24",
+  "all_cloud_local_values_agree": true,
+  "float_absolute_tolerance": 1e-09,
+  "decisions": 1482,
+  "review_cards_per_observer": 144,
+  "verified_embedded_jpegs": 576,
+  "both_case_sets_match": true,
+  "independent_orders": true,
+  "paired_flip_counts_match_ledger": true
+}
