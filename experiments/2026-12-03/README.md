@@ -94,6 +94,14 @@
 
 [IoU 监督结果](iou-quality/summary.json) · [同误出框与质量分数诊断](iou-quality/iou-score-audit.json) · [服务器日志](iou-quality/run.log)
 
+## 系统瓶颈对照
+
+冻结 Qwen 和 DINO，用完整的 768 张验证图和 741 张测试图分离视觉输入、候选不足和出框评分的影响。输入对照保留原候选，比较原双图、灰色整图加原裁剪、只看裁剪、50% 扩边裁剪，以及既有密集裁剪和整图标记。去掉整图的单图版本同步调整指令以符合输入。灰图用于诊断整图信息的影响。两种输入的结论分别报告。
+
+候选对照从保存的固定词 Top-3 加入额外候选复核，不增加 DINO 执行次数。对比全量复核和只在原分数接近阈值时复核，核算实际增加的 Qwen 调用量和候选准确率。评分对照包括预设分数融合、按独立观测日期拟合并定阈值的轻量融合，以及同日期校准的混合基线。复用日期用于诊断和筛选方案。
+
+状态为服务器运行中。[系统瓶颈对照代码](code/system_bottleneck_ablation.py)
+
 ## 复现入口
 
 在仓库根目录运行。路径变量分别指向项目的观测日期清单、缓存候选目录、旧 B 检查点目录、逐图形态线索结果目录、训练集 Top-5 文件、模型配置及输出目录。模型和数据通过原有项目渠道取得。
@@ -118,4 +126,6 @@ python "$day/code/qwen_region_evidence_audit.py" \
   "$MANIFEST" "$OLD_B" "$HYBRID_OUT" "$EVIDENCE_OUT" "$CONFIG" "$EVIDENCE_AUDIT_OUT"
 python "$day/code/qwen_region_evidence_lora.py" \
   "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$CONFIG" "$QUALITY_OUT" --batch 6 --epochs 2 --train-size 1200 --arms quality
+python "$day/code/system_bottleneck_ablation.py" \
+  "$MANIFEST" "$TOP5_VAL_TEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$REGION_OUT" "$CONFIG" "$BOTTLENECK_OUT" --batch 8
 ```
