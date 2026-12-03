@@ -64,9 +64,19 @@
 
 区域 LoRA 使用无标记整图和原有扩边裁剪，两个训练臂均从同一旧 B 检查点开始。训练样本是 400 个同图正确与错误候选对，另有 400 个非涡旋候选。对照组用二元出框标签。区域证据组保留相同主任务，增加同图排序、候选 IoU、区域涡旋标签，以及根据人工区域描述提取的返回亮臂、连通和暗区包围弱标签。文中未提供明确证据的目标在辅助损失中屏蔽。每组训练两轮，使用 BF16、micro-batch 6 和累积 2。模型、候选和路由评估仍按日期隔离。
 
-状态为云端 LoRA 训练中。错位标记对照已完成。
+错位标记对照与两个 LoRA 训练臂均已完成。错位标记在 739/741 张测试图中与实际候选框的 IoU ≤ 0.10。冻结旧头的事后扫描中，最多允许 18 个测试误出框时，无标记、正确标记、错位标记分别可达到 215、217、229 个真框。数据支持保留错位对照，仍需跨日期验证视觉标记的影响。
 
-[错位标记代码](code/qwen_marker_placebo.py) · [区域 LoRA 代码](code/qwen_region_evidence_lora.py)
+| 系统 | 测试真框 IoU ≥ 0.50 | 测试真框 IoU ≥ 0.75 | 非涡旋误出框 |
+| --- | ---: | ---: | ---: |
+| 原混合方案 | 213 | 141 | 18 |
+| 二分类 LoRA | 209 | 140 | 18 |
+| 区域证据 LoRA | 207 | 137 | 16 |
+
+两组 LoRA 都由验证集 5% 误出框预算选中第 1 轮，证据组验证集最终选用主分类分数。测试分数的事后诊断中，两组在 18 张误出框时都可达到 217 个真框。区域证据组在 13 张误出框时可达到 193 个真框，二分类组为 189。事后扫描用于诊断。
+
+仅在涡旋测试图上区分已选候选是否达到 IoU 0.50，旧局部评分、区域证据主分数和独立质量分数的 AUROC 分别为 0.764、0.795 和 0.798。这项改善未转化为较强的最终检测结果。训练集的三项细粒度证据只有 97 个返回亮臂、21 个连通、65 个暗区包围的已知标签，测试集也只有 55、10、44 个已知标签。其独立判别指标只能作为诊断。该组同时加入区域形态、定位质量、弱文本监督和排序，仍需分离各项作用。
+
+[错位标记代码](code/qwen_marker_placebo.py) · [错位标记结果](region-evidence/placebo-summary.json) · [区域 LoRA 代码](code/qwen_region_evidence_lora.py) · [LoRA 结果](region-evidence/lora-summary.json) · [各辅助输出核查](region-evidence/audit-summary.json) · [运行日志](region-evidence/lora.log)
 
 ## 复现入口
 
@@ -88,4 +98,6 @@ python "$day/code/qwen_marker_placebo.py" \
   "$MANIFEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$REGION_OUT" "$CONFIG" "$PLACEBO_OUT" --batch 8
 python "$day/code/qwen_region_evidence_lora.py" \
   "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$CONFIG" "$EVIDENCE_OUT" --batch 6 --epochs 2 --train-size 1200
+python "$day/code/qwen_region_evidence_audit.py" \
+  "$MANIFEST" "$OLD_B" "$HYBRID_OUT" "$EVIDENCE_OUT" "$CONFIG" "$EVIDENCE_AUDIT_OUT"
 ```

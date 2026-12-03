@@ -1,0 +1,54 @@
+Training examples 1200 auxiliary known and unknown targets {'morphology': {'1.0': 601, '-1.0': 528, '0.0': 71}, 'iou': {'known': 1200}, 'returning_arm': {'-1.0': 1103, '1.0': 92, '0.0': 5}, 'connected_arm': {'-1.0': 1179, '0.0': 13, '1.0': 8}, 'enclosed_dark_area': {'-1.0': 1135, '1.0': 62, '0.0': 3}}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.00s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+binary epoch 1 12/1200 loss 0.3917 vram 9089 MiB
+binary epoch 1 132/1200 loss 0.4951 vram 9160 MiB
+binary epoch 1 252/1200 loss 0.5005 vram 9160 MiB
+binary epoch 1 372/1200 loss 0.4277 vram 9160 MiB
+binary epoch 1 492/1200 loss 0.4819 vram 9160 MiB
+binary epoch 1 612/1200 loss 0.4055 vram 9160 MiB
+binary epoch 1 732/1200 loss 0.4129 vram 9160 MiB
+binary epoch 1 852/1200 loss 0.5563 vram 9160 MiB
+binary epoch 1 972/1200 loss 0.5216 vram 9160 MiB
+binary epoch 1 1092/1200 loss 0.4799 vram 9160 MiB
+binary epoch 1 1200/1200 loss 0.4104 vram 9160 MiB
+binary epoch 1 validation {'binary': {'0.03': {'threshold': 1.0584287643432617, 'hits': 134, 'false_boxes': 12}, '0.04': {'threshold': 0.913344144821167, 'hits': 155, 'false_boxes': 16}, '0.05': {'threshold': 0.7342780828475952, 'hits': 180, 'false_boxes': 21}}}
+binary epoch 2 12/1200 loss 0.4840 vram 9160 MiB
+binary epoch 2 132/1200 loss 0.4188 vram 9160 MiB
+binary epoch 2 252/1200 loss 0.4339 vram 9160 MiB
+binary epoch 2 372/1200 loss 0.4333 vram 9160 MiB
+binary epoch 2 492/1200 loss 0.4436 vram 9160 MiB
+binary epoch 2 612/1200 loss 0.4138 vram 9160 MiB
+binary epoch 2 732/1200 loss 0.4321 vram 9160 MiB
+binary epoch 2 852/1200 loss 0.4649 vram 9160 MiB
+binary epoch 2 972/1200 loss 0.4210 vram 9160 MiB
+binary epoch 2 1092/1200 loss 0.5497 vram 9160 MiB
+binary epoch 2 1200/1200 loss 0.4239 vram 9160 MiB
+binary epoch 2 validation {'binary': {'0.03': {'threshold': 0.7268339991569519, 'hits': 133, 'false_boxes': 12}, '0.04': {'threshold': 0.6616711616516113, 'hits': 150, 'false_boxes': 17}, '0.05': {'threshold': 0.5884348154067993, 'hits': 162, 'false_boxes': 21}}}
+Region LoRA binary {'epoch': 1, 'policy': 'binary'} {'0.5': 209, '0.75': 140} 18
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.01it/s]
+evidence epoch 1 12/1200 loss 0.8143 vram 9160 MiB
+evidence epoch 1 132/1200 loss 0.8876 vram 9160 MiB
+evidence epoch 1 252/1200 loss 0.8668 vram 9160 MiB
+evidence epoch 1 372/1200 loss 0.7647 vram 9160 MiB
+evidence epoch 1 492/1200 loss 0.8678 vram 9160 MiB
+evidence epoch 1 612/1200 loss 0.6683 vram 9160 MiB
+evidence epoch 1 732/1200 loss 0.7266 vram 9160 MiB
+evidence epoch 1 852/1200 loss 0.9356 vram 9161 MiB
+evidence epoch 1 972/1200 loss 0.8311 vram 9161 MiB
+evidence epoch 1 1092/1200 loss 0.7870 vram 9161 MiB
+evidence epoch 1 1200/1200 loss 0.6948 vram 9161 MiB
+evidence epoch 1 validation {'main': {'0.03': {'threshold': 1.2746665477752686, 'hits': 132, 'false_boxes': 12}, '0.04': {'threshold': 1.0737658739089966, 'hits': 157, 'false_boxes': 17}, '0.05': {'threshold': 0.9266436100006104, 'hits': 181, 'false_boxes': 20}}, 'explicit': {'0.03': {'threshold': 0.7466626763343811, 'hits': 133, 'false_boxes': 12}, '0.04': {'threshold': 0.7129473090171814, 'hits': 159, 'false_boxes': 16}, '0.05': {'threshold': 0.6883575916290283, 'hits': 180, 'false_boxes': 20}}}
+evidence epoch 2 12/1200 loss 0.7265 vram 9161 MiB
+evidence epoch 2 132/1200 loss 0.7192 vram 9161 MiB
+evidence epoch 2 252/1200 loss 0.7701 vram 9161 MiB
+evidence epoch 2 372/1200 loss 0.7273 vram 9161 MiB
+evidence epoch 2 492/1200 loss 0.7394 vram 9161 MiB
+evidence epoch 2 612/1200 loss 0.7110 vram 9161 MiB
+evidence epoch 2 732/1200 loss 0.6905 vram 9161 MiB
+evidence epoch 2 852/1200 loss 0.7847 vram 9161 MiB
+evidence epoch 2 972/1200 loss 0.7229 vram 9161 MiB
+evidence epoch 2 1092/1200 loss 0.9136 vram 9161 MiB
+evidence epoch 2 1200/1200 loss 0.7311 vram 9161 MiB
+evidence epoch 2 validation {'main': {'0.03': {'threshold': 0.7341505289077759, 'hits': 137, 'false_boxes': 12}, '0.04': {'threshold': 0.7223844528198242, 'hits': 139, 'false_boxes': 14}, '0.05': {'threshold': 0.6225388050079346, 'hits': 156, 'false_boxes': 20}}, 'explicit': {'0.03': {'threshold': 0.6522271037101746, 'hits': 134, 'false_boxes': 12}, '0.04': {'threshold': 0.6492775678634644, 'hits': 139, 'false_boxes': 15}, '0.05': {'threshold': 0.6263079047203064, 'hits': 156, 'false_boxes': 21}}}
+Region LoRA evidence {'epoch': 1, 'policy': 'main'} {'0.5': 207, '0.75': 137} 16
+Completed region evidence LoRA experiment.

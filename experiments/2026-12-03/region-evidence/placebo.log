@@ -1,0 +1,19 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+Wrong-position marks val: 8/768
+Wrong-position marks val: 136/768
+Wrong-position marks val: 264/768
+Wrong-position marks val: 392/768
+Wrong-position marks val: 520/768
+Wrong-position marks val: 648/768
+Wrong-position marks val: 768/768
+Wrong-position marks test: 8/741
+Wrong-position marks test: 136/741
+Wrong-position marks test: 264/741
+Wrong-position marks test: 392/741
+Wrong-position marks test: 520/741
+Wrong-position marks test: 648/741
+Wrong-position marks test: 741/741
+Marker audit original {'0.5': 198, '0.75': 130} 15
+Marker audit marked {'0.5': 221, '0.75': 148} 19
+Marker audit displaced {'0.5': 225, '0.75': 145} 17
+Completed marker placebo comparison.
