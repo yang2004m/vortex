@@ -1,0 +1,30 @@
+{
+  "candidate_selection_oracle": {
+    "0.5": {
+      "old_selected": 315,
+      "new_selected": 327,
+      "newly_correct_selected": 12,
+      "newly_wrong_selected": 0,
+      "newly_correct_but_rejected": 12,
+      "old_emitted": 213,
+      "expanded_emitted": 213,
+      "oracle_pool_with_top3": 338
+    },
+    "0.75": {
+      "old_selected": 189,
+      "new_selected": 196,
+      "newly_correct_selected": 11,
+      "newly_wrong_selected": 4,
+      "newly_correct_but_rejected": 11,
+      "old_emitted": 141,
+      "expanded_emitted": 141,
+      "oracle_pool_with_top3": 243
+    }
+  },
+  "common_false_count_at_posthoc_18_box_cap": 8,
+  "common_false_unique_captures": 3,
+  "common_false_by_date": {
+    "20031223": 7,
+    "20050105": 1
+  }
+}

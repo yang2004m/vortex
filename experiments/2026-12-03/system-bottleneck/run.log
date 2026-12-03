@@ -1,0 +1,49 @@
+Frozen inputs {'val': 768, 'test': 741} extra Top-3 review {'val': 1651, 'test': 1581}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]
+Qwen blank_overview val 8/768
+Qwen blank_overview val 392/768
+Qwen blank_overview val 768/768
+Qwen blank_overview test 8/741
+Qwen blank_overview test 392/741
+Qwen blank_overview test 741/741
+Qwen crop_only val 8/768
+Qwen crop_only val 392/768
+Qwen crop_only val 768/768
+Qwen crop_only test 8/741
+Qwen crop_only test 392/741
+Qwen crop_only test 741/741
+Qwen wide_context val 8/768
+Qwen wide_context val 392/768
+Qwen wide_context val 768/768
+Qwen wide_context test 8/741
+Qwen wide_context test 392/741
+Qwen wide_context test 741/741
+Qwen neighbour_candidates val 8/1651
+Qwen neighbour_candidates val 392/1651
+Qwen neighbour_candidates val 776/1651
+Qwen neighbour_candidates val 1160/1651
+Qwen neighbour_candidates val 1544/1651
+Qwen neighbour_candidates val 1651/1651
+Qwen neighbour_candidates test 8/1581
+Qwen neighbour_candidates test 392/1581
+Qwen neighbour_candidates test 776/1581
+Qwen neighbour_candidates test 1160/1581
+Qwen neighbour_candidates test 1544/1581
+Qwen neighbour_candidates test 1581/1581
+original {'0.5': 198, '0.75': 130} 15
+dense_crop {'0.5': 196, '0.75': 128} 11
+marked_full {'0.5': 221, '0.75': 148} 19
+blank_overview {'0.5': 199, '0.75': 130} 19
+crop_only {'0.5': 199, '0.75': 136} 21
+wide_context {'0.5': 169, '0.75': 104} 11
+baseline_hybrid {'0.5': 213, '0.75': 141} 18
+dense_mark_mean {'0.5': 226, '0.75': 148} 20
+dense_wide_mean {'0.5': 185, '0.75': 116} 13
+local_views_median {'0.5': 213, '0.75': 140} 14
+top3_all {'0.5': 213, '0.75': 141} 19
+top3_uncertain {'0.5': 213, '0.75': 141} 19
+learned_fusion_date_fold_1 {'0.5': 226, '0.75': 149} 21
+hybrid_date_fold_1 {'0.5': 174, '0.75': 114} 12
+learned_fusion_date_fold_2 {'0.5': 208, '0.75': 139} 12
+hybrid_date_fold_2 {'0.5': 215, '0.75': 142} 24
+Completed system bottleneck screening.

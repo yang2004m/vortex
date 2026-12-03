@@ -1,0 +1,24 @@
+{
+  "frozen_checkpoint": "/hy-tmp/aurora_runtime/five-view-b-ablation-20261202/lora-unweighted/epoch-03",
+  "parts": {
+    "val": 768,
+    "test": 741
+  },
+  "new_vision_modes": [
+    "blank_overview",
+    "crop_only",
+    "wide_context",
+    "neighbour_candidates"
+  ],
+  "extra_candidates": {
+    "val": 1651,
+    "test": 1581
+  },
+  "candidate_fusion_thresholds": [
+    0.03,
+    0.04,
+    0.05
+  ],
+  "batch": 8,
+  "bf16": true
+}
