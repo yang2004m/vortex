@@ -78,6 +78,12 @@
 
 [错位标记代码](code/qwen_marker_placebo.py) · [错位标记结果](region-evidence/placebo-summary.json) · [区域 LoRA 代码](code/qwen_region_evidence_lora.py) · [LoRA 结果](region-evidence/lora-summary.json) · [各辅助输出核查](region-evidence/audit-summary.json) · [运行日志](region-evidence/lora.log)
 
+## 单独加入连续 IoU 监督
+
+沿用区域证据实验的二分类 LoRA 对照。固定 1,200 个训练候选、无标记整图加裁剪、旧 B 初始化、随机种子、优化配置、轮数及验证和测试候选。新增独立质量头，回归候选与人工真框的连续 IoU，以软标签二元交叉熵权重 0.25 加入训练。本臂的辅助损失只使用 IoU。比较主分类分数与 `0.75 × 分类概率 + 0.25 × 质量分数`。两个评分方式分别用验证集选择轮次与阈值，再锁定测试。
+
+状态为服务器训练中。使用 BF16、micro-batch 6、梯度累积 2，共两轮。上一轮复用的二分类对照为 209/348 个真框和 18/393 个非涡旋误出框。
+
 ## 复现入口
 
 在仓库根目录运行。路径变量分别指向项目的观测日期清单、缓存候选目录、旧 B 检查点目录、逐图形态线索结果目录、训练集 Top-5 文件、模型配置及输出目录。模型和数据通过原有项目渠道取得。
@@ -100,4 +106,6 @@ python "$day/code/qwen_region_evidence_lora.py" \
   "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$CONFIG" "$EVIDENCE_OUT" --batch 6 --epochs 2 --train-size 1200
 python "$day/code/qwen_region_evidence_audit.py" \
   "$MANIFEST" "$OLD_B" "$HYBRID_OUT" "$EVIDENCE_OUT" "$CONFIG" "$EVIDENCE_AUDIT_OUT"
+python "$day/code/qwen_region_evidence_lora.py" \
+  "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$CONFIG" "$QUALITY_OUT" --batch 6 --epochs 2 --train-size 1200 --arms quality
 ```

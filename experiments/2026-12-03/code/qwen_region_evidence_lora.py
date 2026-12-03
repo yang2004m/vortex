@@ -2,6 +2,8 @@
 
 import argparse
 from collections import Counter, defaultdict
+from hashlib import sha256
+import json
 from pathlib import Path
 import random
 import re
@@ -107,7 +109,7 @@ def initialize(cfg, checkpoint, mode):
     local.restore(checkpoint, model, original_head)
     if mode == 'binary':
         return wrapper, model, original_head
-    head = torch.nn.Linear(width, 3 + len(EVIDENCE), device=model.device)
+    head = torch.nn.Linear(width, 2 if mode == 'quality' else 3 + len(EVIDENCE), device=model.device)
     with torch.no_grad():
         head.weight[0].copy_(original_head.weight[0])
         head.bias[0].copy_(original_head.bias[0])
@@ -119,6 +121,9 @@ def compute_loss(scores, rows, mode):
     if mode == 'binary':
         return F.binary_cross_entropy_with_logits(scores, target)
     base = F.binary_cross_entropy_with_logits(scores[:, 0], target)
+    if mode == 'quality':
+        overlap = scores.new_tensor([row['iou'] for row in rows])
+        return base + .25 * F.binary_cross_entropy_with_logits(scores[:, 1], overlap)
     aux = scores.new_tensor([r['aux'] for r in rows])
     known = (aux >= 0).float()
     losses = F.binary_cross_entropy_with_logits(scores[:, 1:], aux.clamp_min(0), reduction='none')
@@ -173,6 +178,9 @@ def infer(model, head, run_scores, rows, batch):
 def score_options(values):
     if values.ndim == 1:
         return {'binary': values}
+    if values.shape[1] == 2:
+        main, quality = (1 / (1 + np.exp(-np.clip(values, -20, 20)))).T
+        return {'main': values[:, 0], 'joint': .75 * main + .25 * quality}
     probabilities = 1 / (1 + np.exp(-np.clip(values[:, :3], -20, 20)))
     _, shape, localization = probabilities.T
     return {'main': values[:, 0], 'explicit': .75 * probabilities[:, 0] + .25 * shape * localization}
@@ -211,20 +219,38 @@ def run_arm(mode, cfg, checkpoint, frames, groups, train, args, out):
     best = max((result['validation'][policy]['0.05']['hits'], -result['validation'][policy]['0.05']['false_boxes'],
                 -int(epoch), policy) for epoch, result in reports.items() for policy in result['validation'])
     epoch, policy = -best[2], best[3]
-    locked = reports[str(epoch)]['validation'][policy]
-    folder = out / f'epoch-{epoch:02d}'
-    local.restore(folder, model, head)
     test = groups['test']
-    scores_test = score_options(infer(model, head, run_scores, test, args.batch))[policy]
-    raw = score_rows(test, scores_test.astype(float).tolist())
-    test_all = {}
-    for budget, calibration in locked.items():
-        rows = decide(raw, calibration['threshold'])
-        write_jsonl(out / f'test-{budget}.jsonl', rows)
-        test_all[budget] = {'measures': measures(rows, test), 'paired_vs_hybrid': paired_stats(test, rows)}
+    cache = {}
+
+    def evaluate_checkpoint(selected_epoch, selected_policy, folder):
+        if selected_epoch not in cache:
+            local.restore(out / f'epoch-{selected_epoch:02d}', model, head)
+            cache[selected_epoch] = infer(model, head, run_scores, test, args.batch)
+        raw_values = cache[selected_epoch]
+        test_scores = score_options(raw_values)[selected_policy]
+        raw = score_rows(test, test_scores.astype(float).tolist())
+        if mode == 'quality':
+            for row, values in zip(raw, raw_values, strict=True):
+                row['binary_logit'], row['quality_logit'] = (float(value) for value in values)
+        folder.mkdir(parents=True, exist_ok=True)
+        locked = reports[str(selected_epoch)]['validation'][selected_policy]
+        test_all = {}
+        for budget, calibration in locked.items():
+            rows = decide(raw, calibration['threshold'])
+            write_jsonl(folder / f'test-{budget}.jsonl', rows)
+            test_all[budget] = {'measures': measures(rows, test), 'paired_vs_hybrid': paired_stats(test, rows)}
+        return {'selected': {'epoch': selected_epoch, 'policy': selected_policy}, 'test': test_all,
+                'test_same_fp_diagnostic': diagnostic_curves(raw)}
+
+    result = {'epochs': reports, **evaluate_checkpoint(epoch, policy, out)}
+    if mode == 'quality':
+        result['separate_validation_locked_scores'] = {}
+        for name in ('main', 'joint'):
+            alt = max((report['validation'][name]['0.05']['hits'], -report['validation'][name]['0.05']['false_boxes'],
+                       -int(number)) for number, report in reports.items())
+            result['separate_validation_locked_scores'][name] = evaluate_checkpoint(-alt[2], name, out / name)
     wrapper.close()
-    return {'epochs': reports, 'selected': {'epoch': epoch, 'policy': policy},
-            'test': test_all, 'test_same_fp_diagnostic': diagnostic_curves(raw)}
+    return result
 
 
 def main():
@@ -234,6 +260,7 @@ def main():
     parser.add_argument('--batch', type=int, default=6)
     parser.add_argument('--epochs', type=int, default=2)
     parser.add_argument('--train-size', type=int, default=1200)
+    parser.add_argument('--arms', nargs='+', choices=('binary', 'evidence', 'quality'), default=('binary', 'evidence'))
     args = parser.parse_args()
     if args.batch % 3 or args.train_size % 3:
         parser.error('Batch and training size must be multiples of three to keep matched triplets together')
@@ -253,10 +280,12 @@ def main():
     write_json(args.out / 'setup.json', {'split': split, 'train_items': len(train), 'auxiliary_target_counts': audit,
                'epochs': args.epochs, 'micro_batch': args.batch, 'bf16': True, 'initial_checkpoint': str(checkpoint),
                'known_evidence_source': 'rule-filtered human region captions', 'unknown_target': -1,
-               'visual_input': 'unmarked whole frame plus original candidate crop'})
+               'visual_input': 'unmarked whole frame plus original candidate crop', 'arms': args.arms,
+               'training_records_sha256': sha256(json.dumps(train, sort_keys=True).encode()).hexdigest(),
+               'quality_loss_weight': .25})
     print('Training examples', len(train), 'auxiliary known and unknown targets', audit, flush=True)
     results = {}
-    for mode in ('binary', 'evidence'):
+    for mode in args.arms:
         folder = args.out / mode
         folder.mkdir(exist_ok=True)
         results[mode] = run_arm(mode, cfg, checkpoint, frames, inputs, train, args, folder)
