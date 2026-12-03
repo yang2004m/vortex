@@ -1,0 +1,131 @@
+{
+  "interpretation": "Post hoc score sweep on previously used test dates. No deployment threshold is selected.",
+  "max_hits_at_false_box_cap": {
+    "0.03": {
+      "top1_control": {
+        "fixed_local": {
+          "13": 185,
+          "18": 198
+        },
+        "hybrid": {
+          "13": 181,
+          "18": 193
+        }
+      },
+      "augmented_bce": {
+        "fixed_local": {
+          "13": 179,
+          "18": 193
+        },
+        "hybrid": {
+          "13": 176,
+          "18": 184
+        }
+      },
+      "hard_weighted": {
+        "fixed_local": {
+          "13": 180,
+          "18": 192
+        },
+        "hybrid": {
+          "13": 176,
+          "18": 183
+        }
+      },
+      "hard_weighted_pair": {
+        "fixed_local": {
+          "13": 182,
+          "18": 194
+        },
+        "hybrid": {
+          "13": 175,
+          "18": 192
+        }
+      }
+    },
+    "0.04": {
+      "top1_control": {
+        "fixed_local": {
+          "13": 184,
+          "18": 199
+        },
+        "hybrid": {
+          "13": 176,
+          "18": 200
+        }
+      },
+      "augmented_bce": {
+        "fixed_local": {
+          "13": 175,
+          "18": 187
+        },
+        "hybrid": {
+          "13": 172,
+          "18": 195
+        }
+      },
+      "hard_weighted": {
+        "fixed_local": {
+          "13": 162,
+          "18": 185
+        },
+        "hybrid": {
+          "13": 174,
+          "18": 194
+        }
+      },
+      "hard_weighted_pair": {
+        "fixed_local": {
+          "13": 159,
+          "18": 179
+        },
+        "hybrid": {
+          "13": 172,
+          "18": 191
+        }
+      }
+    },
+    "0.05": {
+      "top1_control": {
+        "fixed_local": {
+          "13": 184,
+          "18": 199
+        },
+        "hybrid": {
+          "13": 185,
+          "18": 213
+        }
+      },
+      "augmented_bce": {
+        "fixed_local": {
+          "13": 179,
+          "18": 193
+        },
+        "hybrid": {
+          "13": 172,
+          "18": 193
+        }
+      },
+      "hard_weighted": {
+        "fixed_local": {
+          "13": 180,
+          "18": 192
+        },
+        "hybrid": {
+          "13": 171,
+          "18": 183
+        }
+      },
+      "hard_weighted_pair": {
+        "fixed_local": {
+          "13": 182,
+          "18": 194
+        },
+        "hybrid": {
+          "13": 175,
+          "18": 189
+        }
+      }
+    }
+  }
+}

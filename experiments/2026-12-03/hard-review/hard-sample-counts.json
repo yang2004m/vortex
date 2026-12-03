@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "hard_localization_negative": 1488,
+    "hard_detector_positive": 1188,
+    "hard_background_negative": 80
+  },
+  "same_frame_pairs": 1784
+}

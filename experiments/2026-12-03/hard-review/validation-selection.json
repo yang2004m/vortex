@@ -1,0 +1,176 @@
+{
+  "0.03": {
+    "top1_control": {
+      "fixed_local": {
+        "validation_hits": 130,
+        "validation_false": 11,
+        "threshold": 0.7431960429034393,
+        "epoch": 5
+      },
+      "hybrid": {
+        "validation_hits": 156,
+        "validation_false": 12,
+        "threshold": 0.7012727789601934,
+        "epoch": 1
+      }
+    },
+    "augmented_bce": {
+      "fixed_local": {
+        "validation_hits": 132,
+        "validation_false": 12,
+        "threshold": 0.4147281960165745,
+        "epoch": 2
+      },
+      "hybrid": {
+        "validation_hits": 155,
+        "validation_false": 12,
+        "threshold": 0.4680238599875437,
+        "epoch": 3
+      }
+    },
+    "hard_weighted": {
+      "fixed_local": {
+        "validation_hits": 128,
+        "validation_false": 12,
+        "threshold": 0.4547020751225807,
+        "epoch": 1
+      },
+      "hybrid": {
+        "validation_hits": 153,
+        "validation_false": 12,
+        "threshold": 0.5390306520902521,
+        "epoch": 1
+      }
+    },
+    "hard_weighted_pair": {
+      "fixed_local": {
+        "validation_hits": 127,
+        "validation_false": 11,
+        "threshold": 0.4710903229130163,
+        "epoch": 1
+      },
+      "hybrid": {
+        "validation_hits": 156,
+        "validation_false": 12,
+        "threshold": 0.43587474147996286,
+        "epoch": 3
+      }
+    }
+  },
+  "0.04": {
+    "top1_control": {
+      "fixed_local": {
+        "validation_hits": 157,
+        "validation_false": 17,
+        "threshold": 0.7447797377198194,
+        "epoch": 1
+      },
+      "hybrid": {
+        "validation_hits": 171,
+        "validation_false": 17,
+        "threshold": 0.6867716490221085,
+        "epoch": 1
+      }
+    },
+    "augmented_bce": {
+      "fixed_local": {
+        "validation_hits": 155,
+        "validation_false": 17,
+        "threshold": 0.2843853799136083,
+        "epoch": 4
+      },
+      "hybrid": {
+        "validation_hits": 176,
+        "validation_false": 17,
+        "threshold": 0.3843888825483436,
+        "epoch": 5
+      }
+    },
+    "hard_weighted": {
+      "fixed_local": {
+        "validation_hits": 150,
+        "validation_false": 17,
+        "threshold": 0.2952684980347642,
+        "epoch": 2
+      },
+      "hybrid": {
+        "validation_hits": 173,
+        "validation_false": 16,
+        "threshold": 0.4871584751684268,
+        "epoch": 1
+      }
+    },
+    "hard_weighted_pair": {
+      "fixed_local": {
+        "validation_hits": 154,
+        "validation_false": 17,
+        "threshold": 0.2023783485705852,
+        "epoch": 3
+      },
+      "hybrid": {
+        "validation_hits": 174,
+        "validation_false": 17,
+        "threshold": 0.3707311855736959,
+        "epoch": 3
+      }
+    }
+  },
+  "0.05": {
+    "top1_control": {
+      "fixed_local": {
+        "validation_hits": 166,
+        "validation_false": 21,
+        "threshold": 0.702916472087763,
+        "epoch": 1
+      },
+      "hybrid": {
+        "validation_hits": 182,
+        "validation_false": 21,
+        "threshold": 0.639088388061069,
+        "epoch": 1
+      }
+    },
+    "augmented_bce": {
+      "fixed_local": {
+        "validation_hits": 168,
+        "validation_false": 21,
+        "threshold": 0.3336507094219611,
+        "epoch": 2
+      },
+      "hybrid": {
+        "validation_hits": 186,
+        "validation_false": 21,
+        "threshold": 0.3344740540550584,
+        "epoch": 4
+      }
+    },
+    "hard_weighted": {
+      "fixed_local": {
+        "validation_hits": 167,
+        "validation_false": 21,
+        "threshold": 0.3715409395765967,
+        "epoch": 1
+      },
+      "hybrid": {
+        "validation_hits": 183,
+        "validation_false": 21,
+        "threshold": 0.2641523870957886,
+        "epoch": 4
+      }
+    },
+    "hard_weighted_pair": {
+      "fixed_local": {
+        "validation_hits": 167,
+        "validation_false": 21,
+        "threshold": 0.38172916078310093,
+        "epoch": 1
+      },
+      "hybrid": {
+        "validation_hits": 187,
+        "validation_false": 21,
+        "threshold": 0.2734732147512283,
+        "epoch": 3
+      }
+    }
+  }
+}

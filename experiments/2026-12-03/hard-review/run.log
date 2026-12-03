@@ -1,0 +1,89 @@
+Candidate records {'train': 6612, 'val': 1504, 'test': 1455}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]
+Qwen BF16 candidate features train 8/6612
+Qwen BF16 candidate features train 264/6612
+Qwen BF16 candidate features train 520/6612
+Qwen BF16 candidate features train 776/6612
+Qwen BF16 candidate features train 1032/6612
+Qwen BF16 candidate features train 1288/6612
+Qwen BF16 candidate features train 1544/6612
+Qwen BF16 candidate features train 1800/6612
+Qwen BF16 candidate features train 2056/6612
+Qwen BF16 candidate features train 2312/6612
+Qwen BF16 candidate features train 2568/6612
+Qwen BF16 candidate features train 2824/6612
+Qwen BF16 candidate features train 3080/6612
+Qwen BF16 candidate features train 3336/6612
+Qwen BF16 candidate features train 3592/6612
+Qwen BF16 candidate features train 3848/6612
+Qwen BF16 candidate features train 4104/6612
+Qwen BF16 candidate features train 4360/6612
+Qwen BF16 candidate features train 4616/6612
+Qwen BF16 candidate features train 4872/6612
+Qwen BF16 candidate features train 5128/6612
+Qwen BF16 candidate features train 5384/6612
+Qwen BF16 candidate features train 5640/6612
+Qwen BF16 candidate features train 5896/6612
+Qwen BF16 candidate features train 6152/6612
+Qwen BF16 candidate features train 6408/6612
+Qwen BF16 candidate features train 6612/6612
+Qwen BF16 candidate features val 8/1504
+Qwen BF16 candidate features val 264/1504
+Qwen BF16 candidate features val 520/1504
+Qwen BF16 candidate features val 776/1504
+Qwen BF16 candidate features val 1032/1504
+Qwen BF16 candidate features val 1288/1504
+Qwen BF16 candidate features val 1504/1504
+Qwen BF16 candidate features test 8/1455
+Qwen BF16 candidate features test 264/1455
+Qwen BF16 candidate features test 520/1455
+Qwen BF16 candidate features test 776/1455
+Qwen BF16 candidate features test 1032/1455
+Qwen BF16 candidate features test 1288/1455
+Qwen BF16 candidate features test 1455/1455
+Hard examples Counter({'hard_localization_negative': 1488, 'hard_detector_positive': 1188, 'hard_background_negative': 80}) same-frame training pairs 1784
+Head training {'mode': 'top1_control', 'epoch': 1, 'mean_loss': 0.3421447853888235, 'items': 3875}
+Head training {'mode': 'top1_control', 'epoch': 2, 'mean_loss': 0.3384091709890673, 'items': 3875}
+Head training {'mode': 'top1_control', 'epoch': 3, 'mean_loss': 0.3411830327203197, 'items': 3875}
+Head training {'mode': 'top1_control', 'epoch': 4, 'mean_loss': 0.33816992611654345, 'items': 3875}
+Head training {'mode': 'top1_control', 'epoch': 5, 'mean_loss': 0.33629769182974295, 'items': 3875}
+Head training {'mode': 'augmented_bce', 'epoch': 1, 'mean_loss': 0.4974221862279452, 'items': 6612}
+Head training {'mode': 'augmented_bce', 'epoch': 2, 'mean_loss': 0.469554324562733, 'items': 6612}
+Head training {'mode': 'augmented_bce', 'epoch': 3, 'mean_loss': 0.4678316872853499, 'items': 6612}
+Head training {'mode': 'augmented_bce', 'epoch': 4, 'mean_loss': 0.46681949152396274, 'items': 6612}
+Head training {'mode': 'augmented_bce', 'epoch': 5, 'mean_loss': 0.4659163441795569, 'items': 6612}
+Head training {'mode': 'hard_weighted', 'epoch': 1, 'mean_loss': 0.6058003621605726, 'items': 6612}
+Head training {'mode': 'hard_weighted', 'epoch': 2, 'mean_loss': 0.5532344046693581, 'items': 6612}
+Head training {'mode': 'hard_weighted', 'epoch': 3, 'mean_loss': 0.5472215270766845, 'items': 6612}
+Head training {'mode': 'hard_weighted', 'epoch': 4, 'mean_loss': 0.5454534785105631, 'items': 6612}
+Head training {'mode': 'hard_weighted', 'epoch': 5, 'mean_loss': 0.5439250572369649, 'items': 6612}
+Head training {'mode': 'hard_weighted_pair', 'epoch': 1, 'mean_loss': 0.8101778397193322, 'items': 6612}
+Head training {'mode': 'hard_weighted_pair', 'epoch': 2, 'mean_loss': 0.7679400581579942, 'items': 6612}
+Head training {'mode': 'hard_weighted_pair', 'epoch': 3, 'mean_loss': 0.7633729347815881, 'items': 6612}
+Head training {'mode': 'hard_weighted_pair', 'epoch': 4, 'mean_loss': 0.7591035927717502, 'items': 6612}
+Head training {'mode': 'hard_weighted_pair', 'epoch': 5, 'mean_loss': 0.7574791679015527, 'items': 6612}
+0.03 top1_control fixed_local E 5 test hits {'0.5': 129, '0.75': 85} false boxes 8
+0.03 top1_control hybrid E 1 test hits {'0.5': 181, '0.75': 114} false boxes 14
+0.03 augmented_bce fixed_local E 2 test hits {'0.5': 127, '0.75': 85} false boxes 10
+0.03 augmented_bce hybrid E 3 test hits {'0.5': 181, '0.75': 115} false boxes 15
+0.03 hard_weighted fixed_local E 1 test hits {'0.5': 124, '0.75': 84} false boxes 9
+0.03 hard_weighted hybrid E 1 test hits {'0.5': 181, '0.75': 115} false boxes 15
+0.03 hard_weighted_pair fixed_local E 1 test hits {'0.5': 124, '0.75': 84} false boxes 9
+0.03 hard_weighted_pair hybrid E 3 test hits {'0.5': 184, '0.75': 117} false boxes 18
+0.04 top1_control fixed_local E 1 test hits {'0.5': 168, '0.75': 104} false boxes 13
+0.04 top1_control hybrid E 1 test hits {'0.5': 197, '0.75': 130} false boxes 17
+0.04 augmented_bce fixed_local E 4 test hits {'0.5': 177, '0.75': 111} false boxes 14
+0.04 augmented_bce hybrid E 5 test hits {'0.5': 202, '0.75': 132} false boxes 21
+0.04 hard_weighted fixed_local E 2 test hits {'0.5': 158, '0.75': 104} false boxes 12
+0.04 hard_weighted hybrid E 1 test hits {'0.5': 195, '0.75': 126} false boxes 21
+0.04 hard_weighted_pair fixed_local E 3 test hits {'0.5': 174, '0.75': 112} false boxes 17
+0.04 hard_weighted_pair hybrid E 3 test hits {'0.5': 199, '0.75': 129} false boxes 23
+0.05 top1_control fixed_local E 1 test hits {'0.5': 187, '0.75': 119} false boxes 14
+0.05 top1_control hybrid E 1 test hits {'0.5': 213, '0.75': 140} false boxes 19
+0.05 augmented_bce fixed_local E 2 test hits {'0.5': 190, '0.75': 119} false boxes 18
+0.05 augmented_bce hybrid E 4 test hits {'0.5': 212, '0.75': 139} false boxes 24
+0.05 hard_weighted fixed_local E 1 test hits {'0.5': 190, '0.75': 119} false boxes 16
+0.05 hard_weighted hybrid E 4 test hits {'0.5': 209, '0.75': 136} false boxes 28
+0.05 hard_weighted_pair fixed_local E 1 test hits {'0.5': 191, '0.75': 120} false boxes 16
+0.05 hard_weighted_pair hybrid E 3 test hits {'0.5': 213, '0.75': 138} false boxes 25
+Hard candidate head experiment complete.
