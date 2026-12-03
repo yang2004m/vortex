@@ -1,0 +1,50 @@
+{
+  "binary_control": {
+    "test_locked_hits": 209,
+    "test_locked_false": 18,
+    "test_posthoc_max_hits": {
+      "13": 189,
+      "14": 206,
+      "15": 209,
+      "18": 217
+    },
+    "auc_iou50_within_vortex": 0.7956709956709956
+  },
+  "old_hybrid": {
+    "test_locked_hits": 213,
+    "test_locked_false": 18,
+    "test_posthoc_max_hits": {
+      "13": 185,
+      "14": 185,
+      "15": 193,
+      "18": 213
+    },
+    "auc_iou50_within_vortex": 0.7746031746031746
+  },
+  "main": {
+    "test_locked_hits": 201,
+    "test_locked_false": 15,
+    "test_posthoc_max_hits": {
+      "13": 194,
+      "14": 201,
+      "15": 216,
+      "18": 217
+    },
+    "auc_iou50_within_vortex": 0.7951899951899952,
+    "quality_auc_iou50_within_vortex": 0.7828763828763828,
+    "quality_iou_mae_within_vortex": 0.18819906811534848
+  },
+  "joint": {
+    "test_locked_hits": 202,
+    "test_locked_false": 14,
+    "test_posthoc_max_hits": {
+      "13": 194,
+      "14": 206,
+      "15": 211,
+      "18": 219
+    },
+    "auc_iou50_within_vortex": 0.794035594035594,
+    "quality_auc_iou50_within_vortex": 0.7828763828763828,
+    "quality_iou_mae_within_vortex": 0.18819906811534848
+  }
+}
