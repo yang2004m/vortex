@@ -38,6 +38,16 @@
 
 [训练代码](code/hard_candidate_review_20261203.py) · [全量消融汇总](hard-review/summary.json) · [逐轮验证日志](hard-review/training-validation.jsonl) · [同误出框诊断](hard-review/same-false-box-diagnostic.json) · [服务器日志](hard-review/run.log)
 
+## 固定候选下的 Qwen 区域输入消融
+
+固定前序混合系统在每张验证图和测试图选中的候选、动态检测路由、Qwen LoRA 和文本指令。只改变局部复核的视觉输入。比较原整图加裁剪、提高同一裁剪的视觉采样，以及在整图标出候选位置并保留原裁剪。视觉采样通过重采样既有像素实现。整图标记为洋红色边框，位于候选区域周围。两个对照各改变一个输入因素。
+
+每种输入分别评估旧复核头直接迁移与重新拟合线性头。重新拟合共用 1,600 个训练候选，正负样本各 800。全程以 BF16 提取特征，在验证集用 3%、4% 和 5% 非涡旋误出框预算定阈值。候选及其排序固定，实验衡量区域输入对最终放行的影响。
+
+状态为云端运行中。12 个验证样本的视觉 token 抽查中，原输入和标记整图组的整图、裁剪中位数分别为 64 和 72，密集裁剪组分别为 64 和 143。
+
+[区域输入对照代码](code/qwen_region_input_ablation.py)
+
 ## 复现入口
 
 在仓库根目录运行。路径变量分别指向项目的观测日期清单、缓存候选目录、旧 B 检查点目录、逐图形态线索结果目录、训练集 Top-5 文件、模型配置及输出目录。模型和数据通过原有项目渠道取得。
@@ -52,4 +62,6 @@ python "$day/code/hybrid_b_prompt_rescue.py" \
   "$MANIFEST" "$TOP5_VAL_TEST" "$OLD_B" "$PROMPT_RESULTS" "$CONFIG" "$HYBRID_OUT" --batch 8
 python "$day/code/hard_candidate_review_20261203.py" \
   "$MANIFEST" "$TOP5_VAL_TEST" "$OLD_B" "$PROMPT_RESULTS" "$TRAIN_TOP5" "$HYBRID_OUT" "$CONFIG" "$HARD_OUT" --batch 8
+python "$day/code/qwen_region_input_ablation.py" \
+  "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$CONFIG" "$REGION_OUT" --batch 8
 ```
