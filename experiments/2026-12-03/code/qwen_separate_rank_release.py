@@ -171,8 +171,12 @@ def hard_pairs(rows, labels):
                'hard_background': len(bg), 'hard_wrong_location': len(wrong)}
 
 
-def train_gate(rows, pair_weight):
-    values, projection = design(rows)
+def train_gate(rows, pair_weight, visual=True):
+    if visual:
+        values, projection = design(rows)
+    else:
+        values = np.asarray([r['numeric'] for r in rows], dtype=np.float32)
+        projection = None
     labels = np.asarray([r['candidate']['iou'] >= .5 and r['label'] for r in rows], dtype=bool)
     geometry_pairs, support = hard_pairs(rows, labels)
     mean, std = values.mean(0), values.std(0).clip(1e-4)
@@ -195,18 +199,26 @@ def train_gate(rows, pair_weight):
     weight = head.weight.detach().numpy()[0].copy()
     bias = float(head.bias.detach().item())
     return (projection, mean, std, weight, bias), {**support, 'pairs': len(pair), 'train_selected': len(rows),
-             'train_selected_true': int(labels.sum()), 'ranking_loss_weight': pair_weight}
+             'train_selected_true': int(labels.sum()), 'ranking_loss_weight': pair_weight, 'visual_pca': visual}
 
 
 def score_gate(model, rows):
     projection, mean, std, weight, bias = model
-    matrix, _ = design(rows, projection)
+    matrix = np.asarray([r['numeric'] for r in rows], dtype=np.float32) if projection is None else design(rows, projection)[0]
     return ((matrix-mean)/std @ weight + bias).tolist()
+
+
+def anchored_scores(old, learned):
+    a, b = np.asarray(old['val']), np.asarray(learned['val'])
+    ac, bc = float(a.mean()), float(b.mean())
+    ass, bs = max(float(a.std()), 1e-8), max(float(b.std()), 1e-8)
+    return {p: (.8 * (np.asarray(old[p])-ac)/ass + .2 * (np.asarray(learned[p])-bc)/bs).tolist() for p in old}
 
 
 def predictions(selected, source, values):
     return [{**ref, 'candidate': {k:v for k,v in r['candidate'].items() if k != 'vector'},
-             'iou': r['candidate']['iou'], 'logit': value, 'ranking_margin': r['margin']}
+             'iou': r['candidate']['iou'], 'logit': value, 'ranking_margin': r['margin'],
+             'source': ref['source'] if r['candidate'].get('original') else 'fixed'}
             for r, ref, value in zip(selected, source, values, strict=True)]
 
 
@@ -253,20 +265,28 @@ def main():
     gate_support = {}
     prethreshold = {}
     for variant, picked in ranked.items():
-        primary = {p: predictions(picked[p], source[p], [r['old_score'] for r in picked[p]]) for p in source}
+        old_scores = {p: [r['old_score'] for r in picked[p]] for p in source}
+        primary = {p: predictions(picked[p], source[p], old_scores[p]) for p in source}
         name = f'{variant}_rank_original_gate'
         summaries[name] = metric_rows(name, primary, args.out, source['test'])
         prethreshold[variant] = {p:{str(t):sum(r['label'] and r['candidate']['iou']>=t for r in picked[p]) for t in (.50,.75)} for p in source}
-        for loss, pair_weight in (('bce', 0.), ('hard_cross_frame', .35)):
+        for loss, pair_weight, visual in (('bce', 0., True), ('hard_cross_frame', .35, True),
+                                          ('light_pair', .10, True), ('numeric_bce', 0., False)):
             name = f'{variant}_rank_{loss}_gate'
-            fit, stats = train_gate(picked['train'], pair_weight)
+            fit, stats = train_gate(picked['train'], pair_weight, visual)
             gate_support[name] = stats
             print(name, stats, flush=True)
-            preds = {p:predictions(picked[p], source[p], score_gate(fit,picked[p])) for p in source}
+            values = {p: score_gate(fit, picked[p]) for p in source}
+            preds = {p:predictions(picked[p], source[p], values[p]) for p in source}
             summaries[name] = metric_rows(name, preds, args.out, source['test'])
-            (mean_vectors, basis), center, scale, weight, bias = fit
-            np.savez(args.out / f'{name}.npz', pca_mean=mean_vectors, pca_basis=basis, center=center,
-                     scale=scale, weight=weight, bias=bias)
+            projection, center, scale, weight, bias = fit
+            params = {} if projection is None else dict(zip(('pca_mean', 'pca_basis'), projection, strict=True))
+            np.savez(args.out / f'{name}.npz', **params, center=center, scale=scale, weight=weight, bias=bias)
+            if loss == 'light_pair':
+                anchor = anchored_scores(old_scores, values)
+                anchored = {p:predictions(picked[p], source[p], anchor[p]) for p in source}
+                method = f'{variant}_rank_anchored_light_pair_gate'
+                summaries[method] = metric_rows(method, anchored, args.out, source['test'])
     np.savez(args.out / 'rank-model.npz', **model)
     selected_modes = [name for name in summaries if name.startswith('learned_rank_') and not name.endswith('original_gate')]
     selection = {str(b): max(selected_modes, key=lambda m:(summaries[m][str(b)]['val']['hits']['0.5'],

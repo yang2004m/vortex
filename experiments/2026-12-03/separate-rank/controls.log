@@ -1,0 +1,24 @@
+Selected frames {'train': 892, 'val': 768, 'test': 741} candidate counts {'train': 2676, 'val': 2419, 'test': 2322}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+baseline_hybrid {'0.5': 213, '0.75': 141} 18
+old_rank_original_gate {'0.5': 213, '0.75': 141} 19
+old_rank_bce_gate {'hard_positive': 108, 'hard_background': 132, 'hard_wrong_location': 20, 'pairs': 864, 'train_selected': 892, 'train_selected_true': 324, 'ranking_loss_weight': 0.0, 'visual_pca': True}
+old_rank_bce_gate {'0.5': 193, '0.75': 126} 22
+old_rank_hard_cross_frame_gate {'hard_positive': 108, 'hard_background': 132, 'hard_wrong_location': 20, 'pairs': 864, 'train_selected': 892, 'train_selected_true': 324, 'ranking_loss_weight': 0.35, 'visual_pca': True}
+old_rank_hard_cross_frame_gate {'0.5': 144, '0.75': 93} 32
+old_rank_light_pair_gate {'hard_positive': 108, 'hard_background': 132, 'hard_wrong_location': 20, 'pairs': 864, 'train_selected': 892, 'train_selected_true': 324, 'ranking_loss_weight': 0.1, 'visual_pca': True}
+old_rank_light_pair_gate {'0.5': 192, '0.75': 125} 29
+old_rank_anchored_light_pair_gate {'0.5': 203, '0.75': 136} 22
+old_rank_numeric_bce_gate {'hard_positive': 108, 'hard_background': 132, 'hard_wrong_location': 20, 'pairs': 864, 'train_selected': 892, 'train_selected_true': 324, 'ranking_loss_weight': 0.0, 'visual_pca': False}
+old_rank_numeric_bce_gate {'0.5': 197, '0.75': 130} 27
+learned_rank_original_gate {'0.5': 198, '0.75': 132} 19
+learned_rank_bce_gate {'hard_positive': 112, 'hard_background': 132, 'hard_wrong_location': 14, 'pairs': 896, 'train_selected': 892, 'train_selected_true': 336, 'ranking_loss_weight': 0.0, 'visual_pca': True}
+learned_rank_bce_gate {'0.5': 189, '0.75': 127} 22
+learned_rank_hard_cross_frame_gate {'hard_positive': 112, 'hard_background': 132, 'hard_wrong_location': 14, 'pairs': 896, 'train_selected': 892, 'train_selected_true': 336, 'ranking_loss_weight': 0.35, 'visual_pca': True}
+learned_rank_hard_cross_frame_gate {'0.5': 99, '0.75': 65} 28
+learned_rank_light_pair_gate {'hard_positive': 112, 'hard_background': 132, 'hard_wrong_location': 14, 'pairs': 896, 'train_selected': 892, 'train_selected_true': 336, 'ranking_loss_weight': 0.1, 'visual_pca': True}
+learned_rank_light_pair_gate {'0.5': 180, '0.75': 123} 28
+learned_rank_anchored_light_pair_gate {'0.5': 189, '0.75': 127} 21
+learned_rank_numeric_bce_gate {'hard_positive': 112, 'hard_background': 132, 'hard_wrong_location': 14, 'pairs': 896, 'train_selected': 892, 'train_selected_true': 336, 'ranking_loss_weight': 0.0, 'visual_pca': False}
+learned_rank_numeric_bce_gate {'0.5': 206, '0.75': 138} 30
+Completed separate ranking and release training.

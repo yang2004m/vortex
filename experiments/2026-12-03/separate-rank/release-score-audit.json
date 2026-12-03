@@ -1,0 +1,218 @@
+{
+  "baseline_hybrid": {
+    "selected_box_positive_vs_background_auc": 0.9410638555676724,
+    "final": [
+      213,
+      18
+    ],
+    "correct_selected_not_released": 102,
+    "nonvortex_false_by_date": {
+      "20031223": 7,
+      "20050105": 7,
+      "20091124": 1,
+      "20031225": 1,
+      "20080118": 2
+    }
+  },
+  "old_rank_original_gate": {
+    "selected_box_positive_vs_background_auc": 0.9318035032020605,
+    "final": [
+      213,
+      19
+    ],
+    "correct_selected_not_released": 114,
+    "nonvortex_false_by_date": {
+      "20031223": 8,
+      "20050105": 7,
+      "20091124": 1,
+      "20031225": 1,
+      "20080118": 2
+    }
+  },
+  "old_rank_bce_gate": {
+    "selected_box_positive_vs_background_auc": 0.9222945895682082,
+    "final": [
+      193,
+      22
+    ],
+    "correct_selected_not_released": 134,
+    "nonvortex_false_by_date": {
+      "20031223": 9,
+      "20050105": 4,
+      "20080118": 3,
+      "20091124": 3,
+      "20031225": 1,
+      "20061111": 1,
+      "20040112": 1
+    }
+  },
+  "old_rank_hard_cross_frame_gate": {
+    "selected_box_positive_vs_background_auc": 0.8615060189400129,
+    "final": [
+      144,
+      32
+    ],
+    "correct_selected_not_released": 183,
+    "nonvortex_false_by_date": {
+      "20031223": 5,
+      "20031225": 2,
+      "20040122": 4,
+      "20050105": 3,
+      "20080118": 4,
+      "20091124": 11,
+      "20061111": 1,
+      "20041111": 1,
+      "20040112": 1
+    }
+  },
+  "old_rank_light_pair_gate": {
+    "selected_box_positive_vs_background_auc": 0.901199119141552,
+    "final": [
+      192,
+      29
+    ],
+    "correct_selected_not_released": 135,
+    "nonvortex_false_by_date": {
+      "20031223": 8,
+      "20040122": 3,
+      "20050105": 3,
+      "20080118": 5,
+      "20091124": 7,
+      "20031225": 1,
+      "20061111": 1,
+      "20040112": 1
+    }
+  },
+  "old_rank_anchored_light_pair_gate": {
+    "selected_box_positive_vs_background_auc": 0.9305895993339092,
+    "final": [
+      203,
+      22
+    ],
+    "correct_selected_not_released": 124,
+    "nonvortex_false_by_date": {
+      "20031223": 9,
+      "20050105": 6,
+      "20080118": 3,
+      "20091124": 2,
+      "20031225": 1,
+      "20061111": 1
+    }
+  },
+  "old_rank_numeric_bce_gate": {
+    "selected_box_positive_vs_background_auc": 0.9211818443557361,
+    "final": [
+      197,
+      27
+    ],
+    "correct_selected_not_released": 130,
+    "nonvortex_false_by_date": {
+      "20031223": 9,
+      "20040122": 3,
+      "20050105": 3,
+      "20080118": 5,
+      "20091124": 4,
+      "20031225": 1,
+      "20061111": 1,
+      "20040112": 1
+    }
+  },
+  "learned_rank_original_gate": {
+    "selected_box_positive_vs_background_auc": 0.9344068066157761,
+    "final": [
+      198,
+      19
+    ],
+    "correct_selected_not_released": 122,
+    "nonvortex_false_by_date": {
+      "20031223": 7,
+      "20050105": 7,
+      "20091124": 2,
+      "20031225": 1,
+      "20080118": 2
+    }
+  },
+  "learned_rank_bce_gate": {
+    "selected_box_positive_vs_background_auc": 0.9233619592875318,
+    "final": [
+      189,
+      22
+    ],
+    "correct_selected_not_released": 131,
+    "nonvortex_false_by_date": {
+      "20031223": 9,
+      "20050105": 4,
+      "20080118": 5,
+      "20091124": 3,
+      "20061111": 1
+    }
+  },
+  "learned_rank_hard_cross_frame_gate": {
+    "selected_box_positive_vs_background_auc": 0.855860368956743,
+    "final": [
+      99,
+      28
+    ],
+    "correct_selected_not_released": 221,
+    "nonvortex_false_by_date": {
+      "20031223": 4,
+      "20040122": 4,
+      "20050105": 3,
+      "20091124": 12,
+      "20080118": 3,
+      "20061111": 1,
+      "20050123": 1
+    }
+  },
+  "learned_rank_light_pair_gate": {
+    "selected_box_positive_vs_background_auc": 0.9026797073791348,
+    "final": [
+      180,
+      28
+    ],
+    "correct_selected_not_released": 140,
+    "nonvortex_false_by_date": {
+      "20031223": 7,
+      "20040122": 3,
+      "20050105": 4,
+      "20080118": 5,
+      "20091124": 7,
+      "20061111": 1,
+      "20040112": 1
+    }
+  },
+  "learned_rank_anchored_light_pair_gate": {
+    "selected_box_positive_vs_background_auc": 0.9327369592875318,
+    "final": [
+      189,
+      21
+    ],
+    "correct_selected_not_released": 131,
+    "nonvortex_false_by_date": {
+      "20031223": 9,
+      "20050105": 6,
+      "20091124": 2,
+      "20031225": 1,
+      "20061111": 1,
+      "20080118": 2
+    }
+  },
+  "learned_rank_numeric_bce_gate": {
+    "selected_box_positive_vs_background_auc": 0.9212786259541985,
+    "final": [
+      206,
+      30
+    ],
+    "correct_selected_not_released": 114,
+    "nonvortex_false_by_date": {
+      "20031223": 9,
+      "20040122": 3,
+      "20050105": 4,
+      "20080118": 5,
+      "20091124": 6,
+      "20031225": 1,
+      "20061111": 1,
+      "20040112": 1
+    }
+  }
+}
