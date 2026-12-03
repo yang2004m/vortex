@@ -1,0 +1,19 @@
+Qwen BF16 local review on 1442 distinct dynamic crops, batch=8
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.02s/it]
+Qwen dynamic candidate review 8/1442
+Qwen dynamic candidate review 136/1442
+Qwen dynamic candidate review 264/1442
+Qwen dynamic candidate review 392/1442
+Qwen dynamic candidate review 520/1442
+Qwen dynamic candidate review 648/1442
+Qwen dynamic candidate review 776/1442
+Qwen dynamic candidate review 904/1442
+Qwen dynamic candidate review 1032/1442
+Qwen dynamic candidate review 1160/1442
+Qwen dynamic candidate review 1288/1442
+Qwen dynamic candidate review 1416/1442
+Qwen dynamic candidate review 1442/1442
+Validation budget 0.03 test fixed fusion {'frames': 741, 'positives': 348, 'negatives': 393, 'hits': {'0.5': 182, '0.75': 114}, 'false_boxes': 13, 'wrong_boxes_on_positives': 9, 'dynamic_calls': 0, 'dynamic_selected': 0, 'fixed_correct_but_rejected': 130, 'new_correct_vs_old_b': {'fixed_already_correct': 27}, 'lost_correct_vs_old_b': 30} test hybrid {'frames': 741, 'positives': 348, 'negatives': 393, 'hits': {'0.5': 182, '0.75': 114}, 'false_boxes': 13, 'wrong_boxes_on_positives': 9, 'dynamic_calls': 135, 'dynamic_selected': 1, 'fixed_correct_but_rejected': 130, 'new_correct_vs_old_b': {'fixed_already_correct': 27}, 'lost_correct_vs_old_b': 30}
+Validation budget 0.04 test fixed fusion {'frames': 741, 'positives': 348, 'negatives': 393, 'hits': {'0.5': 194, '0.75': 125}, 'false_boxes': 17, 'wrong_boxes_on_positives': 10, 'dynamic_calls': 0, 'dynamic_selected': 0, 'fixed_correct_but_rejected': 118, 'new_correct_vs_old_b': {'fixed_already_correct': 29}, 'lost_correct_vs_old_b': 20} test hybrid {'frames': 741, 'positives': 348, 'negatives': 393, 'hits': {'0.5': 198, '0.75': 129}, 'false_boxes': 18, 'wrong_boxes_on_positives': 9, 'dynamic_calls': 418, 'dynamic_selected': 85, 'fixed_correct_but_rejected': 116, 'new_correct_vs_old_b': {'fixed_already_correct': 31, 'dynamic_found_true_box': 3}, 'lost_correct_vs_old_b': 21}
+Validation budget 0.05 test fixed fusion {'frames': 741, 'positives': 348, 'negatives': 393, 'hits': {'0.5': 205, '0.75': 135}, 'false_boxes': 21, 'wrong_boxes_on_positives': 11, 'dynamic_calls': 0, 'dynamic_selected': 0, 'fixed_correct_but_rejected': 107, 'new_correct_vs_old_b': {'fixed_already_correct': 30}, 'lost_correct_vs_old_b': 10} test hybrid {'frames': 741, 'positives': 348, 'negatives': 393, 'hits': {'0.5': 213, '0.75': 141}, 'false_boxes': 18, 'wrong_boxes_on_positives': 10, 'dynamic_calls': 405, 'dynamic_selected': 99, 'fixed_correct_but_rejected': 103, 'new_correct_vs_old_b': {'fixed_already_correct': 33, 'dynamic_found_true_box': 5}, 'lost_correct_vs_old_b': 10}
+Hybrid frozen replay complete.

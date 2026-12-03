@@ -1,0 +1,390 @@
+{
+  "normalization": {
+    "mean": [
+      -0.11772885240740531,
+      0.23990318994037807,
+      -0.9113028620680174
+    ],
+    "std": [
+      2.803463605555954,
+      0.09109930590259911,
+      5.771470437149432
+    ]
+  },
+  "old_b": {
+    "val": {
+      "frames": 768,
+      "positives": 339,
+      "negatives": 429,
+      "hits": {
+        "0.5": 166,
+        "0.75": 95
+      },
+      "false_boxes": 21,
+      "wrong_boxes_on_positives": 12,
+      "dynamic_calls": 0,
+      "dynamic_selected": 0,
+      "fixed_correct_but_rejected": 116,
+      "new_correct_vs_old_b": {},
+      "lost_correct_vs_old_b": 0
+    },
+    "test": {
+      "frames": 741,
+      "positives": 348,
+      "negatives": 393,
+      "hits": {
+        "0.5": 185,
+        "0.75": 117
+      },
+      "false_boxes": 13,
+      "wrong_boxes_on_positives": 10,
+      "dynamic_calls": 0,
+      "dynamic_selected": 0,
+      "fixed_correct_but_rejected": 127,
+      "new_correct_vs_old_b": {},
+      "lost_correct_vs_old_b": 0
+    }
+  },
+  "budgets": {
+    "0.03": {
+      "weights": [
+        0.5,
+        0.35,
+        0.15
+      ],
+      "fixed_threshold": 0.8369520022641592,
+      "hybrid_threshold": 0.8369520022641592,
+      "call_cutoff": 0.12796321900773852,
+      "validation_call_cap_target": 0.15,
+      "dynamic_penalty": 0.15,
+      "val": {
+        "fixed_fusion": {
+          "frames": 768,
+          "positives": 339,
+          "negatives": 429,
+          "hits": {
+            "0.5": 157,
+            "0.75": 92
+          },
+          "false_boxes": 12,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 0,
+          "dynamic_selected": 0,
+          "fixed_correct_but_rejected": 125,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 21
+          },
+          "lost_correct_vs_old_b": 30
+        },
+        "hybrid": {
+          "frames": 768,
+          "positives": 339,
+          "negatives": 429,
+          "hits": {
+            "0.5": 157,
+            "0.75": 92
+          },
+          "false_boxes": 12,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 115,
+          "dynamic_selected": 1,
+          "fixed_correct_but_rejected": 125,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 21
+          },
+          "lost_correct_vs_old_b": 30
+        }
+      },
+      "test": {
+        "fixed_fusion": {
+          "frames": 741,
+          "positives": 348,
+          "negatives": 393,
+          "hits": {
+            "0.5": 182,
+            "0.75": 114
+          },
+          "false_boxes": 13,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 0,
+          "dynamic_selected": 0,
+          "fixed_correct_but_rejected": 130,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 27
+          },
+          "lost_correct_vs_old_b": 30
+        },
+        "hybrid": {
+          "frames": 741,
+          "positives": 348,
+          "negatives": 393,
+          "hits": {
+            "0.5": 182,
+            "0.75": 114
+          },
+          "false_boxes": 13,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 135,
+          "dynamic_selected": 1,
+          "fixed_correct_but_rejected": 130,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 27
+          },
+          "lost_correct_vs_old_b": 30
+        }
+      },
+      "paired_hybrid_vs_fixed": {
+        "gained_hits": 0,
+        "lost_hits": 0,
+        "hit_difference_95pct_pp": [
+          0.0,
+          0.0
+        ],
+        "false_box_difference_95pct_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_hybrid_vs_old_b": {
+        "gained_hits": 27,
+        "lost_hits": 30,
+        "hit_difference_95pct_pp": [
+          -6.078226100582204,
+          4.98220640569395
+        ],
+        "false_box_difference_95pct_pp": [
+          -1.6528925619834711,
+          1.4433175778778515
+        ]
+      }
+    },
+    "0.04": {
+      "weights": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "fixed_threshold": 0.8334032920557383,
+      "hybrid_threshold": 0.8421305861921652,
+      "call_cutoff": 0.47156061108496083,
+      "validation_call_cap_target": 0.5,
+      "dynamic_penalty": 0.0,
+      "val": {
+        "fixed_fusion": {
+          "frames": 768,
+          "positives": 339,
+          "negatives": 429,
+          "hits": {
+            "0.5": 168,
+            "0.75": 95
+          },
+          "false_boxes": 17,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 0,
+          "dynamic_selected": 0,
+          "fixed_correct_but_rejected": 114,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 21
+          },
+          "lost_correct_vs_old_b": 19
+        },
+        "hybrid": {
+          "frames": 768,
+          "positives": 339,
+          "negatives": 429,
+          "hits": {
+            "0.5": 172,
+            "0.75": 92
+          },
+          "false_boxes": 17,
+          "wrong_boxes_on_positives": 8,
+          "dynamic_calls": 384,
+          "dynamic_selected": 89,
+          "fixed_correct_but_rejected": 112,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 23,
+            "dynamic_found_true_box": 2
+          },
+          "lost_correct_vs_old_b": 19
+        }
+      },
+      "test": {
+        "fixed_fusion": {
+          "frames": 741,
+          "positives": 348,
+          "negatives": 393,
+          "hits": {
+            "0.5": 194,
+            "0.75": 125
+          },
+          "false_boxes": 17,
+          "wrong_boxes_on_positives": 10,
+          "dynamic_calls": 0,
+          "dynamic_selected": 0,
+          "fixed_correct_but_rejected": 118,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 29
+          },
+          "lost_correct_vs_old_b": 20
+        },
+        "hybrid": {
+          "frames": 741,
+          "positives": 348,
+          "negatives": 393,
+          "hits": {
+            "0.5": 198,
+            "0.75": 129
+          },
+          "false_boxes": 18,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 418,
+          "dynamic_selected": 85,
+          "fixed_correct_but_rejected": 116,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 31,
+            "dynamic_found_true_box": 3
+          },
+          "lost_correct_vs_old_b": 21
+        }
+      },
+      "paired_hybrid_vs_fixed": {
+        "gained_hits": 6,
+        "lost_hits": 2,
+        "hit_difference_95pct_pp": [
+          0.23094688221709006,
+          2.6402951615916304
+        ],
+        "false_box_difference_95pct_pp": [
+          -0.6270085368979319,
+          1.1211392149947086
+        ]
+      },
+      "paired_hybrid_vs_old_b": {
+        "gained_hits": 34,
+        "lost_hits": 21,
+        "hit_difference_95pct_pp": [
+          -1.6427611315249107,
+          10.033473747555288
+        ],
+        "false_box_difference_95pct_pp": [
+          -0.2994236751721781,
+          2.8765719608756335
+        ]
+      }
+    },
+    "0.05": {
+      "weights": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "fixed_threshold": 0.8155883354153551,
+      "hybrid_threshold": 0.8316205470754763,
+      "call_cutoff": 0.4623632650105278,
+      "validation_call_cap_target": 0.5,
+      "dynamic_penalty": 0.0,
+      "val": {
+        "fixed_fusion": {
+          "frames": 768,
+          "positives": 339,
+          "negatives": 429,
+          "hits": {
+            "0.5": 179,
+            "0.75": 103
+          },
+          "false_boxes": 21,
+          "wrong_boxes_on_positives": 9,
+          "dynamic_calls": 0,
+          "dynamic_selected": 0,
+          "fixed_correct_but_rejected": 103,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 23
+          },
+          "lost_correct_vs_old_b": 10
+        },
+        "hybrid": {
+          "frames": 768,
+          "positives": 339,
+          "negatives": 429,
+          "hits": {
+            "0.5": 182,
+            "0.75": 98
+          },
+          "false_boxes": 21,
+          "wrong_boxes_on_positives": 10,
+          "dynamic_calls": 384,
+          "dynamic_selected": 115,
+          "fixed_correct_but_rejected": 102,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 25,
+            "dynamic_found_true_box": 3
+          },
+          "lost_correct_vs_old_b": 12
+        }
+      },
+      "test": {
+        "fixed_fusion": {
+          "frames": 741,
+          "positives": 348,
+          "negatives": 393,
+          "hits": {
+            "0.5": 205,
+            "0.75": 135
+          },
+          "false_boxes": 21,
+          "wrong_boxes_on_positives": 11,
+          "dynamic_calls": 0,
+          "dynamic_selected": 0,
+          "fixed_correct_but_rejected": 107,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 30
+          },
+          "lost_correct_vs_old_b": 10
+        },
+        "hybrid": {
+          "frames": 741,
+          "positives": 348,
+          "negatives": 393,
+          "hits": {
+            "0.5": 213,
+            "0.75": 141
+          },
+          "false_boxes": 18,
+          "wrong_boxes_on_positives": 10,
+          "dynamic_calls": 405,
+          "dynamic_selected": 99,
+          "fixed_correct_but_rejected": 103,
+          "new_correct_vs_old_b": {
+            "fixed_already_correct": 33,
+            "dynamic_found_true_box": 5
+          },
+          "lost_correct_vs_old_b": 10
+        }
+      },
+      "paired_hybrid_vs_fixed": {
+        "gained_hits": 10,
+        "lost_hits": 2,
+        "hit_difference_95pct_pp": [
+          1.0066272362012076,
+          3.9893782830158644
+        ],
+        "false_box_difference_95pct_pp": [
+          -1.9230769230769231,
+          0.42581064758895815
+        ]
+      },
+      "paired_hybrid_vs_old_b": {
+        "gained_hits": 38,
+        "lost_hits": 10,
+        "hit_difference_95pct_pp": [
+          3.1079037253596553,
+          13.833185546442024
+        ],
+        "false_box_difference_95pct_pp": [
+          -0.34843205574912894,
+          3.3557449342539387
+        ]
+      }
+    }
+  }
+}
