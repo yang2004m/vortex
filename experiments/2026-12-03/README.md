@@ -58,6 +58,16 @@
 
 [对照代码](code/qwen_region_input_ablation.py) · [完整结果](region-input/summary.json) · [日期配对统计](region-input/paired-vs-original.json) · [服务器日志](region-input/run.log)
 
+## 错位标记对照与区域证据 LoRA
+
+固定前序混合方案选中的候选框。在保留候选裁剪、主干、提示词及旧头的条件下，比较无标记、正确标记和几何错位标记三种整图。错位标记优先通过关于图像中心的轴对称变换产生，保留大小，并尽量与真实候选位置分离。位置选择独立于标签。验证集 5% 非涡旋误出框预算下，三组测试真框和误出框依次为 198/15、221/19、225/17。315 个已经框准的候选中，正确标记得分高于错位标记的有 156 个。这次对照未证实可归因于正确标记位置的收益。
+
+区域 LoRA 使用无标记整图和原有扩边裁剪，两个训练臂均从同一旧 B 检查点开始。训练样本是 400 个同图正确与错误候选对，另有 400 个非涡旋候选。对照组用二元出框标签。区域证据组保留相同主任务，增加同图排序、候选 IoU、区域涡旋标签，以及根据人工区域描述提取的返回亮臂、连通和暗区包围弱标签。文中未提供明确证据的目标在辅助损失中屏蔽。每组训练两轮，使用 BF16、micro-batch 6 和累积 2。模型、候选和路由评估仍按日期隔离。
+
+状态为云端 LoRA 训练中。错位标记对照已完成。
+
+[错位标记代码](code/qwen_marker_placebo.py) · [区域 LoRA 代码](code/qwen_region_evidence_lora.py)
+
 ## 复现入口
 
 在仓库根目录运行。路径变量分别指向项目的观测日期清单、缓存候选目录、旧 B 检查点目录、逐图形态线索结果目录、训练集 Top-5 文件、模型配置及输出目录。模型和数据通过原有项目渠道取得。
@@ -74,4 +84,8 @@ python "$day/code/hard_candidate_review_20261203.py" \
   "$MANIFEST" "$TOP5_VAL_TEST" "$OLD_B" "$PROMPT_RESULTS" "$TRAIN_TOP5" "$HYBRID_OUT" "$CONFIG" "$HARD_OUT" --batch 8
 python "$day/code/qwen_region_input_ablation.py" \
   "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$CONFIG" "$REGION_OUT" --batch 8
+python "$day/code/qwen_marker_placebo.py" \
+  "$MANIFEST" "$OLD_B" "$HYBRID_OUT" "$HARD_OUT" "$REGION_OUT" "$CONFIG" "$PLACEBO_OUT" --batch 8
+python "$day/code/qwen_region_evidence_lora.py" \
+  "$MANIFEST" "$TRAIN_TOP5" "$OLD_B" "$HYBRID_OUT" "$CONFIG" "$EVIDENCE_OUT" --batch 6 --epochs 2 --train-size 1200
 ```
