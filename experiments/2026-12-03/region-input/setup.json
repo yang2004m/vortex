@@ -1,0 +1,39 @@
+{
+  "setup": {
+    "train_classes": {
+      "0": 800,
+      "1": 800
+    },
+    "test_and_val_candidate_origin": "frozen hybrid selected box",
+    "checkpoint": "/hy-tmp/aurora_runtime/five-view-b-ablation-20261202/lora-unweighted/epoch-03",
+    "batch": 8,
+    "bf16": true,
+    "whole_side_limit": 224,
+    "dense_crop_target_sqrt_pixels": 384,
+    "dense_crop_long_side_limit": 640,
+    "new_source_pixels_in_dense_crop": false
+  },
+  "token_check": {
+    "original": {
+      "examples": 12,
+      "median_overview_and_crop_tokens": [
+        64.0,
+        72.0
+      ]
+    },
+    "dense_crop": {
+      "examples": 12,
+      "median_overview_and_crop_tokens": [
+        64.0,
+        143.0
+      ]
+    },
+    "marked_full": {
+      "examples": 12,
+      "median_overview_and_crop_tokens": [
+        64.0,
+        72.0
+      ]
+    }
+  }
+}

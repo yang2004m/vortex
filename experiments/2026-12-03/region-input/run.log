@@ -1,0 +1,41 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.06s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.04s/it]
+Visual tokens {'original': {'examples': 12, 'median_overview_and_crop_tokens': [64.0, 72.0]}, 'dense_crop': {'examples': 12, 'median_overview_and_crop_tokens': [64.0, 143.0]}, 'marked_full': {'examples': 12, 'median_overview_and_crop_tokens': [64.0, 72.0]}}
+dense_crop train: 8/1600
+dense_crop train: 264/1600
+dense_crop train: 520/1600
+dense_crop train: 776/1600
+dense_crop train: 1032/1600
+dense_crop train: 1288/1600
+dense_crop train: 1544/1600
+dense_crop train: 1600/1600
+dense_crop val: 8/768
+dense_crop val: 264/768
+dense_crop val: 520/768
+dense_crop val: 768/768
+dense_crop test: 8/741
+dense_crop test: 264/741
+dense_crop test: 520/741
+dense_crop test: 741/741
+marked_full train: 8/1600
+marked_full train: 264/1600
+marked_full train: 520/1600
+marked_full train: 776/1600
+marked_full train: 1032/1600
+marked_full train: 1288/1600
+marked_full train: 1544/1600
+marked_full train: 1600/1600
+marked_full val: 8/768
+marked_full val: 264/768
+marked_full val: 520/768
+marked_full val: 768/768
+marked_full test: 8/741
+marked_full test: 264/741
+marked_full test: 520/741
+marked_full test: 741/741
+original frozen_head 5% validation budget {'0.5': 198, '0.75': 130} false boxes 15
+original refit_head 5% validation budget {'0.5': 124, '0.75': 74} false boxes 22
+dense_crop frozen_head 5% validation budget {'0.5': 196, '0.75': 128} false boxes 11
+dense_crop refit_head 5% validation budget {'0.5': 132, '0.75': 92} false boxes 23
+marked_full frozen_head 5% validation budget {'0.5': 221, '0.75': 148} false boxes 19
+marked_full refit_head 5% validation budget {'0.5': 139, '0.75': 87} false boxes 19
+Completed region input ablation.

@@ -1,0 +1,218 @@
+{
+  "original-frozen_head-0.03": {
+    "gained": 0,
+    "lost": 0,
+    "hit_delta_95pct_pp": [
+      0.0,
+      0.0
+    ],
+    "false_delta_95pct_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "original-frozen_head-0.04": {
+    "gained": 0,
+    "lost": 0,
+    "hit_delta_95pct_pp": [
+      0.0,
+      0.0
+    ],
+    "false_delta_95pct_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "original-frozen_head-0.05": {
+    "gained": 0,
+    "lost": 0,
+    "hit_delta_95pct_pp": [
+      0.0,
+      0.0
+    ],
+    "false_delta_95pct_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "original-refit_head-0.03": {
+    "gained": 0,
+    "lost": 0,
+    "hit_delta_95pct_pp": [
+      0.0,
+      0.0
+    ],
+    "false_delta_95pct_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "original-refit_head-0.04": {
+    "gained": 0,
+    "lost": 0,
+    "hit_delta_95pct_pp": [
+      0.0,
+      0.0
+    ],
+    "false_delta_95pct_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "original-refit_head-0.05": {
+    "gained": 0,
+    "lost": 0,
+    "hit_delta_95pct_pp": [
+      0.0,
+      0.0
+    ],
+    "false_delta_95pct_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "dense_crop-frozen_head-0.03": {
+    "gained": 24,
+    "lost": 20,
+    "hit_delta_95pct_pp": [
+      -2.6005651595744683,
+      4.908043930762489
+    ],
+    "false_delta_95pct_pp": [
+      -1.2171003809429575,
+      0.0
+    ]
+  },
+  "dense_crop-frozen_head-0.04": {
+    "gained": 23,
+    "lost": 25,
+    "hit_delta_95pct_pp": [
+      -3.6231884057971016,
+      2.941721132897596
+    ],
+    "false_delta_95pct_pp": [
+      -2.9411764705882355,
+      0.8000534759358281
+    ]
+  },
+  "dense_crop-frozen_head-0.05": {
+    "gained": 24,
+    "lost": 26,
+    "hit_delta_95pct_pp": [
+      -4.314150069476609,
+      3.3040540540540433
+    ],
+    "false_delta_95pct_pp": [
+      -2.7027027027027026,
+      0.5051145977541908
+    ]
+  },
+  "dense_crop-refit_head-0.03": {
+    "gained": 61,
+    "lost": 33,
+    "hit_delta_95pct_pp": [
+      1.7326090307992736,
+      15.633891948904248
+    ],
+    "false_delta_95pct_pp": [
+      -0.27932960893854747,
+      2.8170117885999364
+    ]
+  },
+  "dense_crop-refit_head-0.04": {
+    "gained": 61,
+    "lost": 47,
+    "hit_delta_95pct_pp": [
+      -3.103716740245794,
+      11.444182725452217
+    ],
+    "false_delta_95pct_pp": [
+      -1.0231493961170028,
+      3.1545741324921135
+    ]
+  },
+  "dense_crop-refit_head-0.05": {
+    "gained": 55,
+    "lost": 47,
+    "hit_delta_95pct_pp": [
+      -5.178301474787516,
+      9.524133904242891
+    ],
+    "false_delta_95pct_pp": [
+      -2.5352827625652394,
+      2.894102775114743
+    ]
+  },
+  "marked_full-frozen_head-0.03": {
+    "gained": 40,
+    "lost": 7,
+    "hit_delta_95pct_pp": [
+      3.9682539682539684,
+      16.667888563049836
+    ],
+    "false_delta_95pct_pp": [
+      -0.8499794193845185,
+      5.274299547703609
+    ]
+  },
+  "marked_full-frozen_head-0.04": {
+    "gained": 41,
+    "lost": 11,
+    "hit_delta_95pct_pp": [
+      3.7789326458973234,
+      15.16163549642274
+    ],
+    "false_delta_95pct_pp": [
+      -0.46304390054390054,
+      3.943661971830986
+    ]
+  },
+  "marked_full-frozen_head-0.05": {
+    "gained": 34,
+    "lost": 11,
+    "hit_delta_95pct_pp": [
+      2.8480731114014146,
+      11.494352997717167
+    ],
+    "false_delta_95pct_pp": [
+      -0.7178439481903838,
+      3.861204954954952
+    ]
+  },
+  "marked_full-refit_head-0.03": {
+    "gained": 70,
+    "lost": 44,
+    "hit_delta_95pct_pp": [
+      0.0,
+      16.433566433566433
+    ],
+    "false_delta_95pct_pp": [
+      -2.522993698452414,
+      2.821455077151432
+    ]
+  },
+  "marked_full-refit_head-0.04": {
+    "gained": 75,
+    "lost": 50,
+    "hit_delta_95pct_pp": [
+      -0.8177209568398391,
+      16.447674893756123
+    ],
+    "false_delta_95pct_pp": [
+      -2.597479352798502,
+      3.6459283759124075
+    ]
+  },
+  "marked_full-refit_head-0.05": {
+    "gained": 74,
+    "lost": 59,
+    "hit_delta_95pct_pp": [
+      -4.825866780640064,
+      14.285714285714286
+    ],
+    "false_delta_95pct_pp": [
+      -3.9408866995073892,
+      2.985298060595224
+    ]
+  }
+}
