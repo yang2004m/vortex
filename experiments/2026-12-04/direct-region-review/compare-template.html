@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DINO 候选与 Qwen 复审对照</title>
+<style>
+*{box-sizing:border-box}body{margin:16px auto;padding:0 14px;max-width:1250px;background:#f0f4f8;color:#17283e;font:16px/1.5 system-ui}
+header,section,footer{background:white;border:1px solid #cbd5e1;border-radius:10px;padding:12px}h1,h2{margin:0}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+button,select,input{font:inherit;padding:4px 7px}button[aria-pressed=true]{background:#153957;color:white}svg{width:100%;display:block;background:#111;touch-action:none}
+rect{fill:none;stroke-width:2}text{font:bold 12px system-ui;paint-order:stroke;stroke:#111;stroke-width:3}.muted{color:#43576e}#jump{width:75px}#candidate{max-width:100%}
+@media(max-width:720px){main{gap:5px}section{padding:6px}h2{font-size:16px}}
+</style>
+<header><h1>DINO 候选与 Qwen 复审对照</h1>
+<div class="bar"><label>范围 <select id="scope"><option value="all">全部 350 张</option><option value="rejected">仅原系统未出框的 127 张</option><option value="released">仅原系统出框的 223 张</option></select></label>
+<button id="prev">上一张</button><button id="next">下一张</button><label>跳至 <input id="jump" type="number" min="1"></label><button id="go">跳转</button><strong id="status"></strong></div>
+<label><input type="checkbox" id="truth"> 显示蓝色人工框</label> · <label><input type="checkbox" id="showRejected" checked> 在右侧标出被拒的首选框</label></header>
+<main>
+<section><h2>DINO 候选</h2>
+<div class="bar"><label>来源 <select id="source"><option value="historical">已存 Top‑5＋动态首选</option><option value="fixed">重跑固定词的全部原始查询</option><option value="dynamic">重跑动态词的全部原始查询</option></select></label>
+<label>叠加 <select id="overlay"><option value="1">只画所选框</option><option value="12">前 12 框＋所选框</option><option value="all">全部</option></select></label></div>
+<svg id="left" viewBox="0 0 440 440"><image id="leftImage" width="440" height="440" pointer-events="none"/><g id="leftMarks" pointer-events="none"/></svg>
+<div class="bar"><select id="candidate" aria-label="选择要判读的候选框"></select><button id="lastBox">上一框</button><button id="nextBox">下一框</button></div>
+<p id="sourceInfo" class="muted"></p>
+</section>
+<section><h2>Qwen 复审后的历史输出</h2>
+<p id="rightInfo"></p>
+<svg id="right" viewBox="0 0 440 440"><image id="rightImage" width="440" height="440" pointer-events="none"/><g id="rightMarks" pointer-events="none"/></svg>
+<p>绿色是实际输出。红色虚线是已选中但被拒的首选。橙色虚线是左边当前选中的其他候选。</p>
+<p class="muted">历史系统只对实际进入复审的候选有结论。原始查询没有出现在最终输出里，并不表示 Qwen 逐框看过并拒绝了它。</p>
+</section>
+</main>
+<footer><strong id="frame"></strong><p id="candidateStatus"></p><div id="answers" class="bar"></div>
+<div id="draw" hidden>在左图拖动补画新涡旋。<button id="clear">清除补画框</button></div>
+<div class="bar"><button id="save">导出判读结果</button><span id="notice" role="status"></span></div></footer>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script id="compressed" type="text/plain">__RAW__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($("payload").textContent), cards=data.cards;
+const key="aurora-dino-qwen-comparison-"+data.stamp, ns="http://www.w3.org/2000/svg";
+const options=[["known","框准了已标涡旋"],["new","框到了另一个真涡旋"],["imprecise","是涡旋但框不准"],["other","框住其他形态"],["uncertain","拿不准"]];
+let raw=null, compressed=null, list=[], n=0, k=0, records={}, drag=null, memo={}, loadVersion=0;
+try{records=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{$("notice").textContent="无法读取进度，请及时导出。";}
+const row=()=>list[n], source=()=>$("source").value;
+function getCandidates(){
+ const r=row(), mode=source();
+ if(!r)return [];
+ if(mode==="historical")return r.candidates;
+ const label=r.id+"|"+mode;
+ if(memo.label!==label)memo={label,items:(raw?.id===r.id?raw[mode]:[]).map(c=>({id:mode+":"+c[5]+":"+c[6],box:c.slice(0,4),score:c[4],title:mode==="fixed"?"固定词查询":"动态词查询"}))};
+ return memo.items;
+}
+const items=()=>getCandidates(), active=()=>items()[k], ident=()=>row()?.id+"|"+active()?.id, answer=()=>records[ident()]||{};
+const equal=(a,b)=>Boolean(a&&b&&a.join(",")===b.join(","));
+function rectangle(b,color,dashed=false){
+ const e=document.createElementNS(ns,"rect");
+ Object.entries({x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],stroke:color,"stroke-dasharray":dashed?"5 3":""}).forEach(([a,v])=>e.setAttribute(a,v));
+ return e;
+}
+function marks(preview){
+ const r=row();if(!r)return;
+ const candidates=items(), c=candidates[k], mode=$("overlay").value;
+ const truths=()=>$("truth").checked?r.truth.map(b=>rectangle(b,"#56d8ff")):[];
+ const left=truths(),right=truths();
+ const overlay=mode==="all"?candidates:mode==="12"?candidates.slice(0,12):[];
+ for(const b of overlay)if(b!==c)left.push(rectangle(b.box,"#cab905",true));
+ if(c){
+  left.push(rectangle(c.box,"#ffad45"));
+  if(!equal(c.box,r.selected))right.push(rectangle(c.box,"#ffad45",true));
+ }
+ if(r.released)right.push(rectangle(r.selected,"#73f39d"));
+ else if($("showRejected").checked)right.push(rectangle(r.selected,"#ff6868",true));
+ const added=preview||answer().added_box;
+ if(added&&answer().decision==="new")left.push(rectangle(added,"#eb96ff",true));
+ $("leftMarks").replaceChildren(...left);$("rightMarks").replaceChildren(...right);
+}
+function decisionStatus(r,c){
+ if(!c)return "当前来源没有候选。";
+ if(equal(c.box,r.selected))return r.released?"此框是历史最终输出。":"此框是历史首选，未达到最终放行阈值。";
+ if(r.reviewed.some(b=>equal(b,c.box)))return "此框曾参与历史复审，最终没有被选中。";
+ return "此框没有进入历史逐框复审。";
+}
+function render(updateMenu=true){
+ const r=row(), cs=items(), c=cs[k];
+ $("status").textContent=r?(n+1)+" / "+list.length:"当前范围无图";
+ $("frame").textContent=r?.id||"";
+ $("rightInfo").textContent=r?(r.released?"原系统有出框":"原系统未出框")+" · 首选融合分 "+r.logit.toFixed(3)+" / 阈值 "+data.threshold.toFixed(3):"";
+ $("leftImage").setAttribute("href",r?.image||"");$("rightImage").setAttribute("href",r?.image||"");
+ $("prev").disabled=n<=0;$("next").disabled=n>=list.length-1;
+ $("lastBox").disabled=k<=0;$("nextBox").disabled=k>=cs.length-1;
+ if(updateMenu)$("candidate").replaceChildren(...cs.map((v,i)=>{
+  const e=document.createElement("option");e.value=i;e.textContent=(i+1)+" · "+v.title+" · DINO "+v.score.toFixed(3);return e;
+ }));
+ $("candidate").value=k;
+ const note=source()==="historical"?"历史缓存包含最多五个去重固定词候选，以及实际触发的动态首选。":"原始查询含重复框和低分框，只保留能映射到原图的有效矩形。";
+ $("sourceInfo").textContent=note+" 此图当前来源共 "+cs.length+" 框。";
+ $("candidateStatus").textContent=r?decisionStatus(r,c):"";
+ $("answers").replaceChildren(...(c?options.map(([v,t])=>{
+  const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",String(answer().decision===v));b.onclick=()=>save({decision:v});return b;
+ }):[]));
+ $("draw").hidden=answer().decision!=="new";marks();
+}
+function save(change){
+ const c=active();if(!c)return;
+ records[ident()]={...answer(),frame:row().id,candidate:c.id,box:c.box,...change};
+ try{localStorage.setItem(key,JSON.stringify(records));}catch{$("notice").textContent="无法保存浏览器进度，请及时导出。";}
+ render(false);
+}
+function move(i){
+ n=Math.max(0,Math.min(list.length-1,i));changeSource();
+}
+function moveBox(i){k=Math.max(0,Math.min(items().length-1,i));render(false);}
+async function changeSource(){
+ const request=++loadVersion;
+ if(source()!=="historical"&&row()&&raw?.id!==row().id){
+  $("notice").textContent="正在解压此图的 DINO 查询…";k=0;render();
+  try{
+   compressed??=new Map($("compressed").textContent.trim().split("\n").map(line=>{
+    const at=line.indexOf("|");return [line.slice(0,at),line.slice(at+1)];
+   }));
+   const binary=Uint8Array.from(atob(compressed.get(row().id)),c=>c.charCodeAt(0));
+   const decoded=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+   if(request!==loadVersion)return;
+   raw=JSON.parse(decoded);memo={};$("notice").textContent="";
+  }catch{
+   if(request!==loadVersion)return;
+   $("notice").textContent="当前浏览器无法解压原始查询，请用较新的 Edge 或 Chrome。";$("source").value="historical";
+  }
+ }
+ k=source()==="historical"?Math.max(0,items().findIndex(b=>equal(b.box,row()?.selected))):0;render();
+}
+function chooseScope(){
+ const s=$("scope").value;
+ list=cards.filter(r=>s==="all"||(s==="released"?r.released:!r.released));move(0);
+}
+function point(e){
+ const b=$("left").getBoundingClientRect(),s=Math.min(b.width,b.height);
+ const clip=n=>Math.max(0,Math.min(440,Math.round(n)));
+ return [clip((e.clientX-b.left-(b.width-s)/2)*440/s),clip((e.clientY-b.top-(b.height-s)/2)*440/s)];
+}
+const bounds=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
+$("left").onpointerdown=e=>{if(e.button!==0||answer().decision!=="new")return;drag={point:point(e),id:e.pointerId};$("left").setPointerCapture(e.pointerId);};
+$("left").onpointermove=e=>{if(drag?.id===e.pointerId)marks(bounds(drag.point,point(e)));};
+$("left").onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;const b=bounds(drag.point,point(e));drag=null;
+ if(b[2]-b[0]>=3&&b[3]-b[1]>=3)save({added_box:b});else marks();
+};
+$("left").onpointercancel=()=>{drag=null;marks();};
+$("clear").onclick=()=>save({added_box:null});
+$("scope").onchange=chooseScope;$("source").onchange=changeSource;
+for(const key of ["truth","showRejected","overlay"])$(key).onchange=()=>marks();
+$("prev").onclick=()=>move(n-1);$("next").onclick=()=>move(n+1);
+$("go").onclick=()=>{if($("jump").value)move(Number($("jump").value)-1);};
+$("candidate").onchange=()=>moveBox(Number($("candidate").value));
+$("lastBox").onclick=()=>moveBox(k-1);$("nextBox").onclick=()=>moveBox(k+1);
+$("save").onclick=()=>{
+ const items=Object.values(records).map(r=>({...r,added_box:r.decision==="new"?r.added_box||null:null}));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,stamp:data.stamp,items},null,2)],{type:"application/json"}));a.download="aurora-dino-qwen-comparison.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("scope").value="rejected";chooseScope();
+</script></html>

@@ -1,0 +1,262 @@
+{
+  "overall": {
+    "standard": {
+      "n": 62,
+      "correct": 39,
+      "matrix": {
+        "vortex": {
+          "vortex": 37,
+          "other": 8
+        },
+        "other": {
+          "vortex": 5
+        },
+        "uncertain": {
+          "vortex": 8,
+          "other": 2,
+          "uncertain": 2
+        }
+      }
+    },
+    "wide": {
+      "n": 62,
+      "correct": 42,
+      "matrix": {
+        "vortex": {
+          "vortex": 41,
+          "other": 4
+        },
+        "other": {
+          "vortex": 5
+        },
+        "uncertain": {
+          "vortex": 8,
+          "other": 3,
+          "uncertain": 1
+        }
+      }
+    }
+  },
+  "by_source": {
+    "low_score_annotated": {
+      "standard": {
+        "n": 18,
+        "correct": 14,
+        "matrix": {
+          "vortex": {
+            "other": 4,
+            "vortex": 14
+          },
+          "other": {},
+          "uncertain": {}
+        }
+      },
+      "wide": {
+        "n": 18,
+        "correct": 17,
+        "matrix": {
+          "vortex": {
+            "vortex": 17,
+            "other": 1
+          },
+          "other": {},
+          "uncertain": {}
+        }
+      }
+    },
+    "targeted_training_review": {
+      "standard": {
+        "n": 24,
+        "correct": 15,
+        "matrix": {
+          "vortex": {
+            "vortex": 15,
+            "other": 4
+          },
+          "other": {
+            "vortex": 4
+          },
+          "uncertain": {
+            "vortex": 1
+          }
+        }
+      },
+      "wide": {
+        "n": 24,
+        "correct": 16,
+        "matrix": {
+          "vortex": {
+            "vortex": 16,
+            "other": 3
+          },
+          "other": {
+            "vortex": 4
+          },
+          "uncertain": {
+            "vortex": 1
+          }
+        }
+      }
+    },
+    "test_extra_review": {
+      "standard": {
+        "n": 7,
+        "correct": 5,
+        "matrix": {
+          "vortex": {
+            "vortex": 5
+          },
+          "other": {},
+          "uncertain": {
+            "vortex": 2
+          }
+        }
+      },
+      "wide": {
+        "n": 7,
+        "correct": 5,
+        "matrix": {
+          "vortex": {
+            "vortex": 5
+          },
+          "other": {},
+          "uncertain": {
+            "vortex": 1,
+            "other": 1
+          }
+        }
+      }
+    },
+    "test_misaligned_review": {
+      "standard": {
+        "n": 4,
+        "correct": 3,
+        "matrix": {
+          "vortex": {
+            "vortex": 3
+          },
+          "other": {
+            "vortex": 1
+          },
+          "uncertain": {}
+        }
+      },
+      "wide": {
+        "n": 4,
+        "correct": 3,
+        "matrix": {
+          "vortex": {
+            "vortex": 3
+          },
+          "other": {
+            "vortex": 1
+          },
+          "uncertain": {}
+        }
+      }
+    },
+    "two_form_uncertain": {
+      "standard": {
+        "n": 9,
+        "correct": 2,
+        "matrix": {
+          "vortex": {},
+          "other": {},
+          "uncertain": {
+            "vortex": 5,
+            "other": 2,
+            "uncertain": 2
+          }
+        }
+      },
+      "wide": {
+        "n": 9,
+        "correct": 1,
+        "matrix": {
+          "vortex": {},
+          "other": {},
+          "uncertain": {
+            "vortex": 6,
+            "other": 2,
+            "uncertain": 1
+          }
+        }
+      }
+    }
+  },
+  "by_split": {
+    "test": {
+      "standard": {
+        "n": 11,
+        "correct": 8,
+        "matrix": {
+          "vortex": {
+            "vortex": 8
+          },
+          "other": {
+            "vortex": 1
+          },
+          "uncertain": {
+            "vortex": 2
+          }
+        }
+      },
+      "wide": {
+        "n": 11,
+        "correct": 8,
+        "matrix": {
+          "vortex": {
+            "vortex": 8
+          },
+          "other": {
+            "vortex": 1
+          },
+          "uncertain": {
+            "vortex": 1,
+            "other": 1
+          }
+        }
+      }
+    },
+    "train": {
+      "standard": {
+        "n": 51,
+        "correct": 31,
+        "matrix": {
+          "vortex": {
+            "other": 8,
+            "vortex": 29
+          },
+          "other": {
+            "vortex": 4
+          },
+          "uncertain": {
+            "vortex": 6,
+            "other": 2,
+            "uncertain": 2
+          }
+        }
+      },
+      "wide": {
+        "n": 51,
+        "correct": 34,
+        "matrix": {
+          "vortex": {
+            "vortex": 33,
+            "other": 4
+          },
+          "other": {
+            "vortex": 4
+          },
+          "uncertain": {
+            "vortex": 7,
+            "other": 2,
+            "uncertain": 1
+          }
+        }
+      }
+    }
+  },
+  "standard_wrong_wide_right": 5,
+  "standard_right_wide_wrong": 2
+}
