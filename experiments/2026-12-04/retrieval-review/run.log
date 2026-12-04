@@ -1,0 +1,14 @@
+Gallery embeddings 64/240
+Gallery embeddings 128/240
+Gallery embeddings 192/240
+Gallery embeddings 240/240
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]
+Candidate judgments 8/62
+Candidate judgments 16/62
+Candidate judgments 24/62
+Candidate judgments 32/62
+Candidate judgments 40/62
+Candidate judgments 48/62
+Candidate judgments 56/62
+Candidate judgments 62/62
+{"gallery": {"vortex": 120, "other": 120}, "gallery_dates": 140, "gallery_provenance": {"human_rechecked_proposal": 23, "manual_positive_region": 101, "negative_frame_region_crop": 116}, "overall": {"instruct": {"correct": 42, "n": 62, "matrix": {"vortex": {"vortex": 41, "other": 4}, "other": {"vortex": 5}, "uncertain": {"vortex": 8, "other": 3, "uncertain": 1}}}, "retrieved": {"correct": 46, "n": 62, "matrix": {"vortex": {"vortex": 44, "uncertain": 1}, "other": {"vortex": 5}, "uncertain": {"vortex": 9, "other": 1, "uncertain": 2}}}, "random_refs": {"correct": 44, "n": 62, "matrix": {"vortex": {"vortex": 44, "uncertain": 1}, "other": {"vortex": 5}, "uncertain": {"vortex": 12}}}, "embedding": {"correct": 45, "n": 62, "matrix": {"vortex": {"vortex": 44, "other": 1}, "other": {"other": 1, "vortex": 4}, "uncertain": {"vortex": 10, "other": 2}}}}, "test": {"instruct": {"correct": 8, "n": 11, "matrix": {"vortex": {"vortex": 8}, "other": {"vortex": 1}, "uncertain": {"vortex": 1, "other": 1}}}, "retrieved": {"correct": 8, "n": 11, "matrix": {"vortex": {"vortex": 8}, "other": {"vortex": 1}, "uncertain": {"vortex": 2}}}, "random_refs": {"correct": 8, "n": 11, "matrix": {"vortex": {"vortex": 8}, "other": {"vortex": 1}, "uncertain": {"vortex": 2}}}, "embedding": {"correct": 7, "n": 11, "matrix": {"vortex": {"vortex": 7, "other": 1}, "other": {"vortex": 1}, "uncertain": {"vortex": 2}}}}, "paired_vs_instruct": {"retrieved": {"gained": 5, "lost": 1}, "random_refs": {"gained": 4, "lost": 2}}}
