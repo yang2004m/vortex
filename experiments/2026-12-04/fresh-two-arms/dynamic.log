@@ -1,0 +1,51 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+dynamic 1 step 1/80 loss 1.10725
+dynamic 1 step 10/80 loss 0.97684
+dynamic 1 step 20/80 loss 0.96263
+dynamic 1 step 30/80 loss 1.01168
+dynamic 1 step 40/80 loss 1.06906
+dynamic 1 step 50/80 loss 0.97077
+dynamic 1 step 60/80 loss 1.07603
+dynamic 1 step 70/80 loss 1.02801
+dynamic 1 step 80/80 loss 1.04983
+Completed dynamic {"epoch": 1, "elapsed": 242.7928166530328, "mean_loss": 1.0533375948667527, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 54, "hits75": 31, "fp": 5, "wrong_on_positive": 4, "rejected_good": 26, "good_multiversion_groups": 27, "mixed_release": 11}}
+dynamic 2 step 1/80 loss 1.02220
+dynamic 2 step 10/80 loss 0.98496
+dynamic 2 step 20/80 loss 0.87923
+dynamic 2 step 30/80 loss 0.94247
+dynamic 2 step 40/80 loss 0.83489
+dynamic 2 step 50/80 loss 1.16782
+dynamic 2 step 60/80 loss 0.94498
+dynamic 2 step 70/80 loss 0.76347
+dynamic 2 step 80/80 loss 0.88395
+Completed dynamic {"epoch": 2, "elapsed": 215.82835661701392, "mean_loss": 0.9831936191767454, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 47, "hits75": 27, "fp": 5, "wrong_on_positive": 1, "rejected_good": 33, "good_multiversion_groups": 27, "mixed_release": 7}}
+dynamic 3 step 1/80 loss 0.99670
+dynamic 3 step 10/80 loss 1.01687
+dynamic 3 step 20/80 loss 0.90282
+dynamic 3 step 30/80 loss 0.69422
+dynamic 3 step 40/80 loss 1.15113
+dynamic 3 step 50/80 loss 0.90038
+dynamic 3 step 60/80 loss 0.84041
+dynamic 3 step 70/80 loss 0.69427
+dynamic 3 step 80/80 loss 0.90560
+Completed dynamic {"epoch": 3, "elapsed": 200.54530313098803, "mean_loss": 0.8148442490026355, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 52, "hits75": 31, "fp": 5, "wrong_on_positive": 2, "rejected_good": 28, "good_multiversion_groups": 27, "mixed_release": 4}}
+dynamic 4 step 1/80 loss 0.44043
+dynamic 4 step 10/80 loss 1.09674
+dynamic 4 step 20/80 loss 0.95957
+dynamic 4 step 30/80 loss 0.47963
+dynamic 4 step 40/80 loss 0.28946
+dynamic 4 step 50/80 loss 1.26138
+dynamic 4 step 60/80 loss 0.53070
+dynamic 4 step 70/80 loss 0.80628
+dynamic 4 step 80/80 loss 0.41379
+Completed dynamic {"epoch": 4, "elapsed": 199.57296110503376, "mean_loss": 0.7175085802562535, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 50, "hits75": 29, "fp": 5, "wrong_on_positive": 2, "rejected_good": 30, "good_multiversion_groups": 27, "mixed_release": 3}}
+dynamic 5 step 1/80 loss 0.65351
+dynamic 5 step 10/80 loss 1.65576
+dynamic 5 step 20/80 loss 0.21605
+dynamic 5 step 30/80 loss 0.92452
+dynamic 5 step 40/80 loss 0.41759
+dynamic 5 step 50/80 loss 1.18151
+dynamic 5 step 60/80 loss 0.39991
+dynamic 5 step 70/80 loss 1.25677
+dynamic 5 step 80/80 loss 0.92163
+Completed dynamic {"epoch": 5, "elapsed": 200.93859401193913, "mean_loss": 0.6891836243681609, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 50, "hits75": 30, "fp": 4, "wrong_on_positive": 2, "rejected_good": 30, "good_multiversion_groups": 27, "mixed_release": 2}}

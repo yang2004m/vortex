@@ -1,0 +1,23 @@
+Fresh BF16 embedding: 240 image triplets, 5 epochs, no adapter initialization
+epoch=1/5 step=1/150 loss=0.61328 loss_avg20=0.61328 lr=5e-06 records=8 microbatch=2 accumulation=4
+epoch=1/5 step=10/150 loss=0.59642 loss_avg20=0.64688 lr=5e-05 records=8 microbatch=2 accumulation=4
+epoch=1/5 step=20/150 loss=0.87854 loss_avg20=0.65760 lr=4.94e-05 records=8 microbatch=2 accumulation=4
+epoch=1/5 step=30/150 loss=0.80550 loss_avg20=0.66803 lr=4.78e-05 records=8 microbatch=2 accumulation=4
+已保存检查点 → /hy-tmp/aurora_runtime/qwen-fresh-two-arms-20261204/run/embedding/checkpoints/step-00000030
+epoch=2/5 step=40/150 loss=0.51624 loss_avg20=0.65158 lr=4.51e-05 records=8 microbatch=2 accumulation=4
+epoch=2/5 step=50/150 loss=0.39489 loss_avg20=0.58306 lr=4.15e-05 records=8 microbatch=2 accumulation=4
+epoch=2/5 step=60/150 loss=0.56247 loss_avg20=0.52207 lr=3.73e-05 records=8 microbatch=2 accumulation=4
+已保存检查点 → /hy-tmp/aurora_runtime/qwen-fresh-two-arms-20261204/run/embedding/checkpoints/step-00000060
+epoch=3/5 step=70/150 loss=0.41091 loss_avg20=0.48474 lr=3.25e-05 records=8 microbatch=2 accumulation=4
+epoch=3/5 step=80/150 loss=0.18808 loss_avg20=0.44774 lr=2.75e-05 records=8 microbatch=2 accumulation=4
+epoch=3/5 step=90/150 loss=0.41476 loss_avg20=0.43240 lr=2.25e-05 records=8 microbatch=2 accumulation=4
+已保存检查点 → /hy-tmp/aurora_runtime/qwen-fresh-two-arms-20261204/run/embedding/checkpoints/step-00000090
+epoch=4/5 step=100/150 loss=0.23099 loss_avg20=0.41003 lr=1.77e-05 records=8 microbatch=2 accumulation=4
+epoch=4/5 step=110/150 loss=0.23945 loss_avg20=0.40151 lr=1.35e-05 records=8 microbatch=2 accumulation=4
+epoch=4/5 step=120/150 loss=0.19813 loss_avg20=0.34162 lr=9.91e-06 records=8 microbatch=2 accumulation=4
+已保存检查点 → /hy-tmp/aurora_runtime/qwen-fresh-two-arms-20261204/run/embedding/checkpoints/step-00000120
+epoch=5/5 step=130/150 loss=0.76814 loss_avg20=0.29091 lr=7.23e-06 records=8 microbatch=2 accumulation=4
+epoch=5/5 step=140/150 loss=0.10778 loss_avg20=0.30540 lr=5.56e-06 records=8 microbatch=2 accumulation=4
+epoch=5/5 step=150/150 loss=0.20452 loss_avg20=0.29045 lr=5e-06 records=8 microbatch=2 accumulation=4
+已保存检查点 → /hy-tmp/aurora_runtime/qwen-fresh-two-arms-20261204/run/embedding/checkpoints/step-00000150
+累计完成 150 个优化步 → run/embedding

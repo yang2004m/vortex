@@ -1,0 +1,51 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.00s/it]
+retrieval 1 step 1/80 loss 0.78999
+retrieval 1 step 10/80 loss 0.65509
+retrieval 1 step 20/80 loss 0.64422
+retrieval 1 step 30/80 loss 0.69665
+retrieval 1 step 40/80 loss 0.71377
+retrieval 1 step 50/80 loss 0.65832
+retrieval 1 step 60/80 loss 0.80135
+retrieval 1 step 70/80 loss 0.66904
+retrieval 1 step 80/80 loss 0.63718
+Completed retrieval {"epoch": 1, "elapsed": 156.6642069229856, "mean_loss": 0.7119380185380578, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 20, "hits75": 11, "fp": 5, "wrong_on_positive": 3, "rejected_good": 60, "good_multiversion_groups": 27, "mixed_release": 10}}
+retrieval 2 step 1/80 loss 0.68902
+retrieval 2 step 10/80 loss 0.67647
+retrieval 2 step 20/80 loss 0.60699
+retrieval 2 step 30/80 loss 0.64412
+retrieval 2 step 40/80 loss 0.56484
+retrieval 2 step 50/80 loss 0.74551
+retrieval 2 step 60/80 loss 0.64157
+retrieval 2 step 70/80 loss 0.49117
+retrieval 2 step 80/80 loss 0.68274
+Completed retrieval {"epoch": 2, "elapsed": 128.13161638996098, "mean_loss": 0.6711313603445888, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 26, "hits75": 15, "fp": 5, "wrong_on_positive": 3, "rejected_good": 54, "good_multiversion_groups": 27, "mixed_release": 10}}
+retrieval 3 step 1/80 loss 0.56823
+retrieval 3 step 10/80 loss 0.62216
+retrieval 3 step 20/80 loss 0.72145
+retrieval 3 step 30/80 loss 0.59763
+retrieval 3 step 40/80 loss 0.82052
+retrieval 3 step 50/80 loss 0.55045
+retrieval 3 step 60/80 loss 0.61384
+retrieval 3 step 70/80 loss 0.51118
+retrieval 3 step 80/80 loss 0.64307
+Completed retrieval {"epoch": 3, "elapsed": 126.5230701219989, "mean_loss": 0.57378110261634, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 41, "hits75": 22, "fp": 5, "wrong_on_positive": 4, "rejected_good": 39, "good_multiversion_groups": 27, "mixed_release": 10}}
+retrieval 4 step 1/80 loss 0.35817
+retrieval 4 step 10/80 loss 0.58827
+retrieval 4 step 20/80 loss 0.53528
+retrieval 4 step 30/80 loss 0.59624
+retrieval 4 step 40/80 loss 0.35868
+retrieval 4 step 50/80 loss 0.91645
+retrieval 4 step 60/80 loss 0.66294
+retrieval 4 step 70/80 loss 0.40099
+retrieval 4 step 80/80 loss 0.33663
+Completed retrieval {"epoch": 4, "elapsed": 124.13719901593868, "mean_loss": 0.5051922405604273, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 48, "hits75": 29, "fp": 5, "wrong_on_positive": 4, "rejected_good": 32, "good_multiversion_groups": 27, "mixed_release": 10}}
+retrieval 5 step 1/80 loss 0.46922
+retrieval 5 step 10/80 loss 0.78281
+retrieval 5 step 20/80 loss 0.17250
+retrieval 5 step 30/80 loss 0.46048
+retrieval 5 step 40/80 loss 0.53437
+retrieval 5 step 50/80 loss 0.99201
+retrieval 5 step 60/80 loss 0.54999
+retrieval 5 step 70/80 loss 0.64776
+retrieval 5 step 80/80 loss 0.39367
+Completed retrieval {"epoch": 5, "elapsed": 123.94441449292935, "mean_loss": 0.4624693651217967, "validation_probe": {"frames": 192, "positive": 92, "negative": 100, "selected_good": 80, "hits": 44, "hits75": 27, "fp": 5, "wrong_on_positive": 4, "rejected_good": 36, "good_multiversion_groups": 27, "mixed_release": 9}}
